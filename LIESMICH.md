@@ -11,6 +11,7 @@ Andere Sprachen: [English](README.md) · [Français](LISEZMOI.md) · [Español](
 
     euiw euphoria_ide.exw
 
+![euphoria_ide](./de.png)
 ## Tasten
 
 | Taste | Wirkung |

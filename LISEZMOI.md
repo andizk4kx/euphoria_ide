@@ -10,7 +10,7 @@ contient `eui.exe` et `euiw.exe`, figure dans le `PATH`.
 **Démarrage :** dans l'invite de commandes, depuis ce dossier :
 
     euiw euphoria_ide.exw
-
+![euphoria_ide](./fr.png)
 ## Touches
 
 | Touche | Action |

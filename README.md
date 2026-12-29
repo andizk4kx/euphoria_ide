@@ -10,7 +10,7 @@ Other languages: [Deutsch](LIESMICH.md) · [Français](LISEZMOI.md) · [Español
 **Start:** at the command prompt, in this folder:
 
     euiw euphoria_ide.exw
-
+![euphoria_ide](./en.png)
 ## Keys
 
 | Key | Action |

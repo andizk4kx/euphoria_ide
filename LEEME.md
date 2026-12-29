@@ -10,7 +10,7 @@ Otros idiomas: [English](README.md) · [Deutsch](LIESMICH.md) · [Français](LIS
 **Inicio:** en el símbolo del sistema, desde esta carpeta:
 
     euiw euphoria_ide.exw
-
+![euphoria_ide](./es.png)
 ## Teclas
 
 | Tecla | Acción |
