@@ -1,0 +1,2389 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="de">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria-Handbuch</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			Suche nach dem Namen einer <b>Routine</b> oder <b>Konstante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_datetime.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Nach oben</a></td>
+									<td><a href="std_io.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Mitgelieferte Werkzeuge</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_datetime.html">8.4 Datum und Uhrzeit</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="apiref.html">8 API-Referenz</a>
+									</td>
+									<td width="20%">
+										<a href="std_io.html">8.6 I/O</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Versionshinweise</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1100_filesystem"></a><a name="filesystem"></a><h2>8.5 Dateisystem</h2>
+<p> Plattform&uuml;bergreifende Dateioperationen f&uuml;r Euphoria</p>
+
+<p> <div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="std_filesys.html#_1100_filesystem">8.5 Dateisystem</a></div>
+<div class="toc_3"><a href="std_filesys.html#_1101_constants">8.5.1 Konstanten</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1103_slash">8.5.1.1 SLASH</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1106_slashes">8.5.1.2 SLASHES</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1108_eolsep">8.5.1.3 EOLSEP</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1110_eol">8.5.1.4 EOL</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1112_pathsep">8.5.1.5 PATHSEP</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1114_nulldevice">8.5.1.6 NULLDEVICE</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1116_shared_lib_ext">8.5.1.7 SHARED_LIB_EXT</a></div>
+<div class="toc_3"><a href="std_filesys.html#_1117_directoryhandling">8.5.2 Umgang mit Verzeichnissen</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1119_d_name">8.5.2.1 D_NAME</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1121_d_attributes">8.5.2.2 D_ATTRIBUTES</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1123_d_size">8.5.2.3 D_SIZE</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1125_d_year">8.5.2.4 D_YEAR</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1127_d_month">8.5.2.5 D_MONTH</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1129_d_day">8.5.2.6 D_DAY</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1131_d_hour">8.5.2.7 D_HOUR</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1133_d_minute">8.5.2.8 D_MINUTE</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1135_d_second">8.5.2.9 D_SECOND</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1137_d_millisecond">8.5.2.10 D_MILLISECOND</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1139_d_altname">8.5.2.11 D_ALTNAME</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1141_w_bad_path">8.5.2.12 W_BAD_PATH</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1143_w_skip_directory">8.5.2.13 W_SKIP_DIRECTORY</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1145_dir">8.5.2.14 dir</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1153_current_dir">8.5.2.15 current_dir</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1159_chdir">8.5.2.16 chdir</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1166_my_dir">8.5.2.17 my_dir</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1168_walk_dir">8.5.2.18 walk_dir</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1175_create_directory">8.5.2.19 create_directory</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1182_create_file">8.5.2.20 create_file</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1189_delete_file">8.5.2.21 delete_file</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1193_curdir">8.5.2.22 curdir</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1200_init_curdir">8.5.2.23 init_curdir</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1207_clear_directory">8.5.2.24 clear_directory</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1214_remove_directory">8.5.2.25 remove_directory</a></div>
+<div class="toc_3"><a href="std_filesys.html#_1219_filenameparsing">8.5.3 Zerlegen von Dateinamen</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1221_path_dir">8.5.3.1 PATH_DIR</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1223_path_filename">8.5.3.2 PATH_FILENAME</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1225_path_basename">8.5.3.3 PATH_BASENAME</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1227_path_fileext">8.5.3.4 PATH_FILEEXT</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1229_path_driveid">8.5.3.5 PATH_DRIVEID</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1231_pathinfo">8.5.3.6 pathinfo</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1240_dirname">8.5.3.7 dirname</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1247_pathname">8.5.3.8 pathname</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1254_filename">8.5.3.9 filename</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1261_filebase">8.5.3.10 filebase</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1267_fileext">8.5.3.11 fileext</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1274_driveid">8.5.3.12 driveid</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1280_defaultext">8.5.3.13 defaultext</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1286_absolute_path">8.5.3.14 absolute_path</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1292_as_is">8.5.3.15 AS_IS</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1294_to_lower">8.5.3.16 TO_LOWER</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1296_correct">8.5.3.17 CORRECT</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1298_to_short">8.5.3.18 TO_SHORT</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1300_case_flagset_type">8.5.3.19 case_flagset_type</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1302_canonical_path">8.5.3.20 canonical_path</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1309_abbreviate_path">8.5.3.21 abbreviate_path</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1315_split_path">8.5.3.22 split_path</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1322_join_path">8.5.3.23 join_path</a></div>
+<div class="toc_3"><a href="std_filesys.html#_1328_filetypes">8.5.4 Dateitypen</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1330_filetype_undefined">8.5.4.1 FILETYPE_UNDEFINED</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1332_filetype_not_found">8.5.4.2 FILETYPE_NOT_FOUND</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1334_filetype_file">8.5.4.3 FILETYPE_FILE</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1336_filetype_directory">8.5.4.4 FILETYPE_DIRECTORY</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1338_file_type">8.5.4.5 file_type</a></div>
+<div class="toc_3"><a href="std_filesys.html#_1342_filehandling">8.5.5 Umgang mit Dateien</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1344_sectors_per_cluster">8.5.5.1 SECTORS_PER_CLUSTER</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1346_bytes_per_sector">8.5.5.2 BYTES_PER_SECTOR</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1348_number_of_free_clusters">8.5.5.3 NUMBER_OF_FREE_CLUSTERS</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1350_total_number_of_clusters">8.5.5.4 TOTAL_NUMBER_OF_CLUSTERS</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1352_total_bytes">8.5.5.5 TOTAL_BYTES</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1354_free_bytes">8.5.5.6 FREE_BYTES</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1356_used_bytes">8.5.5.7 USED_BYTES</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1358_count_dirs">8.5.5.8 COUNT_DIRS</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1360_count_files">8.5.5.9 COUNT_FILES</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1362_count_size">8.5.5.10 COUNT_SIZE</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1364_count_types">8.5.5.11 COUNT_TYPES</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1366_ext_name">8.5.5.12 EXT_NAME</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1368_ext_count">8.5.5.13 EXT_COUNT</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1370_ext_size">8.5.5.14 EXT_SIZE</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1372_file_exists">8.5.5.15 file_exists</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1377_file_timestamp">8.5.5.16 file_timestamp</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1381_copy_file">8.5.5.17 copy_file</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1387_rename_file">8.5.5.18 rename_file</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1393_move_file">8.5.5.19 move_file</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1399_file_length">8.5.5.20 file_length</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1405_locate_file">8.5.5.21 locate_file</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1411_disk_metrics">8.5.5.22 disk_metrics</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1416_disk_size">8.5.5.23 disk_size</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1421_dir_size">8.5.5.24 dir_size</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1427_temp_file">8.5.5.25 temp_file</a></div>
+<div class="toc_4"><a href="std_filesys.html#_1432_checksum">8.5.5.26 checksum</a></div>
+</div>
+</div>
+</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1101_constants"></a><a name="constants"></a><h3>8.5.1 Konstanten</h3>
+<p> 
+<a name="filesysslash"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1103_slash"></a><a name="slash"></a><h4>8.5.1.1 SLASH</h4>
+<pre class="examplecode"><font color="#0000FF">public constant </font><font color="#330033">SLASH</font>
+</pre>
+
+<p> Pfadtrennzeichen der aktuellen Plattform</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1104_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Unter <em>Windows</em> <tt>'\\'</tt>, unter <em>Unix</em> <tt>'/'</tt>.</p>
+
+<p> 
+<a name="filesysslashes"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1106_slashes"></a><a name="slashes"></a><h4>8.5.1.2 SLASHES</h4>
+<pre class="examplecode"><font color="#0000FF">public constant </font><font color="#330033">SLASHES</font>
+</pre>
+
+<p> M&ouml;gliche Pfadtrennzeichen der aktuellen Plattform. Unter <em>Windows</em> enth&auml;lt diese Variable neben <tt>\\</tt> auch <tt>:</tt> und <tt>/</tt>, da neuere <em>Windows</em>-Versionen <tt>/</tt> als Pfadtrennzeichen unterst&uuml;tzen. Auf <em>Unix</em>-Systemen enth&auml;lt sie nur <tt>/</tt>.</p>
+
+<p> 
+<a name="filesyseolsep"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1108_eolsep"></a><a name="eolsep"></a><h4>8.5.1.3 EOLSEP</h4>
+<pre class="examplecode"><font color="#0000FF">public constant </font><font color="#330033">EOLSEP</font>
+</pre>
+
+<p> Zeilenende-Zeichenfolge der aktuellen Plattform: <tt>"\n"</tt> unter <em>Unix</em>, sonst <tt>"\r\n"</tt>.</p>
+
+<p> 
+<a name="filesyseol"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1110_eol"></a><a name="eol"></a><h4>8.5.1.4 EOL</h4>
+<pre class="examplecode"><font color="#0000FF">public constant </font><font color="#330033">EOL</font>
+</pre>
+
+<p> Zeilenvorschubzeichen f&uuml;r alle Plattformen: <tt>'\n'</tt>. Beim Lesen von Textzeilen wird die Zeichenfolge EOLSEP der jeweiligen Plattform durch das einzelne Zeichen EOL ersetzt.</p>
+
+<p> 
+<a name="filesyspathsep"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1112_pathsep"></a><a name="pathsep"></a><h4>8.5.1.5 PATHSEP</h4>
+<pre class="examplecode"><font color="#0000FF">public constant </font><font color="#330033">PATHSEP</font>
+</pre>
+
+<p> Trennzeichen zwischen Pfaden der aktuellen Plattform: <tt>:</tt> unter <em>Unix</em>, sonst <tt>;</tt>.</p>
+
+<p> 
+<a name="filesysnulldevice"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1114_nulldevice"></a><a name="nulldevice"></a><h4>8.5.1.6 NULLDEVICE</h4>
+<pre class="examplecode"><font color="#0000FF">public constant </font><font color="#330033">NULLDEVICE</font>
+</pre>
+
+<p> Pfad des Null-Ger&auml;ts der aktuellen Plattform: <tt>/dev/null</tt> unter <em>Unix</em>, sonst <tt>NUL:</tt>.</p>
+
+<p> 
+<a name="filesysshared_lib_ext"></a><a name="lib_ext"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1116_shared_lib_ext"></a><a name="shared_lib_ext"></a><h4>8.5.1.7 SHARED_LIB_EXT</h4>
+<pre class="examplecode"><font color="#0000FF">public constant </font><font color="#330033">SHARED_LIB_EXT</font>
+</pre>
+
+<p> Dateiendung gemeinsam genutzter Bibliotheken auf der aktuellen Plattform, je nach Plattform zum Beispiel <tt>dll</tt>, <tt>so</tt> oder <tt>dylib</tt>.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1117_directoryhandling"></a><a name="directoryhandling"></a><h3>8.5.2 Umgang mit Verzeichnissen</h3>
+<p> 
+<a name="filesysd_name"></a><a name="name"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1119_d_name"></a><a name="d_name"></a><h4>8.5.2.1 D_NAME</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public enum </font><font color="#330033">D_NAME</font>
+</pre>
+
+<p> 
+<a name="filesysd_attributes"></a><a name="attributes"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1121_d_attributes"></a><a name="d_attributes"></a><h4>8.5.2.2 D_ATTRIBUTES</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public enum </font><font color="#330033">D_ATTRIBUTES</font>
+</pre>
+
+<p> 
+<a name="filesysd_size"></a><a name="size"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1123_d_size"></a><a name="d_size"></a><h4>8.5.2.3 D_SIZE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public enum </font><font color="#330033">D_SIZE</font>
+</pre>
+
+<p> 
+<a name="filesysd_year"></a><a name="year"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1125_d_year"></a><a name="d_year"></a><h4>8.5.2.4 D_YEAR</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public enum </font><font color="#330033">D_YEAR</font>
+</pre>
+
+<p> 
+<a name="filesysd_month"></a><a name="month"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1127_d_month"></a><a name="d_month"></a><h4>8.5.2.5 D_MONTH</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public enum </font><font color="#330033">D_MONTH</font>
+</pre>
+
+<p> 
+<a name="filesysd_day"></a><a name="day"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1129_d_day"></a><a name="d_day"></a><h4>8.5.2.6 D_DAY</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public enum </font><font color="#330033">D_DAY</font>
+</pre>
+
+<p> 
+<a name="filesysd_hour"></a><a name="hour"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1131_d_hour"></a><a name="d_hour"></a><h4>8.5.2.7 D_HOUR</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public enum </font><font color="#330033">D_HOUR</font>
+</pre>
+
+<p> 
+<a name="filesysd_minute"></a><a name="minute"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1133_d_minute"></a><a name="d_minute"></a><h4>8.5.2.8 D_MINUTE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public enum </font><font color="#330033">D_MINUTE</font>
+</pre>
+
+<p> 
+<a name="filesysd_second"></a><a name="second"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1135_d_second"></a><a name="d_second"></a><h4>8.5.2.9 D_SECOND</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public enum </font><font color="#330033">D_SECOND</font>
+</pre>
+
+<p> 
+<a name="filesysd_millisecond"></a><a name="millisecond"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1137_d_millisecond"></a><a name="d_millisecond"></a><h4>8.5.2.10 D_MILLISECOND</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public enum </font><font color="#330033">D_MILLISECOND</font>
+</pre>
+
+<p> 
+<a name="filesysd_altname"></a><a name="altname"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1139_d_altname"></a><a name="d_altname"></a><h4>8.5.2.11 D_ALTNAME</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public enum </font><font color="#330033">D_ALTNAME</font>
+</pre>
+
+<p> 
+<a name="filesysw_bad_path"></a><a name="bad_path"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1141_w_bad_path"></a><a name="w_bad_path"></a><h4>8.5.2.12 W_BAD_PATH</h4>
+<pre class="examplecode"><font color="#0000FF">public constant </font><font color="#330033">W_BAD_PATH</font>
+</pre>
+
+<p> Fehlercode f&uuml;r einen ung&uuml;ltigen Pfad. Siehe <a href="std_filesys.html#_1168_walk_dir">walk_dir</a></p>
+
+<p> 
+<a name="filesysw_skip_directory"></a><a name="skip_directory"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1143_w_skip_directory"></a><a name="w_skip_directory"></a><h4>8.5.2.13 W_SKIP_DIRECTORY</h4>
+<pre class="examplecode"><font color="#0000FF">public constant </font><font color="#330033">W_SKIP_DIRECTORY</font>
+</pre>
+
+<p> 
+<a name="filesysdir"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1145_dir"></a><a name="dir"></a><h4>8.5.2.14 dir</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public function </font><font color="#330033">dir</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">name</font><font color="#880033">)</font>
+</pre>
+
+<p>   gibt Verzeichnisinformationen zur angegebenen Datei oder zum angegebenen Verzeichnis zur&uuml;ck.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1146_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>name</tt> : eine Sequenz, der im Dateisystem zu suchende Name.
+</li></ol>
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1147_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>Objekt</strong>: -1, wenn nichts gefunden wurde, sonst eine Sequenz von Sequenzeintr&auml;gen</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1148_errors"></a><a name="errors"></a><h5>Fehler:</h5>
+<p> Die L&auml;nge von <tt>name</tt> sollte 1_024 Zeichen nicht &uuml;berschreiten.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1149_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> <tt>name</tt> kann auch die Platzhalter <tt>*</tt> und <tt>?</tt> enthalten, um mehrere Dateien auszuw&auml;hlen.</p>
+
+<p> Die zur&uuml;ckgegebenen Informationen &auml;hneln denen des Befehls DIR. Jedes Element der zur&uuml;ckgegebenen Sequenz ist eine Sequenz, die eine Datei oder ein Unterverzeichnis beschreibt.</p>
+
+<p> Bezeichnet <tt>name</tt> ein <strong>Verzeichnis</strong>, k&ouml;nnen wie bei DIR Eintr&auml;ge f&uuml;r "." und ".." vorkommen. Bezeichnet es eine vorhandene <strong>Datei</strong> ohne Platzhalter, hat die Sequenz nur einen Eintrag (ihre L&auml;nge ist <tt>1</tt>). Enth&auml;lt <tt>name</tt> Platzhalter, sind mehrere Eintr&auml;ge m&ouml;glich.</p>
+
+<p> Jeder Eintrag enth&auml;lt Name, Attribute und Dateigr&ouml;&szlig;e sowie den Zeitpunkt der letzten &Auml;nderung.</p>
+
+<p> Auf die Elemente eines Eintrags k&ouml;nnen Sie mit folgenden Konstanten zugreifen:</p>
+
+<pre class="examplecode"><font color="#0000FF">public constant</font>
+<font color="#FF0055">    -- File Attributes </font>
+<font color="#330033">    D_NAME       = 1, </font>
+<font color="#330033">    D_ATTRIBUTES = 2, </font>
+<font color="#330033">    D_SIZE       = 3, </font>
+<font color="#330033">    D_YEAR       = 4, </font>
+<font color="#330033">    D_MONTH      = 5, </font>
+<font color="#330033">    D_DAY        = 6, </font>
+<font color="#330033">    D_HOUR       = 7, </font>
+<font color="#330033">    D_MINUTE     = 8, </font>
+<font color="#330033">    D_SECOND     = 9, </font>
+<font color="#330033">    D_MILLISECOND = 10, </font>
+<font color="#330033">    D_ALTNAME    = 11 </font>
+</pre>
+
+<p> Das Attributelement ist eine Zeichenkette aus folgenden Zeichen:</p>
+<table><tr><th> Attribut </th>
+<th> Beschreibung </th>
+</tr>
+<tr><td> 'd'         </td>
+<td> Verzeichnis</td>
+</tr>
+<tr><td> 'r'         </td>
+<td> schreibgesch&uuml;tzte Datei</td>
+</tr>
+<tr><td> 'h'         </td>
+<td> versteckte Datei</td>
+</tr>
+<tr><td> 's'         </td>
+<td> Systemdatei</td>
+</tr>
+<tr><td> 'v'         </td>
+<td> Datentr&auml;gerbezeichnung</td>
+</tr>
+<tr><td> 'a'         </td>
+<td> Archivdatei</td>
+</tr>
+<tr><td> 'c'         </td>
+<td> komprimierte Datei</td>
+</tr>
+<tr><td> 'e'         </td>
+<td> verschl&uuml;sselte Datei</td>
+</tr>
+<tr><td> 'N'         </td>
+<td> nicht indiziert</td>
+</tr>
+<tr><td> 'D'         </td>
+<td> ein Ger&auml;tename</td>
+</tr>
+<tr><td> 'O'         </td>
+<td> offline</td>
+</tr>
+<tr><td> 'R'         </td>
+<td> Analysepunkt oder symbolischer Link</td>
+</tr>
+<tr><td> 'S'         </td>
+<td> Datei mit geringer Datendichte (sparse)</td>
+</tr>
+<tr><td> 'T'         </td>
+<td> tempor&auml;re Datei</td>
+</tr>
+<tr><td> 'V'         </td>
+<td> virtuelle Datei</td>
+</tr>
+</table>
+
+<p> Eine normale Datei ohne besondere Attribute hat in diesem Feld einfach eine leere Zeichenkette, <tt>""</tt>.</p>
+
+<p> Das oberste Verzeichnis (c:\ hat daher keine Eintr&auml;ge &bdquo;.&ldquo; oder &bdquo;..&ldquo;).</p>
+
+<p> Oft wird diese Funktion nur verwendet, um zu pr&uuml;fen, ob eine Datei oder ein Verzeichnis existiert.</p>
+
+<p> Unter <em>Windows</em> kann das Argument an jeder Stelle des Pfads lange Datei- oder Verzeichnisnamen enthalten.</p>
+
+<p> Unter <em>Unix</em> ist derzeit nur das Attribut <tt>'d'</tt> verf&uuml;gbar, und die Millisekunden sind immer null.</p>
+
+<p> <em>Windows</em>: Der in <tt>[D_NAME]</tt> zur&uuml;ckgegebene Dateiname ist ein langer Dateiname. Ist <tt>[D_ALTNAME]</tt> nicht null, enth&auml;lt es den 'kurzen' Namen der Datei.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1150_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">d = dir</font><font color="#880033">(</font><font color="#330033">current_dir</font><font color="#993333">()</font><font color="#880033">)</font>
+
+<font color="#FF0055">-- d might have: </font>
+<font color="#FF0055">--  { </font>
+<font color="#FF0055">--    {".",    "d",     0  1994, 1, 18,  9, 30, 02}, </font>
+<font color="#FF0055">--    {"..",   "d",     0  1994, 1, 18,  9, 20, 14}, </font>
+<font color="#FF0055">--    {"fred", "ra", 2350, 1994, 1, 22, 17, 22, 40}, </font>
+<font color="#FF0055">--    {"sub",  "d" ,    0, 1993, 9, 20,  8, 50, 12} </font>
+<font color="#FF0055">--  } </font>
+
+<font color="#330033">d</font><font color="#880033">[</font><font color="#330033">3</font><font color="#880033">][</font><font color="#330033">D_NAME</font><font color="#880033">] </font><font color="#330033">would be </font><font color="#330033">"fred" </font>
+</pre>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1151_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_filesys.html#_1168_walk_dir">walk_dir</a></p>
+
+<p> 
+<a name="filesyscurrent_dir"></a><a name="dir"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1153_current_dir"></a><a name="current_dir"></a><h4>8.5.2.15 current_dir</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public function </font><font color="#330033">current_dir</font><font color="#880033">()</font>
+</pre>
+
+<p>   Gibt den Namen des aktuellen Arbeitsverzeichnisses zur&uuml;ck.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1154_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong>, der Name des aktuellen Arbeitsverzeichnisses</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1155_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Am Ende steht kein Schr&auml;gstrich oder umgekehrter Schr&auml;gstrich, au&szlig;er unter <em>Windows</em> auf der obersten Ebene eines Laufwerks (etwa <tt>C:\</tt>).</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1156_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">sequence </font><font color="#330033">s</font>
+<font color="#330033">s = current_dir</font><font color="#880033">() </font>
+<font color="#FF0055">-- s would have "C:\EUPHORIA\DOC" if you were in that directory </font>
+</pre>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1157_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_filesys.html#_1145_dir">dir</a>, <a href="std_filesys.html#_1159_chdir">chdir</a></p>
+
+<p> 
+<a name="filesyschdir"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1159_chdir"></a><a name="chdir"></a><h4>8.5.2.16 chdir</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public function </font><font color="#330033">chdir</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">newdir</font><font color="#880033">)</font>
+</pre>
+
+<p>   legt das aktuelle Verzeichnis neu fest.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1160_parameters"></a><a name="parameters"></a><h5>Parameter:</h5>
+<p> <tt>newdir</tt> : eine Sequenz, der Name des neuen Arbeitsverzeichnisses.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1161_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>integer</strong>: <tt>0</tt> bei einem Fehler, <tt>1</tt> bei Erfolg.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1162_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Nach dem Festlegen des aktuellen Verzeichnisses k&ouml;nnen Sie Dateien darin allein mit dem Dateinamen ansprechen.</p>
+
+<p> Den Namen des aktuellen Verzeichnisses liefert die Funktion <a href="std_filesys.html#_1153_current_dir">current_dir</a>.</p>
+
+<p> Unter <em>Windows</em> ist das aktuelle Verzeichnis eine gemeinsame Eigenschaft aller unter einer Shell laufenden Prozesse. Unter <em>Unix</em> kann ein Unterprozess das aktuelle Verzeichnis f&uuml;r sich &auml;ndern, ohne dass dies den Elternprozess betrifft.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1163_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">if </font><font color="#330033">chdir</font><font color="#880033">(</font><font color="#330033">"c:\\euphoria"</font><font color="#880033">) </font><font color="#0000FF">then</font>
+<font color="#330033">    f = </font><font color="#0000FF">open</font><font color="#880033">(</font><font color="#330033">"readme.doc"</font><font color="#330033">, </font><font color="#330033">"r"</font><font color="#880033">) </font>
+<font color="#0000FF">else </font>
+<font color="#0000FF">    puts</font><font color="#880033">(</font><font color="#330033">STDERR, </font><font color="#330033">"Error: No euphoria directory?\n"</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+</pre>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1164_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_filesys.html#_1153_current_dir">current_dir</a>, <a href="std_filesys.html#_1145_dir">dir</a></p>
+
+<p> 
+<a name="filesysmy_dir"></a><a name="dir"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1166_my_dir"></a><a name="my_dir"></a><h4>8.5.2.17 my_dir</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public integer </font><font color="#330033">my_dir</font>
+</pre>
+
+<p>   <strong>Veraltet</strong> und daher nicht dokumentiert.</p>
+
+<p> 
+<a name="filesyswalk_dir"></a><a name="dir"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1168_walk_dir"></a><a name="walk_dir"></a><h4>8.5.2.18 walk_dir</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public function </font><font color="#330033">walk_dir</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">path_name, </font><font color="#0000FF">object </font><font color="#330033">your_function,</font>
+<font color="#0000FF">        integer </font><font color="#330033">scan_subdirs = types :FALSE,</font>
+<font color="#0000FF">        object </font><font color="#330033">dir_source = types :NO_ROUTINE_ID</font><font color="#880033">)</font>
+</pre>
+
+<p>   Allgemeine Routine zum Durchlaufen von Verzeichnissen</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1169_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>path_name</tt> : eine Sequenz, der Name des zu durchlaufenden Verzeichnisses
+</li><li><tt>your_function</tt> : die Routinen-ID einer Funktion, die die von <tt>dir_source</tt> gelieferten Pfade nacheinander erh&auml;lt. Um Ihrer Funktion zus&auml;tzliche Daten zu &uuml;bergeben, kann <tt>your_function</tt> eine Sequenz aus 2 Elementen sein: zuerst die routine_id, dann die zus&auml;tzlichen Daten.
+</li><li><tt>scan_subdirs</tt> : ein optionaler integer; <tt>1</tt>, um auch Unterordner zu durchlaufen, <tt>0</tt> (Vorgabe), um alle zu &uuml;berspringen.
+</li><li><tt>dir_source</tt> : ein optionaler integer. Die routine_id einer benutzerdefinierten Routine, die die Liste der an <tt>your_function</tt> zu &uuml;bergebenden Pfade liefert. Fehlt sie, wird die Funktion <a href="std_filesys.html#_1145_dir">dir</a>() verwendet. Ben&ouml;tigt Ihre Routine einen zus&auml;tzlichen Parameter, kann <tt>dir_source</tt> eine Sequenz aus 2 Elementen sein: zuerst die Routinen-ID, dann die Daten, die als zweiter Parameter an Ihre Funktion &uuml;bergeben werden.
+</li></ol>
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1170_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>Objekt</strong>: </p>
+<ul><li><tt>0</tt> bei Erfolg
+</li><li><tt>W_BAD_PATH</tt>: Ein Fehler ist aufgetreten
+</li><li>alles andere: Ihre Funktion hat etwas zur&uuml;ckgegeben, um <a href="std_filesys.html#_1168_walk_dir">walk_dir</a> anzuhalten.
+</li></ul>
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1171_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Diese Routine &bdquo;durchl&auml;uft&ldquo; das Verzeichnis <tt>path_name</tt>. F&uuml;r jeden Eintrag ruft sie die Funktion mit der routine_id <tt>your_function</tt> auf. Ist <tt>scan_subdirs</tt> ungleich null (TRUE), werden die Unterverzeichnisse von <tt>path_name</tt> rekursiv auf dieselbe Weise durchlaufen.</p>
+
+<p> Ihre Routine sollte zwei Sequenzen akzeptieren, den <em>Pfadnamen</em> und den <em>dir</em>-Eintrag jeder Datei und jedes Unterverzeichnisses. Sie sollte <tt>0</tt> zur&uuml;ckgeben, um fortzufahren, <tt>W_SKIP_DIRECTORY</tt>, um den Inhalt des angegebenen Pfads (falls ein Verzeichnis) nicht zu durchsuchen, oder einen Wert ungleich null, um <tt>walk_dir</tt> anzuhalten. Die R&uuml;ckgabe von <tt>W_BAD_PATH</tt> gilt als Fehler.</p>
+
+<p> So k&ouml;nnen Sie eine einfache Funktion schreiben, die jeweils eine Datei verarbeitet, w&auml;hrend <tt>walk_dir</tt> das Durchlaufen aller Dateien und Unterverzeichnisse &uuml;bernimmt.</p>
+
+<p> Standardm&auml;&szlig;ig werden Dateien und Unterverzeichnisse in alphabetischer Reihenfolge besucht. F&uuml;r eine andere Reihenfolge &uuml;bergeben Sie &uuml;ber <tt>dir_source</tt> die routine_id Ihrer eigenen angepassten <a href="std_filesys.html#_1145_dir">dir</a>-Funktion, die die Eintr&auml;ge anders sortiert.</p>
+
+<p> Der an <tt>walk_dir</tt> &uuml;bergebene Pfad darf keine Platzhalter (<tt>*</tt> oder <tt>?</tt>) enthalten. Es kann immer nur ein Verzeichnis (mit Unterverzeichnissen) auf einmal durchsucht werden.</p>
+
+<p> Auf <em>Windows</em>-Systemen werden alle Zeichen <tt>'/'</tt> in <tt>path_name</tt> durch <tt>'\'</tt> ersetzt.</p>
+
+<p> Alle Schr&auml;gstriche und Leerraumzeichen am Ende von <tt>path_name</tt> werden entfernt.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1172_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">function </font><font color="#330033">look_at</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">path_name, </font><font color="#0000FF">sequence </font><font color="#330033">item</font><font color="#880033">)</font>
+<font color="#FF0055">-- this function accepts two sequences as arguments </font>
+<font color="#FF0055">-- it displays all C/C++ source files and their sizes </font>
+<font color="#0000FF">    if find</font><font color="#880033">(</font><font color="#330033">'d'</font><font color="#330033">, item</font><font color="#993333">[</font><font color="#330033">D_ATTRIBUTES</font><font color="#993333">]</font><font color="#880033">) </font><font color="#0000FF">then </font>
+<font color="#FF0055">        -- Ignore directories </font>
+<font color="#0000FF">        if find</font><font color="#880033">(</font><font color="#330033">'s'</font><font color="#330033">, item</font><font color="#993333">[</font><font color="#330033">D_ATTRIBUTES</font><font color="#993333">]</font><font color="#880033">) </font><font color="#0000FF">then </font>
+<font color="#0000FF">           return </font><font color="#330033">W_SKIP_DIRECTORY </font><font color="#FF0055">-- Don't recurse a system directory </font>
+<font color="#0000FF">        else </font>
+<font color="#0000FF">           return </font><font color="#330033">0 </font><font color="#FF0055">-- Keep processing as normal </font>
+<font color="#0000FF">        end if </font>
+<font color="#0000FF">    end if </font>
+<font color="#0000FF">    if not find</font><font color="#880033">(</font><font color="#330033">fileext</font><font color="#993333">(</font><font color="#330033">item</font><font color="#0000FF">[</font><font color="#330033">D_NAME</font><font color="#0000FF">]</font><font color="#993333">)</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">"c"</font><font color="#330033">,</font><font color="#330033">"h"</font><font color="#330033">,</font><font color="#330033">"cpp"</font><font color="#330033">,</font><font color="#330033">"hpp"</font><font color="#330033">,</font><font color="#330033">"cp"</font><font color="#993333">}</font><font color="#880033">) </font><font color="#0000FF">then </font>
+<font color="#0000FF">        return </font><font color="#330033">0 </font><font color="#FF0055">-- ignore non-C/C++ files </font>
+<font color="#0000FF">    end if </font>
+<font color="#0000FF">    printf</font><font color="#880033">(</font><font color="#330033">STDOUT, </font><font color="#330033">"%s%s%s: %d\n"</font><font color="#330033">, </font>
+<font color="#993333">           {</font><font color="#330033">path_name, </font><font color="#0000FF">{</font><font color="#330033">SLASH</font><font color="#0000FF">}</font><font color="#330033">, item</font><font color="#0000FF">[</font><font color="#330033">D_NAME</font><font color="#0000FF">]</font><font color="#330033">, item</font><font color="#0000FF">[</font><font color="#330033">D_SIZE</font><font color="#0000FF">]</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#0000FF">    return </font><font color="#330033">0 </font><font color="#FF0055">-- keep going </font>
+<font color="#0000FF">end function </font>
+
+<font color="#0000FF">function </font><font color="#330033">mysort</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">path</font><font color="#880033">) </font>
+<font color="#0000FF">	object </font><font color="#330033">d </font>
+	 
+<font color="#330033">	d = dir</font><font color="#880033">(</font><font color="#330033">path</font><font color="#880033">) </font>
+<font color="#0000FF">	if atom</font><font color="#880033">(</font><font color="#330033">d</font><font color="#880033">) </font><font color="#0000FF">then </font>
+<font color="#0000FF">		return </font><font color="#330033">d </font>
+<font color="#0000FF">	end if </font>
+<font color="#FF0055">	-- Sort in descending file size. </font>
+<font color="#0000FF"> return </font><font color="#330033">sort_columns</font><font color="#880033">(</font><font color="#330033">d, </font><font color="#993333">{</font><font color="#330033">-D_SIZE</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#0000FF">end function </font>
+
+<font color="#330033">exit_code = walk_dir</font><font color="#880033">(</font><font color="#330033">"C:\\MYFILES\\"</font><font color="#330033">, </font><font color="#0000FF">routine_id</font><font color="#993333">(</font><font color="#330033">"look_at"</font><font color="#993333">)</font><font color="#330033">, TRUE,  </font>
+<font color="#0000FF">                                                        routine_id</font><font color="#993333">(</font><font color="#330033">"mysort"</font><font color="#993333">)</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1173_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_filesys.html#_1145_dir">dir</a>, <a href="std_sort.html#_2896_sort">sort</a>, <a href="std_sort.html#_2912_sort_columns">sort_columns</a></p>
+
+<p> 
+<a name="filesyscreate_directory"></a><a name="directory"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1175_create_directory"></a><a name="create_directory"></a><h4>8.5.2.19 create_directory</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public function </font><font color="#330033">create_directory</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">name, </font><font color="#0000FF">integer </font><font color="#330033">mode = 448, </font><font color="#0000FF">integer </font><font color="#330033">mkparent = 1</font><font color="#880033">)</font>
+</pre>
+
+<p>   legt ein neues Verzeichnis an.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1176_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>name</tt> : eine Sequenz, der Name des anzulegenden Verzeichnisses
+</li><li><tt>mode</tt> : auf <em>Unix</em>-Systemen die Rechte des neuen Verzeichnisses. Vorgabe ist <tt>448</tt> (alle Rechte f&uuml;r den Eigent&uuml;mer, keine f&uuml;r andere).
+</li><li><tt>mkparent</tt> : Ist der Wert wahr (Vorgabe), werden bei Bedarf auch die &uuml;bergeordneten Verzeichnisse angelegt.
+</li></ol>
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1177_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>integer</strong>: <tt>0</tt> bei einem Fehler, <tt>1</tt> bei Erfolg.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1178_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> <tt>mode</tt> wird auf <em>Windows</em>-Plattformen ignoriert.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1179_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">if not </font><font color="#330033">create_directory</font><font color="#880033">(</font><font color="#330033">"the_new_folder"</font><font color="#880033">) </font><font color="#0000FF">then</font>
+<font color="#330033">	crash</font><font color="#880033">(</font><font color="#330033">"Filesystem problem - could not create the new folder"</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+ 
+<font color="#FF0055">-- This example will also create "myapp/" and "myapp/interface/"  </font>
+<font color="#FF0055">-- if they don't exist. </font>
+<font color="#0000FF">if not </font><font color="#330033">create_directory</font><font color="#880033">(</font><font color="#330033">"myapp/interface/letters"</font><font color="#880033">) </font><font color="#0000FF">then </font>
+<font color="#330033">	crash</font><font color="#880033">(</font><font color="#330033">"Filesystem problem - could not create the new folder"</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+
+<font color="#FF0055">-- This example will NOT create "myapp/" and "myapp/interface/"  </font>
+<font color="#FF0055">-- if they don't exist. </font>
+<font color="#0000FF">if not </font><font color="#330033">create_directory</font><font color="#880033">(</font><font color="#330033">"myapp/interface/letters"</font><font color="#330033">,,0</font><font color="#880033">) </font><font color="#0000FF">then </font>
+<font color="#330033">	crash</font><font color="#880033">(</font><font color="#330033">"Filesystem problem - could not create the new folder"</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+</pre>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1180_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_filesys.html#_1214_remove_directory">remove_directory</a>, <a href="std_filesys.html#_1159_chdir">chdir</a></p>
+
+<p> 
+<a name="filesyscreate_file"></a><a name="file"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1182_create_file"></a><a name="create_file"></a><h4>8.5.2.20 create_file</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public function </font><font color="#330033">create_file</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">name</font><font color="#880033">)</font>
+</pre>
+
+<p>   Legt eine neue Datei an.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1183_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>name</tt> : eine Sequenz, der Name der anzulegenden Datei
+</li></ol>
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1184_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>integer</strong>: <tt>0</tt> bei einem Fehler, <tt>1</tt> bei Erfolg.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1185_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5><ul><li>Die angelegte Datei ist leer, hat also die L&auml;nge null.
+</li><li>Die angelegte Datei ist nach der R&uuml;ckkehr nicht ge&ouml;ffnet.
+</li></ul>
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1186_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">if not </font><font color="#330033">create_file</font><font color="#880033">(</font><font color="#330033">"the_new_file"</font><font color="#880033">) </font><font color="#0000FF">then</font>
+<font color="#330033">	crash</font><font color="#880033">(</font><font color="#330033">"Filesystem problem - could not create the new file"</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+</pre>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1187_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_filesys.html#_1175_create_directory">create_directory</a></p>
+
+<p> 
+<a name="filesysdelete_file"></a><a name="file"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1189_delete_file"></a><a name="delete_file"></a><h4>8.5.2.21 delete_file</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public function </font><font color="#330033">delete_file</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">name</font><font color="#880033">)</font>
+</pre>
+
+<p>   l&ouml;scht eine Datei.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1190_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>name</tt> : eine Sequenz, der Name der zu l&ouml;schenden Datei.
+</li></ol>
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1191_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>integer</strong>: <tt>0</tt> bei einem Fehler, <tt>1</tt> bei Erfolg.</p>
+
+<p> 
+<a name="filesyscurdir"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1193_curdir"></a><a name="curdir"></a><h4>8.5.2.22 curdir</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public function </font><font color="#330033">curdir</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">drive_id = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   Gibt das aktuelle Verzeichnis mit einem SLASH am Ende zur&uuml;ck</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1194_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>drive_id</tt> : Nur f&uuml;r <em>Windows</em>-Systeme. Der Laufwerksbuchstabe, dessen aktuelles Verzeichnis ermittelt werden soll. Fehlt er, wird das aktuelle Laufwerk verwendet.
+</li></ol>
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1195_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong>, das aktuelle Verzeichnis.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1196_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> <em>Windows</em> f&uuml;hrt f&uuml;r jedes Laufwerk ein eigenes aktuelles Verzeichnis. Verwenden Sie diese Routine, wenn Sie das aktuelle Verzeichnis eines Laufwerks ben&ouml;tigen, das nicht das aktuelle ist.</p>
+
+<p> Auf <em>Unix</em>-Systemen wird dies ignoriert, da es unter <em>Unix</em> immer nur ein aktuelles Verzeichnis gibt.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1197_note"></a><a name="note"></a><h5>Hinweis:</h5>
+<p> Der zur&uuml;ckgegebene Wert endet immer mit dem Zeichen <em>SLASH</em>.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1198_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">res = curdir</font><font color="#880033">(</font><font color="#330033">'D'</font><font color="#880033">) </font><font color="#FF0055">-- Find the current directory on the D: drive.</font>
+<font color="#FF0055">-- res might be "D:\backup\music\" </font>
+<font color="#330033">res = curdir</font><font color="#880033">()    </font><font color="#FF0055">-- Find the current directory on the current drive. </font>
+<font color="#FF0055">-- res might be "C:\myapp\work\" </font>
+</pre>
+
+<p> 
+<a name="filesysinit_curdir"></a><a name="curdir"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1200_init_curdir"></a><a name="init_curdir"></a><h4>8.5.2.23 init_curdir</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public function </font><font color="#330033">init_curdir</font><font color="#880033">()</font>
+</pre>
+
+<p>   gibt das urspr&uuml;ngliche aktuelle Verzeichnis zur&uuml;ck.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1201_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li>Keiner.
+</li></ol>
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1202_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong>, das aktuelle Verzeichnis beim Start des Programms.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1203_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Verwenden Sie dies, wenn das Programm das aktuelle Verzeichnis &auml;ndern k&ouml;nnte und Sie zum urspr&uuml;nglichen zur&uuml;ckkehren m&ouml;chten.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1204_note"></a><a name="note"></a><h5>Hinweis:</h5>
+<p> Der zur&uuml;ckgegebene Wert endet immer mit dem Zeichen <tt>SLASH</tt>.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1205_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">res = init_curdir</font><font color="#880033">() </font><font color="#FF0055">-- Find the original current directory.</font>
+</pre>
+
+<p> 
+<a name="filesysclear_directory"></a><a name="directory"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1207_clear_directory"></a><a name="clear_directory"></a><h4>8.5.2.24 clear_directory</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public function </font><font color="#330033">clear_directory</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">path, </font><font color="#0000FF">integer </font><font color="#330033">recurse = 1</font><font color="#880033">)</font>
+</pre>
+
+<p>   leert ein Verzeichnis, d. h. l&ouml;scht alle Dateien darin, beh&auml;lt aber die Unterverzeichnisse.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1208_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>name</tt> : eine Sequenz, der Name des Verzeichnisses, dessen Dateien Sie entfernen m&ouml;chten.
+</li><li><tt>recurse</tt> : ein integer, der festlegt, ob auch Dateien in den Unterverzeichnissen entfernt werden. Bei <tt>0</tt> entspricht die Funktion <tt>remove_directory</tt>. Bei <tt>1</tt> werden das Verzeichnis und sein Inhalt rekursiv gel&ouml;scht. Vorgabe ist <tt>1</tt> .
+</li></ol>
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1209_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>integer</strong>: <tt>0</tt> bei einem Fehler, sonst die Anzahl der Dateien plus <tt>1</tt> .</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1210_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Es werden nie Verzeichnisse entfernt, immer nur Dateien. So l&auml;sst sich eine Verzeichnisstruktur von allen Dateien leeren, ohne die Struktur selbst zu ver&auml;ndern.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1211_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">integer </font><font color="#330033">cnt = clear_directory</font><font color="#880033">(</font><font color="#330033">"the_old_folder"</font><font color="#880033">)</font>
+<font color="#0000FF">if </font><font color="#330033">cnt = 0 </font><font color="#0000FF">then </font>
+<font color="#330033">	crash</font><font color="#880033">(</font><font color="#330033">"Filesystem problem - could not remove one or more of the files."</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+<font color="#0000FF">printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"Number of files removed: %d\n"</font><font color="#330033">, cnt - 1</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1212_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_filesys.html#_1214_remove_directory">remove_directory</a>, <a href="std_filesys.html#_1189_delete_file">delete_file</a></p>
+
+<p> 
+<a name="filesysremove_directory"></a><a name="directory"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1214_remove_directory"></a><a name="remove_directory"></a><h4>8.5.2.25 remove_directory</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public function </font><font color="#330033">remove_directory</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">dir_name, </font><font color="#0000FF">integer </font><font color="#330033">force = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   entfernt ein Verzeichnis.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1215_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>name</tt> : eine Sequenz, der Name des zu entfernenden Verzeichnisses.
+</li><li><tt>force</tt> : ein integer; bei <tt>1</tt> werden auch Dateien und Unterverzeichnisse im Verzeichnis entfernt. Vorgabe ist <tt>0</tt>: Das Verzeichnis wird nur entfernt, wenn es bereits leer ist.
+</li></ol>
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1216_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>integer</strong>: <tt>0</tt> bei einem Fehler, <tt>1</tt> bei Erfolg.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1217_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">if not </font><font color="#330033">remove_directory</font><font color="#880033">(</font><font color="#330033">"the_old_folder"</font><font color="#880033">) </font><font color="#0000FF">then</font>
+<font color="#330033">	crash</font><font color="#880033">(</font><font color="#330033">"Filesystem problem - could not remove the old folder"</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+</pre>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1218_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_filesys.html#_1175_create_directory">create_directory</a>, <a href="std_filesys.html#_1159_chdir">chdir</a>, <a href="std_filesys.html#_1207_clear_directory">clear_directory</a></p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1219_filenameparsing"></a><a name="filenameparsing"></a><h3>8.5.3 Zerlegen von Dateinamen</h3>
+<p> 
+<a name="filesyspath_dir"></a><a name="dir"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1221_path_dir"></a><a name="path_dir"></a><h4>8.5.3.1 PATH_DIR</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public enum </font><font color="#330033">PATH_DIR</font>
+</pre>
+
+<p> 
+<a name="filesyspath_filename"></a><a name="filename"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1223_path_filename"></a><a name="path_filename"></a><h4>8.5.3.2 PATH_FILENAME</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public enum </font><font color="#330033">PATH_FILENAME</font>
+</pre>
+
+<p> 
+<a name="filesyspath_basename"></a><a name="basename"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1225_path_basename"></a><a name="path_basename"></a><h4>8.5.3.3 PATH_BASENAME</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public enum </font><font color="#330033">PATH_BASENAME</font>
+</pre>
+
+<p> 
+<a name="filesyspath_fileext"></a><a name="fileext"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1227_path_fileext"></a><a name="path_fileext"></a><h4>8.5.3.4 PATH_FILEEXT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public enum </font><font color="#330033">PATH_FILEEXT</font>
+</pre>
+
+<p> 
+<a name="filesyspath_driveid"></a><a name="driveid"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1229_path_driveid"></a><a name="path_driveid"></a><h4>8.5.3.5 PATH_DRIVEID</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public enum </font><font color="#330033">PATH_DRIVEID</font>
+</pre>
+
+<p> 
+<a name="filesyspathinfo"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1231_pathinfo"></a><a name="pathinfo"></a><h4>8.5.3.6 pathinfo</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public function </font><font color="#330033">pathinfo</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">path, </font><font color="#0000FF">integer </font><font color="#330033">std_slash = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   zerlegt einen vollst&auml;ndigen Pfadnamen. </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1232_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>path</tt> : eine Sequenz, der zu zerlegende Pfad
+</li></ol>
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1233_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong> der L&auml;nge f&uuml;nf. Jedes Element ist eine Zeichenkette: </p>
+<ul><li>Der Pfadname. Unter <em>Windows</em> ohne Laufwerkskennung.
+</li><li>Der vollst&auml;ndige Dateiname ohne Pfad
+</li><li>der Dateiname ohne Endung
+</li><li>die Dateiendung
+</li><li>die Laufwerkskennung
+</li></ul>
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1234_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Beim Zerlegen wird das Pfadtrennzeichen des Betriebssystems verwendet.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1235_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#FF0055">-- WINDOWS</font>
+<font color="#330033">info = pathinfo</font><font color="#880033">(</font><font color="#330033">"C:\\euphoria\\docs\\readme.txt"</font><font color="#880033">) </font>
+<font color="#FF0055">-- info is {"C:\\euphoria\\docs", "readme.txt", "readme", "txt", "C"} </font>
+</pre>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1236_example2"></a><a name="example2"></a><h5>Beispiel 2:</h5>
+<pre class="examplecode"><font color="#FF0055">-- Unix variants</font>
+<font color="#330033">info = pathinfo</font><font color="#880033">(</font><font color="#330033">"/opt/euphoria/docs/readme.txt"</font><font color="#880033">) </font>
+<font color="#FF0055">-- info is {"/opt/euphoria/docs", "readme.txt", "readme", "txt", ""} </font>
+</pre>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1237_example3"></a><a name="example3"></a><h5>Beispiel 3:</h5>
+<pre class="examplecode"><font color="#FF0055">-- no extension</font>
+<font color="#330033">info = pathinfo</font><font color="#880033">(</font><font color="#330033">"/opt/euphoria/docs/readme"</font><font color="#880033">) </font>
+<font color="#FF0055">-- info is {"/opt/euphoria/docs", "readme", "readme", "", ""} </font>
+</pre>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1238_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_filesys.html#_1274_driveid">driveid</a>, <a href="std_filesys.html#_1240_dirname">dirname</a>, <a href="std_filesys.html#_1254_filename">filename</a>, <a href="std_filesys.html#_1267_fileext">fileext</a>, <a href="std_filesys.html#_1225_path_basename">PATH_BASENAME</a>, <a href="std_filesys.html#_1221_path_dir">PATH_DIR</a>, <a href="std_filesys.html#_1229_path_driveid">PATH_DRIVEID</a>, <a href="std_filesys.html#_1227_path_fileext">PATH_FILEEXT</a>, <a href="std_filesys.html#_1223_path_filename">PATH_FILENAME</a></p>
+
+<p> 
+<a name="filesysdirname"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1240_dirname"></a><a name="dirname"></a><h4>8.5.3.7 dirname</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public function </font><font color="#330033">dirname</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">path, </font><font color="#0000FF">integer </font><font color="#330033">pcd = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   gibt den Verzeichnisnamen eines vollst&auml;ndigen Dateinamens zur&uuml;ck.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1241_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>path</tt> : der Pfad, aus dem Informationen entnommen werden
+</li><li><tt>pcd</tt> : Ist der Wert nicht null und enth&auml;lt <tt>path</tt> keinen Verzeichnisnamen, wird "." zur&uuml;ckgegeben. Bei der Vorgabe (<tt>0</tt>) wird nur der Verzeichnisname aus <tt>path</tt> zur&uuml;ckgegeben.
+</li></ol>
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1242_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong>, der vollst&auml;ndige Verzeichnisteil von <tt>path</tt>.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1243_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Es wird das Pfadtrennzeichen des Betriebssystems verwendet.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1244_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">fname = dirname</font><font color="#880033">(</font><font color="#330033">"/opt/euphoria/docs/readme.txt"</font><font color="#880033">)</font>
+<font color="#FF0055">-- fname is "/opt/euphoria/docs" </font>
+</pre>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1245_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_filesys.html#_1274_driveid">driveid</a>, <a href="std_filesys.html#_1254_filename">filename</a>, <a href="std_filesys.html#_1231_pathinfo">pathinfo</a></p>
+
+<p> 
+<a name="filesyspathname"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1247_pathname"></a><a name="pathname"></a><h4>8.5.3.8 pathname</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public function </font><font color="#330033">pathname</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">path</font><font color="#880033">)</font>
+</pre>
+
+<p>   gibt den Verzeichnisnamen eines vollst&auml;ndigen Dateinamens zur&uuml;ck.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1248_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>path</tt> : der Pfad, aus dem Informationen entnommen werden
+</li><li><tt>pcd</tt> : Ist der Wert nicht null und enth&auml;lt <tt>path</tt> keinen Verzeichnisnamen, wird "." zur&uuml;ckgegeben. Bei der Vorgabe (<tt>0</tt>) wird nur der Verzeichnisname aus <tt>path</tt> zur&uuml;ckgegeben.
+</li></ol>
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1249_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong>, der vollst&auml;ndige Verzeichnisteil von <tt>path</tt>.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1250_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Es wird das Pfadtrennzeichen des Betriebssystems verwendet.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1251_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">fname = dirname</font><font color="#880033">(</font><font color="#330033">"/opt/euphoria/docs/readme.txt"</font><font color="#880033">)</font>
+<font color="#FF0055">-- fname is "/opt/euphoria/docs" </font>
+</pre>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1252_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_filesys.html#_1274_driveid">driveid</a>, <a href="std_filesys.html#_1254_filename">filename</a>, <a href="std_filesys.html#_1231_pathinfo">pathinfo</a></p>
+
+<p> 
+<a name="filesysfilename"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1254_filename"></a><a name="filename"></a><h4>8.5.3.9 filename</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public function </font><font color="#330033">filename</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">path</font><font color="#880033">)</font>
+</pre>
+
+<p>   gibt den Dateinamen eines vollst&auml;ndigen Pfadnamens zur&uuml;ck.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1255_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>path</tt> : der Pfad, aus dem Informationen entnommen werden
+</li></ol>
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1256_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong>, der Dateiname aus <tt>path</tt>.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1257_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Es wird das Pfadtrennzeichen des Betriebssystems verwendet.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1258_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">fname = filename</font><font color="#880033">(</font><font color="#330033">"/opt/euphoria/docs/readme.txt"</font><font color="#880033">)</font>
+<font color="#FF0055">-- fname is "readme.txt" </font>
+</pre>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1259_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_filesys.html#_1231_pathinfo">pathinfo</a>, <a href="std_filesys.html#_1261_filebase">filebase</a>, <a href="std_filesys.html#_1267_fileext">fileext</a></p>
+
+<p> 
+<a name="filesysfilebase"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1261_filebase"></a><a name="filebase"></a><h4>8.5.3.10 filebase</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public function </font><font color="#330033">filebase</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">path</font><font color="#880033">)</font>
+</pre>
+
+<p>   gibt den Basisnamen der Datei in path zur&uuml;ck.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1262_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>path</tt> : der Pfad, aus dem Informationen entnommen werden
+</li></ol>
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1263_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong>, der Basisname der Datei aus <tt>path</tt>.</p>
+
+<p> TODO: Testen</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1264_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">base = filebase</font><font color="#880033">(</font><font color="#330033">"/opt/euphoria/readme.txt"</font><font color="#880033">)</font>
+<font color="#FF0055">-- base is "readme" </font>
+</pre>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1265_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_filesys.html#_1231_pathinfo">pathinfo</a>, <a href="std_filesys.html#_1254_filename">filename</a>, <a href="std_filesys.html#_1267_fileext">fileext</a></p>
+
+<p> 
+<a name="filesysfileext"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1267_fileext"></a><a name="fileext"></a><h4>8.5.3.11 fileext</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public function </font><font color="#330033">fileext</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">path</font><font color="#880033">)</font>
+</pre>
+
+<p>   gibt die Dateiendung eines vollst&auml;ndigen Dateinamens zur&uuml;ck.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1268_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>path</tt> : der Pfad, aus dem Informationen entnommen werden
+</li></ol>
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1269_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong>, die Dateiendung aus <tt>path</tt>.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1270_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Es wird das Pfadtrennzeichen des Betriebssystems verwendet.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1271_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">fname = fileext</font><font color="#880033">(</font><font color="#330033">"/opt/euphoria/docs/readme.txt"</font><font color="#880033">)</font>
+<font color="#FF0055">-- fname is "txt" </font>
+</pre>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1272_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_filesys.html#_1231_pathinfo">pathinfo</a>, <a href="std_filesys.html#_1254_filename">filename</a>, <a href="std_filesys.html#_1261_filebase">filebase</a></p>
+
+<p> 
+<a name="filesysdriveid"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1274_driveid"></a><a name="driveid"></a><h4>8.5.3.12 driveid</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public function </font><font color="#330033">driveid</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">path</font><font color="#880033">)</font>
+</pre>
+
+<p>   gibt auf <em>Windows</em>-Plattformen den Laufwerksbuchstaben des Pfads zur&uuml;ck.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1275_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>path</tt> : der Pfad, aus dem Informationen entnommen werden
+</li></ol>
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1276_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong>, die Dateiendung aus <tt>path</tt>.</p>
+
+<p> TODO: Testen</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1277_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">letter = driveid</font><font color="#880033">(</font><font color="#330033">"C:\\EUPHORIA\\Readme.txt"</font><font color="#880033">)</font>
+<font color="#FF0055">-- letter is "C" </font>
+</pre>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1278_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_filesys.html#_1231_pathinfo">pathinfo</a>, <a href="std_filesys.html#_1240_dirname">dirname</a>, <a href="std_filesys.html#_1254_filename">filename</a></p>
+
+<p> 
+<a name="filesysdefaultext"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1280_defaultext"></a><a name="defaultext"></a><h4>8.5.3.13 defaultext</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public function </font><font color="#330033">defaultext</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">path, </font><font color="#0000FF">sequence </font><font color="#330033">defext</font><font color="#880033">)</font>
+</pre>
+
+<p>   gibt den angegebenen Dateipfad zur&uuml;ck und erg&auml;nzt die angegebene Endung, falls er noch keine hat.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1281_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>path</tt> : der Pfad, der auf eine Endung gepr&uuml;ft wird.
+</li><li><tt>defext</tt> : die Endung, die erg&auml;nzt wird, wenn <tt>path</tt> keine hat.
+</li></ol>
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1282_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong>, der Pfad mit Endung.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1283_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#FF0055">-- ensure that the supplied path has an extension,</font>
+<font color="#FF0055"> -- but if it doesn't use "tmp". </font>
+<font color="#330033">theFile = defaultext</font><font color="#880033">(</font><font color="#330033">UserFileName, </font><font color="#330033">"tmp"</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1284_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_filesys.html#_1231_pathinfo">pathinfo</a></p>
+
+<p> 
+<a name="filesysabsolute_path"></a><a name="path"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1286_absolute_path"></a><a name="absolute_path"></a><h4>8.5.3.14 absolute_path</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public function </font><font color="#330033">absolute_path</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">filename</font><font color="#880033">)</font>
+</pre>
+
+<p>   stellt fest, ob die angegebene Zeichenkette ein absoluter oder relativer Pfad ist.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1287_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>filename</tt> : eine Sequenz, der Name des Dateipfads
+</li></ol>
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1288_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>integer</strong>: <tt>0</tt>, wenn <tt>filename</tt> ein relativer Pfad ist, sonst <tt>1</tt>.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1289_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Ein <em>relativer</em> Pfad bezieht sich auf das aktuelle Verzeichnis; bei einem <em>absoluten</em> Pfad muss das aktuelle Verzeichnis nicht bekannt sein, um die Datei zu finden.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1290_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">? absolute_path</font><font color="#880033">(</font><font color="#330033">""</font><font color="#880033">) </font><font color="#FF0055">-- returns 0</font>
+<font color="#330033">? absolute_path</font><font color="#880033">(</font><font color="#330033">"/usr/bin/abc"</font><font color="#880033">) </font><font color="#FF0055">-- returns 1 </font>
+<font color="#330033">? absolute_path</font><font color="#880033">(</font><font color="#330033">"\\temp\\somefile.doc"</font><font color="#880033">) </font><font color="#FF0055">-- returns 1 </font>
+<font color="#330033">? absolute_path</font><font color="#880033">(</font><font color="#330033">"../abc"</font><font color="#880033">) </font><font color="#FF0055">-- returns 0 </font>
+<font color="#330033">? absolute_path</font><font color="#880033">(</font><font color="#330033">"local/abc.txt"</font><font color="#880033">) </font><font color="#FF0055">-- returns 0 </font>
+<font color="#330033">? absolute_path</font><font color="#880033">(</font><font color="#330033">"abc.txt"</font><font color="#880033">) </font><font color="#FF0055">-- returns 0 </font>
+<font color="#330033">? absolute_path</font><font color="#880033">(</font><font color="#330033">"c:..\\abc"</font><font color="#880033">) </font><font color="#FF0055">-- returns 0 </font>
+
+<font color="#FF0055">-- The next two examples return  </font>
+<font color="#FF0055">-- 0 on Unix platforms and  </font>
+<font color="#FF0055">-- 1 on Microsoft platforms </font>
+<font color="#330033">? absolute_path</font><font color="#880033">(</font><font color="#330033">"c:\\windows\\system32\\abc"</font><font color="#880033">) </font>
+<font color="#330033">? absolute_path</font><font color="#880033">(</font><font color="#330033">"c:/windows/system32/abc"</font><font color="#880033">) </font>
+</pre>
+
+<p> 
+<a name="filesysas_is"></a><a name="is"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1292_as_is"></a><a name="as_is"></a><h4>8.5.3.15 AS_IS</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public enum </font><font color="#330033">AS_IS</font>
+</pre>
+
+<p> 
+<a name="filesysto_lower"></a><a name="lower"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1294_to_lower"></a><a name="to_lower"></a><h4>8.5.3.16 TO_LOWER</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public enum </font><font color="#330033">TO_LOWER</font>
+</pre>
+
+<p> 
+<a name="filesyscorrect"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1296_correct"></a><a name="correct"></a><h4>8.5.3.17 CORRECT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public enum </font><font color="#330033">CORRECT</font>
+</pre>
+
+<p> 
+<a name="filesysto_short"></a><a name="short"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1298_to_short"></a><a name="to_short"></a><h4>8.5.3.18 TO_SHORT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public enum </font><font color="#330033">TO_SHORT</font>
+</pre>
+
+<p> 
+<a name="filesyscase_flagset_type"></a><a name="flagset_type"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1300_case_flagset_type"></a><a name="case_flagset_type"></a><h4>8.5.3.19 case_flagset_type</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public type </font><font color="#330033">case_flagset_type</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">x</font><font color="#880033">)</font>
+</pre>
+
+<p> 
+<a name="filesyscanonical_path"></a><a name="path"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1302_canonical_path"></a><a name="canonical_path"></a><h4>8.5.3.20 canonical_path</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public function </font><font color="#330033">canonical_path</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">path_in, </font><font color="#0000FF">integer </font><font color="#330033">directory_given = 0,</font>
+<font color="#330033">        case_flagset_type case_flags = AS_IS</font><font color="#880033">)</font>
+</pre>
+
+<p>   gibt den vollst&auml;ndigen Pfad und Dateinamen zum angegebenen Dateinamen zur&uuml;ck.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1303_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>path_in</tt> : Eine Sequenz. Der Dateiname, dessen vollst&auml;ndigen Pfad Sie ben&ouml;tigen.
+</li><li><tt>directory_given</tt> : Ein integer. Null, wenn <tt>path_in</tt> als Dateiangabe zu verstehen ist, sonst wird eine Verzeichnisangabe angenommen. Vorgabe ist null.
+</li><li><tt>case_flags</tt> : Ein integer, eine Kombination von Flags. AS_IS = keine Flags. TO_LOWER = wandelt den Teil des Pfads, der nicht von anderen Flags betroffen ist, in Kleinbuchstaben um. CORRECT = korrigiert die Schreibweise der Pfadteile, die im aktuellen Dateisystem existieren, sofern dieses Gro&szlig;-/Kleinschreibung nicht unterscheidet. Das sollte unter <em>Windows</em>, auf per SMB eingebundenen Laufwerken unter <em>Unix</em> und auf allen OS-X-Dateisystemen funktionieren.
+</li></ol>
+<p>TO_LOWER = allein angegeben wird der gesamte Pfad in Kleinbuchstaben umgewandelt. or_bits(TO_LOWER,CORRECT) = zusammen angegeben erh&auml;lt der vorhandene Teil die Schreibweise des Dateisystems, der nicht vorhandene wird in Kleinbuchstaben umgewandelt. TO_SHORT = vorhandene Pfadteile werden au&szlig;erdem in ihre <em>Windows</em>-Kurznamen umgewandelt, falls verf&uuml;gbar.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1304_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong>, der vollst&auml;ndige Pfad und Dateiname.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1305_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5><ul><li>Die angegebene Datei bzw. das Verzeichnis muss nicht existieren.
+</li><li><tt>path_in</tt> kann in Anf&uuml;hrungszeichen stehen; diese werden entfernt.
+</li><li>Beginnt <tt>path_in</tt> mit einer Tilde <tt>'~'</tt>, wird sie auf <em>Unix</em>-Plattformen durch den Inhalt von <tt>$HOME</tt> und unter <em>Windows</em> durch <tt>%HOMEDRIVE%%HOMEPATH%</tt> ersetzt.
+</li><li>Unter <em>Windows</em> werden alle Zeichen <tt>'/'</tt> durch <tt>'\'</tt> ersetzt.
+</li><li>UNC-Pfade und <em>Unix</em>-Links werden (noch) nicht unterst&uuml;tzt.
+</li></ul>
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1306_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#FF0055">-- Assuming the current directory is "/usr/foo/bar"</font>
+<font color="#330033">res = canonical_path</font><font color="#880033">(</font><font color="#330033">"../abc.def"</font><font color="#880033">) </font>
+<font color="#FF0055">-- res is now "/usr/foo/abc.def" </font>
+</pre>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1307_example2"></a><a name="example2"></a><h5>Beispiel 2:</h5>
+<pre class="examplecode"><font color="#FF0055">-- res is "C:\Program Files" on systems that have that directory.</font>
+<font color="#330033">res = canonical_path</font><font color="#880033">(</font><font color="#330033">"c:\pRoGrAm FiLeS"</font><font color="#330033">, CORRECT</font><font color="#880033">) </font>
+<font color="#FF0055">-- on Windows Vista this would be "c:\Program Files" for Vista uses lowercase for its drives. </font>
+</pre>
+
+<p> 
+<a name="filesysabbreviate_path"></a><a name="path"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1309_abbreviate_path"></a><a name="abbreviate_path"></a><h4>8.5.3.21 abbreviate_path</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public function </font><font color="#330033">abbreviate_path</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">orig_path, </font><font color="#0000FF">sequence </font><font color="#330033">base_paths = </font><font color="#993333">{}</font><font color="#880033">)</font>
+</pre>
+
+<p>   gibt zur angegebenen Datei einen Pfad zur&uuml;ck, der k&uuml;rzer als der angegebene ist.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1310_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>orig_path</tt> : Eine Sequenz. Der Pfad zu einer Datei.
+</li><li><tt>base_paths</tt> : Eine Sequenz. Eine optionale Liste von Pfaden, mit denen der urspr&uuml;ngliche Pfad beginnen kann. Vorgabe ist eine leere Liste.
+</li></ol>
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1311_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong>, ein zu <tt>orig_path</tt> gleichwertiger, k&uuml;rzerer Pfad. L&auml;sst sich kein k&uuml;rzerer bilden, wird der urspr&uuml;ngliche zur&uuml;ckgegeben.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1312_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5><ul><li>Diese Funktion dient haupts&auml;chlich dazu, einen Dateipfad f&uuml;r die Ausgabe in eine Datei oder auf den Bildschirm m&ouml;glichst kurz zu machen.
+</li><li>Zuerst wird gepr&uuml;ft, ob <tt>orig_path</tt> mit einem der <tt>base_paths</tt> beginnt. Wenn ja, wird der Parameter ohne diesen Basispfad zur&uuml;ckgegeben.
+</li><li>Danach wird gepr&uuml;ft, ob <tt>orig_path</tt> mit dem Pfad des aktuellen Verzeichnisses beginnt. Wenn ja, wird der Parameter ohne diesen Pfad zur&uuml;ckgegeben.
+</li><li>Danach wird gepr&uuml;ft, ob sich vom aktuellen Verzeichnis zur Datei ein relativer Pfad bilden l&auml;sst, der k&uuml;rzer als der Parameter ist.
+</li><li>Gelingt das alles nicht, wird der urspr&uuml;ngliche Parameter zur&uuml;ckgegeben.
+</li><li>Unter <em>Windows</em> werden im verk&uuml;rzten Ergebnis alle Zeichen <tt>'/'</tt> durch <tt>'\'</tt> ersetzt.
+</li><li>Der angegebene Pfad muss nicht existieren.
+</li><li><tt>orig_path</tt> kann in Anf&uuml;hrungszeichen stehen; diese werden entfernt.
+</li><li>Beginnt <tt>orig_path</tt> mit einer Tilde <tt>'~'</tt>, wird sie auf <em>Unix</em>-Plattformen durch den Inhalt von <tt>$HOME</tt> und unter <em>Windows</em> durch <tt>%HOMEDRIVE%%HOMEPATH%</tt> ersetzt.
+</li></ul>
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1313_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#FF0055">-- Assuming the current directory is "/usr/foo/bar"</font>
+<font color="#330033">res = abbreviate_path</font><font color="#880033">(</font><font color="#330033">"/usr/foo/abc.def"</font><font color="#880033">) </font>
+<font color="#FF0055">-- res is now "../abc.def" </font>
+<font color="#330033">res = abbreviate_path</font><font color="#880033">(</font><font color="#330033">"/usr/foo/bar/inc/abc.def"</font><font color="#880033">) </font>
+<font color="#FF0055">-- res is now "inc/abc.def" </font>
+<font color="#330033">res = abbreviate_path</font><font color="#880033">(</font><font color="#330033">"abc.def"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">"/usr/foo"</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#FF0055">-- res is now "bar/abc.def" </font>
+</pre>
+
+<p> 
+<a name="filesyssplit_path"></a><a name="path"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1315_split_path"></a><a name="split_path"></a><h4>8.5.3.22 split_path</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public function </font><font color="#330033">split_path</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">fname</font><font color="#880033">)</font>
+</pre>
+
+<p>   zerlegt einen Dateinamen in Pfadabschnitte.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1316_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ul><li><tt>fname</tt> -- Zu zerlegender Dateiname
+</li></ul>
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1317_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine Sequenz von Zeichenketten mit den einzelnen Pfadelementen aus <tt>fname</tt>.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1318_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">sequence </font><font color="#330033">path_elements = split_path</font><font color="#880033">(</font><font color="#330033">"/usr/home/john/hello.txt"</font><font color="#880033">)</font>
+<font color="#FF0055">-- path_elements would be { "usr", "home", "john", "hello.txt" } </font>
+</pre>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1319_versioning"></a><a name="versioning"></a><h5>Versionshinweis:</h5><ul><li>Hinzugef&uuml;gt in 4.0.1
+</li></ul>
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1320_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_filesys.html#_1322_join_path">join_path</a></p>
+
+<p> 
+<a name="filesysjoin_path"></a><a name="path"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1322_join_path"></a><a name="join_path"></a><h4>8.5.3.23 join_path</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public function </font><font color="#330033">join_path</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">path_elements</font><font color="#880033">)</font>
+</pre>
+
+<p>   Verbindet mehrere Pfadabschnitte zu einem Pfad/Dateinamen</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1323_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ul><li><tt>path_elements</tt> -- Sequenz von Pfadelementen
+</li></ul>
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1324_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine Zeichenkette mit den Pfadelementen f&uuml;r die jeweilige Plattform</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1325_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">sequence </font><font color="#330033">fname = join_path</font><font color="#880033">(</font><font color="#993333">{ </font><font color="#330033">"usr"</font><font color="#330033">, </font><font color="#330033">"home"</font><font color="#330033">, </font><font color="#330033">"john"</font><font color="#330033">, </font><font color="#330033">"hello.txt" </font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#FF0055">-- fname would be "/usr/home/john/hello.txt" on Unix </font>
+<font color="#FF0055">-- fname would be "\\usr\\home\\john\\hello.txt" on Windows </font>
+</pre>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1326_versioning"></a><a name="versioning"></a><h5>Versionshinweis:</h5><ul><li>Hinzugef&uuml;gt in 4.0.1
+</li></ul>
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1327_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_filesys.html#_1315_split_path">split_path</a></p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1328_filetypes"></a><a name="filetypes"></a><h3>8.5.4 Dateitypen</h3>
+<p> 
+<a name="filesysfiletype_undefined"></a><a name="undefined"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1330_filetype_undefined"></a><a name="filetype_undefined"></a><h4>8.5.4.1 FILETYPE_UNDEFINED</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public enum </font><font color="#330033">FILETYPE_UNDEFINED</font>
+</pre>
+
+<p> 
+<a name="filesysfiletype_not_found"></a><a name="not_found"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1332_filetype_not_found"></a><a name="filetype_not_found"></a><h4>8.5.4.2 FILETYPE_NOT_FOUND</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public enum </font><font color="#330033">FILETYPE_NOT_FOUND</font>
+</pre>
+
+<p> 
+<a name="filesysfiletype_file"></a><a name="file"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1334_filetype_file"></a><a name="filetype_file"></a><h4>8.5.4.3 FILETYPE_FILE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public enum </font><font color="#330033">FILETYPE_FILE</font>
+</pre>
+
+<p> 
+<a name="filesysfiletype_directory"></a><a name="directory"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1336_filetype_directory"></a><a name="filetype_directory"></a><h4>8.5.4.4 FILETYPE_DIRECTORY</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public enum </font><font color="#330033">FILETYPE_DIRECTORY</font>
+</pre>
+
+<p> 
+<a name="filesysfile_type"></a><a name="type"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1338_file_type"></a><a name="file_type"></a><h4>8.5.4.5 file_type</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public function </font><font color="#330033">file_type</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">filename</font><font color="#880033">)</font>
+</pre>
+
+<p>   ermittelt den Typ einer Datei.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1339_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>filename</tt> : der Name der abzufragenden Datei. Er darf keine Platzhalter enthalten.
+</li></ol>
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1340_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>integer</strong>: </p>
+<ul><li>FILETYPE_UNDEFINED (-1), wenn die Datei mehrdeutig sein kann (d. h. Platzhalter '*' oder '?' enth&auml;lt)
+</li><li>FILETYPE_NOT_FOUND (0), wenn filename nicht existiert
+</li><li>FILETYPE_FILE (1), wenn filename eine Datei ist
+</li><li>FILETYPE_DIRECTORY (2), wenn filename ein Verzeichnis ist
+</li></ul>
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1341_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_filesys.html#_1145_dir">dir</a>, <a href="std_filesys.html#_1336_filetype_directory">FILETYPE_DIRECTORY</a>, <a href="std_filesys.html#_1334_filetype_file">FILETYPE_FILE</a>, <a href="std_filesys.html#_1332_filetype_not_found">FILETYPE_NOT_FOUND</a>, <a href="std_filesys.html#_1330_filetype_undefined">FILETYPE_UNDEFINED</a></p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1342_filehandling"></a><a name="filehandling"></a><h3>8.5.5 Umgang mit Dateien</h3>
+<p> 
+<a name="filesyssectors_per_cluster"></a><a name="per_cluster"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1344_sectors_per_cluster"></a><a name="sectors_per_cluster"></a><h4>8.5.5.1 SECTORS_PER_CLUSTER</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public enum </font><font color="#330033">SECTORS_PER_CLUSTER</font>
+</pre>
+
+<p> 
+<a name="filesysbytes_per_sector"></a><a name="per_sector"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1346_bytes_per_sector"></a><a name="bytes_per_sector"></a><h4>8.5.5.2 BYTES_PER_SECTOR</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public enum </font><font color="#330033">BYTES_PER_SECTOR</font>
+</pre>
+
+<p> 
+<a name="filesysnumber_of_free_clusters"></a><a name="of_free_clusters"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1348_number_of_free_clusters"></a><a name="number_of_free_clusters"></a><h4>8.5.5.3 NUMBER_OF_FREE_CLUSTERS</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public enum </font><font color="#330033">NUMBER_OF_FREE_CLUSTERS</font>
+</pre>
+
+<p> 
+<a name="filesystotal_number_of_clusters"></a><a name="number_of_clusters"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1350_total_number_of_clusters"></a><a name="total_number_of_clusters"></a><h4>8.5.5.4 TOTAL_NUMBER_OF_CLUSTERS</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public enum </font><font color="#330033">TOTAL_NUMBER_OF_CLUSTERS</font>
+</pre>
+
+<p> 
+<a name="filesystotal_bytes"></a><a name="bytes"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1352_total_bytes"></a><a name="total_bytes"></a><h4>8.5.5.5 TOTAL_BYTES</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public enum </font><font color="#330033">TOTAL_BYTES</font>
+</pre>
+
+<p> 
+<a name="filesysfree_bytes"></a><a name="bytes"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1354_free_bytes"></a><a name="free_bytes"></a><h4>8.5.5.6 FREE_BYTES</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public enum </font><font color="#330033">FREE_BYTES</font>
+</pre>
+
+<p> 
+<a name="filesysused_bytes"></a><a name="bytes"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1356_used_bytes"></a><a name="used_bytes"></a><h4>8.5.5.7 USED_BYTES</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public enum </font><font color="#330033">USED_BYTES</font>
+</pre>
+
+<p> 
+<a name="filesyscount_dirs"></a><a name="dirs"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1358_count_dirs"></a><a name="count_dirs"></a><h4>8.5.5.8 COUNT_DIRS</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public enum </font><font color="#330033">COUNT_DIRS</font>
+</pre>
+
+<p> 
+<a name="filesyscount_files"></a><a name="files"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1360_count_files"></a><a name="count_files"></a><h4>8.5.5.9 COUNT_FILES</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public enum </font><font color="#330033">COUNT_FILES</font>
+</pre>
+
+<p> 
+<a name="filesyscount_size"></a><a name="size"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1362_count_size"></a><a name="count_size"></a><h4>8.5.5.10 COUNT_SIZE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public enum </font><font color="#330033">COUNT_SIZE</font>
+</pre>
+
+<p> 
+<a name="filesyscount_types"></a><a name="types"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1364_count_types"></a><a name="count_types"></a><h4>8.5.5.11 COUNT_TYPES</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public enum </font><font color="#330033">COUNT_TYPES</font>
+</pre>
+
+<p> 
+<a name="filesysext_name"></a><a name="name"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1366_ext_name"></a><a name="ext_name"></a><h4>8.5.5.12 EXT_NAME</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public enum </font><font color="#330033">EXT_NAME</font>
+</pre>
+
+<p> 
+<a name="filesysext_count"></a><a name="count"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1368_ext_count"></a><a name="ext_count"></a><h4>8.5.5.13 EXT_COUNT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public enum </font><font color="#330033">EXT_COUNT</font>
+</pre>
+
+<p> 
+<a name="filesysext_size"></a><a name="size"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1370_ext_size"></a><a name="ext_size"></a><h4>8.5.5.14 EXT_SIZE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public enum </font><font color="#330033">EXT_SIZE</font>
+</pre>
+
+<p> 
+<a name="filesysfile_exists"></a><a name="exists"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1372_file_exists"></a><a name="file_exists"></a><h4>8.5.5.15 file_exists</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public function </font><font color="#330033">file_exists</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">name</font><font color="#880033">)</font>
+</pre>
+
+<p>   pr&uuml;ft, ob eine Datei existiert.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1373_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>name</tt> : Dateiname, dessen Existenz gepr&uuml;ft wird
+</li></ol>
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1374_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>integer</strong>: <tt>1</tt> f&uuml;r ja, <tt>0</tt> f&uuml;r nein.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1375_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">if </font><font color="#330033">file_exists</font><font color="#880033">(</font><font color="#330033">"abc.e"</font><font color="#880033">) </font><font color="#0000FF">then</font>
+<font color="#0000FF">    puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"abc.e exists already\n"</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+</pre>
+
+<p> 
+<a name="filesysfile_timestamp"></a><a name="timestamp"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1377_file_timestamp"></a><a name="file_timestamp"></a><h4>8.5.5.16 file_timestamp</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public function </font><font color="#330033">file_timestamp</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">fname</font><font color="#880033">)</font>
+</pre>
+
+<p>   ermittelt den Zeitstempel der Datei.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1378_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>name</tt> : der Dateiname, dessen Datum ermittelt werden soll
+</li></ol>
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1379_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein g&uuml;ltiger <strong>datetime-Wert</strong> mit Datum und Uhrzeit der Datei oder <tt>-1</tt>, wenn diese nicht gelesen werden konnten.</p>
+
+<p> 
+<a name="filesyscopy_file"></a><a name="file"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1381_copy_file"></a><a name="copy_file"></a><h4>8.5.5.17 copy_file</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public function </font><font color="#330033">copy_file</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">src, </font><font color="#0000FF">sequence </font><font color="#330033">dest, </font><font color="#0000FF">integer </font><font color="#330033">overwrite = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   kopiert eine Datei.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1382_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>src</tt> : eine Sequenz, der Name der zu kopierenden Datei oder des Verzeichnisses
+</li><li><tt>dest</tt> : eine Sequenz, der neue Name oder Ort der Datei
+</li><li><tt>overwrite</tt> : ein integer; <tt>0</tt> (Vorgabe) verhindert, dass eine vorhandene Zieldatei &uuml;berschrieben wird. Bei einem Wert ungleich null wird sie &uuml;berschrieben.
+</li></ol>
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1383_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>integer</strong>: <tt>0</tt> bei einem Fehler, <tt>1</tt> bei Erfolg.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1384_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Ist <tt>overwrite</tt> wahr und existiert die Datei <tt>dest</tt> bereits, &uuml;berschreibt die Funktion sie und meldet Erfolg.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1385_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_filesys.html#_1393_move_file">move_file</a>, <a href="std_filesys.html#_1387_rename_file">rename_file</a></p>
+
+<p> 
+<a name="filesysrename_file"></a><a name="file"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1387_rename_file"></a><a name="rename_file"></a><h4>8.5.5.18 rename_file</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public function </font><font color="#330033">rename_file</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">old_name, </font><font color="#0000FF">sequence </font><font color="#330033">new_name, </font><font color="#0000FF">integer </font><font color="#330033">overwrite = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   benennt eine Datei um.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1388_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>old_name</tt> : eine Sequenz, der Name der umzubenennenden Datei oder des Verzeichnisses.
+</li><li><tt>new_name</tt> : eine Sequenz, der neue Name der Datei
+</li><li><tt>overwrite</tt> : ein integer; <tt>0</tt> (Vorgabe) verhindert das Umbenennen, wenn die Zieldatei existiert, <tt>1</tt> l&ouml;scht eine vorhandene Zieldatei zuerst
+</li></ol>
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1389_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>integer</strong>: <tt>0</tt> bei einem Fehler, <tt>1</tt> bei Erfolg.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1390_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5><ul><li>Enth&auml;lt <tt>new_name</tt> eine Pfadangabe, wird die Datei verschoben und eventuell zugleich umbenannt. Daf&uuml;r muss der Pfad jedoch auf demselben Laufwerk liegen.
+</li><li>Wurde <tt>overwrite</tt> angefordert und schl&auml;gt das Umbenennen fehl, bleibt eine vorhandene Zieldatei erhalten.
+</li></ul>
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1391_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_filesys.html#_1393_move_file">move_file</a>, <a href="std_filesys.html#_1381_copy_file">copy_file</a></p>
+
+<p> 
+<a name="filesysmove_file"></a><a name="file"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1393_move_file"></a><a name="move_file"></a><h4>8.5.5.19 move_file</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public function </font><font color="#330033">move_file</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">src, </font><font color="#0000FF">sequence </font><font color="#330033">dest, </font><font color="#0000FF">integer </font><font color="#330033">overwrite = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   verschiebt eine Datei an einen anderen Ort.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1394_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>src</tt> : eine Sequenz, der Name der zu verschiebenden Datei oder des Verzeichnisses
+</li><li><tt>dest</tt> : eine Sequenz, der neue Ort der Datei
+</li><li><tt>overwrite</tt> : ein integer; <tt>0</tt> (Vorgabe) verhindert das &Uuml;berschreiben einer vorhandenen Zieldatei, <tt>1</tt> &uuml;berschreibt sie
+</li></ol>
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1395_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>integer</strong>: <tt>0</tt> bei einem Fehler, <tt>1</tt> bei Erfolg.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1396_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Wurde <tt>overwrite</tt> angefordert und schl&auml;gt das Verschieben fehl, bleibt eine vorhandene Zieldatei erhalten.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1397_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_filesys.html#_1387_rename_file">rename_file</a>, <a href="std_filesys.html#_1381_copy_file">copy_file</a></p>
+
+<p> 
+<a name="filesysfile_length"></a><a name="length"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1399_file_length"></a><a name="file_length"></a><h4>8.5.5.20 file_length</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public function </font><font color="#330033">file_length</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">filename</font><font color="#880033">)</font>
+</pre>
+
+<p>   gibt die Gr&ouml;&szlig;e einer Datei zur&uuml;ck.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1400_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>filename</tt> : der Name der abgefragten Datei
+</li></ol>
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1401_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>Atom</strong>, die Dateigr&ouml;&szlig;e, oder <tt>-1</tt>, wenn die Datei nicht gefunden wurde.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1402_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> F&uuml;r ein Verzeichnis berechnet diese Funktion keine Gesamtgr&ouml;&szlig;e, sondern gibt <tt>0</tt> zur&uuml;ck. </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1403_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_filesys.html#_1145_dir">dir</a></p>
+
+<p> 
+<a name="filesyslocate_file"></a><a name="file"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1405_locate_file"></a><a name="locate_file"></a><h4>8.5.5.21 locate_file</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public function </font><font color="#330033">locate_file</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">filename, </font><font color="#0000FF">sequence </font><font color="#330033">search_list = </font><font color="#993333">{}</font><font color="#330033">,</font>
+<font color="#0000FF">        sequence </font><font color="#330033">subdir = </font><font color="#993333">{}</font><font color="#880033">)</font>
+</pre>
+
+<p>   sucht eine Datei in einer Reihe von Verzeichnissen.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1406_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>filename</tt> : eine Sequenz, der Name der gesuchten Datei.
+</li><li><tt>search_list</tt> : eine Sequenz, die Liste der zu durchsuchenden Verzeichnisse. Vorgabe ist <tt>""</tt>; dann wird eine vordefinierte Reihe von Verzeichnissen durchsucht. Siehe die Anmerkungen unten.
+</li><li><tt>subdir</tt> : eine Sequenz, das zu pr&uuml;fende Unterverzeichnis innerhalb der Suchverzeichnisse. Optional.
+</li></ol>
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1407_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong>, der gefundene Dateipfad oder, falls nicht gefunden, der urspr&uuml;ngliche Dateiname.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1408_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Ist <tt>filename</tt> ein absoluter Pfad, wird er ohne Suche einfach zur&uuml;ckgegeben.</p>
+
+<p> Wird <tt>filename</tt> gefunden, wird der vollst&auml;ndige Pfad der Datei zur&uuml;ckgegeben.</p>
+
+<p> <tt>search_list</tt> kann entweder eine Sequenz von Verzeichnisnamen sein oder eine Zeichenkette mit Verzeichnisnamen, getrennt durch <tt>':'</tt> unter <em>Unix</em> und <tt>';'</tt> unter <em>Windows</em>.</p>
+
+<p> Fehlt <tt>search_list</tt> oder ist es <tt>""</tt>, wird an folgenden Orten gesucht: </p>
+<ul><li>Das aktuelle Verzeichnis
+</li><li>Das Verzeichnis, aus dem das Programm gestartet wurde.
+</li><li>Das Verzeichnis in <tt>$HOME</tt> (<tt>$HOMEDRIVE &amp; $HOMEPATH</tt> unter <em>Windows</em>)
+</li><li>Das &uuml;bergeordnete Verzeichnis des aktuellen Verzeichnisses
+</li><li>Die von <tt>include_paths</tt> gelieferten Verzeichnisse
+</li><li>$EUDIR/bin
+</li><li>$EUDIR/docs
+</li><li>$EUDIST/
+</li><li>$EUDIST/etc
+</li><li>$EUDIST/data
+</li><li>Die in $USERPATH aufgef&uuml;hrten Verzeichnisse
+</li><li>Die in $PATH aufgef&uuml;hrten Verzeichnisse
+</li></ul>
+<p>Ist <tt>subdir</tt> angegeben, sucht die Funktion in jedem Verzeichnis der Suchliste in diesem Unterverzeichnis.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1409_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">res = locate_file</font><font color="#880033">(</font><font color="#330033">"abc.def"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">"/usr/bin"</font><font color="#330033">, </font><font color="#330033">"/u2/someapp"</font><font color="#330033">, </font><font color="#330033">"/etc"</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#330033"> res = locate_file</font><font color="#880033">(</font><font color="#330033">"abc.def"</font><font color="#330033">, </font><font color="#330033">"/usr/bin:/u2/someapp:/etc"</font><font color="#880033">) </font>
+<font color="#330033"> res = locate_file</font><font color="#880033">(</font><font color="#330033">"abc.def"</font><font color="#880033">)  </font>
+<font color="#FF0055">       -- Scan default locations. </font>
+<font color="#330033"> res = locate_file</font><font color="#880033">(</font><font color="#330033">"abc.def"</font><font color="#330033">, , </font><font color="#330033">"app"</font><font color="#880033">)  </font>
+<font color="#FF0055">       -- Scan the 'app' sub directory in the default locations. </font>
+</pre>
+
+<p> 
+<a name="filesysdisk_metrics"></a><a name="metrics"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1411_disk_metrics"></a><a name="disk_metrics"></a><h4>8.5.5.22 disk_metrics</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public function </font><font color="#330033">disk_metrics</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">disk_path</font><font color="#880033">)</font>
+</pre>
+
+<p>   gibt einige Informationen &uuml;ber ein Laufwerk zur&uuml;ck.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1412_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>disk_path</tt> : Eine Sequenz. Der Pfad, der das abzufragende Laufwerk bezeichnet.
+</li></ol>
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1413_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong> mit <tt>SECTORS_PER_CLUSTER</tt>, <tt>BYTES_PER_SECTOR</tt>, <tt>NUMBER_OF_FREE_CLUSTERS</tt> und <tt>TOTAL_NUMBER_OF_CLUSTERS</tt></p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1414_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">res = disk_metrics</font><font color="#880033">(</font><font color="#330033">"C:\\"</font><font color="#880033">)</font>
+<font color="#330033">min_file_size = res</font><font color="#880033">[</font><font color="#330033">SECTORS_PER_CLUSTER</font><font color="#880033">] </font><font color="#330033">* res</font><font color="#880033">[</font><font color="#330033">BYTES_PER_SECTOR</font><font color="#880033">] </font>
+</pre>
+
+<p> 
+<a name="filesysdisk_size"></a><a name="size"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1416_disk_size"></a><a name="disk_size"></a><h4>8.5.5.23 disk_size</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public function </font><font color="#330033">disk_size</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">disk_path</font><font color="#880033">)</font>
+</pre>
+
+<p>   gibt den Speicherplatz eines Laufwerks zur&uuml;ck.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1417_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>disk_path</tt> : Eine Sequenz. Der Pfad, der das abzufragende Laufwerk bezeichnet.
+</li></ol>
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1418_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong> mit <tt>TOTAL_BYTES</tt>, <tt>USED_BYTES</tt>, <tt>FREE_BYTES</tt> und einer Zeichenkette mit dem Namen des Dateisystems</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1419_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">res = disk_size</font><font color="#880033">(</font><font color="#330033">"C:\\"</font><font color="#880033">)</font>
+<font color="#0000FF">printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"Drive %s has %3.2f%% free space\n"</font><font color="#330033">, </font><font color="#993333">{  </font>
+<font color="#330033">    "C:"</font><font color="#330033">, res</font><font color="#0000FF">[</font><font color="#330033">FREE_BYTES</font><font color="#0000FF">] </font><font color="#330033">/ res</font><font color="#0000FF">[</font><font color="#330033">TOTAL_BYTES</font><font color="#0000FF">] </font>
+<font color="#993333">}</font><font color="#880033">) </font>
+</pre>
+
+<p> 
+<a name="filesysdir_size"></a><a name="size"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1421_dir_size"></a><a name="dir_size"></a><h4>8.5.5.24 dir_size</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public function </font><font color="#330033">dir_size</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">dir_path, </font><font color="#0000FF">integer </font><font color="#330033">count_all = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   gibt den von einem Verzeichnis belegten Speicherplatz zur&uuml;ck.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1422_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>dir_path</tt> : Eine Sequenz. Der Pfad des abzufragenden Verzeichnisses.
+</li><li><tt>count_all</tt> : Ein integer. Wird auf <em>Windows</em>-Systemen verwendet. Bei null (Vorgabe) werden <em>System-</em> und <em>versteckte</em> Dateien nicht mitgez&auml;hlt, sonst schon.
+</li></ol>
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1423_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong> aus vier Elementen: Anzahl der Unterverzeichnisse <tt>[COUNT_DIRS]</tt>, Anzahl der Dateien <tt>[COUNT_FILES]</tt>, vom Verzeichnis insgesamt belegter Platz <tt>[COUNT_SIZE]</tt> und Aufschl&uuml;sselung nach Dateiendung <tt>[COUNT_TYPES]</tt>.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1424_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5><ul><li>Der vom Verzeichnis insgesamt belegte Platz enth&auml;lt nicht den Platz von Unterverzeichnissen.
+</li><li>Die Aufschl&uuml;sselung ist eine Sequenz von Untersequenzen aus je drei Elementen: Endung <tt>[EXT_NAME]</tt>, Anzahl der Dateien mit dieser Endung <tt>[EXT_COUNT]</tt> und von ihnen belegter Platz <tt>[EXT_SIZE]</tt>. Die Untersequenzen sind nach Endung sortiert. Unter <em>Windows</em> stehen alle Endungen in Kleinbuchstaben.
+</li></ul>
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1425_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">res = dir_size</font><font color="#880033">(</font><font color="#330033">"/usr/localbin"</font><font color="#880033">)</font>
+<font color="#0000FF">printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"Directory %s contains %d files\n"</font><font color="#330033">, </font><font color="#993333">{ </font>
+<font color="#330033">        "/usr/localbin"</font><font color="#330033">, res</font><font color="#0000FF">[</font><font color="#330033">COUNT_FILES</font><font color="#0000FF">] </font>
+<font color="#993333">    }</font><font color="#880033">) </font>
+<font color="#0000FF">for </font><font color="#330033">i = 1 </font><font color="#0000FF">to length</font><font color="#880033">(</font><font color="#330033">res</font><font color="#993333">[</font><font color="#330033">COUNT_TYPES</font><font color="#993333">]</font><font color="#880033">) </font><font color="#0000FF">do </font>
+<font color="#0000FF">    printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"Type: %s (%d files %d bytes)\n"</font><font color="#330033">, </font><font color="#993333">{ </font>
+<font color="#330033">        res</font><font color="#0000FF">[</font><font color="#330033">COUNT_TYPES</font><font color="#0000FF">][</font><font color="#330033">i</font><font color="#0000FF">][</font><font color="#330033">EXT_NAME</font><font color="#0000FF">]</font><font color="#330033">, </font>
+<font color="#330033">        res</font><font color="#0000FF">[</font><font color="#330033">COUNT_TYPES</font><font color="#0000FF">][</font><font color="#330033">i</font><font color="#0000FF">][</font><font color="#330033">EXT_COUNT</font><font color="#0000FF">]</font><font color="#330033">, </font>
+<font color="#330033">        res</font><font color="#0000FF">[</font><font color="#330033">COUNT_TYPES</font><font color="#0000FF">][</font><font color="#330033">i</font><font color="#0000FF">][</font><font color="#330033">EXT_SIZE</font><font color="#0000FF">] </font>
+<font color="#993333">    }</font><font color="#880033">) </font>
+<font color="#0000FF">end for </font>
+</pre>
+
+<p> 
+<a name="filesystemp_file"></a><a name="file"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1427_temp_file"></a><a name="temp_file"></a><h4>8.5.5.25 temp_file</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public function </font><font color="#330033">temp_file</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">temp_location = </font><font color="#330033">""</font><font color="#330033">, </font><font color="#0000FF">sequence </font><font color="#330033">temp_prefix = </font><font color="#330033">""</font><font color="#330033">,</font>
+<font color="#0000FF">        sequence </font><font color="#330033">temp_extn = </font><font color="#330033">"_T_"</font><font color="#330033">, </font><font color="#0000FF">integer </font><font color="#330033">reserve_temp = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   gibt einen Dateinamen zur&uuml;ck, der f&uuml;r eine tempor&auml;re Datei verwendet werden kann.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1428_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>temp_location</tt> : Eine Sequenz. Das Verzeichnis, in dem die tempor&auml;re Datei angelegt werden soll.<ul><li>Fehlt die Angabe (Vorgabe), wird das 'tempor&auml;re' Verzeichnis verwendet. Es ist in der Umgebungsvariablen &bdquo;TEMP&ldquo; festgelegt, ersatzweise in &bdquo;TMP&ldquo;; fehlt auch diese, wird auf <em>Windows</em>-Systemen &bdquo;C:\TEMP\&ldquo; und auf <em>Unix</em>-Systemen &bdquo;/tmp/&ldquo; verwendet.
+</li><li>Wurde <tt>temp_location</tt> angegeben, gilt:<ul><li>Ist es eine vorhandene Datei, wird deren Verzeichnis verwendet.
+</li><li>Ist es ein vorhandenes Verzeichnis, wird dieses verwendet.
+</li><li>Existiert es nicht, wird der Verzeichnisteil des Namens verwendet.
+</li></ul>
+</li></ul>
+</li><li><tt>temp_prefix</tt> : Eine Sequenz, die dem erzeugten Dateinamen vorangestellt wird. Vorgabe ist <tt>""</tt> .
+</li><li><tt>temp_extn</tt> : Eine Sequenz, die Endung der erzeugten Datei. Vorgabe ist <tt>"_T_"</tt> .
+</li><li><tt>reserve_temp</tt> : Ein integer: Ist er nicht null, wird unter dem erzeugten Namen eine leere Datei angelegt. Standardm&auml;&szlig;ig wird die Datei nicht reserviert (angelegt).
+</li></ol>
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1429_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong>, ein erzeugter Dateiname.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1430_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">temp_file</font><font color="#880033">(</font><font color="#330033">"/usr/space"</font><font color="#330033">, </font><font color="#330033">"myapp"</font><font color="#330033">, </font><font color="#330033">"tmp"</font><font color="#880033">) </font><font color="#FF0055">--&gt; /usr/space/myapp736321.tmp</font>
+<font color="#330033">temp_file</font><font color="#880033">() </font><font color="#FF0055">--&gt; /tmp/277382._T_ </font>
+<font color="#330033">temp_file</font><font color="#880033">(</font><font color="#330033">"/users/me/abc.exw"</font><font color="#880033">) </font><font color="#FF0055">--&gt; /users/me/992831._T_ </font>
+</pre>
+
+<p> 
+<a name="filesyschecksum"></a> </p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1432_checksum"></a><a name="checksum"></a><h4>8.5.5.26 checksum</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/filesys.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">filesys</font>
+<font color="#0000FF">public function </font><font color="#330033">checksum</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">filename, </font><font color="#0000FF">integer </font><font color="#330033">size = 4, </font><font color="#0000FF">integer </font><font color="#330033">usename = 0,</font>
+<font color="#0000FF">        integer </font><font color="#330033">return_text = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   gibt eine Pr&uuml;fsumme f&uuml;r die angegebene Datei zur&uuml;ck.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1433_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>filename</tt> : Eine Sequenz. Der Name der Datei, deren Pr&uuml;fsumme Sie ben&ouml;tigen.
+</li><li><tt>size</tt> : Ein integer. Die Anzahl der zur&uuml;ckzugebenden Atome. Vorgabe ist 4
+</li><li><tt>usename</tt>: Ein integer. Ist er nicht null, beeinflusst der Text von <tt>filename</tt> die Pr&uuml;fsumme. Bei der Vorgabe (<tt>0</tt>) wird der Dateiname nicht verwendet.
+</li><li><tt>return_text</tt>: Ein integer. Ist er nicht null, wird die Pr&uuml;fsumme als Zeichenkette aus Hexadezimalziffern zur&uuml;ckgegeben, sonst (Vorgabe) als Sequenz von <tt>size</tt> Atomen.
+</li></ol>
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1434_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong> mit <tt>size</tt> Atomen.</p>
+
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1435_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5><ul><li>Je gr&ouml;&szlig;er <tt>size</tt>, desto eindeutiger die Pr&uuml;fsumme. F&uuml;r die meisten Dateien und Zwecke gen&uuml;gt ein einzelnes Atom, das eine 32-Bit-Signatur der Datei liefert. Ben&ouml;tigen Sie einen besseren Nachweis, dass sich zwei Dateien unterscheiden, verwenden Sie h&ouml;here Werte f&uuml;r <tt>size</tt>. So ergibt <tt>size = 8</tt> eine Signatur mit 256 Bit.
+</li><li>Ist <tt>size</tt> null oder negativ, wird eine leere Sequenz zur&uuml;ckgegeben.
+</li><li>Alle Dateien der L&auml;nge null ergeben dieselbe Pr&uuml;fsumme, wenn <tt>usename</tt> null ist.
+</li></ul>
+<!-- ..\include\std\filesys.e -->
+
+<a name="_1436_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#FF0055">-- Example values. The exact values depend on the contents of the file.</font>
+<font color="#0000FF"> include </font><font color="#330033">std/console.e </font>
+<font color="#330033"> display</font><font color="#880033">( </font><font color="#330033">checksum</font><font color="#993333">(</font><font color="#330033">"myfile"</font><font color="#330033">, 1</font><font color="#993333">) </font><font color="#880033">) </font><font color="#FF0055">--&gt; {92837498} </font>
+<font color="#330033"> display</font><font color="#880033">( </font><font color="#330033">checksum</font><font color="#993333">(</font><font color="#330033">"myfile"</font><font color="#330033">, 2</font><font color="#993333">) </font><font color="#880033">) </font><font color="#FF0055">--&gt; {1238176, 87192873} </font>
+<font color="#330033"> display</font><font color="#880033">( </font><font color="#330033">checksum</font><font color="#993333">(</font><font color="#330033">"myfile"</font><font color="#330033">, 2,,1</font><font color="#993333">)</font><font color="#880033">) </font><font color="#FF0055">--&gt; "0012E480 05327529" </font>
+<font color="#330033"> display</font><font color="#880033">( </font><font color="#330033">checksum</font><font color="#993333">(</font><font color="#330033">"myfile"</font><font color="#330033">, 4</font><font color="#993333">) </font><font color="#880033">) </font><font color="#FF0055">--&gt; {23448, 239807, 79283749, 427370} </font>
+<font color="#330033"> display</font><font color="#880033">( </font><font color="#330033">checksum</font><font color="#993333">(</font><font color="#330033">"myfile"</font><font color="#993333">) </font><font color="#880033">)    </font><font color="#FF0055">--&gt; {23448, 239807, 79283749, 427370} -- default </font>
+</pre>
+
+<p> 
+<!-- ..\include\std\io.e -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_datetime.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Nach oben</a></td>
+									<td><a href="std_io.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Mitgelieferte Werkzeuge</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_datetime.html">8.4 Datum und Uhrzeit</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="apiref.html">8 API-Referenz</a>
+									</td>
+									<td width="20%">
+										<a href="std_io.html">8.6 I/O</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Versionshinweise</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

@@ -1,0 +1,669 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="de">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria-Handbuch</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			Suche nach dem Namen einer <b>Routine</b> oder <b>Konstante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="syntax.html"><img src="images/prev.png" /></a></td>
+									<td><a href="syntax_toc.html">Nach oben</a></td>
+									<td><a href=""><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="langref_index.html">4 Sprachreferenz</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="syntax.html">5.1 Formale Syntax</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="syntax_toc.html">5 Formale Syntax</a>
+									</td>
+									<td width="20%">
+										<a href=""></a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="miniguide.html">6 Kurzanleitungen</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_247_euphoriainternals"></a><a name="euphoriainternals"></a><h2>5.2 Euphoria-Interna</h2>
+<p> Der Interpreter hat vier bin&auml;re Komponenten: </p>
+<ul><li>Interpreter
+</li><li>Translator
+</li><li>Backend
+</li><li>Bibliothek
+</li></ul>
+<p>Der Euphoria-Interpreter besteht aus zwei Teilen: Frontend und Backend. Das <strong>Frontend</strong> ist ein Parser, der den Quelltext in Anweisungen einer <strong>Zwischensprache</strong> (Intermediate Language, IL) umwandelt. Das <strong>Backend</strong> &uuml;bernimmt die IL-Anweisungen und f&uuml;hrt das Programm aus.</p>
+
+<p> Wenn der <em>Interpreter</em> Quelltext ausf&uuml;hrt, parst das Frontend den Code und bereitet ihn vor; danach f&uuml;hrt das Backend ihn aus.</p>
+
+<p> Wenn der <em>Shrouder</em> Quelltext verarbeitet, l&auml;uft nur das Frontend und erzeugt eine <tt>.il</tt>-Datei. Diese <tt>.il</tt>-Datei kann das Backend in einem eigenen Schritt ausf&uuml;hren.</p>
+
+<p> Wenn der <em>Binder</em> Quelltext verarbeitet, werden die vom Frontend erzeugten <tt>.il</tt>-Anweisungen mit dem Backend zu einem eigenst&auml;ndigen ausf&uuml;hrbaren Programm verbunden. Dieses Programm kann danach jederzeit unabh&auml;ngig ausgef&uuml;hrt werden.</p>
+
+<p> Wenn der <em>Translator</em> Quelltext verarbeitet, werden die <tt>.il</tt>-Anweisungen in C-Code &uuml;bersetzt. Dieser wird mit einem installierten C-Compiler zu einem ausf&uuml;hrbaren Programm kompiliert.</p>
+
+<p> Die <em>Bibliothek</em> wird vom Backend f&uuml;r die vielen in Euphoria eingebauten Routinen aufgerufen.</p>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_248_theeuphoriadatastructures"></a><a name="theeuphoriadatastructures"></a><h3>5.2.1 Die Datenstrukturen von Euphoria</h3>
+<!-- ..\docs\internals.txt -->
+
+<a name="_249_theeuphoriarepresentationofaeuphoriaobject"></a><a name="theeuphoriarepresentationofaeuphoriaobject"></a><h4>5.2.1.1 Die Euphoria-Darstellung eines Euphoria-Objekts</h4>
+<p> Jedes Euphoria-Objekt wird unver&auml;ndert gespeichert. F&uuml;r <tt>NOVALUE</tt> wird ein besonderer, unwahrscheinlicher Gleitkommawert verwendet. <tt>NOVALUE</tt> bedeutet, dass einer Variablen kein Wert zugewiesen wurde, oder markiert das Ende einer Sequenz.</p>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_250_thecrepresentationofaeuphoriaobject"></a><a name="thecrepresentationofaeuphoriaobject"></a><h4>5.2.1.2 Die C-Darstellung eines Euphoria-Objekts</h4>
+<p> Jedes Euphoria-Objekt wird entweder unver&auml;ndert oder als kodierter Zeiger gespeichert. Ein Euphoria-<tt>integer</tt> wird in einer vorzeichenbehafteten 32-Bit-Ganzzahl gespeichert. Ist die Zahl zu gro&szlig; f&uuml;r einen Euphoria-<tt>integer</tt>, wird sie einem 64-Bit-double in einer Struktur zugewiesen, und ein kodierter Zeiger auf diese Struktur wird in dem genannten 32-Bit-Speicherplatz abgelegt. Sequenzen werden auf &auml;hnliche Weise gespeichert.</p>
+
+<p> 
+<pre>
+ 32 bit number range:
+  0X8      0XA      0XC      0XE      0X0      0X2      0X4      0X6      0X8
+-4*2^29  -3*2^29  -2*2^29-1  -2^29   0*2^29   1*2^29   2*2^29   3*2^29 4*2^29 
+   *--------*--------*--------*--------*--------*--------*--------*--------o
+                     o NOVALUE = -2*2^29-1
+		     o&lt;-----------ATOM_INT---------[-2*2^29..4*2^29)------&gt;o
+	    |&lt;----------------ATOM_DBL-------[-3*2^29..4*2^29)------------&gt;o
+--&gt;|        |&lt;-- IS_SEQUENCE [-4*2^29..-3*2^29)
+--&gt;|                 o&lt;--- IS_DBL_OR_SEQUENCE [-4*2^29..-2*2^29-1)
+--&gt;|sequence|&lt;-------
+            |&lt;------------------  atom   ---------------&gt;|
+    -------&gt;| double |&lt;--------  
+                     |&lt;--------     integer    ---------&gt;|
+   |&lt;--------------------- object ----------------------&gt;|		     
+
+</pre>
+
+<p> Euphoria-Ganzzahlen werden unver&auml;ndert in Objektvariablen gespeichert. Eine Objektvariable ist eine vorzeichenbehaftete Ganzzahl von vier Byte. Zul&auml;ssige Werte f&uuml;r Euphoria-Ganzzahlen liegen zwischen -1.073.741.824 ( -2<sup>30</sup> ) und +1.073.741.823 ( 2<sup>30</sup>-1 ). Vorzeichenlose Hexadezimalzahlen von C000_0000 bis FFFF_FFFF sind die negativen Ganzzahlen, Zahlen von 0000_0000 bis 3FFF_FFFF die positiven. Nicht als Ganzzahlen verwendet werden also die Hexadezimalwerte 4000_0000 bis BFFF_FFFF. Andere Werte sind f&uuml;r kodierte Zeiger bestimmt. Zeiger sind immer an 8 Byte ausgerichtet. Ein Zeiger wird daher in 29 statt 32 Bit gespeichert und passt in einen hexadezimalen Bereich der L&auml;nge 0x2000_0000. Zeiger werden so kodiert, dass ihre Werte nie im Bereich der Ganzzahlen liegen. Zeiger auf Sequenzstrukturen (struct s1) werden in den Bereich 8000_0000 bis 9FFF_FFFF kodiert, Zeiger auf Strukturen f&uuml;r double-Werte (struct d) in den Bereich A000_0000 bis BFFF_FFFF. Der besondere Wert NOVALUE am Ende des Bereichs der kodierten Zeiger ist BFFF_FFFF; er bedeutet, dass einer Variablen noch kein Wert zugewiesen wurde, und markiert auch das Ende einer Sequenz. In C werden Werte dieser Art im Typ 'object' gespeichert. Der Bereich 4000_0000 bis 7FFF_FFFF wird nicht verwendet.</p>
+
+<p> Eine double-Struktur 'struct d' k&ouml;nnte durchaus einen Wert enthalten, der im zul&auml;ssigen Bereich einer Euphoria-Ganzzahl liegt. Der kodierte Zeiger auf diese Struktur wird vom Interpreter dann als 'integer' erkannt; in diesem Dokument &uuml;ber die Interna meint Euphoria-Ganzzahl aber tats&auml;chlich eine C-Ganzzahl im zul&auml;ssigen Bereich der Euphoria-Ganzzahlen.</p>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_251_thecrepresentationsofaeuphoriasequenceandaeuphoriaatom"></a><a name="thecrepresentationsofaeuphoriasequenceandaeuphoriaatom"></a><h3>5.2.2 Die C-Darstellungen einer Euphoria-Sequenz und eines Euphoria-Atoms</h3>
+<p> 
+<pre>// Sequence Header 
+struct s1
+{
+ object_ptr base;     // base is such that base[1] is the first element
+ long length;         // this is the sequence length
+ long ref;            // ref is the number of as virtual copies of this sequence
+ long postfill;       // is how many extra objects could fit at the end of base
+ cleanup_ptr cleanup; // this is a pointer to a Euphoria routine that is run 
+                      // just before the sequence is freed.
+}
+
+</pre>
+
+<p> Wir belegen jedoch mehr als nur diese Struktur. Innerhalb der belegten Daten, aber hinter der Struktur, liegen au&szlig;erdem ein Bereich 'freier Platz davor', die Sequenzdaten, auf die base[1] bis base[$] zeigen ($ ist die L&auml;nge), ein NOVALUE-Abschluss der Sequenz und ein Bereich freier Platz dahinter. Im Speicher folgen unmittelbar auf die Struktur diese Daten:</p>
+
+<p> 
+<pre> object pre_fill_space[]; // could have 0 (not exist) or more elements before used data
+ object base[1..$];       // sequence members pointed to by base
+ object base[$+1];        // a magic number terminating the sequence members (NOVALUE)
+ object post_fill_space[];// could have 0 (not exist) or more elements after used data
+</pre>
+ </p>
+
+<p> Zusammen ergibt sich im Speicher folgendes Bild. </p>
+<table><tr><td>  base  </td>
+<td> length </td>
+<td>   ref  </td>
+<td>postfill</td>
+<td> cleanup</td>
+<td>  freier Platz davor (pre fill) </td>
+<td> base[1..$] </td>
+<td> <tt>NOVALUE</tt> </td>
+<td> freier Platz dahinter (post fill)  </td>
+</tr>
+</table>
+
+<p> Sequenzen sind von Natur aus dynamische Gebilde variabler L&auml;nge, und die C-Struktur muss dem Rechnung tragen. Beim Erzeugen einer Sequenz belegen wir gen&uuml;gend RAM f&uuml;r den Kopf und den anf&auml;nglichen Speicher der Elemente zusammen. </p>
+<table><tr><th> Feld    </th>
+<th> Beschreibung </th>
+</tr>
+<tr><td>  base     </td>
+<td> Enth&auml;lt die Adresse des ersten Elements abz&uuml;glich der L&auml;nge eines Elements. <tt>base[1]</tt> zeigt also auf das erste Element und <tt>base[0]</tt> auf ein gedachtes Element unmittelbar davor, das nie verwendet wird.<br />
+Anfangs enth&auml;lt <tt>base</tt> die Adresse des letzten Elements des Sequenzkopfs. Wird die Sequenz in der Gr&ouml;&szlig;e ge&auml;ndert, kann es auf dieses letzte Element oder irgendwo dahinter zeigen.</td>
+</tr>
+<tr><td>  length   </td>
+<td> Enth&auml;lt die aktuelle Anzahl der Elemente in der Sequenz.</td>
+</tr>
+<tr><td>  ref      </td>
+<td> Enth&auml;lt die Anzahl der Verweise auf diese Sequenz. Nur wenn sie null ist, kann der von der Sequenz verwendete RAM zur Wiederverwendung an das System zur&uuml;ckgegeben werden.</td>
+</tr>
+<tr><td>  postfill </td>
+<td> Die Gr&ouml;&szlig;e des 'freien Platzes dahinter' in Elementpl&auml;tzen. Statt in Bytes wird postfill in Objekten gemessen, die jeweils so breit wie eine Adresse sind. Ist der Wert ungleich null, k&ouml;nnen h&ouml;chstens <tt>postfill</tt> neue Elemente an die Sequenz angef&uuml;gt werden, bevor RAM neu belegt werden muss.<br />
+</td>
+</tr>
+<tr><td>  cleanup  </td>
+<td> Ist der Wert nicht null, zeigt er auf eine Routine, die unmittelbar vor dem L&ouml;schen der Sequenz aufgerufen wird.<br />
+</td>
+</tr>
+<tr><td> freier Platz davor (pre fill) </td>
+<td> Vor base[1] gibt es 0 oder mehr freie Pl&auml;tze. Den freien Platz am Anfang einer Sequenz s1 in *Objekten* berechnet man in C mit<br />
+<tt>(&amp;s1.base[1] - (object_ptr)(1+&amp;s1))</tt>.<br />
+In EUPHORIA m&uuml;ssen Sie die Differenz durch die Gr&ouml;&szlig;e eines C_POINTER teilen. Werden Elemente am Anfang einer Sequenz entfernt, passen wir einfach die Adresse in <tt>base</tt> so an, dass sie auf das neue <em>erste</em> Element zeigt, und verringern <tt>length</tt>. Wollen wir vorn etwas einf&uuml;gen und ist dort freier Platz vorhanden, schaffen wir Raum, indem wir <tt>base</tt> verringern und <tt>length</tt> erh&ouml;hen. Die neuen Daten werden dann <tt>base</tt>[1] zugewiesen.</td>
+</tr>
+<tr><td> base[1]..base[length] Sequenzdaten </td>
+<td>      Das sind die eigentlichen Daten.</td>
+</tr>
+<tr><td> base[$+1]  </td>
+<td>      Ist immer auf <tt>NOVALUE</tt> gesetzt.</td>
+</tr>
+<tr><td> freier Platz dahinter (post fill) </td>
+<td> Nach <tt>base</tt>[<tt>length</tt>+1] gibt es 0 oder mehr freie Pl&auml;tze. Ihre Anzahl steht in <tt>postfill</tt>. Ist <tt>postfill</tt> ungleich null, k&ouml;nnen wir anf&uuml;gen, indem wir <tt>length</tt> erh&ouml;hen, <tt>postfill</tt> verringern und die neuen Daten <tt>base</tt>[$] zuweisen. Beim Entfernen am Ende der Sequenz erh&ouml;hen wir <tt>postfill</tt> und verringern <tt>length</tt>.</td>
+</tr>
+</table>
+
+<p> 
+<pre>// Atom Header
+struct d
+{
+ double dbl;          // the actual value of a double number.
+ long ref;            // ref is the number of virtual copies of this double
+ cleanup_ptr cleanup; // this is a pointer to a Euphoria routine that is run 
+                      // just before the sequence is freed.
+}
+</pre>
+
+<p> Der Offset von 'ref' in struct d muss mit dem Offset von 'ref' in struct s1 &uuml;bereinstimmen. Deshalb haben diese Elemente in der 64-Bit-Implementierung von 4.1 eine andere Reihenfolge.</p>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_252_theeuphoriaobjectmacrosandfunctions"></a><a name="theeuphoriaobjectmacrosandfunctions"></a><h3>5.2.3 Die Makros und Funktionen f&uuml;r Euphoria-Objekte</h3>
+<!-- ..\docs\internals.txt -->
+
+<a name="_253_description"></a><a name="description"></a><h4>5.2.3.1 Beschreibung</h4>
+<p> Die Makros sind nicht perfekt. So gibt <tt>IS_SEQUENCE(NOVALUE)</tt> <tt>TRUE</tt> zur&uuml;ck, und <tt>IS_ATOM_DBL</tt> gibt <tt>TRUE</tt> sowohl f&uuml;r ganzzahlige Werte als auch f&uuml;r kodierte Zeiger auf 'struct d' zur&uuml;ck. Deshalb werden diese Pr&uuml;fungen in einer bestimmten Reihenfolge durchgef&uuml;hrt: Zuerst pr&uuml;fen wir <tt>IS_ATOM_INT</tt>; schl&auml;gt das fehl, k&ouml;nnen wir <tt>IS_ATOM_DBL</tt> verwenden, das dann nur wahr ist, wenn ein kodierter Zeiger auf ein double &uuml;bergeben wird. Bevor wir <tt>IS_SEQUENCE</tt> anwenden, m&uuml;ssen wir sicher sein, dass der Wert nicht <tt>NOVALUE</tt> ist.</p>
+
+<p> <em> Oft wissen wir bereits vorher, dass foo nicht NOVALUE ist:</em></p>
+
+<p> 
+<pre>// object foo
+if (IS_ATOM_INT(foo)) {
+ // some code for a Euphoria integer
+} else if (IS_ATOM_DBL(foo)) {
+ // some code for a double
+} else {
+ // code for a sequence foo
+}
+</pre>
+
+<p> Eine Sequenz wird im Typ 'struct s1' gehalten, ein double in 'struct d'.</p>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_254_typevaluefunctionsandmacros"></a><a name="typevaluefunctionsandmacros"></a><h3>5.2.4 Funktionen und Makros f&uuml;r Typwerte</h3>
+<p> 
+<a name="internalsis_atom_int"></a><a name="atom_int"></a> </p>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_256_is_atom_int"></a><a name="is_atom_int"></a><h4>5.2.4.1 IS_ATOM_INT</h4>
+<pre class="examplecode"><font color="#330033">&lt;internal&gt; int IS_ATOM_INT</font><font color="#880033">( </font><font color="#0000FF">object </font><font color="#330033">o </font><font color="#880033">)</font>
+</pre>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_257_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert</h5>
+<p> wahr, wenn das Objekt eine Euphoria-Ganzzahl und kein kodierter Zeiger ist.</p>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_258_note"></a><a name="note"></a><h5>Hinweis</h5>
+<p> <tt>IS_ATOM_INT</tt> gibt bei positivem Argument auch dann wahr zur&uuml;ck, wenn es au&szlig;erhalb des Bereichs der Euphoria-Ganzzahlen liegt. Diese Werte sind keine m&ouml;glichen kodierten Zeiger.</p>
+
+<p> 
+<a name="internalsis_atom_dbl"></a><a name="atom_dbl"></a> </p>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_260_is_atom_dbl"></a><a name="is_atom_dbl"></a><h4>5.2.4.2 IS_ATOM_DBL</h4>
+<pre class="examplecode"><font color="#330033">&lt;internal&gt; int IS_ATOM_DBL</font><font color="#880033">( </font><font color="#0000FF">object </font><font color="#330033">o </font><font color="#880033">)</font>
+</pre>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_261_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert</h5>
+<p> wahr, wenn das Objekt ein kodierter Zeiger auf eine double-Struktur ist.</p>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_262_assumption"></a><a name="assumption"></a><h5>Annahme</h5>
+<p> <em>o</em> darf keine Euphoria-Ganzzahl sein.</p>
+
+<p> 
+<a name="internalsis_atom"></a><a name="atom"></a> </p>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_264_is_atom"></a><a name="is_atom"></a><h4>5.2.4.3 IS_ATOM</h4>
+<pre class="examplecode"><font color="#330033">&lt;internal&gt; int IS_ATOM</font><font color="#880033">( </font><font color="#0000FF">object </font><font color="#330033">o </font><font color="#880033">)</font>
+</pre>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_265_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert</h5>
+<p> wahr, wenn das Objekt eine Euphoria-Ganzzahl oder ein kodierter Zeiger auf ein <tt>'struct d'</tt> ist. </p>
+
+<p> 
+<a name="internalsis_sequence"></a><a name="sequence"></a> </p>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_267_is_sequence"></a><a name="is_sequence"></a><h4>5.2.4.4 IS_SEQUENCE</h4>
+<pre class="examplecode"><font color="#330033">&lt;internal&gt; int IS_SEQUENCE</font><font color="#880033">( </font><font color="#0000FF">object </font><font color="#330033">o </font><font color="#880033">)</font>
+</pre>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_268_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert</h5>
+<p> wahr, wenn das Objekt ein kodierter Zeiger auf ein <tt>'struct s1'</tt> ist.</p>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_269_assumption"></a><a name="assumption"></a><h5>Annahme</h5>
+<p> <em>o</em> ist nicht NOVALUE.</p>
+
+<p> 
+<a name="internalsis_dbl_or_sequence"></a><a name="dbl_or_sequence"></a> </p>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_271_is_dbl_or_sequence"></a><a name="is_dbl_or_sequence"></a><h4>5.2.4.5 IS_DBL_OR_SEQUENCE</h4>
+<pre class="examplecode"><font color="#330033">&lt;internal&gt; int IS_DBL_OR_SEQUENCE</font><font color="#880033">( </font><font color="#0000FF">object </font><font color="#330033">o </font><font color="#880033">)</font>
+</pre>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_272_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert</h5>
+<p> wahr, wenn das Objekt ein kodierter Zeiger auf eine der beiden Strukturarten ist.</p>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_273_typeconversionfunctionsandmacros"></a><a name="typeconversionfunctionsandmacros"></a><h3>5.2.5 Funktionen und Makros zur Typumwandlung</h3>
+<p> 
+<a name="internalsmake_int"></a><a name="int"></a> </p>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_275_make_int"></a><a name="make_int"></a><h4>5.2.5.1 MAKE_INT</h4>
+<pre class="examplecode"><font color="#330033">&lt;internal&gt; </font><font color="#0000FF">object </font><font color="#330033">MAKE_INT</font><font color="#880033">( </font><font color="#330033">signed int x </font><font color="#880033">)</font>
+</pre>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_276_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert</h5>
+<p> ein Objekt mit demselben Wert wie x. x muss im zul&auml;ssigen Bereich des Euphoria-Typs integer liegen.</p>
+
+<p> 
+<a name="internalsmake_uint"></a><a name="uint"></a> </p>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_278_make_uint"></a><a name="make_uint"></a><h4>5.2.5.2 MAKE_UINT</h4>
+<pre class="examplecode"><font color="#330033">&lt;internal&gt; </font><font color="#0000FF">object </font><font color="#330033">MAKE_UINT</font><font color="#880033">( </font><font color="#330033">unsigned int x </font><font color="#880033">)</font>
+</pre>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_279_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert</h5>
+<p> ein Objekt mit demselben Wert wie x.  </p>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_280_assumption"></a><a name="assumption"></a><h5>Annahme</h5>
+<p> x muss eine <strong>vorzeichenlose</strong> Ganzzahl im Bereich des C-Typs unsigned int sein.</p>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_281_example"></a><a name="example"></a><h5>Beispiel</h5>
+<p> MAKE_UINT(4*1000*1000*1000) erzeugt den Euphoria-Wert vier Milliarden, indem ein double angelegt wird.</p>
+
+<p> 
+<a name="internalsmake_seq"></a><a name="seq"></a> </p>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_283_make_seq"></a><a name="make_seq"></a><h4>5.2.5.3 MAKE_SEQ</h4>
+<pre class="examplecode"><font color="#330033">&lt;internal&gt; </font><font color="#0000FF">object </font><font color="#330033">MAKE_SEQ</font><font color="#880033">( </font><font color="#330033">struct s1 * sptr </font><font color="#880033">)</font>
+</pre>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_284_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert</h5>
+<p> ein Objekt; das Argument ist ein Zeiger auf ein <tt>'struct s1'</tt>. Der Zeiger wird in den Bereich f&uuml;r Sequenzen kodiert und zur&uuml;ckgegeben.</p>
+
+<p> 
+<a name="internalsnewstring"></a> </p>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_286_newstring"></a><a name="newstring"></a><h4>5.2.5.4 NewString</h4>
+<pre class="examplecode"><font color="#330033">&lt;internal&gt; </font><font color="#0000FF">object </font><font color="#330033">NewString</font><font color="#880033">(</font><font color="#330033">char *s</font><font color="#880033">)</font>
+</pre>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_287_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert</h5>
+<p> eine Objektdarstellung der Euphoria-Bytezeichenkette s. Der zur&uuml;ckgegebene kodierte Zeiger ist eine Sequenz mit allen aus s kopierten Bytes.</p>
+
+<p> 
+<a name="internalsmake_dbl"></a><a name="dbl"></a> </p>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_289_make_dbl"></a><a name="make_dbl"></a><h4>5.2.5.5 MAKE_DBL</h4>
+<pre class="examplecode"><font color="#330033">&lt;internal&gt; </font><font color="#0000FF">object </font><font color="#330033">MAKE_DBL</font><font color="#880033">( </font><font color="#330033">struct d * dptr </font><font color="#880033">)</font>
+</pre>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_290_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert</h5>
+<p> ein Objekt; das Argument ist ein Zeiger auf ein <tt>'struct d'</tt>. Der Zeiger wird in den Bereich f&uuml;r double-Werte kodiert und zur&uuml;ckgegeben.</p>
+
+<p> 
+<a name="internalsnewdouble"></a> </p>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_292_newdouble"></a><a name="newdouble"></a><h4>5.2.5.6 NewDouble</h4>
+<pre class="examplecode"><font color="#330033">&lt;internal&gt; </font><font color="#0000FF">object </font><font color="#330033">NewDouble</font><font color="#880033">( </font><font color="#330033">double dbl </font><font color="#880033">)</font>
+</pre>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_293_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert</h5>
+<p> ein Objekt; das Argument ist das double <tt>dbl</tt>. Ein <tt>struct d</tt> wird belegt und dbl dem Wertteil dieser Struktur zugewiesen. Der Zeiger wird in den Bereich f&uuml;r double-Werte kodiert und zur&uuml;ckgegeben.</p>
+
+<p> 
+<a name="internalsdbl_ptr"></a><a name="ptr"></a> </p>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_295_dbl_ptr"></a><a name="dbl_ptr"></a><h4>5.2.5.7 DBL_PTR</h4>
+<pre class="examplecode"><font color="#330033">&lt;internal&gt; struct d * DBL_PTR</font><font color="#880033">( </font><font color="#0000FF">object </font><font color="#330033">o </font><font color="#880033">)</font>
+</pre>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_296_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert</h5>
+<p> Der Zeiger auf ein 'struct d' aus dem Objekt o.</p>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_297_assumption"></a><a name="assumption"></a><h5>Annahme</h5>
+<p> IS_ATOM_INT(o) ist FALSE und IS_ATOM_DBL(o) ist TRUE.</p>
+
+<p> 
+<a name="internalsseq_ptr"></a><a name="ptr"></a> </p>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_299_seq_ptr"></a><a name="seq_ptr"></a><h4>5.2.5.8 SEQ_PTR</h4>
+<pre class="examplecode"><font color="#330033">&lt;internal&gt; struct s1 * SEQ_PTR</font><font color="#880033">( </font><font color="#0000FF">object </font><font color="#330033">o </font><font color="#880033">)</font>
+</pre>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_300_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert</h5>
+<p> Der Zeiger auf ein <tt>'struct s1'</tt> aus dem Objekt o.</p>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_301_assumption"></a><a name="assumption"></a><h5>Annahme</h5>
+<p> IS_SEQUENCE(o) ist TRUE und <em>o</em> ist nicht NOVALUE.</p>
+
+<p> 
+<a name="internalsget_pos_int"></a><a name="pos_int"></a> </p>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_303_get_pos_int"></a><a name="get_pos_int"></a><h5>get_pos_int</h5>
+<pre class="examplecode"><font color="#330033">#include be_machine.h</font>
+<font color="#330033">&lt;internal&gt; uintptr_t get_pos_int</font><font color="#880033">(</font><font color="#330033">char *where, </font><font color="#0000FF">object </font><font color="#330033">x</font><font color="#880033">)</font>
+</pre>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_304_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert</h5>
+<p> ein unsigned-long-Wert, der durch Abschneiden des Werts von x auf eine Ganzzahl entsteht</p>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_305_comment"></a><a name="comment"></a><h5>Anmerkung</h5>
+<p> Jedes Objekt kann &uuml;bergeben werden. Eine Sequenz f&uuml;hrt zu einem Laufzeitfehler. Es kann eine Umwandlung von double in einen long-Typ mit kleinerem Bereich stattfinden.</p>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_306_creatingobjects"></a><a name="creatingobjects"></a><h3>5.2.6 Objekte erzeugen</h3>
+<p> 
+<a name="internalsnews1"></a> </p>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_308_news1"></a><a name="news1"></a><h4>5.2.6.1 NewS1</h4>
+<pre class="examplecode"><font color="#330033">&lt;internal&gt; </font><font color="#0000FF">object </font><font color="#330033">NewS1 </font><font color="#880033">( </font><font color="#330033">long size </font><font color="#880033">)</font>
+</pre>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_309_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert</h5>
+<p> Ein Sequenzobjekt mit size Elementen, denen noch kein Wert zugewiesen ist.</p>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_310_objectconstants"></a><a name="objectconstants"></a><h3>5.2.7 Objektkonstanten</h3>
+<p> Verwenden Sie MAXINT und MININT, um auf &Uuml;ber- und Unterlauf zu pr&uuml;fen, und NOVALUE, um zu pr&uuml;fen, ob einer Variablen kein Wert zugewiesen wurde, sowie zum Abschlie&szlig;en einer Sequenz.</p>
+
+<p> 
+<a name="internalsnovalue"></a> </p>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_312_novalue"></a><a name="novalue"></a><h4>5.2.7.1 NOVALUE</h4>
+<pre class="examplecode"><font color="#330033">&lt;internal&gt; </font><font color="#0000FF">object </font><font color="#330033">NOVALUE</font>
+</pre>
+
+<p> Gibt an, dass einer Variablen kein Wert zugewiesen wurde, und schlie&szlig;t au&szlig;erdem eine Sequenz ab.</p>
+
+<p> 
+<a name="internalsminint"></a> </p>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_314_minint"></a><a name="minint"></a><h4>5.2.7.2 MININT</h4>
+<pre class="examplecode"><font color="#330033">&lt;internal&gt; signed int MININT</font>
+</pre>
+
+<p> Die kleinste Euphoria-Ganzzahl. Das ist -(2<sup>30</sup>).</p>
+
+<p> 
+<a name="internalsmaxint"></a> </p>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_316_maxint"></a><a name="maxint"></a><h4>5.2.7.3 MAXINT</h4>
+<pre class="examplecode"><font color="#330033">&lt;internal&gt; signed int MAXINT</font>
+</pre>
+
+<p> Die gr&ouml;&szlig;te Euphoria-Ganzzahl. Das ist 2<sup>30</sup>-1.</p>
+
+<p> 
+<a name="internalshigh_bits"></a><a name="bits"></a> </p>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_318_high_bits"></a><a name="high_bits"></a><h4>5.2.7.4 HIGH_BITS</h4>
+<pre class="examplecode"><font color="#330033">&lt;internal&gt; signed int HIGH_BITS</font>
+</pre>
+
+<p> HIGH_BITS ist ein ganzzahliger Wert mit folgender Eigenschaft: Liegt ein anderer ganzzahliger Wert c au&szlig;erhalb des Bereichs zwischen MININT und MAXINT, ist c+HIGH_BITS nicht negativ.</p>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_319_proofthathigh_bitsisc000_0000on32bitversionofeuphoria"></a><a name="proofthathigh_bitsisc000_0000on32bitversionofeuphoria"></a><h5>Beweis, dass HIGH_BITS in der 32-Bit-Version von EUPHORIA #C000_0000 ist.</h5><ul><li>In den folgenden Ausdr&uuml;cken haben Potenzen Vorrang vor dem un&auml;ren Minus.* Ist c ein Nicht-ATOM-INT-Wert, dann
+</li></ul>
+<p>     geh&ouml;rt c zur Menge [-2<sup>31</sup>,-2<sup>30</sup>-1(=NOVALUE)] U [2<sup>30</sup>,2<sup>31</sup>].</p>
+
+<p>    c+-2<sup>30</sup> geh&ouml;rt zur Menge [-2<sup>31</sup>-2<sup>30</sup>,-2<sup>30</sup>-1-2<sup>30</sup>] U [2<sup>30</sup>-2<sup>30</sup>,2<sup>30</sup>], also [-3*2<sup>30</sup>,-2<sup>31</sup>-1] U [0,2<sup>30</sup>]. Die unteren Werte laufen jedoch in nicht negative Zahlen &uuml;ber:</p>
+
+<p>    -2<sup>31</sup>-1 l&auml;uft &uuml;ber zu 2<sup>31</sup>-1. -3*2<sup>30</sup> l&auml;uft &uuml;ber zu 2<sup>30</sup>.</p>
+
+<p>    c+-2<sup>30</sup> geh&ouml;rt zur Menge [2<sup>30</sup>,2<sup>31</sup>-1] U [0,2<sup>30</sup>] = [0,2<sup>31</sup>-1]</p>
+
+<p>    Das ist die Menge aller nicht negativen Zahlen, die in vorzeichenbehaftete 32-Bit-longs passen. -2<sup>30</sup> ist die vorzeichenlose Version von #C000_0000. QED.</p>
+
+<p>    Anschaulich gesehen verschiebt die Addition von #C000_0000 die Menge der Nicht-ATOM_INTS um -MININT (2^30) zur negativen Seite. Die bereits negativen laufen ins Positive &uuml;ber; die positiven bleiben positiv und schmiegen sich an die Null. Da die Addition von #C000_0000 auf Registern bijektiv ist, wissen wir auch, dass alle ATOM_INTs auf negative vorzeichenbehaftete longs abgebildet werden.</p>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_320_testingforoverflow"></a><a name="testingforoverflow"></a><h5>Auf &Uuml;berlauf pr&uuml;fen:</h5>
+<p>     Es gibt zwei M&ouml;glichkeiten, auf &Uuml;berlauf zu pr&uuml;fen:     	</p>
+<ol><li>(c &gt; MAXINT) || (c &lt; MININT)
+</li><li>(c + HIGH_BITS) &gt;= 0
+</li></ol>
+<!-- ..\docs\internals.txt -->
+
+<a name="_321_parser"></a><a name="parser"></a><h4>5.2.7.5 Parser</h4>
+<p> Das Einf&uuml;gen von Tokens in den Tokenpuffer ist der einfachste Weg, den EUPHORIA-Parser zu erweitern. Tokens sind Sequenzen aus zwei Elementen: der Klasse des Tokens und seinem Wert:</p>
+
+<p>  {&lt;class&gt;,&lt;value&gt;}</p>
+
+<p> Die Klassenwerte sind gro&szlig; geschriebene W&ouml;rter f&uuml;r ein Schl&uuml;sselwort oder VARIABLE. Die Liste der Konstanten steht in reswords.e. Oft gen&uuml;gt es, nur die Klasse zu untersuchen. Bei Variablen ist wichtig, um welche es sich handelt; hier kommt das zweite Element ins Spiel.</p>
+
+<p> Mit <tt>putback</tt> k&ouml;nnen Sie Tokens in den Tokenpuffer legen. Der Parser entnimmt sie in umgekehrter Reihenfolge, wie bei einem Stapel.  </p>
+
+<!-- ..\docs\internals.txt -->
+
+<a name="_322_backendinstructions"></a><a name="backendinstructions"></a><h4>5.2.7.6 Backend-Anweisungen</h4>
+<p> Nachdem der Parser die Anweisungen verarbeitet hat, erzeugt er Backend-Anweisungen, die sich leicht &uuml;bersetzen oder interpretieren lassen. Das System verwendet Opcodes und Parameter, die auf einen Stapel gelegt werden. Diese Backend-Sprache &auml;hnelt Assembler: Es gibt Opcodes (Anweisungen) und Parameter. Die Parameter m&uuml;ssen selbst Ganzzahlen sein, manche dienen aber als Zeiger auf beliebige EUPHORIA-Objekte. F&uuml;r Entwickler von EUPHORIA selbst (im Unterschied zu Entwicklern, die EUPHORIA verwenden) ist es wichtig, genau zu wissen, was diese Opcodes tun und wozu sie dienen. In diesem Abschnitt dokumentieren wir ihren Zweck und wie sie den Anweisungszeiger und den Stapel ver&auml;ndern.</p>
+
+<p> IF-Anweisung:</p>
+
+<p> Die IF-Anweisung dient f&uuml;r Verzweigungen zur Laufzeit. Sie nimmt das oberste Stapelelement als Bedingungswert. Ist die Bedingung 0, geht die Kontrolle an die Adresse &uuml;ber, die direkt unter dem obersten Stapelelement gespeichert ist. Ist die Bedingung ungleich null und ein Atom, r&uuml;ckt der Anweisungszeiger direkt hinter die Fehleradresse.</p>
+
+<p> [ IF instruction ] [ test value ] [ failure address ]</p>
+
+<p> INTEGER_CHECK-Anweisung:</p>
+
+<p> INTEGER_CHECK stellt sicher, dass ein Wert nach der Sprachdefinition von EUPHORIA als 'integer' gilt. Die Anweisung nimmt das n&auml;chste Argument als Zeiger auf einen Wert und stellt fest, ob dieser im zul&auml;ssigen Ganzzahlbereich liegt, unabh&auml;ngig von der Darstellung der Zahl. Liegt er nicht im zul&auml;ssigen Bereich, endet das Programm mit der Fehlermeldung einer gescheiterten Typpr&uuml;fung.</p>
+
+<p> [ INTEGER_CHECK instruction ] [ test pointer ]</p>
+
+<p> ATOM_CHECK-Anweisung:</p>
+
+<p> ATOM_CHECK stellt fest, ob etwas einen numerischen Wert hat und keine Sequenz ist. Die Anweisung nimmt ein Argument als Zeiger auf einen Wert und stellt fest, ob dieser ein Atom ist. Ist er kein Atom, endet das Programm mit der Fehlermeldung einer gescheiterten Typpr&uuml;fung.</p>
+
+<p> [ ATOM_CHECK instruction ] [ test pointer ]</p>
+
+<p> IS_AN_INTEGER-Anweisung:</p>
+
+<p> IS_AN_INTEGER stellt fest, ob ein Wert nach der Sprachdefinition von EUPHORIA als 'integer' gilt. Die Anweisung nimmt das Argument als Zeiger auf einen Wert und stellt fest, ob dieser im zul&auml;ssigen Ganzzahlbereich liegt, unabh&auml;ngig von der Darstellung der Zahl. Liegt er im 'integer'-Bereich, wird der Wert, auf den das zweite Argument zeigt, 1, andernfalls 0.</p>
+
+<p> [ IS_AN_INTEGER instruction ] [ test pointer ][ return value pointer ] </p>
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="syntax.html"><img src="images/prev.png" /></a></td>
+									<td><a href="syntax_toc.html">Nach oben</a></td>
+									<td><a href=""><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="langref_index.html">4 Sprachreferenz</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="syntax.html">5.1 Formale Syntax</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="syntax_toc.html">5 Formale Syntax</a>
+									</td>
+									<td width="20%">
+										<a href=""></a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="miniguide.html">6 Kurzanleitungen</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

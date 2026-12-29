@@ -1,0 +1,313 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="de">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria-Handbuch</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			Suche nach dem Namen einer <b>Routine</b> oder <b>Konstante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="demos.html"><img src="images/prev.png" /></a></td>
+									<td><a href="miniguide.html">Nach oben</a></td>
+									<td><a href="bind.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="syntax_toc.html">5 Formale Syntax</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="demos.html">6.1 Mitgelieferte Demos</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="miniguide.html">6 Kurzanleitungen</a>
+									</td>
+									<td width="20%">
+										<a href="bind.html">6.3 Verschleiern (Shrouding) und Binden</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="tools.html">7 Mitgelieferte Werkzeuge</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\docs\debug.txt -->
+
+<a name="_469_debuggingandprofiling"></a><a name="debuggingandprofiling"></a><h2>6.2 Debugging und Profiling</h2>
+<p> <div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="debug.html#_469_debuggingandprofiling">6.2 Debugging und Profiling</a></div>
+<div class="toc_3"><a href="debug.html#_470_debugging">6.2.1 Debugging</a></div>
+<div class="toc_4"><a href="debug.html#_472_tracedirectiveswithwithout">6.2.1.1 Trace-Direktiven: with, without</a></div>
+<div class="toc_3"><a href="debug.html#_473_tracescreen">6.2.2 Trace-Bildschirm</a></div>
+<div class="toc_3"><a href="debug.html#_474_tracefile">6.2.3 Trace-Datei</a></div>
+<div class="toc_3"><a href="debug.html#_475_profiling">6.2.4 Profiling</a></div>
+<div class="toc_3"><a href="debug.html#_477_timeprofiling">6.2.5 Zeit-Profiling</a></div>
+</div>
+</div>
+</p>
+
+<!-- ..\docs\debug.txt -->
+
+<a name="_470_debugging"></a><a name="debugging"></a><h3>6.2.1 Debugging</h3>
+<p> Die umfangreichen Laufzeitpr&uuml;fungen des Euphoria-Interpreters finden viele Fehler, deren Suche Sie in anderen Sprachen Stunden kosten k&ouml;nnte. Entdeckt der Interpreter einen Fehler, erhalten Sie immer einen kurzen Bericht auf dem Bildschirm und einen ausf&uuml;hrlichen in der Datei <tt>ex.err</tt>. Die Berichte enthalten eine vollst&auml;ndige Beschreibung des Vorfalls in englischer Sprache und eine R&uuml;ckverfolgung des Aufrufstapels. Die Datei <tt>ex.err</tt> enth&auml;lt au&szlig;erdem alle Variablenwerte und optional eine Liste der zuletzt ausgef&uuml;hrten Anweisungen. Extrem gro&szlig;e Sequenzen werden nur teilweise ausgegeben. Falls der Name <tt>ex.err</tt> ung&uuml;nstig ist oder ein anderer Pfad gebraucht wird, k&ouml;nnen Sie mit <a href="std_error.html#_5471_crash_file">crash_file</a> einen anderen Dateinamen an beliebiger Stelle Ihres Systems w&auml;hlen.</p>
+
+<p> Au&szlig;erdem k&ouml;nnen Sie <a href="lang_decl.html#udt">benutzerdefinierte Typen</a> anlegen, die f&uuml;r jede Ihrer Variablen die zul&auml;ssigen Werte genau festlegen. Sobald einer Variablen ein unzul&auml;ssiger Wert zugewiesen wird, erhalten Sie einen Fehlerbericht.</p>
+
+<p> Manchmal verh&auml;lt sich ein Programm falsch, ohne dass eine Laufzeitpr&uuml;fung anschl&auml;gt. In jeder Programmiersprache kann es sinnvoll sein, den Quelltext einfach durchzusehen und den Algorithmus zu &uuml;berdenken. N&uuml;tzlich k&ouml;nnen auch Ausgabeanweisungen an strategischen Stellen sein, um die innere Logik des Programms zu beobachten. In einer interpretierten Sprache wie Euphoria ist das besonders bequem, da Sie den Quelltext einfach &auml;ndern und das Programm erneut starten k&ouml;nnen, ohne auf Kompilieren und Linken zu warten. 
+<a name="trace"></a></p>
+
+<!-- ..\docs\debug.txt -->
+
+<a name="_472_tracedirectiveswithwithout"></a><a name="tracedirectiveswithwithout"></a><h4>6.2.1.1 Trace-Direktiven: with, without</h4>
+<p> Der Interpreter bietet Ihnen weitere m&auml;chtige Debugging-Werkzeuge. Mit <tt>trace(1)</tt> k&ouml;nnen Sie die Ausf&uuml;hrung Ihres Programms auf einem Bildschirm <strong><em>verfolgen</em></strong> (trace), w&auml;hrend Sie seine Ausgabe auf einem anderen sehen. <tt>trace(2)</tt> entspricht <tt>trace(1)</tt>, der Trace-Bildschirm ist aber einfarbig. Mit <tt>trace(3)</tt> schlie&szlig;lich k&ouml;nnen Sie alle ausgef&uuml;hrten Anweisungen in der Datei <tt>ctrace.out</tt> protokollieren.</p>
+
+<p> Die besonderen Anweisungen <strong>with/without trace</strong> w&auml;hlen aus, welche Teile Ihres Programms verfolgt werden k&ouml;nnen. Oft f&uuml;gen Sie einfach ganz am Anfang des Quelltexts with trace ein, damit alles verfolgbar ist. Manchmal ist es besser, das erste with trace erst nach allen <a href="lang_decl.html#udt">benutzerdefinierten Typen</a> zu setzen, damit Sie nicht nach jeder Zuweisung an eine Variable in diese Routinen geraten. In anderen F&auml;llen wissen Sie genau, welche Routinen Sie verfolgen m&ouml;chten, und w&auml;hlen nur diese aus. Nat&uuml;rlich k&ouml;nnen Sie im Trace-Fenster die Ausf&uuml;hrung jeder Routine &uuml;berspringen, indem Sie die Abw&auml;rtspfeiltaste statt der Eingabetaste dr&uuml;cken. Sind Sie jedoch in einer Routine, m&uuml;ssen Sie sie bis zur R&uuml;ckkehr schrittweise durchlaufen, auch wenn Sie versehentlich hineingeraten sind.</p>
+
+<p> Nur verfolgbare Zeilen k&ouml;nnen bei einem Laufzeitfehler in <tt>ctrace.out</tt> oder in <tt>ex.err</tt> als &bdquo;Traced lines leading up to the failure&ldquo; erscheinen. Fehlt Ihnen diese Information, f&uuml;gen Sie with trace ein und starten das Programm erneut. Mit trace kompilierte Zeilen werden langsamer ausgef&uuml;hrt, besonders bei <tt>trace(3)</tt>.</p>
+
+<p> Nachdem Sie die verfolgbaren Zeilen festgelegt haben, muss Ihr Programm die Ablaufverfolgung dynamisch aktivieren, indem es eine <a href="debug.html#trace">trace</a>-Anweisung ausf&uuml;hrt. Sie k&ouml;nnen einfach schreiben:</p>
+
+<pre class="examplecode"><font color="#0000FF">with trace</font>
+<font color="#0000FF">trace</font><font color="#880033">(</font><font color="#330033">1</font><font color="#880033">)</font>
+</pre>
+
+<p> Haltepunkte k&ouml;nnen Sie w&auml;hrend der Ablaufverfolgung jedoch nicht dynamisch setzen oder l&ouml;schen. Sie m&uuml;ssen das Programm abbrechen, bearbeiten, die Einstellung &auml;ndern, speichern und erneut starten.</p>
+
+<p> Am Anfang des Programms beginnt die Verfolgung damit gleich beim Start. H&auml;ufiger m&ouml;chten Sie sie ausl&ouml;sen, wenn eine bestimmte Routine betreten wird oder eine Bedingung eintritt, z. B.</p>
+
+<pre class="examplecode"><font color="#0000FF">if </font><font color="#330033">x &lt; 0 </font><font color="#0000FF">then</font>
+<font color="#0000FF">    trace</font><font color="#880033">(</font><font color="#330033">1</font><font color="#880033">)</font>
+<font color="#0000FF">end if</font>
+</pre>
+
+<p> Sie schalten die Ablaufverfolgung mit der Anweisung <tt>trace(0)</tt> aus oder interaktiv, indem Sie 'q' dr&uuml;cken. Denken Sie daran, dass with trace <strong><em>au&szlig;erhalb</em></strong> jeder Routine stehen muss, w&auml;hrend <tt>trace</tt> <strong><em>innerhalb</em></strong> einer Routine <strong><em>oder au&szlig;erhalb</em></strong> stehen kann.</p>
+
+<p> Vielleicht m&ouml;chten Sie die Ablaufverfolgung aus einem <a href="lang_decl.html#_116_types">Typ</a> heraus einschalten. Angenommen, Ihr Programm scheitert, und die Datei <tt>ex.err</tt> zeigt, dass eine Variable einen seltsamen, wenn auch nicht unzul&auml;ssigen Wert hat, und Sie fragen sich, wie es dazu kam. Legen Sie einfach f&uuml;r diese Variable einen Typ an, der <tt>trace(1)</tt> ausf&uuml;hrt, wenn der zugewiesene Wert der seltsame ist, z. B.</p>
+
+<pre class="examplecode"><font color="#0000FF">type </font><font color="#330033">positive_int</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">x</font><font color="#880033">)</font>
+<font color="#0000FF">    if </font><font color="#330033">x = 99 </font><font color="#0000FF">then</font>
+<font color="#0000FF">        trace</font><font color="#880033">(</font><font color="#330033">1</font><font color="#880033">) </font><font color="#FF0055">-- how can this be???</font>
+<font color="#0000FF">        return </font><font color="#330033">1 </font><font color="#FF0055">-- keep going</font>
+<font color="#0000FF">    else</font>
+<font color="#0000FF">        return </font><font color="#330033">x &gt; 0</font>
+<font color="#0000FF">    end if</font>
+<font color="#0000FF">end type</font>
+</pre>
+
+<p> Wenn <tt>positive_int</tt> zur&uuml;ckkehrt, sehen Sie genau die Anweisung, durch die Ihre Variable den seltsamen Wert erhielt, und k&ouml;nnen die Werte anderer Variablen pr&uuml;fen. Auf dem Ausgabebildschirm sehen Sie au&szlig;erdem, was bis zu diesem Moment geschehen ist. Definieren Sie <tt>positive_int</tt> so, dass es f&uuml;r den seltsamen Wert (99) null statt eins zur&uuml;ckgibt, erzwingen Sie eine Diagnoseausgabe in <tt>ex.err</tt>.</p>
+
+<p> Das Argument von <tt>trace</tt> muss keine Konstante sein. Es muss nur 0, 1, 2 oder 3 sein, kann aber das Ergebnis eines beliebigen an <tt>trace</tt> &uuml;bergebenen Ausdrucks sein. Bei anderen Werten schl&auml;gt <tt>trace</tt> fehl.</p>
+
+<!-- ..\docs\debug.txt -->
+
+<a name="_473_tracescreen"></a><a name="tracescreen"></a><h3>6.2.2 Trace-Bildschirm</h3>
+<p> Wenn der Interpreter <tt>trace(1)</tt> oder <tt>trace(2)</tt> ausf&uuml;hrt, wird Ihr Hauptausgabebildschirm gesichert, und ein <strong>Trace-Bildschirm</strong> erscheint. Er zeigt einen Ausschnitt Ihres Programms, in dem die als n&auml;chste auszuf&uuml;hrende Anweisung hervorgehoben ist, mit einigen Anweisungen davor und danach. Weiter nach oben oder unten bl&auml;ttern k&ouml;nnen Sie im Fenster nicht. Mehrere Zeilen am unteren Rand sind f&uuml;r Namen und Werte von Variablen reserviert. Die oberste Zeile zeigt die Befehle, die Sie nun eingeben k&ouml;nnen:</p>
+<table><tr><th> Befehl </th>
+<th> Aktion </th>
+</tr>
+<tr><td> </td>
+<td> </td>
+</tr>
+<tr><td> F1 </td>
+<td> Hauptausgabebildschirm anzeigen, <br />
+ um die bisherige Ausgabe Ihres Programms zu sehen </td>
+</tr>
+<tr><td> F2 </td>
+<td> Trace-Bildschirm wieder anzeigen. Dr&uuml;cken Sie diese Taste auf dem Hauptausgabebildschirm, <br />
+ um zur Trace-Anzeige zur&uuml;ckzukehren. </td>
+</tr>
+<tr><td> Eingabetaste </td>
+<td> nur die aktuell hervorgehobene Anweisung ausf&uuml;hren </td>
+</tr>
+<tr><td> Pfeil nach unten </td>
+<td> Ausf&uuml;hrung fortsetzen und anhalten, sobald eine Anweisung ausgef&uuml;hrt werden soll, <br />
+die im Quelltext nach dieser steht. <br />
+Damit k&ouml;nnen Sie Unterprogrammaufrufe &uuml;berspringen. Sie k&ouml;nnen auch bei der ersten Anweisung nach dem Ende einer Schleife anhalten,<br />
+ ohne alle Schleifendurchl&auml;ufe mitverfolgen zu m&uuml;ssen. </td>
+</tr>
+<tr><td> ? </td>
+<td> den Wert einer Variablen anzeigen. Nach Dr&uuml;cken von <strong>?</strong> werden Sie nach dem Namen der Variablen gefragt.<br />
+ Viele Variablen werden automatisch angezeigt, wenn ihnen ein Wert zugewiesen wird. Wird eine Variable gerade nicht oder nur teilweise angezeigt, k&ouml;nnen Sie sie so abfragen.<br />
+ Gro&szlig;e Sequenzen sind auf dem Trace-Bildschirm auf eine Zeile begrenzt. Fragen Sie jedoch den Wert<br />
+ einer Variablen mit einer gro&szlig;en Sequenz ab, wird der Bildschirm gel&ouml;scht, und Sie k&ouml;nnen durch<br />
+ eine formatierte Anzeige der Sequenz bl&auml;ttern. Danach kehren Sie zum Trace-Bildschirm zur&uuml;ck, <br />
+wo nur eine Zeile der Variablen angezeigt wird. Variablen, die an dieser Stelle des Programms<br />
+ nicht definiert sind, k&ouml;nnen nicht angezeigt werden. Bei noch nicht initialisierten Variablen steht <br />
+&bdquo;&lt; NO VALUE &gt;&ldquo; neben dem Namen. Es k&ouml;nnen nur Variablen angezeigt werden, keine allgemeinen Ausdr&uuml;cke.<br />
+ W&auml;hrend Sie das Programm schrittweise ausf&uuml;hren, aktualisiert das System alle auf dem Bildschirm<br />
+ angezeigten Werte. Gelegentlich entfernt es Variablen, die nicht mehr g&uuml;ltig sind oder<br />
+ im Vergleich zu neueren, k&uuml;rzlich ge&auml;nderten Variablen lange nicht aktualisiert wurden. </td>
+</tr>
+<tr><td> q </td>
+<td> Ablaufverfolgung beenden und normal weiter ausf&uuml;hren. Sie beginnt erneut, wenn das n&auml;chste trace(1) ausgef&uuml;hrt wird. </td>
+</tr>
+<tr><td> Q </td>
+<td> Ablaufverfolgung beenden und das Programm frei bis zum normalen Ende laufen lassen. <tt>trace</tt>-Anweisungen werden ignoriert. </td>
+</tr>
+<tr><td> !</td>
+<td> bricht die Ausf&uuml;hrung Ihres Programms ab. Eine R&uuml;ckverfolgung und alle Variablenwerte werden in <tt>ex.err</tt> geschrieben. </td>
+</tr>
+</table>
+
+<p> W&auml;hrend Sie Ihr Programm verfolgen, erscheinen Namen und Werte von Variablen automatisch im unteren Teil des Bildschirms. Bei jeder Zuweisung an eine Variable sehen Sie dort ihren Namen und neuen Wert. Dieser Wert ist immer aktuell. Private Variablen werden automatisch vom Bildschirm entfernt, wenn ihre Routine zur&uuml;ckkehrt. Ist der Anzeigebereich voll, werden die am l&auml;ngsten nicht verwendeten Variablen entfernt, um Platz f&uuml;r neue zu schaffen. Der Wert einer langen Sequenz wird nach 80 Zeichen abgeschnitten.</p>
+
+<p> Zahlen im Bereich der druckbaren ASCII-Zeichen (32-127) werden zu Ihrer Bequemlichkeit zusammen mit dem ASCII-Zeichen angezeigt. Das ASCII-Zeichen erscheint in einer anderen Farbe (oder bei einfarbiger Anzeige in Anf&uuml;hrungszeichen). Das geschieht bei allen Variablen, da Euphoria im Allgemeinen nicht wei&szlig;, ob Sie eine Zahl als ASCII-Zeichen betrachten. Auch in <tt>ex.err</tt> stehen ASCII-Zeichen (in Anf&uuml;hrungszeichen). Die Anzeige kann dadurch etwas &bdquo;unruhig&ldquo; wirken, die ASCII-Information ist aber oft sehr n&uuml;tzlich.</p>
+
+<p> Der Trace-Bildschirm &uuml;bernimmt den Grafikmodus des Hauptausgabebildschirms. Das macht den Wechsel zwischen beiden schneller und einfacher.</p>
+
+<p> Fordert ein verfolgtes Programm eine Tastatureingabe an, erscheint der Hauptausgabebildschirm, damit Sie Ihre Eingabe wie gewohnt machen k&ouml;nnen. Bei <a href="std_io.html#_1494_gets">gets</a> (eine Zeile lesen) funktioniert das gut. Beim Aufruf von <a href="std_console.html#_807_get_key">get_key</a> (Tastatur kurz abfragen) haben Sie 8 Sekunden Zeit, ein Zeichen einzugeben; andernfalls wird angenommen, dass es f&uuml;r diesen Aufruf von <tt>get_key</tt> keine Eingabe gibt. So k&ouml;nnen Sie bei <tt>get_key</tt> sowohl den Fall mit als auch den Fall ohne Eingabe testen.</p>
+
+<!-- ..\docs\debug.txt -->
+
+<a name="_474_tracefile"></a><a name="tracefile"></a><h3>6.2.3 Trace-Datei</h3>
+<p> Ruft Ihr Programm <tt>trace(3)</tt> auf, wird die Ablaufverfolgung in eine Datei aktiviert. Die Datei <tt>ctrace.out</tt> wird im aktuellen Verzeichnis angelegt. Sie enth&auml;lt die letzten 500 von Ihrem Programm ausgef&uuml;hrten Euphoria-Anweisungen und ist als Ringpuffer f&uuml;r h&ouml;chstens 500 Anweisungen angelegt. Ist das Ende von <tt>ctrace.out</tt> erreicht, wird die n&auml;chste Anweisung wieder an den Anfang geschrieben. Auf die allerletzte ausgef&uuml;hrte Anweisung folgt immer "=== THE END ===". Da es ein Ringpuffer ist, kann sie an beliebiger Stelle in <tt>ctrace.out</tt> stehen. Die Anweisung nach "=== THE END ===" ist die 500.-letzte.</p>
+
+<p> Diese Form der Ablaufverfolgung wird vom Interpreter und vom Euphoria-nach-C-Translator unterst&uuml;tzt. Sie ist besonders n&uuml;tzlich, wenn ein Fehler auf Maschinenebene verhindert, dass Euphoria eine Diagnosedatei <tt>ex.err</tt> schreibt. Anhand der zuletzt ausgef&uuml;hrten Anweisung k&ouml;nnen Sie vielleicht erraten, warum das Programm abst&uuml;rzte. Vielleicht war es ein <tt>poke</tt> in einen unzul&auml;ssigen Speicherbereich, vielleicht der Aufruf einer C-Routine. In manchen F&auml;llen kann es auch ein Fehler im Interpreter oder Translator sein.</p>
+
+<p> Der Quelltext einer Anweisung wird unmittelbar <em>vor</em> ihrer Ausf&uuml;hrung in <tt>ctrace.out</tt> geschrieben und der Puffer geleert. Der Absturz ist also wahrscheinlich <em>w&auml;hrend</em> der Ausf&uuml;hrung der letzten in <tt>ctrace.out</tt> sichtbaren Anweisung passiert.</p>
+
+<!-- ..\docs\debug.txt -->
+
+<a name="_475_profiling"></a><a name="profiling"></a><h3>6.2.4 Profiling</h3>
+<p> Wenn Sie die Direktive <tt>with profile</tt> oder <tt>with profile_time</tt> (nur <em>Windows</em>) angeben, erzeugt der Interpreter nach dem Ende Ihres Programms eine besondere Auflistung, ein sogenanntes <strong>Profil</strong>. Es wird in die Datei <strong><tt>ex.pro</tt></strong> im aktuellen Verzeichnis geschrieben.</p>
+
+<p> Es gibt zwei Arten von Profiling: nach Ausf&uuml;hrungsanzahl und nach Zeit. Das Profiling nach <strong>Ausf&uuml;hrungsanzahl</strong> erhalten Sie mit with profile, das <strong>Zeit-Profiling</strong> mit <tt>profile_time</tt> hinter with. In einem Programmlauf k&ouml;nnen Sie beide Arten nicht mischen; daf&uuml;r sind zwei getrennte L&auml;ufe n&ouml;tig.</p>
+
+<p> Wir haben das Benchmark-Programm <tt>sieve8k.ex</tt> in <tt>demo\bench</tt> mit beiden Arten von Profiling ausgef&uuml;hrt. Die Ergebnisse stehen in <tt>sieve8k.pro</tt> (Ausf&uuml;hrungsanzahl) und <tt>sieve8k.pro2</tt> (Zeit).</p>
+
+<p> 
+<a name="profile"></a> Das Profiling nach Ausf&uuml;hrungsanzahl zeigt genau, wie oft jede Anweisung Ihres Programms ausgef&uuml;hrt wurde. Wurde sie nie ausgef&uuml;hrt, bleibt das Z&auml;hlfeld leer.</p>
+
+<p> Das Zeit-Profiling zeigt eine Sch&auml;tzung der Gesamtzeit f&uuml;r jede Anweisung, angegeben als Prozentsatz der Zeit, in der das Profil Ihres Programms erstellt wurde. Wurde eine Anweisung bei den Stichproben nie erfasst, bleibt das Prozentfeld leer. 0.00 bedeutet, dass die Anweisung erfasst wurde, aber nicht oft genug f&uuml;r den Wert 0.01.</p>
+
+<p> In der Auflistung erscheinen nur Anweisungen, die mit <tt>with profile</tt> oder <tt>with profile_time</tt> kompiliert wurden. Normalerweise geben Sie <tt>with profile</tt> oder <tt>with profile_time</tt> am Anfang Ihrer Haupt-<tt>.ex</tt>*-Datei an, um eine vollst&auml;ndige Auflistung zu erhalten.</p>
+
+<p> Profiling kann Ihnen auf vielerlei Weise helfen:</p>
+<ul><li>Sie sehen, welche Anweisungen besonders h&auml;ufig ausgef&uuml;hrt werden, was Hinweise zur Beschleunigung Ihres Programms gibt
+</li><li>Sie k&ouml;nnen &uuml;berpr&uuml;fen, ob Ihr Programm tats&auml;chlich so arbeitet, wie Sie es beabsichtigt haben
+</li><li>Es kann Ihnen Statistiken &uuml;ber die Eingabedaten liefern
+</li><li>Sie sehen, welche Codeabschnitte nie getestet wurden. &Uuml;berlassen Sie das nicht Ihren Anwendern!
+</li></ul>
+<p>Manchmal m&ouml;chten Sie sich auf eine bestimmte Aktion Ihres Programms konzentrieren. Beim Spiel <strong>Language War</strong> stellten wir zum Beispiel fest, dass es insgesamt schnell genug war, aber langsamer wurde, wenn ein Planet explodierte und 2500 Pixel in alle Richtungen schossen. Wir wollten die Explosionsroutine beschleunigen, der &uuml;brige Code interessierte uns nicht. Die L&ouml;sung: Wir riefen am Anfang von Language War, direkt nach <tt>with profile_time</tt>, <tt>profile(0)</tt> auf, um das Profiling auszuschalten, dann <tt>profile(1)</tt> am Anfang der Explosionsroutine und <tt>profile(0)</tt> an ihrem Ende. So konnten wir das Spiel laufen lassen, zahlreiche Explosionen ausl&ouml;sen und viele Stichproben allein f&uuml;r den Explosionseffekt sammeln. Fielen Stichproben auf andere, tiefer liegende Routinen, wussten wir, dass sie w&auml;hrend einer Explosion entstanden waren. H&auml;tten wir das ganze Programm untersucht, w&auml;re das Bild unklar gewesen, da diese Routinen auch zum Bewegen von Schiffen, Zeichnen von Phasern usw. verwendet werden. <tt>profile</tt> kann beim Profiling nach Ausf&uuml;hrungsanzahl ebenso helfen.</p>
+
+<!-- ..\docs\debug.txt -->
+
+<a name="_477_timeprofiling"></a><a name="timeprofiling"></a><h3>6.2.5 Zeit-Profiling</h3>
+<p> Bei jedem Takt der Systemuhr wird ein Interrupt erzeugt. Mit <tt>with profile_time</tt> nimmt Euphoria Stichproben Ihres Programms, um zu sehen, welche Anweisung genau im Moment jedes Interrupts ausgef&uuml;hrt wird.</p>
+
+<p> Jede Stichprobe ben&ouml;tigt vier Byte Speicher; normalerweise ist Pufferplatz f&uuml;r 25000 Stichproben reserviert. Ben&ouml;tigen Sie mehr als 25000, k&ouml;nnen Sie dies anfordern:</p>
+
+<pre class="examplecode"><font color="#0000FF">with </font><font color="#330033">profile_time 100000</font>
+</pre>
+
+<p> reserviert Platz f&uuml;r (zum Beispiel) 100000 Stichproben. L&auml;uft der Puffer &uuml;ber, sehen Sie eine Warnung am Anfang von <strong>ex.pro</strong>. Bei 100 Stichproben pro Sekunde kann Ihr Programm 250 Sekunden laufen, bis die standardm&auml;&szlig;igen 25000 Stichproben verbraucht sind. Euphoria kann den Stichprobenpuffer w&auml;hrend der Behandlung eines Interrupts nicht dynamisch vergr&ouml;&szlig;ern. Deshalb m&uuml;ssen Sie die Gr&ouml;&szlig;e eventuell in Ihrem Programm angeben. Nach jeder ausf&uuml;hrbaren Anweisung der obersten Ebene verarbeitet Euphoria die bis dahin gesammelten Stichproben und gibt den Puffer f&uuml;r weitere frei. So kann das Profil auf mehr Stichproben beruhen, als Sie Platz reserviert haben.</p>
+
+<p> Die Prozents&auml;tze am linken Rand von <tt>ex.pro</tt> ergeben sich, indem die Anzahl der Stichproben f&uuml;r eine Anweisung durch die Gesamtzahl der Stichproben geteilt wird. Wurde eine Anweisung zum Beispiel bei 500 Stichproben 50-mal erfasst, steht neben ihr der Wert 10.0 (10 Prozent). Ist das Profiling mit <tt>profile(0)</tt> ausgeschaltet, werden Interrupts ignoriert, keine Stichproben genommen, und die Gesamtzahl steigt nicht.</p>
+
+<p> Mit mehr Stichproben erhalten Sie genauere Ergebnisse. Achten Sie jedoch auf den Fall, dass sich ein Programm mit dem Uhr-Interrupt synchronisiert, indem es wartet, bis <tt><a href="std_datetime.html#_983_time">time</a></tt> fortschreitet. Die Anweisungen, die unmittelbar nach dem Fortschreiten der Uhr ausgef&uuml;hrt werden, k&ouml;nnten <em>nie</em> erfasst werden, was ein stark verzerrtes Bild ergeben kann, z. B.</p>
+
+<pre class="examplecode"><font color="#0000FF">while time</font><font color="#880033">() </font><font color="#330033">&lt; LIMIT </font><font color="#0000FF">do</font>
+<font color="#0000FF">end while</font>
+<font color="#330033">x += 1 </font><font color="#FF0055">-- This statement will never be sampled</font>
+</pre>
+
+<p> Manchmal steht neben einer <tt>return</tt>-Anweisung ein betr&auml;chtlicher Prozentsatz. Das liegt meist an der Zeit f&uuml;r das Freigeben des Speichers tempor&auml;rer und privater Variablen der Routine. Auch beim Zuweisen eines neuen Werts an eine gro&szlig;e Sequenz kann viel Zeit f&uuml;r das Freigeben von Speicher anfallen.</p>
+
+<p> Wenn auf die Festplatte ausgelagert wird, k&ouml;nnen bei Anweisungen, die auf die Auslagerungsdatei zugreifen m&uuml;ssen, lange Zeiten erscheinen, etwa beim Zugriff auf Elemente einer gro&szlig;en ausgelagerten Sequenz.</p>
+
+<p> 
+<!-- ..\docs\bind.txt -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="demos.html"><img src="images/prev.png" /></a></td>
+									<td><a href="miniguide.html">Nach oben</a></td>
+									<td><a href="bind.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="syntax_toc.html">5 Formale Syntax</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="demos.html">6.1 Mitgelieferte Demos</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="miniguide.html">6 Kurzanleitungen</a>
+									</td>
+									<td width="20%">
+										<a href="bind.html">6.3 Verschleiern (Shrouding) und Binden</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="tools.html">7 Mitgelieferte Werkzeuge</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

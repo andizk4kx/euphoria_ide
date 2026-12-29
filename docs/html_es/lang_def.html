@@ -1,0 +1,1004 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="es">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria: el manual</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			b&uacute;squeda por nombre de <b>rutina</b> o de <b>constante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="command_switches.html"><img src="images/prev.png" /></a></td>
+									<td><a href="langref_index.html">Arriba</a></td>
+									<td><a href="lang_decl.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Contenido</a></td>
+									<td><a href="key_index.html">&Iacute;ndice</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="using.html">3 Usar Euphoria</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="command_switches.html">3.5 Opciones de l&iacute;nea de comandos</a>
+									</td>
+									<td width="20%">
+										Arriba: <a href="langref_index.html">4 Referencia del lenguaje</a>
+									</td>
+									<td width="20%">
+										<a href="lang_decl.html">4.2 Declaraciones</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="syntax_toc.html">5 Sintaxis formal</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							 </p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_80_definition"></a><a name="definition"></a><h2>4.1 Definici&oacute;n</h2>
+<p> <div style="margin-left:2em"><div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="lang_def.html#_80_definition">4.1 Definici&oacute;n</a></div>
+<div class="toc_3"><a href="lang_def.html#_81_objects">4.1.1 Objetos</a></div>
+<div class="toc_4"><a href="lang_def.html#_83_atomsandsequences">4.1.1.1 &Aacute;tomos y secuencias</a></div>
+<div class="toc_4"><a href="lang_def.html#_84_characterstringsandindividualcharacters">4.1.1.2 Cadenas de caracteres y caracteres sueltos</a></div>
+<div class="toc_4"><a href="lang_def.html#_86_escapedcharacters">4.1.1.3 Caracteres de escape</a></div>
+<div class="toc_3"><a href="lang_def.html#_87_identifiers">4.1.2 Identificadores</a></div>
+<div class="toc_3"><a href="lang_def.html#_89_comments">4.1.3 Comentarios</a></div>
+<div class="toc_3"><a href="lang_def.html#_90_expressions">4.1.4 Expresiones</a></div>
+<div class="toc_4"><a href="lang_def.html#_91_relationaloperators">4.1.4.1 Operadores relacionales</a></div>
+<div class="toc_4"><a href="lang_def.html#_92_logicaloperators">4.1.4.2 Operadores l&oacute;gicos</a></div>
+<div class="toc_4"><a href="lang_def.html#_93_arithmeticoperators">4.1.4.3 Operadores aritm&eacute;ticos</a></div>
+<div class="toc_4"><a href="lang_def.html#_94_operationsonsequences">4.1.4.4 Operaciones con secuencias</a></div>
+<div class="toc_4"><a href="lang_def.html#_95_subscriptingofsequences">4.1.4.5 Indexaci&oacute;n de secuencias</a></div>
+<div class="toc_4"><a href="lang_def.html#_96_slicingofsequences">4.1.4.6 Segmentos de secuencias</a></div>
+<div class="toc_4"><a href="lang_def.html#_97_concatenationofsequencesandatomstheoperator">4.1.4.7 Concatenaci&oacute;n de secuencias y &aacute;tomos: el operador '&'</a></div>
+<div class="toc_4"><a href="lang_def.html#_100_sequenceformation">4.1.4.8 Formaci&oacute;n de secuencias</a></div>
+<div class="toc_4"><a href="lang_def.html#_101_multipleassignment">4.1.4.9 Asignaci&oacute;n m&uacute;ltiple</a></div>
+<div class="toc_4"><a href="lang_def.html#_102_otheroperationsonsequences">4.1.4.10 Otras operaciones con secuencias</a></div>
+<div class="toc_3"><a href="lang_def.html#_109_precedencechart">4.1.5 Tabla de precedencia</a></div>
+</div>
+</div>
+ </p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_81_objects"></a><a name="objects"></a><h3>4.1.1 Objetos</h3>
+<p> 
+<a name="predefinedtypes"></a></p>
+</div>
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_83_atomsandsequences"></a><a name="atomsandsequences"></a><h4>4.1.1.1 &Aacute;tomos y secuencias</h4>
+<p> Todos los <strong>objetos</strong> de datos de Euphoria son <strong>&aacute;tomos</strong> o <strong>secuencias</strong>. Un <strong>&aacute;tomo</strong> es un solo valor num&eacute;rico. Una <strong>secuencia</strong> es una colecci&oacute;n de objetos, que pueden ser &aacute;tomos o a su vez secuencias. Una secuencia puede contener cualquier mezcla de &aacute;tomos y secuencias; no tiene que contener datos del mismo tipo. Como los <strong>objetos</strong> de una secuencia pueden ser una mezcla arbitraria de &aacute;tomos y secuencias, es una estructura de datos muy vers&aacute;til, capaz de representar cualquier clase de datos.</p>
+
+<p> Una secuencia se representa como una lista de objetos entre llaves <strong>{ }</strong>, separados por comas, con un terminador de secuencia opcional, <tt>$</tt>. Los &aacute;tomos pueden tener cualquier valor entero o de coma flotante de doble precisi&oacute;n. Van aproximadamente de -1e300 (menos uno por 10 elevado a 300) a +1e300, con 15 d&iacute;gitos decimales de precisi&oacute;n. Estos son algunos objetos de Euphoria:</p>
+
+<pre class="examplecode"><font color="#FF0055">-- examples of atoms:</font>
+<font color="#330033">0</font>
+<font color="#330033">1000</font>
+<font color="#330033">98.6</font>
+<font color="#330033">-1e6</font>
+<font color="#330033">23_100_000</font>
+<font color="#330033">x</font>
+<font color="#330033">$</font>
+
+<font color="#FF0055">-- examples of sequences:</font>
+<font color="#880033">{</font><font color="#330033">2, 3, 5, 7, 11, 13, 17, 19</font><font color="#880033">}</font>
+<font color="#880033">{</font><font color="#330033">1, 2, </font><font color="#993333">{</font><font color="#330033">3, 3, 3</font><font color="#993333">}</font><font color="#330033">, 4, </font><font color="#993333">{</font><font color="#330033">5, </font><font color="#0000FF">{</font><font color="#330033">6</font><font color="#0000FF">}</font><font color="#993333">}</font><font color="#880033">}</font>
+<font color="#880033">{</font><font color="#993333">{</font><font color="#330033">"jon"</font><font color="#330033">, </font><font color="#330033">"smith"</font><font color="#993333">}</font><font color="#330033">, 52389, 97.25</font><font color="#880033">}</font>
+<font color="#880033">{} </font><font color="#FF0055">-- the 0-element sequence</font>
+</pre>
+
+<p> Por defecto, los literales num&eacute;ricos usan la <em>base 10</em>, pero puede escribir enteros en otras bases: binaria <em>(base 2)</em>, octal <em>(base 8)</em> y hexadecimal <em>(base 16)</em>. Para ello se antepone al n&uacute;mero un c&oacute;digo de 2 caracteres que indica a Euphoria la base. </p>
+<table><tr><th> C&oacute;digo </th>
+<th> Base                </th>
+</tr>
+<tr><td> 0b    </td>
+<td> 2 = <strong>B</strong>inario       </td>
+</tr>
+<tr><td> 0t    </td>
+<td> 8 = Oc<strong>t</strong>al        </td>
+</tr>
+<tr><td> 0d    </td>
+<td> 10 = <strong>D</strong>ecimal     </td>
+</tr>
+<tr><td> 0x    </td>
+<td> 16 = He<strong>x</strong>adecimal </td>
+</tr>
+</table>
+
+<p> Por ejemplo: </p>
+
+<pre class="examplecode"><font color="#330033">0b101 </font><font color="#FF0055">--&gt; decimal 5</font>
+<font color="#330033">0t101 </font><font color="#FF0055">--&gt; decimal 65</font>
+<font color="#330033">0d101 </font><font color="#FF0055">--&gt; decimal 101</font>
+<font color="#330033">0x101 </font><font color="#FF0055">--&gt; decimal 257</font>
+</pre>
+
+<p> Adem&aacute;s, los enteros hexadecimales tambi&eacute;n se pueden escribir anteponiendo al n&uacute;mero el car&aacute;cter '#'.</p>
+
+<p> Por ejemplo: </p>
+
+<pre class="examplecode"><font color="#330033">#FE             </font><font color="#FF0055">-- 254</font>
+<font color="#330033">#A000           </font><font color="#FF0055">-- 40960</font>
+<font color="#330033">#FFFF00008      </font><font color="#FF0055">-- 68718428168</font>
+<font color="#330033">-#10            </font><font color="#FF0055">-- -16</font>
+</pre>
+
+<p> En los n&uacute;meros hexadecimales solo se permiten d&iacute;gitos y las letras A, B, C, D, E, F, may&uacute;sculas o min&uacute;sculas. Los n&uacute;meros hexadecimales son siempre positivos, salvo que ponga un signo menos delante del car&aacute;cter #. As&iacute;, por ejemplo, </p>
+<ol><li>FFFFFFFF es un n&uacute;mero positivo enorme (4294967295), <strong>no</strong> <tt>-1</tt>, como esperar&iacute;an algunos programadores de lenguaje m&aacute;quina.
+</li></ol>
+<p>A veces, sobre todo con n&uacute;meros grandes, los literales num&eacute;ricos se leen mejor si contienen caracteres de agrupaci&oacute;n. Solemos usar comas (en Europa, puntos) para agrupar n&uacute;meros grandes de tres en tres d&iacute;gitos. En Euphoria usamos con el mismo fin el guion bajo, y podemos agrupar como m&aacute;s nos convenga.</p>
+
+<pre class="examplecode"><font color="#0000FF">atom </font><font color="#330033">big = 32_873_787   </font><font color="#FF0055">-- Set 'big' to the value 32873787</font>
+
+<font color="#0000FF">atom </font><font color="#330033">salary = 56_110.66 </font><font color="#FF0055">-- Set salary to the value 56110.66</font>
+
+<font color="#0000FF">integer </font><font color="#330033">defflags = #0323_F3CD</font>
+
+<font color="#0000FF">object </font><font color="#330033">phone = 61_3_5536_7733</font>
+
+<font color="#0000FF">integer </font><font color="#330033">bits = 0b11_00010_1</font>
+</pre>
+
+<p> Las <strong>secuencias</strong> se pueden anidar a cualquier profundidad, es decir, puede tener secuencias dentro de secuencias dentro de secuencias, etc. (hasta agotar la memoria). Las llaves sirven para construir secuencias a partir de una lista de expresiones, que pueden ser constantes o evaluarse en ejecuci&oacute;n. P. ej.</p>
+
+<pre class="examplecode"><font color="#880033">{ </font><font color="#330033">x+6, 9, y*w+2, </font><font color="#0000FF">sin</font><font color="#993333">(</font><font color="#330033">0.5</font><font color="#993333">) </font><font color="#880033">}</font>
+</pre>
+
+<p> Todas las secuencias pueden incluir una marca especial de <em>fin de secuencia</em>, el car&aacute;cter <tt>$</tt>. Es una comodidad para editar listas que cambian a menudo durante el desarrollo.</p>
+
+<pre class="examplecode"><font color="#0000FF">sequence </font><font color="#330033">seq_1 = </font><font color="#880033">{ </font><font color="#330033">10, 20, 30, $ </font><font color="#880033">}</font>
+<font color="#0000FF">sequence </font><font color="#330033">seq_2 = </font><font color="#880033">{ </font><font color="#330033">10, 20, 30 </font><font color="#880033">}</font>
+
+<font color="#0000FF">equal</font><font color="#880033">(</font><font color="#330033">seq_1, seq_2</font><font color="#880033">) </font><font color="#FF0055">-- TRUE</font>
+</pre>
+
+<p> La parte <strong>&laquo;Hierarchical Objects&raquo;</strong> del acr&oacute;nimo Euphoria procede del car&aacute;cter jer&aacute;rquico de las secuencias anidadas. No debe confundirse con las jerarqu&iacute;as de clases de ciertos lenguajes orientados a objetos.</p>
+
+<p> &iquest;Por qu&eacute; los llamamos &aacute;tomos? &iquest;Por qu&eacute; no simplemente &laquo;n&uacute;meros&raquo;? Bueno, un <tt>atom</tt> <em>es</em> solo un n&uacute;mero, pero quer&iacute;amos un t&eacute;rmino distintivo que subrayara que son indivisibles (es lo que significa &laquo;&aacute;tomo&raquo; en griego). En f&iacute;sica se puede &laquo;dividir&raquo; un &aacute;tomo en partes menores, pero entonces ya no hay un &aacute;tomo, solo diversas part&iacute;culas. Un n&uacute;mero se puede &laquo;dividir&raquo; en partes menores, pero entonces ya no hay un n&uacute;mero, solo varios d&iacute;gitos.</p>
+
+<p> Los &aacute;tomos son los componentes b&aacute;sicos de todos los datos que maneja un programa de Euphoria. Siguiendo la analog&iacute;a, una <strong>secuencia</strong> ser&iacute;a una &laquo;mol&eacute;cula&raquo;, formada por &aacute;tomos y otras mol&eacute;culas. Una analog&iacute;a mejor es que las secuencias son como directorios y los &aacute;tomos como archivos. Igual que un directorio de su ordenador puede contener archivos y otros directorios, una secuencia puede contener &aacute;tomos y otras secuencias (y <em>esas</em> secuencias pueden contener &aacute;tomos y secuencias, etc.).</p>
+
+<p> 
+<pre>.          object
+.           /  \
+.          /    \
+.        atom  sequence
+</pre>
+
+<p> Como pronto descubrir&aacute;, las secuencias hacen que Euphoria sea muy sencillo <em>y</em> muy potente. <strong>Entender los &aacute;tomos y las secuencias es la clave para entender Euphoria.</strong></p>
+
+<p> <dl>
+<dt><strong>Nota sobre el rendimiento:</strong>
+</dt>
+<dd>&iquest;Significa esto que todos los &aacute;tomos se guardan en memoria como n&uacute;meros de coma flotante de ocho bytes? No. El int&eacute;rprete de Euphoria suele guardar los &aacute;tomos con valor entero como enteros de m&aacute;quina (cuatro bytes) para ahorrar espacio y ganar velocidad. Cuando aparecen resultados fraccionarios o los enteros crecen demasiado, la conversi&oacute;n al formato de coma flotante IEEE de ocho bytes es autom&aacute;tica.</dd>
+</dl>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_84_characterstringsandindividualcharacters"></a><a name="characterstringsandindividualcharacters"></a><h4>4.1.1.2 Cadenas de caracteres y caracteres sueltos</h4>
+<p> Una <strong>cadena de caracteres</strong> es simplemente una <tt>sequence</tt> de caracteres. Se puede escribir de varias maneras ...</p>
+<ul><li>Con comillas dobles, p. ej.
+</li></ul>
+<pre class="examplecode"><font color="#330033">"ABCDEFG"</font>
+</pre>
+<ul><li>Con notaci&oacute;n de cadena sin procesar, p. ej.
+</li></ul>
+<pre class="examplecode"><font color="#FF0055">-- Using back-quotes</font>
+<font color="#330033">`ABCDEFG`</font>
+</pre>
+
+<p>  o </p>
+
+<pre class="examplecode"><font color="#FF0055">-- Using three double-quotes</font>
+<font color="#330033">"""ABCDEFG"""</font>
+</pre>
+<ul><li>Con cadenas binarias, p. ej.
+</li></ul>
+<pre class="examplecode"><font color="#330033">b</font><font color="#330033">"1001 00110110 0110_0111 1_0101_1010" </font><font color="#FF0055">-- ==&gt; {#9,#36,#67,#15A}</font>
+</pre>
+<ul><li>Con cadenas de bytes hexadecimales, p. ej.
+</li></ul>
+<pre class="examplecode"><font color="#330033">x"" </font><font color="#FF0055">-- ==&gt; {#65,#66,#67,#AE}</font>
+</pre>
+
+<p> Si pone demasiados caracteres hexadecimales juntos, se dividen adecuadamente:</p>
+
+<pre class="examplecode"><font color="#330033">x""  </font><font color="#FF0055">-- 8-bit  ==&gt; {#65,#66,#67,#AE}</font>
+</pre>
+
+<p> <strong>Las reglas de las cadenas entre comillas dobles son:</strong> </p>
+<ol><li>Empiezan y terminan con comillas dobles
+</li><li>No pueden contener comillas dobles
+</li><li>Deben estar en una sola l&iacute;nea
+</li><li>No pueden contener el car&aacute;cter TAB
+</li><li>Si contienen una barra inversa '\', debe seguirla inmediatamente uno de los c&oacute;digos de <em>escape</em> especiales. La barra y el c&oacute;digo se sustituyen por el car&aacute;cter equivalente. Si necesita incluir comillas dobles, fin de l&iacute;nea, barra inversa o TAB en una cadena entre comillas dobles, debe escribirlos de esa forma especial.
+</li></ol>
+<p>e.g.</p>
+
+<pre class="examplecode"><font color="#330033">"Bill said\n\t\"This is a back-slash \\ character\".\n"</font>
+</pre>
+
+<p> Que, al mostrarse, deber&iacute;a quedar as&iacute; ... 
+<pre>Bill said
+    "This is a back-slash \ character".
+</pre>
+
+<p> <strong>Las reglas de las cadenas sin procesar son:</strong> </p>
+<ol><li>Se encierran entre tres comillas dobles """...""" o entre acentos graves. `...`
+</li><li>La cadena resultante nunca contiene caracteres de retorno de carro.
+</li><li>Si la cadena resultante empieza con una nueva l&iacute;nea, esta se quita, y tambi&eacute;n se quita una nueva l&iacute;nea final.
+</li><li>Hay una forma especial que quita autom&aacute;ticamente los blancos iniciales del texto del c&oacute;digo fuente. Sirve para alinear el texto en el c&oacute;digo y leerlo mejor. Si la primera l&iacute;nea tras el inicio de la cadena sin procesar empieza con uno o m&aacute;s guiones bajos, su n&uacute;mero indica el m&aacute;ximo de caracteres en blanco que se quitan de cada l&iacute;nea. Los guiones bajos representan la anchura supuesta del margen izquierdo. <strong>Tenga en cuenta</strong> que esos guiones bajos iniciales no forman parte del texto.
+</li></ol>
+<p>e.g.</p>
+
+<pre class="examplecode"><font color="#FF0055">-- No leading underscores and no leading whitespace</font>
+<font color="#330033">`
+</font>
+<font color="#330033">Bill said</font>
+<font color="#330033">    "This is a back-slash \ character"</font><font color="#330033">.</font>
+<font color="#330033">`
+</font>
+</pre>
+
+<p> Que, al mostrarse, deber&iacute;a quedar as&iacute; ... 
+<pre>Bill said
+    "This is a back-slash \ character".
+</pre>
+
+<pre class="examplecode"><font color="#FF0055">-- No leading underscores and but leading whitespace</font>
+<font color="#330033">`
+</font>
+<font color="#330033">   Bill said</font>
+<font color="#330033">      "This is a back-slash \ character"</font><font color="#330033">.</font>
+<font color="#330033">`
+</font>
+</pre>
+
+<p> Que, al mostrarse, deber&iacute;a quedar as&iacute; ... 
+<pre>   Bill said
+      "This is a back-slash \ character".
+</pre>
+
+<pre class="examplecode"><font color="#FF0055">-- Leading underscores and leading whitespace</font>
+<font color="#330033">`
+</font>
+<font color="#330033">_____Bill said</font>
+<font color="#330033">         "This is a back-slash \ character"</font><font color="#330033">.</font>
+<font color="#330033">`
+</font>
+</pre>
+
+<p> Que, al mostrarse, deber&iacute;a quedar as&iacute; ... 
+<pre>Bill said
+    "This is a back-slash \ character".
+</pre>
+
+<p> Los literales de cadena extendidos son &uacute;tiles cuando la cadena contiene nuevas l&iacute;neas, tabuladores o barras inversas, porque no hay que escribirlos de forma especial. La forma con acento grave sirve cuando el literal contiene tres comillas dobles seguidas, y la de tres comillas, cuando contiene acentos graves. Si contiene ambas cosas, deber&aacute; concatenar dos literales.</p>
+
+<pre class="examplecode"><font color="#0000FF">object </font><font color="#330033">TQ, BQ, QQ</font>
+<font color="#330033">TQ = </font><font color="#330033">`This text contains """ for some reason.`</font>
+<font color="#330033">BQ = </font><font color="#330033">"""This text contains a back quote ` for some reason."""</font>
+<font color="#330033">QQ = </font><font color="#330033">"""This text contains a back quote ` """ </font><font color="#330033">&amp; </font><font color="#330033">`and """ for some reason.`</font>
+</pre>
+
+<p> <strong>Las reglas de las cadenas binarias son...</strong></p>
+<ol><li>empiezan por el par <tt>b"</tt> y terminan en comillas dobles (<tt>"</tt>)
+</li><li>solo pueden contener d&iacute;gitos binarios (0-1), espacio, guion bajo, tabulador, nueva l&iacute;nea y retorno de carro. Todo lo dem&aacute;s no es v&aacute;lido.
+</li><li>un guion bajo simplemente se ignora, como si no estuviera. Sirve para facilitar la lectura.
+</li><li>cada grupo de d&iacute;gitos binarios contiguos representa un elemento de la secuencia
+</li><li>pueden ocupar varias l&iacute;neas
+</li><li>Los caracteres que no son d&iacute;gitos se tratan como puntuaci&oacute;n y separan los valores.
+</li></ol>
+<pre class="examplecode"><font color="#330033">b</font><font color="#330033">"1 10 11_0100 01010110_01111000" </font><font color="#330033">== </font><font color="#880033">{</font><font color="#330033">0x01, 0x02, 0x34, 0x5678</font><font color="#880033">}</font>
+</pre>
+
+<p> <strong>Las reglas de las cadenas hexadecimales son:</strong> </p>
+<ol><li>Empiezan por el par <tt>x"</tt> y terminan en comillas dobles (<tt>"</tt>)
+</li><li>Solo pueden contener d&iacute;gitos hexadecimales (0-9 A-F a-f), espacio, guion bajo, tabulador, nueva l&iacute;nea y retorno de carro. Todo lo dem&aacute;s no es v&aacute;lido.
+</li><li>Un guion bajo simplemente se ignora, como si no estuviera. Sirve para facilitar la lectura.
+</li><li>Cada par de d&iacute;gitos hexadecimales contiguos representa un elemento de la secuencia con un valor de 0 a 255
+</li><li>Pueden ocupar varias l&iacute;neas
+</li><li>Los caracteres que no son d&iacute;gitos se tratan como puntuaci&oacute;n y separan los valores.
+</li></ol>
+<pre class="examplecode"><font color="#330033">x"" </font><font color="#330033">== </font><font color="#880033">{</font><font color="#330033">0x01, 0x02, 0x34, 0x56, 0x78, 0xAB, 0x0C</font><font color="#880033">}</font>
+</pre>
+
+<p> Las cadenas de caracteres se pueden manipular como cualquier otra secuencia. Por ejemplo, la cadena que vimos primero, "ABCDEFG", equivale por completo a la secuencia:</p>
+
+<pre class="examplecode"><font color="#880033">{</font><font color="#330033">65, 66, 67, 68, 69, 70, 71</font><font color="#880033">}</font>
+</pre>
+
+<p> que contiene los c&oacute;digos ASCII correspondientes. El compilador de Euphoria convierte inmediatamente "ABCDEFG" en esa secuencia de n&uacute;meros. En cierto sentido, en Euphoria no hay &laquo;cadenas&raquo;, solo secuencias de n&uacute;meros. Una cadena entre comillas es solo una notaci&oacute;n c&oacute;moda que evita tener que escribir todos los c&oacute;digos ASCII. 
+<a name="emptyseq"></a> De ah&iacute; se sigue que "" equivale a {}. Ambos representan la secuencia de longitud cero, conocida tambi&eacute;n como <strong>secuencia vac&iacute;a</strong>. Como cuesti&oacute;n de estilo, es natural usar "" para sugerir una secuencia de caracteres de longitud cero y {} para sugerir otra clase de secuencia. Un <strong>car&aacute;cter suelto</strong> es un <strong>&aacute;tomo</strong>. Se debe escribir entre comillas simples. Hay una diferencia entre un car&aacute;cter suelto (que es un &aacute;tomo) y una cadena de longitud 1 (que es una secuencia). P. ej.</p>
+
+<pre class="examplecode"><font color="#330033">'B'   </font><font color="#FF0055">-- equivalent to the atom 66 - the ASCII code for B</font>
+<font color="#330033">"B"   </font><font color="#FF0055">-- equivalent to the sequence {66}</font>
+</pre>
+
+<p> Una vez m&aacute;s, <tt>'B'</tt> es solo una notaci&oacute;n que equivale a escribir <tt>66</tt>. En Euphoria no hay &laquo;caracteres&raquo;, solo n&uacute;meros (&aacute;tomos). Sin embargo, es posible usar caracteres sin emplear nunca su representaci&oacute;n num&eacute;rica.</p>
+
+<p> Recuerde que un &aacute;tomo <em>no</em> equivale a una secuencia de un elemento con el mismo valor, aunque unas pocas rutinas incorporadas los tratan de forma parecida.</p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_86_escapedcharacters"></a><a name="escapedcharacters"></a><h4>4.1.1.3 Caracteres de escape</h4>
+<p> Los caracteres especiales se escriben con una barra inversa: </p>
+<table><tr><th>C&oacute;digo     </th>
+<th> Significado</th>
+</tr>
+<tr><td> \n       </td>
+<td> nueva l&iacute;nea </td>
+</tr>
+<tr><td> \r       </td>
+<td> retorno de carro </td>
+</tr>
+<tr><td> \t       </td>
+<td> tabulador </td>
+</tr>
+<tr><td> \\ </td>
+<td> barra inversa </td>
+</tr>
+<tr><td> \"       </td>
+<td> comilla doble </td>
+</tr>
+<tr><td> \'       </td>
+<td> comilla simple </td>
+</tr>
+<tr><td> \0       </td>
+<td> nulo </td>
+</tr>
+<tr><td> \e       </td>
+<td> escape </td>
+</tr>
+<tr><td> \E       </td>
+<td> escape </td>
+</tr>
+<tr><td> \b/d..d/ </td>
+<td> Un valor en binario; a \b le siguen 1 o m&aacute;s d&iacute;gitos binarios. <br />
+Dentro de las cadenas, use un espacio para delimitar o terminar un valor binario.</td>
+</tr>
+<tr><td> \x/hh/   </td>
+<td> Un valor de 2 d&iacute;gitos hexadecimales, p. ej. "\x5F" ==&gt; {95} </td>
+</tr>
+<tr><td> \u/hhhh/ </td>
+<td> Un valor de 4 d&iacute;gitos hexadecimales, p. ej. "\u2A7C" ==&gt; {10876} </td>
+</tr>
+<tr><td> \U/hhhhhhhh/ </td>
+<td> Un valor de 8 d&iacute;gitos hexadecimales, p. ej. "\U8123FEDC" ==&gt; {2166619868} </td>
+</tr>
+</table>
+
+<p> Por ejemplo, <tt>"Hello, World!\n"</tt> o <tt>'\\'</tt>. El editor de demostraci&oacute;n <tt>edx</tt> muestra las cadenas de caracteres en verde.</p>
+
+<p> Puede usar el guion bajo <tt>'_'</tt> dentro de los valores <tt>\b</tt>, <tt>\x</tt>, <tt>\u</tt> y <tt>\U</tt> para facilitar la lectura, p. ej. <tt>"\U8123_FEDC" ==&gt; {2166619868}</tt></p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_87_identifiers"></a><a name="identifiers"></a><h3>4.1.2 Identificadores</h3>
+<p> Un identificador es simplemente el nombre que da a algo en su programa: una variable, constante, funci&oacute;n, procedimiento, par&aacute;metro o espacio de nombres. Debe empezar por una letra o un guion bajo, seguidos de cero o m&aacute;s letras, d&iacute;gitos o guiones bajos. En teor&iacute;a no hay l&iacute;mite de longitud, pero en la pr&aacute;ctica no deber&iacute;a tener m&aacute;s de unos 30 caracteres.</p>
+
+<p> Los identificadores <strong>distinguen may&uacute;sculas de min&uacute;sculas</strong>. Es decir, <tt>"Name"</tt> es un identificador distinto de <tt>"name"</tt> o <tt>"NAME"</tt>, etc.</p>
+
+<p> Ejemplos de identificadores v&aacute;lidos: </p>
+
+<pre class="examplecode"><font color="#330033">n</font>
+<font color="#330033">color26</font>
+<font color="#330033">ShellSort</font>
+<font color="#330033">quick_sort</font>
+<font color="#330033">a_very_long_indentifier_that_is_really_too_long_for_its_own_good</font>
+<font color="#330033">_alpha</font>
+</pre>
+
+<p> Ejemplos de identificadores no v&aacute;lidos: </p>
+
+<pre class="examplecode"><font color="#330033">0n         </font><font color="#FF0055">-- must not start with a digit</font>
+<font color="#330033">^color26   </font><font color="#FF0055">-- must not start with a punctuation character</font>
+<font color="#330033">Shell Sort </font><font color="#FF0055">-- Cannot have spaces in identifiers.</font>
+<font color="#330033">quick-sort </font><font color="#FF0055">-- must only consist of letters, digits or underscore.</font>
+</pre>
+
+<p> 
+<a name="source_comments"></a><a name="comments"></a> </p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_89_comments"></a><a name="comments"></a><h3>4.1.3 Comentarios</h3>
+<p> Euphoria ignora los comentarios, que no influyen en la velocidad de ejecuci&oacute;n. Por ejemplo, el editor <tt>edx</tt> muestra los comentarios en rojo.</p>
+
+<p> Hay tres formas de comentario:</p>
+<ul><li>El comentario de <em>l&iacute;nea</em> empieza con dos guiones y llega hasta el final de la l&iacute;nea actual.
+</li></ul>
+<p>e.g. </p>
+
+<pre class="examplecode"><font color="#FF0055">-- This is a comment which extends to the end of this line only.</font>
+</pre>
+<ul><li>El comentario de <em>varias l&iacute;neas</em> empieza con <tt>/*</tt> y llega hasta la siguiente aparici&oacute;n de <tt>*/</tt>, aunque est&eacute; en otra l&iacute;nea.
+</li></ul>
+<p>e.g. </p>
+
+<pre class="examplecode"><font color="#FF0055">/* This is a comment which
+</font>
+<font color="#330033">   extends over a number</font>
+<font color="#330033">   of text lines.</font>
+<font color="#330033">*/</font>
+</pre>
+<ul><li>Solo en la primera l&iacute;nea de su programa puede usar un comentario especial que empieza con los dos caracteres <tt>#!</tt>. Sirve sobre todo para indicar a los shells de <em>Unix</em> con qu&eacute; programa ejecutar el script.
+</li></ul>
+<p>e.g. </p>
+
+<pre class="examplecode"><font color="#330033">#!/home/rob/euphoria/bin/eui</font>
+</pre>
+
+<p> Indica al shell de Linux que el int&eacute;rprete de Euphoria debe ejecutar su archivo y da la ruta completa del int&eacute;rprete. Si hace ejecutable su archivo, puede ejecutarlo escribiendo solo su nombre, sin necesidad de escribir "<tt>eui</tt>". En <em>Windows</em> esta l&iacute;nea se trata como un simple comentario (aunque el servidor web Apache en <em>Windows</em> s&iacute; la reconoce). Si su archivo es un <tt>.il</tt> ofuscado, use <tt>eub.exe</tt> en lugar de <tt>eui</tt>.</p>
+
+<p> Los comentarios de l&iacute;nea suelen usarse para anotar una sola l&iacute;nea (o una parte peque&ntilde;a) de c&oacute;digo, y los de varias l&iacute;neas, para incluir documentaci&oacute;n m&aacute;s extensa en el texto fuente.</p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_90_expressions"></a><a name="expressions"></a><h3>4.1.4 Expresiones</h3>
+<p> Como otros lenguajes de programaci&oacute;n, Euphoria permite calcular resultados formando expresiones. Pero en Euphoria puede calcular con secuencias enteras de datos en una sola expresi&oacute;n, donde en la mayor&iacute;a de los dem&aacute;s lenguajes tendr&iacute;a que construir un bucle. Una secuencia se maneja en gran medida como un solo n&uacute;mero: se puede copiar, pasar a una subrutina o usar en c&aacute;lculos como una unidad. Por ejemplo,</p>
+
+<pre class="examplecode"><font color="#880033">{</font><font color="#330033">1,2,3</font><font color="#880033">} </font><font color="#330033">+ 5</font>
+</pre>
+
+<p> es una expresi&oacute;n que suma la secuencia <tt>{1,2,3}</tt> y el <tt>atom 5</tt> para obtener la secuencia <tt>{6,7,8}</tt>.</p>
+
+<p> M&aacute;s adelante veremos m&aacute;s ejemplos.</p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_91_relationaloperators"></a><a name="relationaloperators"></a><h4>4.1.4.1 Operadores relacionales</h4>
+<p> Los operadores relacionales <strong><tt>&lt; &gt; &lt;= &gt;= = !=</tt></strong> producen cada uno un resultado <tt>1</tt> (verdadero) o <tt>0</tt> (falso).</p>
+
+<pre class="examplecode"><font color="#330033">8.8 &lt; 8.7   </font><font color="#FF0055">-- 8.8 less than 8.7 (false)</font>
+<font color="#330033">-4.4 &gt; -4.3 </font><font color="#FF0055">-- -4.4 greater than -4.3 (false)</font>
+<font color="#330033">8 &lt;= 7      </font><font color="#FF0055">-- 8 less than or equal to 7 (false)</font>
+<font color="#330033">4 &gt;= 4      </font><font color="#FF0055">-- 4 greater than or equal to 4 (true)</font>
+<font color="#330033">1 = 10      </font><font color="#FF0055">-- 1 equal to 10 (false)</font>
+<font color="#330033">8.7 != 8.8  </font><font color="#FF0055">-- 8.7 not equal to 8.8 (true)</font>
+</pre>
+
+<p> Como veremos pronto, tambi&eacute;n puede aplicar estos operadores a secuencias.</p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_92_logicaloperators"></a><a name="logicaloperators"></a><h4>4.1.4.2 Operadores l&oacute;gicos</h4>
+<p> Los operadores l&oacute;gicos <tt>and</tt>, <tt>or</tt>, <tt>xor</tt> y <tt>not</tt> sirven para determinar la &laquo;verdad&raquo; de una expresi&oacute;n. P. ej.</p>
+
+<pre class="examplecode"><font color="#330033">1 </font><font color="#0000FF">and </font><font color="#330033">1     </font><font color="#FF0055">-- 1 (true)</font>
+<font color="#330033">1 </font><font color="#0000FF">and </font><font color="#330033">0     </font><font color="#FF0055">-- 0 (false)</font>
+<font color="#330033">0 </font><font color="#0000FF">and </font><font color="#330033">1     </font><font color="#FF0055">-- 0 (false)</font>
+<font color="#330033">0 </font><font color="#0000FF">and </font><font color="#330033">0     </font><font color="#FF0055">-- 0 (false)</font>
+
+<font color="#330033">1 </font><font color="#0000FF">or  </font><font color="#330033">1     </font><font color="#FF0055">-- 1 (true)</font>
+<font color="#330033">1 </font><font color="#0000FF">or  </font><font color="#330033">0     </font><font color="#FF0055">-- 1 (true)</font>
+<font color="#330033">0 </font><font color="#0000FF">or  </font><font color="#330033">1     </font><font color="#FF0055">-- 1 (true)</font>
+<font color="#330033">0 </font><font color="#0000FF">or  </font><font color="#330033">0     </font><font color="#FF0055">-- 0 (false)</font>
+
+<font color="#330033">1 </font><font color="#0000FF">xor </font><font color="#330033">1     </font><font color="#FF0055">-- 0 (false)</font>
+<font color="#330033">1 </font><font color="#0000FF">xor </font><font color="#330033">0     </font><font color="#FF0055">-- 1 (true)</font>
+<font color="#330033">0 </font><font color="#0000FF">xor </font><font color="#330033">1     </font><font color="#FF0055">-- 1 (true)</font>
+<font color="#330033">0 </font><font color="#0000FF">xor </font><font color="#330033">0     </font><font color="#FF0055">-- 0 (false)</font>
+
+<font color="#0000FF">not </font><font color="#330033">1       </font><font color="#FF0055">-- 0 (false)</font>
+<font color="#0000FF">not </font><font color="#330033">0       </font><font color="#FF0055">-- 1 (true)</font>
+</pre>
+
+<p> Tambi&eacute;n puede aplicar estos operadores a n&uacute;meros distintos de <tt>1</tt> o <tt>0</tt>. La regla es: cero significa falso y distinto de cero significa verdadero. As&iacute;, por ejemplo:</p>
+
+<pre class="examplecode"><font color="#330033">5 </font><font color="#0000FF">and </font><font color="#330033">-4    </font><font color="#FF0055">-- 1 (true)</font>
+<font color="#0000FF">not </font><font color="#330033">6       </font><font color="#FF0055">-- 0 (false)</font>
+</pre>
+
+<p> Estos operadores tambi&eacute;n se pueden aplicar a secuencias. V&eacute;ase m&aacute;s abajo.</p>
+
+<p> En algunos casos se usa la evaluaci&oacute;n en <a href="lang_short_circuit.html#short_circuit">cortocircuito</a> para expresiones con <tt>and</tt> u <tt>or</tt>. En concreto, se aplica dentro de expresiones de decisi&oacute;n, que se encuentran en la <a href="lang_branch.html#_146_ifstatement">sentencia if</a>, la <a href="lang_loop.html#_160_whilestatement">sentencia while</a> y la <a href="lang_loop.html#_161_loopuntilstatement">sentencia loop until</a>. M&aacute;s adelante se explica mejor.</p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_93_arithmeticoperators"></a><a name="arithmeticoperators"></a><h4>4.1.4.3 Operadores aritm&eacute;ticos</h4>
+<p> Est&aacute;n disponibles los operadores aritm&eacute;ticos habituales: suma, resta, multiplicaci&oacute;n, divisi&oacute;n, menos unario y m&aacute;s unario.</p>
+
+<pre class="examplecode"><font color="#330033">3.5 + 3  </font><font color="#FF0055">-- 6.5</font>
+<font color="#330033">3 - 5    </font><font color="#FF0055">-- -2</font>
+<font color="#330033">6 * 2    </font><font color="#FF0055">-- 12</font>
+<font color="#330033">7 / 2    </font><font color="#FF0055">-- 3.5</font>
+<font color="#330033">-8.1     </font><font color="#FF0055">-- -8.1</font>
+<font color="#330033">+8       </font><font color="#FF0055">-- +8</font>
+</pre>
+
+<p> Calcular un resultado demasiado grande (es decir, fuera de -1e300 a +1e300) da uno de los &aacute;tomos especiales <strong>+infinity</strong> o <strong>-infinity</strong>. Al escribirlos aparecen como <tt>inf</tt> o <tt>-inf</tt>. Tambi&eacute;n es posible generar <tt>nan</tt> o <tt>-nan</tt>. "nan" significa "not a number", es decir, un valor indefinido (como <tt>inf</tt> dividido por <tt>inf</tt>). Estos valores est&aacute;n definidos en la norma de coma flotante IEEE. Si ve uno de ellos en la salida, normalmente indica un error en la l&oacute;gica de su programa, aunque en algunos casos puede ser aceptable obtener inf como resultado intermedio. Por ejemplo, <tt>1/inf</tt> es <tt>0</tt>, que puede ser la respuesta &laquo;correcta&raquo; para su algoritmo.</p>
+
+<p> La divisi&oacute;n por cero y los argumentos incorrectos en rutinas matem&aacute;ticas, p. ej. la ra&iacute;z cuadrada de un n&uacute;mero negativo o el logaritmo de un n&uacute;mero no positivo, causan un mensaje de error inmediato y su programa se interrumpe.</p>
+
+<p> La &uacute;nica raz&oacute;n para usar el m&aacute;s unario es subrayar a quien lea su programa que un n&uacute;mero es positivo. El int&eacute;rprete no calcula realmente nada por ello.</p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_94_operationsonsequences"></a><a name="operationsonsequences"></a><h4>4.1.4.4 Operaciones con secuencias</h4>
+<p> Todos los operadores relacionales, l&oacute;gicos y aritm&eacute;ticos descritos, as&iacute; como las rutinas matem&aacute;ticas descritas en <a href="langref_index.html#_78_languagereference">Referencia del lenguaje</a>, se pueden aplicar tanto a secuencias como a n&uacute;meros sueltos (&aacute;tomos).</p>
+
+<p> Aplicado a una secuencia, un operador unario (de un operando) se aplica en realidad a cada elemento de ella y da una secuencia de resultados de la misma longitud. Si uno de esos elementos es a su vez una secuencia, se aplica la misma regla recursivamente. P. ej.</p>
+
+<pre class="examplecode"><font color="#330033">x = -</font><font color="#880033">{</font><font color="#330033">1, 2, 3, </font><font color="#993333">{</font><font color="#330033">4, 5</font><font color="#993333">}</font><font color="#880033">}   </font><font color="#FF0055">-- x is {-1, -2, -3, {-4, -5}}</font>
+</pre>
+
+<p> Si los dos operandos de un operador binario son secuencias, ambas deben tener la misma longitud. La operaci&oacute;n se aplica entonces a los elementos correspondientes de las dos secuencias y da una secuencia de resultados. P. ej.</p>
+
+<pre class="examplecode"><font color="#330033">x = </font><font color="#880033">{</font><font color="#330033">5, 6, 7, 8</font><font color="#880033">} </font><font color="#330033">+ </font><font color="#880033">{</font><font color="#330033">10, 10, 20, 100</font><font color="#880033">}</font>
+<font color="#FF0055">-- x is {15, 16, 27, 108}</font>
+<font color="#330033">x = </font><font color="#880033">{</font><font color="#993333">{</font><font color="#330033">1, 2, 3</font><font color="#993333">}</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">4, 5, 6</font><font color="#993333">}</font><font color="#880033">} </font><font color="#330033">+ </font><font color="#880033">{</font><font color="#330033">-1, 0, 1</font><font color="#880033">} </font><font color="#FF0055">-- ERROR: 2 != 3</font>
+<font color="#FF0055">-- but</font>
+<font color="#330033">x = </font><font color="#880033">{</font><font color="#993333">{</font><font color="#330033">1, 2, 3</font><font color="#993333">} </font><font color="#330033">+ </font><font color="#993333">{</font><font color="#330033">-1, 0, 1</font><font color="#993333">}</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">4, 5, 6</font><font color="#993333">} </font><font color="#330033">+ </font><font color="#993333">{</font><font color="#330033">-1, 0, 1</font><font color="#993333">}</font><font color="#880033">} </font><font color="#FF0055">-- CORRECT</font>
+<font color="#FF0055">-- x is {{0, 2, 4}, {3, 5, 7}}</font>
+</pre>
+
+<p> Si un operando de un operador binario es una secuencia y el otro un solo n&uacute;mero (&aacute;tomo), el n&uacute;mero se repite para formar una secuencia de la misma longitud que el operando secuencia. Entonces se aplican las reglas para operar con dos secuencias. Algunos ejemplos:</p>
+
+<pre class="examplecode"><font color="#330033">y = </font><font color="#880033">{</font><font color="#330033">4, 5, 6</font><font color="#880033">}</font>
+<font color="#330033">w = 5 * y                          </font><font color="#FF0055">-- w is {20, 25, 30}</font>
+
+<font color="#330033">x = </font><font color="#880033">{</font><font color="#330033">1, 2, 3</font><font color="#880033">}</font>
+<font color="#330033">z = x + y                          </font><font color="#FF0055">-- z is {5, 7, 9}</font>
+<font color="#330033">z = x &lt; y                          </font><font color="#FF0055">-- z is {1, 1, 1}</font>
+
+<font color="#330033">w = </font><font color="#880033">{</font><font color="#993333">{</font><font color="#330033">1, 2</font><font color="#993333">}</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">3, 4</font><font color="#993333">}</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">5</font><font color="#993333">}</font><font color="#880033">}</font>
+<font color="#330033">w = w * y                          </font><font color="#FF0055">-- w is {{4, 8}, {15, 20}, {30}}</font>
+
+<font color="#330033">w = </font><font color="#880033">{</font><font color="#330033">1, 0, 0, 1</font><font color="#880033">} </font><font color="#0000FF">and </font><font color="#880033">{</font><font color="#330033">1, 1, 1, 0</font><font color="#880033">}  </font><font color="#FF0055">-- {1, 0, 0, 0}</font>
+<font color="#330033">w = </font><font color="#0000FF">not </font><font color="#880033">{</font><font color="#330033">1, 5, -2, 0, 0</font><font color="#880033">}           </font><font color="#FF0055">-- w is {0, 0, 0, 1, 1}</font>
+
+<font color="#330033">w = </font><font color="#880033">{</font><font color="#330033">1, 2, 3</font><font color="#880033">} </font><font color="#330033">= </font><font color="#880033">{</font><font color="#330033">1, 2, 4</font><font color="#880033">}          </font><font color="#FF0055">-- w is {1, 1, 0}</font>
+
+<font color="#FF0055">-- note that the first '=' is assignment, and the</font>
+<font color="#FF0055">-- second '=' is a relational operator that tests</font>
+<font color="#FF0055">-- equality</font>
+</pre>
+
+<p> <strong>Nota:</strong> cuando quiera comparar dos cadenas (u otras secuencias), <strong>no</strong> use el operador '=' (como en otros lenguajes):</p>
+
+<pre class="examplecode"><font color="#0000FF">if </font><font color="#330033">"APPLE" </font><font color="#330033">= </font><font color="#330033">"ORANGE" </font><font color="#0000FF">then  </font><font color="#FF0055">-- ERROR!</font>
+</pre>
+
+<p> '<tt>=</tt>' se trata como un operador, igual que '<tt>+</tt>', '<tt>*</tt>', etc.; por eso se aplica a los elementos correspondientes de las secuencias, que deben tener la misma longitud. Si la tienen, el resultado es una secuencia de unos y ceros. Si no, el resultado es un error. En ambos casos obtendr&aacute; un error, porque una condici&oacute;n if debe ser un &aacute;tomo y no una secuencia. Use en su lugar la rutina incorporada <tt>equal</tt>:</p>
+
+<pre class="examplecode"><font color="#0000FF">if equal</font><font color="#880033">(</font><font color="#330033">"APPLE"</font><font color="#330033">, </font><font color="#330033">"ORANGE"</font><font color="#880033">) </font><font color="#0000FF">then  </font><font color="#FF0055">-- CORRECT</font>
+</pre>
+
+<p> En general, puede hacer comparaciones relacionales con la rutina incorporada <tt>compare</tt>:</p>
+
+<pre class="examplecode"><font color="#0000FF">if compare</font><font color="#880033">(</font><font color="#330033">"APPLE"</font><font color="#330033">, </font><font color="#330033">"ORANGE"</font><font color="#880033">) </font><font color="#330033">= 0 </font><font color="#0000FF">then  </font><font color="#FF0055">-- CORRECT</font>
+</pre>
+
+<p> Tambi&eacute;n puede usar <tt>compare</tt> para otras comparaciones:</p>
+
+<pre class="examplecode"><font color="#0000FF">if compare</font><font color="#880033">(</font><font color="#330033">"APPLE"</font><font color="#330033">, </font><font color="#330033">"ORANGE"</font><font color="#880033">) </font><font color="#330033">&lt; 0 </font><font color="#0000FF">then  </font><font color="#FF0055">-- CORRECT</font>
+<font color="#FF0055">-- enter here if "APPLE" is less than "ORANGE" (TRUE)</font>
+</pre>
+
+<p> Es especialmente &uacute;til la expresi&oacute;n <tt>compare(x, "") = 1</tt> para determinar si <tt>x</tt> es una secuencia no vac&iacute;a. <tt>compare(x, "") = -1</tt> comprobar&iacute;a si <tt>x</tt> es un &aacute;tomo, pero <tt>atom(x) = 1</tt> hace lo mismo m&aacute;s r&aacute;pido y se lee mejor.</p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_95_subscriptingofsequences"></a><a name="subscriptingofsequences"></a><h4>4.1.4.5 Indexaci&oacute;n de secuencias</h4>
+<p> Se selecciona un elemento de una secuencia indicando su n&uacute;mero entre corchetes. Los n&uacute;meros de elemento empiezan en 1. Los &iacute;ndices no enteros se redondean hacia abajo a un entero.</p>
+
+<p> Por ejemplo, si <tt>x</tt> contiene <tt>{5, 7.2, 9, 0.5, 13}</tt>, entonces <tt>x[2]</tt> es <tt>7.2</tt>. Supongamos que asignamos otra cosa a <tt>x[2]</tt>:</p>
+
+<pre class="examplecode"><font color="#330033">x</font><font color="#880033">[</font><font color="#330033">2</font><font color="#880033">] </font><font color="#330033">= </font><font color="#880033">{</font><font color="#330033">11,22,33</font><font color="#880033">}</font>
+</pre>
+
+<p> Entonces <tt>x</tt> pasa a ser: <tt>{5, {11,22,33}, 9, 0.5, 13}</tt>. Si ahora pedimos <tt>x[2]</tt>, obtenemos <tt>{11,22,33}</tt>, y si pedimos <tt>x[2][3]</tt>, obtenemos el <tt>atom</tt> 33. Si intenta usar como &iacute;ndice un n&uacute;mero fuera del intervalo de <tt>1</tt> al n&uacute;mero de elementos, obtendr&aacute; un error de &iacute;ndice. Por ejemplo, <tt>x[0]</tt>, <tt>x[-99]</tt> o <tt>x[6]</tt> causan errores. Tambi&eacute;n <tt>x[1][3]</tt>, porque <tt>x[1]</tt> no es una secuencia. No hay l&iacute;mite para el n&uacute;mero de &iacute;ndices que pueden seguir a una variable, pero esta debe contener secuencias anidadas a suficiente profundidad. La matriz de dos dimensiones, habitual en otros lenguajes, se representa f&aacute;cilmente con una secuencia de secuencias:</p>
+
+<pre class="examplecode"><font color="#330033">x = </font><font color="#880033">{</font>
+<font color="#993333">    {</font><font color="#330033">5, 6, 7, 8, 9</font><font color="#993333">}</font><font color="#330033">,      </font><font color="#FF0055">-- x[1]</font>
+<font color="#993333">    {</font><font color="#330033">1, 2, 3, 4, 5</font><font color="#993333">}</font><font color="#330033">,      </font><font color="#FF0055">-- x[2]</font>
+<font color="#993333">    {</font><font color="#330033">0, 1, 0, 1, 0</font><font color="#993333">}       </font><font color="#FF0055">-- x[3]</font>
+<font color="#880033">}</font>
+</pre>
+
+<p> donde hemos escrito los n&uacute;meros de forma que se vea mejor la estructura. Una expresi&oacute;n de la forma x[i][j] permite acceder a cualquier elemento.</p>
+
+<p> Sin embargo, las dos dimensiones no son sim&eacute;tricas: con x[i] se selecciona una &laquo;fila&raquo; entera, pero para seleccionar una columna entera necesita <a href="std_sequence.html#_2665_vslice">vslice</a> de la biblioteca est&aacute;ndar. Otras estructuras l&oacute;gicas, como matrices de n dimensiones, matrices de cadenas, estructuras, matrices de estructuras, etc., tambi&eacute;n se manejan con facilidad y flexibilidad:</p>
+
+<p> Matriz 3-D:</p>
+
+<pre class="examplecode"><font color="#330033">y = </font><font color="#880033">{</font>
+<font color="#993333">    {</font><font color="#0000FF">{</font><font color="#330033">1,1</font><font color="#0000FF">}</font><font color="#330033">, </font><font color="#0000FF">{</font><font color="#330033">3,3</font><font color="#0000FF">}</font><font color="#330033">, </font><font color="#0000FF">{</font><font color="#330033">5,5</font><font color="#0000FF">}</font><font color="#993333">}</font><font color="#330033">,</font>
+<font color="#993333">    {</font><font color="#0000FF">{</font><font color="#330033">0,0</font><font color="#0000FF">}</font><font color="#330033">, </font><font color="#0000FF">{</font><font color="#330033">0,1</font><font color="#0000FF">}</font><font color="#330033">, </font><font color="#0000FF">{</font><font color="#330033">9,1</font><font color="#0000FF">}</font><font color="#993333">}</font><font color="#330033">,</font>
+<font color="#993333">    {</font><font color="#0000FF">{</font><font color="#330033">-1,9</font><font color="#0000FF">}</font><font color="#330033">,</font><font color="#0000FF">{</font><font color="#330033">1,1</font><font color="#0000FF">}</font><font color="#330033">, </font><font color="#0000FF">{</font><font color="#330033">2,2</font><font color="#0000FF">}</font><font color="#993333">}</font>
+<font color="#880033">}</font>
+
+<font color="#FF0055">-- y[2][3][1] is 9</font>
+</pre>
+
+<p> Matriz de cadenas:</p>
+
+<pre class="examplecode"><font color="#330033">s = </font><font color="#880033">{</font><font color="#330033">"Hello"</font><font color="#330033">, </font><font color="#330033">"World"</font><font color="#330033">, </font><font color="#330033">"Euphoria"</font><font color="#330033">, </font><font color="#330033">""</font><font color="#330033">, </font><font color="#330033">"Last One"</font><font color="#880033">}</font>
+
+<font color="#FF0055">-- s[3] is "Euphoria"</font>
+<font color="#FF0055">-- s[3][1] is 'E'</font>
+</pre>
+
+<p> Una estructura:</p>
+
+<pre class="examplecode"><font color="#330033">employee = </font><font color="#880033">{</font>
+<font color="#993333">    {</font><font color="#330033">"John"</font><font color="#330033">,</font><font color="#330033">"Smith"</font><font color="#993333">}</font><font color="#330033">,</font>
+<font color="#330033">    45000,</font>
+<font color="#330033">    27,</font>
+<font color="#330033">    185.5</font>
+<font color="#880033">}</font>
+</pre>
+
+<p> Para acceder a los &laquo;campos&raquo; o elementos de una estructura, es buen estilo crear un enum que d&eacute; nombre a los distintos campos. As&iacute; el programa se lee mejor. Para el ejemplo anterior podr&iacute;a tener:</p>
+
+<pre class="examplecode"><font color="#0000FF">enum </font><font color="#330033">NAME, SALARY, AGE, WEIGHT</font>
+<font color="#0000FF">enum </font><font color="#330033">FIRST_NAME, LAST_NAME</font>
+
+<font color="#330033">employees = </font><font color="#880033">{</font>
+<font color="#993333">    {</font><font color="#0000FF">{</font><font color="#330033">"John"</font><font color="#330033">,</font><font color="#330033">"Smith"</font><font color="#0000FF">}</font><font color="#330033">, 45000, 27, 185.5</font><font color="#993333">}</font><font color="#330033">,   </font><font color="#FF0055">-- a[1]</font>
+<font color="#993333">    {</font><font color="#0000FF">{</font><font color="#330033">"Bill"</font><font color="#330033">,</font><font color="#330033">"Jones"</font><font color="#0000FF">}</font><font color="#330033">, 57000, 48, 177.2</font><font color="#993333">}</font><font color="#330033">,   </font><font color="#FF0055">-- a[2]</font>
+<font color="#FF0055">    -- .... etc.</font>
+<font color="#880033">}</font>
+
+<font color="#FF0055">-- employees[2][SALARY] would be 57000.</font>
+</pre>
+
+<p> La funci&oacute;n incorporada <tt>length</tt> indica cu&aacute;ntos elementos hay en una secuencia. Por tanto, el &uacute;ltimo elemento de una secuencia <tt>s</tt> es:</p>
+
+<pre class="examplecode"><font color="#330033">s</font><font color="#880033">[</font><font color="#0000FF">length</font><font color="#993333">(</font><font color="#330033">s</font><font color="#993333">)</font><font color="#880033">]</font>
+</pre>
+
+<p> Una forma abreviada es:</p>
+
+<pre class="examplecode"><font color="#330033">s</font><font color="#880033">[</font><font color="#330033">$</font><font color="#880033">]</font>
+</pre>
+
+<p> Del mismo modo,</p>
+
+<pre class="examplecode"><font color="#330033">s</font><font color="#880033">[</font><font color="#0000FF">length</font><font color="#993333">(</font><font color="#330033">s</font><font color="#993333">)</font><font color="#330033">-1</font><font color="#880033">]</font>
+</pre>
+
+<p> se puede simplificar as&iacute;:</p>
+
+<pre class="examplecode"><font color="#330033">s</font><font color="#880033">[</font><font color="#330033">$-1</font><font color="#880033">]</font>
+</pre>
+
+<p> El <tt>$</tt> solo puede aparecer entre corchetes y equivale a la longitud de la secuencia que se indexa. Si hay anidamiento, p. ej.:</p>
+
+<pre class="examplecode"><font color="#330033">s</font><font color="#880033">[</font><font color="#330033">$ - t</font><font color="#993333">[</font><font color="#330033">$-1</font><font color="#993333">] </font><font color="#330033">+ 1</font><font color="#880033">]</font>
+</pre>
+
+<p> El primer <tt>$</tt> se refiere a la longitud de <tt>s</tt>, mientras que el segundo <tt>$</tt> se refiere a la de <tt>t</tt> (como cabr&iacute;a esperar). Este es un ejemplo en el que <tt>$</tt> ahorra mucho tecleo, hace el c&oacute;digo m&aacute;s claro y probablemente incluso m&aacute;s r&aacute;pido:</p>
+
+<pre class="examplecode"><font color="#330033">longname</font><font color="#880033">[</font><font color="#330033">$</font><font color="#880033">][</font><font color="#330033">$</font><font color="#880033">] </font><font color="#FF0055">-- last element of the last element</font>
+</pre>
+
+<p> Comp&aacute;relo con el equivalente:</p>
+
+<pre class="examplecode"><font color="#330033">longname</font><font color="#880033">[</font><font color="#0000FF">length</font><font color="#993333">(</font><font color="#330033">longname</font><font color="#993333">)</font><font color="#880033">][</font><font color="#0000FF">length</font><font color="#993333">(</font><font color="#330033">longname</font><font color="#0000FF">[</font><font color="#0000FF">length</font><font color="#5500FF">(</font><font color="#330033">longname</font><font color="#5500FF">)</font><font color="#0000FF">]</font><font color="#993333">)</font><font color="#880033">]</font>
+</pre>
+
+<p> <strong>Indexaci&oacute;n y efectos secundarios de funciones:</strong></p>
+
+<p> En una sentencia de asignaci&oacute;n con &iacute;ndices en el lado izquierdo:</p>
+
+<pre class="examplecode"><font color="#330033">lhs_var</font><font color="#880033">[</font><font color="#330033">lhs_expr1</font><font color="#880033">][</font><font color="#330033">lhs_expr2</font><font color="#880033">]</font><font color="#330033">... = rhs_expr</font>
+</pre>
+
+<p> Las expresiones se eval&uacute;an, y los &iacute;ndices se aplican, de izquierda a derecha. Puede haber llamadas a funciones en la expresi&oacute;n del lado derecho o en cualquiera de las del lado izquierdo. Si una llamada tiene el efecto secundario de modificar lhs_var, no est&aacute; definido si esos cambios aparecen en el valor final de lhs_var una vez completada la asignaci&oacute;n. Para estar seguro de lo que ocurre, haga la llamada en una sentencia aparte, es decir, no intente modificar lhs_var de dos formas distintas en la misma sentencia. Si no hay &iacute;ndices en el lado izquierdo, siempre puede suponer que el valor final de lhs_var ser&aacute; el de rhs_expr, sean cuales sean los efectos secundarios que hayan cambiado lhs_var.</p>
+
+<p> <strong>Las estructuras de datos de Euphoria son casi infinitamente flexibles.</strong></p>
+
+<p> En muchos lenguajes, las matrices tienen un n&uacute;mero fijo de elementos, todos del mismo tipo. Euphoria elimina ambas restricciones al definir todas las matrices (secuencias) como listas de cero o m&aacute;s objetos de Euphoria cuyo n&uacute;mero de elementos se puede cambiar en cualquier momento. Puede a&ntilde;adir f&aacute;cilmente una nueva estructura a la secuencia de empleados anterior o guardar un nombre inusualmente largo en el campo NAME, y Euphoria se encarga de ello. Si quiere, puede guardar en una sola secuencia diversas &laquo;estructuras&raquo; de empleados de distinto tama&ntilde;o. Pero al leer un elemento de una secuencia no hay garant&iacute;a de que sea de un tipo concreto. Como programador, usted debe comprobar que los datos obtenidos son del tipo esperado; Euphoria no lo hace. Solo comprueba si una asignaci&oacute;n es legal. Por ejemplo, si intenta asignar una secuencia a una variable de tipo entero, Euphoria protestar&aacute; en el momento de la asignaci&oacute;n.</p>
+
+<p> Un programa de Euphoria no solo puede representar todas las estructuras de datos convencionales, sino que tambi&eacute;n permite crear estructuras muy &uacute;tiles y flexibles que ser&iacute;an dif&iacute;ciles de declarar en muchos otros lenguajes.</p>
+
+<p> En general, las expresiones no se pueden indexar, solo las variables. Por ejemplo, <tt>{5+2,6-1,7*8,8+1}[3]</tt> <em>no</em> se admite, ni tampoco algo como <tt>date()[MONTH]</tt>. Debe asignar a una variable la secuencia devuelta por <tt>date</tt> e indexar la variable para obtener el mes.</p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_96_slicingofsequences"></a><a name="slicingofsequences"></a><h4>4.1.4.6 Segmentos de secuencias</h4>
+<p> Se selecciona una secuencia de elementos consecutivos indicando los n&uacute;meros del primero y del &uacute;ltimo. Por ejemplo, si <tt>x</tt> es <tt>{1, 1, 2, 2, 2, 1, 1, 1}</tt>, entonces <tt>x[3..5]</tt> es la secuencia <tt>{2, 2, 2}</tt>. <tt>x[3..3]</tt> es la secuencia <tt>{2}</tt>. Tambi&eacute;n se permite <tt>x[3..2]</tt>, que da la secuencia de longitud cero <tt>{}</tt>. Si <tt>y</tt> tiene el valor <tt>{"fred", "george", "mary"}</tt>, entonces <tt>y[1..2]</tt> es <tt>{"fred", "george"}</tt>.</p>
+
+<p> Los segmentos tambi&eacute;n sirven para sobrescribir partes de variables. Tras <tt>x[3..5] = {9, 9, 9}</tt>, <tt>x</tt> ser&iacute;a <tt>{1, 1, 9, 9, 9, 1, 1, 1}</tt>. Con <tt>x[3..5] = 9</tt> se habr&iacute;a logrado lo mismo. Supongamos que <tt>y</tt> es <tt>{0, "Euphoria", 1, 1}</tt>. Entonces <tt>y[2][1..4]</tt> es <tt>"Euph"</tt>. Si escribimos <tt>y[2][1..4] = "ABCD"</tt>, <tt>y</tt> pasa a ser <tt>{0, "ABCDoria", 1, 1}</tt>.</p>
+
+<p> En general, a un nombre de variable pueden seguirle 0 o m&aacute;s &iacute;ndices y, despu&eacute;s, 0 o 1 segmentos. Solo se pueden indexar o segmentar variables, no expresiones.</p>
+
+<p> Hay que ser algo m&aacute;s precisos con las reglas de los <strong>segmentos vac&iacute;os</strong>. Considere un segmento <tt>s[i..j]</tt> donde <tt>s</tt> tiene longitud <tt>n</tt>. Un segmento de <tt>i</tt> a <tt>j</tt>, donde <tt>j = i - 1</tt> e <tt>i &gt;= 1</tt>, da la <a href="lang_def.html#emptyseq">secuencia vac&iacute;a</a>, incluso si <tt>i = n + 1</tt>. As&iacute;, <tt>1..0</tt>, <tt>n + 1..n</tt> y todo lo que hay entre ellos son <strong>segmentos (vac&iacute;os)</strong> legales. Los segmentos vac&iacute;os son muy &uacute;tiles en muchos algoritmos. Un segmento de <tt>i</tt> a <tt>j</tt> donde <tt>j &lt; i - 1</tt> es ilegal , es decir, no se permiten segmentos &laquo;inversos&raquo; como <tt>s[5..3]</tt>.</p>
+
+<p> Tambi&eacute;n podemos usar la abreviatura <tt>$</tt> con segmentos, p. ej.</p>
+
+<pre class="examplecode"><font color="#330033">s</font><font color="#880033">[</font><font color="#330033">2..$</font><font color="#880033">]</font>
+<font color="#330033">s</font><font color="#880033">[</font><font color="#330033">5..$-2</font><font color="#880033">]</font>
+<font color="#330033">s</font><font color="#880033">[</font><font color="#330033">$-5..$</font><font color="#880033">]</font>
+<font color="#330033">s</font><font color="#880033">[</font><font color="#330033">$</font><font color="#880033">][</font><font color="#330033">1..</font><font color="#0000FF">floor</font><font color="#993333">(</font><font color="#330033">$/2</font><font color="#993333">)</font><font color="#880033">] </font><font color="#FF0055">-- first half of the last element of s</font>
+</pre>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_97_concatenationofsequencesandatomstheoperator"></a><a name="concatenationofsequencesandatomstheoperator"></a><h4>4.1.4.7 Concatenaci&oacute;n de secuencias y &aacute;tomos: el operador '&'</h4>
+<p> 
+<a name="ampconcat"></a> 
+<a name="amp_concat"></a><a name="concat"></a></p>
+
+<p> Dos objetos cualesquiera se pueden concatenar con el operador <strong>&amp;</strong>. El resultado es una secuencia cuya longitud es la suma de las longitudes de los objetos concatenados. P. ej.</p>
+
+<pre class="examplecode"><font color="#880033">{</font><font color="#330033">1, 2, 3</font><font color="#880033">} </font><font color="#330033">&amp; 4              </font><font color="#FF0055">-- {1, 2, 3, 4}</font>
+
+<font color="#330033">4 &amp; 5                      </font><font color="#FF0055">-- {4, 5}</font>
+
+<font color="#880033">{</font><font color="#993333">{</font><font color="#330033">1, 1</font><font color="#993333">}</font><font color="#330033">, 2, 3</font><font color="#880033">} </font><font color="#330033">&amp; </font><font color="#880033">{</font><font color="#330033">4, 5</font><font color="#880033">}    </font><font color="#FF0055">-- {{1, 1}, 2, 3, 4, 5}</font>
+
+<font color="#330033">x = </font><font color="#880033">{}</font>
+<font color="#330033">y = </font><font color="#880033">{</font><font color="#330033">1, 2</font><font color="#880033">}</font>
+<font color="#330033">y = y &amp; x                  </font><font color="#FF0055">-- y is still {1, 2}</font>
+</pre>
+
+<p> Puede borrar el elemento <tt>i</tt> de cualquier secuencia s concatenando las partes de la secuencia anterior y posterior a <tt>i</tt>:</p>
+
+<pre class="examplecode"><font color="#330033">s = s</font><font color="#880033">[</font><font color="#330033">1..i-1</font><font color="#880033">] </font><font color="#330033">&amp; s</font><font color="#880033">[</font><font color="#330033">i+1..</font><font color="#0000FF">length</font><font color="#993333">(</font><font color="#330033">s</font><font color="#993333">)</font><font color="#880033">]</font>
+</pre>
+
+<p> Funciona incluso si <tt>i</tt> es <tt>1</tt> o <tt>length(s)</tt>, porque <tt>s[1..0]</tt> es un segmento vac&iacute;o legal, igual que <tt>s[length(s)+1..length(s)]</tt>.</p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_100_sequenceformation"></a><a name="sequenceformation"></a><h4>4.1.4.8 Formaci&oacute;n de secuencias</h4>
+<p> Por &uacute;ltimo, la formaci&oacute;n de secuencias, con llaves y comas:</p>
+
+<pre class="examplecode"><font color="#880033">{</font><font color="#330033">a, b, c, ... </font><font color="#880033">}</font>
+</pre>
+
+<p> tambi&eacute;n es un operador. Toma n operandos, donde <tt>n</tt> es <tt>0</tt> o m&aacute;s, y forma una secuencia de n elementos con sus valores. P. ej.</p>
+
+<pre class="examplecode"><font color="#330033">x = </font><font color="#880033">{</font><font color="#330033">apple, orange*2, </font><font color="#993333">{</font><font color="#330033">1,2,3</font><font color="#993333">}</font><font color="#330033">, 99/4+foobar</font><font color="#880033">}</font>
+</pre>
+
+<p> El operador de formaci&oacute;n de secuencias aparece al final de la <a href="lang_def.html#_109_precedencechart">tabla de precedencia</a>.</p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_101_multipleassignment"></a><a name="multipleassignment"></a><h4>4.1.4.9 Asignaci&oacute;n m&uacute;ltiple</h4>
+<p> Con una notaci&oacute;n de secuencia especial en el lado izquierdo de una asignaci&oacute;n se pueden asignar varias variables en una sola sentencia. Es &uacute;til con funciones que devuelven varios valores en una secuencia, como <tt><a href="std_get.html#_2256_value">value</a></tt>.</p>
+
+<pre class="examplecode"><font color="#0000FF">atom </font><font color="#330033">success, val</font>
+
+<font color="#880033">{ </font><font color="#330033">success, val </font><font color="#880033">} </font><font color="#330033">= value</font><font color="#880033">( </font><font color="#330033">"100" </font><font color="#880033">)</font>
+
+<font color="#FF0055">-- success = GET_SUCCESS</font>
+<font color="#FF0055">-- val = 100</font>
+</pre>
+
+<p> Tambi&eacute;n es posible ignorar algunos valores del lado derecho. Los elementos que superen el n&uacute;mero indicado en el lado izquierdo se ignoran. Otros valores se pueden ignorar con un signo de interrogaci&oacute;n ('<tt>?</tt>') en lugar de un nombre de variable:</p>
+
+<pre class="examplecode"><font color="#880033">{ </font><font color="#330033">?, val </font><font color="#880033">} </font><font color="#330033">= value</font><font color="#880033">( </font><font color="#330033">"100" </font><font color="#880033">)</font>
+</pre>
+
+<p> Una variable solo puede aparecer una vez en el lado izquierdo, pero puede aparecer tanto en el izquierdo como en el derecho. Por ejemplo, para intercambiar los valores de dos variables:</p>
+
+<pre class="examplecode"><font color="#880033">{ </font><font color="#330033">a, b </font><font color="#880033">} </font><font color="#330033">= </font><font color="#880033">{ </font><font color="#330033">b, a </font><font color="#880033">}</font>
+</pre>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_102_otheroperationsonsequences"></a><a name="otheroperationsonsequences"></a><h4>4.1.4.10 Otras operaciones con secuencias</h4>
+<p> Otras operaciones importantes con secuencias tienen nombres en ingl&eacute;s en lugar de caracteres especiales. Est&aacute;n incorporadas en <strong>eui.exe/euiw.exe</strong>, as&iacute; que siempre est&aacute;n disponibles y son r&aacute;pidas. Se describen en detalle en la <a href="langref_index.html#_78_languagereference">Referencia del lenguaje</a>, pero son tan importantes en la programaci&oacute;n con Euphoria que conviene mencionarlas aqu&iacute; antes de seguir. Se llaman como si fueran subrutinas, aunque en realidad est&aacute;n implementadas de forma mucho m&aacute;s eficaz.</p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_103_lengthsequences"></a><a name="lengthsequences"></a><h5>length(sequence s)</h5>
+<p> Devuelve la longitud de una secuencia s.</p>
+
+<p> Es el n&uacute;mero de elementos de s. Algunos de ellos pueden ser secuencias con elementos propios, pero <tt>length</tt> solo da el recuento del &laquo;nivel superior&raquo;. Tenga en cuenta que la longitud de un &aacute;tomo es siempre <tt>1</tt>. P. ej.</p>
+
+<pre class="examplecode"><font color="#0000FF">length</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">5,6,7</font><font color="#993333">}</font><font color="#880033">)             </font><font color="#FF0055">-- 3</font>
+<font color="#0000FF">length</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, </font><font color="#0000FF">{</font><font color="#330033">5,5,5</font><font color="#0000FF">}</font><font color="#330033">, 2, 3</font><font color="#993333">}</font><font color="#880033">)  </font><font color="#FF0055">-- 4 (not 6!)</font>
+<font color="#0000FF">length</font><font color="#880033">(</font><font color="#993333">{}</font><font color="#880033">)                  </font><font color="#FF0055">-- 0</font>
+<font color="#0000FF">length</font><font color="#880033">(</font><font color="#330033">5</font><font color="#880033">)                   </font><font color="#FF0055">-- 1</font>
+</pre>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_104_repeatobjecto1integercount"></a><a name="repeatobjecto1integercount"></a><h5>repeat(object o1, integer count)</h5>
+<p> Devuelve una secuencia formada por un elemento repetido count veces. P. ej.</p>
+
+<pre class="examplecode"><font color="#0000FF">repeat</font><font color="#880033">(</font><font color="#330033">0, 100</font><font color="#880033">)         </font><font color="#FF0055">-- {0,0,0,...,0}   i.e. 100 zeros</font>
+<font color="#0000FF">repeat</font><font color="#880033">(</font><font color="#330033">"Hello"</font><font color="#330033">, 3</font><font color="#880033">)     </font><font color="#FF0055">-- {"Hello", "Hello", "Hello"}</font>
+<font color="#0000FF">repeat</font><font color="#880033">(</font><font color="#330033">99,0</font><font color="#880033">)           </font><font color="#FF0055">-- {}</font>
+</pre>
+
+<p> El elemento que se repite puede ser cualquier &aacute;tomo o secuencia.</p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_105_appendsequences1objecto1"></a><a name="appendsequences1objecto1"></a><h5>append(sequence s1, object o1)</h5>
+<p> Devuelve una secuencia a&ntilde;adiendo un objeto o1 al final de una secuencia s1.</p>
+
+<pre class="examplecode"><font color="#0000FF">append</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1,2,3</font><font color="#993333">}</font><font color="#330033">, 4</font><font color="#880033">)         </font><font color="#FF0055">-- {1,2,3,4}</font>
+<font color="#0000FF">append</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1,2,3</font><font color="#993333">}</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">5,5,5</font><font color="#993333">}</font><font color="#880033">)   </font><font color="#FF0055">-- {1,2,3,{5,5,5}}</font>
+<font color="#0000FF">append</font><font color="#880033">(</font><font color="#993333">{}</font><font color="#330033">, 9</font><font color="#880033">)              </font><font color="#FF0055">-- {9}</font>
+</pre>
+
+<p> La longitud de la nueva secuencia es siempre 1 mayor que la de la original. El elemento que se a&ntilde;ade puede ser cualquier &aacute;tomo o secuencia.</p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_106_prependsequences1objecto1"></a><a name="prependsequences1objecto1"></a><h5>prepend(sequence s1, object o1)</h5>
+<p> Devuelve una nueva secuencia a&ntilde;adiendo un elemento al principio de una secuencia s. P. ej.</p>
+
+<pre class="examplecode"><font color="#0000FF">append</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1,2,3</font><font color="#993333">}</font><font color="#330033">, 4</font><font color="#880033">)         </font><font color="#FF0055">-- {1,2,3,4}</font>
+<font color="#0000FF">prepend</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1,2,3</font><font color="#993333">}</font><font color="#330033">, 4</font><font color="#880033">)        </font><font color="#FF0055">-- {4,1,2,3}</font>
+
+<font color="#0000FF">append</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1,2,3</font><font color="#993333">}</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">5,5,5</font><font color="#993333">}</font><font color="#880033">)   </font><font color="#FF0055">-- {1,2,3,{5,5,5}}</font>
+<font color="#0000FF">prepend</font><font color="#880033">(</font><font color="#993333">{}</font><font color="#330033">, 9</font><font color="#880033">)             </font><font color="#FF0055">-- {9}</font>
+<font color="#0000FF">append</font><font color="#880033">(</font><font color="#993333">{}</font><font color="#330033">, 9</font><font color="#880033">)              </font><font color="#FF0055">-- {9}</font>
+</pre>
+
+<p> La longitud de la nueva secuencia es siempre mayor en uno que la de la original. El elemento que se a&ntilde;ade puede ser cualquier &aacute;tomo o secuencia.</p>
+
+<p> Estas dos funciones incorporadas, <tt>append</tt> y <tt>prepend</tt>, se parecen en algo al operador de concatenaci&oacute;n, <tt>&amp;</tt>, pero hay claras diferencias. P. ej.</p>
+
+<pre class="examplecode"><font color="#FF0055">-- appending a sequence is different</font>
+<font color="#0000FF">append</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1,2,3</font><font color="#993333">}</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">5,5,5</font><font color="#993333">}</font><font color="#880033">)   </font><font color="#FF0055">-- {1,2,3,{5,5,5}}</font>
+<font color="#880033">{</font><font color="#330033">1,2,3</font><font color="#880033">} </font><font color="#330033">&amp; </font><font color="#880033">{</font><font color="#330033">5,5,5</font><font color="#880033">}          </font><font color="#FF0055">-- {1,2,3,5,5,5}</font>
+
+<font color="#FF0055">-- appending an atom is the same</font>
+<font color="#0000FF">append</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1,2,3</font><font color="#993333">}</font><font color="#330033">, 5</font><font color="#880033">)         </font><font color="#FF0055">-- {1,2,3,5}</font>
+<font color="#880033">{</font><font color="#330033">1,2,3</font><font color="#880033">} </font><font color="#330033">&amp; 5                </font><font color="#FF0055">-- {1,2,3,5}</font>
+</pre>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_107_insertsequencein_whatobjectwhatatomposition"></a><a name="insertsequencein_whatobjectwhatatomposition"></a><h5>insert(sequence in_what, object what, atom position)</h5>
+<p> Esta funci&oacute;n toma una secuencia de destino, in_what, desplaza su parte final una posici&oacute;n e introduce el objeto what en el hueco creado. Se devuelve la secuencia modificada. Por ejemplo:</p>
+
+<pre class="examplecode"><font color="#330033">s = </font><font color="#0000FF">insert</font><font color="#880033">(</font><font color="#330033">"Joe"</font><font color="#330033">,</font><font color="#330033">'h'</font><font color="#330033">,3</font><font color="#880033">)     </font><font color="#FF0055">-- s is "Johe", another string</font>
+<font color="#330033">s = </font><font color="#0000FF">insert</font><font color="#880033">(</font><font color="#330033">"Joe"</font><font color="#330033">,</font><font color="#330033">"h"</font><font color="#330033">,3</font><font color="#880033">)     </font><font color="#FF0055">-- s is {'J','o',{'h'},'e'}, not a string</font>
+<font color="#330033">s = </font><font color="#0000FF">insert</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1,2,3</font><font color="#993333">}</font><font color="#330033">,4,-0.5</font><font color="#880033">)  </font><font color="#FF0055">-- s is {4,1,2,3}, like prepend()</font>
+<font color="#330033">s = </font><font color="#0000FF">insert</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1,2,3</font><font color="#993333">}</font><font color="#330033">,4,8.5</font><font color="#880033">)   </font><font color="#FF0055">-- s is {1,2,3,4}, like append()</font>
+</pre>
+
+<p> La longitud de la secuencia devuelta es la de <tt>in_what</tt> m&aacute;s uno. Es la misma regla que para <tt>append</tt> y <tt>prepend</tt>, que en realidad son casos especiales de <tt>insert</tt>.</p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_108_splicesequencein_whatobjectwhatatomposition"></a><a name="splicesequencein_whatobjectwhatatomposition"></a><h5>splice(sequence in_what, object what, atom position)</h5>
+<p> Si what es un <tt>atom</tt>, es lo mismo que <tt>insert</tt>. Pero si what es una secuencia, sus elementos se insertan uno tras otro en <tt>in_what</tt> en la posici&oacute;n <tt>position</tt>. Ejemplo:</p>
+
+<pre class="examplecode"><font color="#330033">s = </font><font color="#0000FF">splice</font><font color="#880033">(</font><font color="#330033">"Joe"</font><font color="#330033">,</font><font color="#330033">'h'</font><font color="#330033">,3</font><font color="#880033">)</font>
+<font color="#FF0055">    -- s is "Johe", like insert()</font>
+<font color="#330033">s = </font><font color="#0000FF">splice</font><font color="#880033">(</font><font color="#330033">"Joe"</font><font color="#330033">,</font><font color="#330033">"hn Do"</font><font color="#330033">,3</font><font color="#880033">)</font>
+<font color="#FF0055">    -- s is "John Doe", another string</font>
+<font color="#330033">s = </font><font color="#0000FF">splice</font><font color="#880033">(</font><font color="#330033">"Joh"</font><font color="#330033">,</font><font color="#330033">"n Doe"</font><font color="#330033">,9.3</font><font color="#880033">)</font>
+<font color="#FF0055">    -- s is "John Doe", like with the &amp; operator</font>
+<font color="#330033">s = </font><font color="#0000FF">splice</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1,2,3</font><font color="#993333">}</font><font color="#330033">,4,-2</font><font color="#880033">)</font>
+<font color="#FF0055">    -- s is {4,1,2,3}, like with the &amp; operator in reversed order</font>
+</pre>
+
+<p> La longitud de <tt>splice(in_what, what, position)</tt> es siempre <tt>length(in_what) + length(what)</tt>, igual que al concatenar con <tt>&amp;</tt>.</p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_109_precedencechart"></a><a name="precedencechart"></a><h3>4.1.5 Tabla de precedencia</h3>
+<p> Cuando dos o m&aacute;s operadores se siguen en una expresi&oacute;n, debe haber reglas que indiquen en qu&eacute; orden se eval&uacute;an, porque &oacute;rdenes distintos suelen dar resultados distintos. Lo habitual y c&oacute;modo es usar un <strong>orden de precedencia</strong> de los operadores. Primero se eval&uacute;an los de mayor precedencia, despu&eacute;s los de mayor precedencia entre los restantes, y as&iacute; sucesivamente.</p>
+
+<p> La precedencia de los operadores en las expresiones es la siguiente:</p>
+
+<p> <strong>mayor precedencia</strong></p>
+
+<p> 
+<pre>**highest precedence**
+
+function/type calls
+unary-  unary+  not
+*  /
++  -
+&amp;
+&lt;  &gt;  &lt;=  &gt;=  =  !=
+and  or  xor
+</pre>
+
+<p> <strong>menor precedencia</strong> 
+<pre>{ , , , }
+</pre>
+
+<p> As&iacute;, <tt>2+6*3</tt> significa <tt>2+(6*3)</tt> y no <tt>(2+6)*3</tt>. Los operadores de una misma l&iacute;nea tienen igual precedencia y se eval&uacute;an de izquierda a derecha. Puede imponer cualquier orden de operaciones poniendo par&eacute;ntesis <tt>( )</tt> alrededor de una expresi&oacute;n. Por ejemplo, <tt>6/3*5</tt> es <tt>2*5</tt>, no <tt>6/15</tt>.</p>
+
+<p> Distintos lenguajes o contextos pueden tener reglas de precedencia algo diferentes. Tenga cuidado al trasladar una f&oacute;rmula de un lenguaje a otro; Euphoria no es una excepci&oacute;n. A&ntilde;adir par&eacute;ntesis superfluos para indicar el orden exacto de evaluaci&oacute;n no cuesta mucho y puede ayudar a lectores acostumbrados a otra tabla de precedencia o al trasladar f&oacute;rmulas a otro contexto. Preste atenci&oacute;n a <tt>and</tt> y <tt>or</tt>, o a <tt>*</tt> y <tt>/</tt>.</p>
+
+<p> El s&iacute;mbolo igual <tt>'='</tt> que se usa en una <a href="lang_assignment.html#_140_assignmentstatement">sentencia de asignaci&oacute;n</a> no es un operador, sino solo parte de la sintaxis del lenguaje.</p>
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="command_switches.html"><img src="images/prev.png" /></a></td>
+									<td><a href="langref_index.html">Arriba</a></td>
+									<td><a href="lang_decl.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Contenido</a></td>
+									<td><a href="key_index.html">&Iacute;ndice</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="using.html">3 Usar Euphoria</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="command_switches.html">3.5 Opciones de l&iacute;nea de comandos</a>
+									</td>
+									<td width="20%">
+										Arriba: <a href="langref_index.html">4 Referencia del lenguaje</a>
+									</td>
+									<td width="20%">
+										<a href="lang_decl.html">4.2 Declaraciones</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="syntax_toc.html">5 Sintaxis formal</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

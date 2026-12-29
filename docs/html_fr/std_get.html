@@ -1,0 +1,426 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="fr">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria&nbsp;: le manuel</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			recherche par nom de <b>routine</b> ou de <b>constante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_convert.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Haut</a></td>
+									<td><a href="std_search.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Outils fournis</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_convert.html">8.13 Conversion de types de donn&eacute;es</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="apiref.html">8 R&eacute;f&eacute;rence de l'API</a>
+									</td>
+									<td width="20%">
+										<a href="std_search.html">8.15 Recherche</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notes de version</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\include\std\get.e -->
+
+<a name="_2231_inputroutines"></a><a name="inputroutines"></a><h2>8.14 Routines de saisie</h2>
+<p> <div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="std_get.html#_2231_inputroutines">8.14 Routines de saisie</a></div>
+<div class="toc_3"><a href="std_get.html#_2232_errorstatusconstants">8.14.1 Constantes d'&eacute;tat d'erreur</a></div>
+<div class="toc_4"><a href="std_get.html#_2234_get_success">8.14.1.1 GET_SUCCESS</a></div>
+<div class="toc_4"><a href="std_get.html#_2236_get_eof">8.14.1.2 GET_EOF</a></div>
+<div class="toc_4"><a href="std_get.html#_2238_get_fail">8.14.1.3 GET_FAIL</a></div>
+<div class="toc_4"><a href="std_get.html#_2240_get_nothing">8.14.1.4 GET_NOTHING</a></div>
+<div class="toc_3"><a href="std_get.html#_2241_answertypes">8.14.2 Types de r&eacute;ponse</a></div>
+<div class="toc_4"><a href="std_get.html#_2243_get_short_answer">8.14.2.1 GET_SHORT_ANSWER</a></div>
+<div class="toc_4"><a href="std_get.html#_2245_get_long_answer">8.14.2.2 GET_LONG_ANSWER</a></div>
+<div class="toc_3"><a href="std_get.html#_2246_routines">8.14.3 Routines</a></div>
+<div class="toc_4"><a href="std_get.html#_2248_get">8.14.3.1 get</a></div>
+<div class="toc_4"><a href="std_get.html#_2256_value">8.14.3.2 value</a></div>
+<div class="toc_4"><a href="std_get.html#_2265_defaulted_value">8.14.3.3 defaulted_value</a></div>
+</div>
+</div>
+</p>
+
+<!-- ..\include\std\get.e -->
+
+<a name="_2232_errorstatusconstants"></a><a name="errorstatusconstants"></a><h3>8.14.1 Constantes d'&eacute;tat d'erreur</h3>
+<p> Elles sont renvoy&eacute;es par <a href="std_get.html#_2248_get">get</a> et <a href="std_get.html#_2256_value">value</a>.</p>
+
+<p> 
+<a name="stdgetget_success"></a><a name="success"></a> </p>
+
+<!-- ..\include\std\get.e -->
+
+<a name="_2234_get_success"></a><a name="get_success"></a><h4>8.14.1.1 GET_SUCCESS</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/get.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">stdget</font>
+<font color="#0000FF">public constant </font><font color="#330033">GET_SUCCESS</font>
+</pre>
+
+<p> 
+<a name="stdgetget_eof"></a><a name="eof"></a> </p>
+
+<!-- ..\include\std\get.e -->
+
+<a name="_2236_get_eof"></a><a name="get_eof"></a><h4>8.14.1.2 GET_EOF</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/get.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">stdget</font>
+<font color="#0000FF">public constant </font><font color="#330033">GET_EOF</font>
+</pre>
+
+<p> 
+<a name="stdgetget_fail"></a><a name="fail"></a> </p>
+
+<!-- ..\include\std\get.e -->
+
+<a name="_2238_get_fail"></a><a name="get_fail"></a><h4>8.14.1.3 GET_FAIL</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/get.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">stdget</font>
+<font color="#0000FF">public constant </font><font color="#330033">GET_FAIL</font>
+</pre>
+
+<p> 
+<a name="stdgetget_nothing"></a><a name="nothing"></a> </p>
+
+<!-- ..\include\std\get.e -->
+
+<a name="_2240_get_nothing"></a><a name="get_nothing"></a><h4>8.14.1.4 GET_NOTHING</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/get.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">stdget</font>
+<font color="#0000FF">public constant </font><font color="#330033">GET_NOTHING</font>
+</pre>
+
+<!-- ..\include\std\get.e -->
+
+<a name="_2241_answertypes"></a><a name="answertypes"></a><h3>8.14.2 Types de r&eacute;ponse</h3>
+<p> 
+<a name="stdgetget_short_answer"></a><a name="short_answer"></a> </p>
+
+<!-- ..\include\std\get.e -->
+
+<a name="_2243_get_short_answer"></a><a name="get_short_answer"></a><h4>8.14.2.1 GET_SHORT_ANSWER</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/get.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">stdget</font>
+<font color="#0000FF">public constant </font><font color="#330033">GET_SHORT_ANSWER</font>
+</pre>
+
+<p> 
+<a name="stdgetget_long_answer"></a><a name="long_answer"></a> </p>
+
+<!-- ..\include\std\get.e -->
+
+<a name="_2245_get_long_answer"></a><a name="get_long_answer"></a><h4>8.14.2.2 GET_LONG_ANSWER</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/get.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">stdget</font>
+<font color="#0000FF">public constant </font><font color="#330033">GET_LONG_ANSWER</font>
+</pre>
+
+<!-- ..\include\std\get.e -->
+
+<a name="_2246_routines"></a><a name="routines"></a><h3>8.14.3 Routines</h3>
+<p> 
+<a name="stdgetget"></a> </p>
+
+<!-- ..\include\std\get.e -->
+
+<a name="_2248_get"></a><a name="get"></a><h4>8.14.3.1 get</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/get.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">stdget</font>
+<font color="#0000FF">public function </font><font color="#330033">get</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">file, </font><font color="#0000FF">integer </font><font color="#330033">offset = 0, </font><font color="#0000FF">integer </font><font color="#330033">answer = GET_SHORT_ANSWER</font><font color="#880033">)</font>
+</pre>
+
+<p>   lit dans un fichier ouvert une cha&icirc;ne lisible repr&eacute;sentant un objet Euphoria et la convertit en la valeur de cet objet.</p>
+
+<!-- ..\include\std\get.e -->
+
+<a name="_2249_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>file</tt>&nbsp;: un entier, le descripteur du fichier ouvert &agrave; lire
+</li><li><tt>offset</tt>&nbsp;: un entier, le d&eacute;calage &agrave; appliquer &agrave; la position du fichier avant la lecture. 0 par d&eacute;faut.
+</li><li><tt>answer</tt>&nbsp;: un entier, <tt>GET_SHORT_ANSWER</tt> (par d&eacute;faut) ou <tt>GET_LONG_ANSWER</tt>.
+</li></ol>
+<!-- ..\include\std\get.e -->
+
+<a name="_2250_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Une <strong>s&eacute;quence</strong> de longueur deux (<tt>GET_SHORT_ANSWER</tt>) ou quatre (<tt>GET_LONG_ANSWER</tt>), compos&eacute;e de&nbsp;:</p>
+<ul><li>un entier, l'&eacute;tat renvoy&eacute;, l'un de&nbsp;:<ul><li><tt>GET_SUCCESS</tt> -- l'objet a &eacute;t&eacute; lu avec succ&egrave;s
+</li><li><tt>GET_EOF</tt> -- fin du fichier avant que l'objet soit enti&egrave;rement lu
+</li><li><tt>GET_FAIL</tt> -- l'objet n'est pas correct syntaxiquement
+</li><li><tt>GET_NOTHING</tt> -- rien n'a &eacute;t&eacute; lu avant la fin de l'entr&eacute;e, pas m&ecirc;me une partie d'objet
+</li></ul>
+</li><li>un objet, la valeur lue. Valide seulement si l'&eacute;tat est <tt>GET_SUCCESS</tt>.
+</li><li>un entier, le nombre de caract&egrave;res lus. En cas d'erreur, l'endroit o&ugrave; elle a &eacute;t&eacute; d&eacute;tect&eacute;e.
+</li><li>un entier, la quantit&eacute; de blancs lus avant le premier caract&egrave;re significatif
+</li></ul>
+<!-- ..\include\std\get.e -->
+
+<a name="_2251_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Si <tt>answer</tt> n'est pas indiqu&eacute; ou vaut <tt>GET_SHORT_ANSWER</tt>, seuls les deux premiers &eacute;l&eacute;ments sont renvoy&eacute;s.</p>
+
+<p> L'&eacute;tat <tt>GET_NOTHING</tt> n'est pas renvoy&eacute; si <tt>answer</tt> vaut <tt>GET_SHORT_ANSWER</tt>.</p>
+
+<p> <tt>get</tt> peut lire des objets Euphoria aussi compliqu&eacute;s que l'on veut, par exemple une longue s&eacute;quence de valeurs entre accolades, s&eacute;par&eacute;es par des virgules et des commentaires&nbsp;: <tt>{23, {49, 57}, 0.5, -1, 99, 'A', "john"}</tt>. Un seul appel de <tt>get</tt> lit toute la s&eacute;quence, renvoie sa valeur et des informations compl&eacute;mentaires.</p>
+
+<p> get() lit &agrave; coup s&ucirc;r une valeur produite par print(). Il est toutefois souvent n&eacute;cessaire de laisser un saut de ligne entre les objets &eacute;crits. N'utilisez pas get() ni value() pour lire des nombres dans d'autres bases que dix ou seize. Les valeurs hexad&eacute;cimales ne sont lues que si elles sont pr&eacute;c&eacute;d&eacute;es d'un di&egrave;se (#).</p>
+
+<p> Un d&eacute;calage non nul est interpr&eacute;t&eacute; par rapport &agrave; la position actuelle dans le fichier&nbsp;; un <tt>seek</tt> a lieu d'abord.</p>
+
+<p> <tt>get</tt> renvoie une s&eacute;quence de deux ou quatre &eacute;l&eacute;ments, comme <tt><a href="std_get.html#_2256_value">value</a></tt>&nbsp;:</p>
+<ul><li>un code d'&eacute;tat ( succ&egrave;s, erreur, fin de fichier, aucune valeur )
+</li><li>la valeur lue (pertinente seulement si l'&eacute;tat est <tt>GET_SUCCESS</tt>) (facultatif)
+</li><li>le nombre total de caract&egrave;res lus
+</li><li>la quantit&eacute; de blancs initiaux lus.
+</li></ul>
+<p>Avec la valeur par d&eacute;faut de answer, ou <tt>GET_SHORT_ANSWER</tt>, deux &eacute;l&eacute;ments sont renvoy&eacute;s&nbsp;; avec <tt>GET_LONG_ANSWER</tt>, quatre.</p>
+
+<p> Chaque appel de <tt>get</tt> reprend l&agrave; o&ugrave; le pr&eacute;c&eacute;dent s'est arr&ecirc;t&eacute;. Par exemple, il faut cinq appels de <tt>get</tt> pour lire&nbsp;: <tt> `99 5.2 {1, 2, 3} "Hello" -1`</tt> Au sixi&egrave;me appel de <tt>get</tt> et aux suivants, l'&eacute;tat est <tt>GET_EOF</tt>.</p>
+
+<p> Avec <tt> {1, 2, xxx} </tt> dans l'entr&eacute;e, l'&eacute;tat d'erreur <tt>GET_FAIL</tt> est renvoy&eacute;, car <tt>xxx</tt> n'est pas un objet Euphoria.</p>
+
+<p> Apr&egrave;s avoir lu <tt>-- something\nBut no value </tt>, si l'entr&eacute;e s'arr&ecirc;te l&agrave;, l'&eacute;tat est <tt>GET_NOTHING</tt>, car seuls des blancs ou commentaires ont &eacute;t&eacute; lus. Avec la r&eacute;ponse courte, ce serait <tt>GET_EOF</tt>.</p>
+
+<p> Plusieurs objets &laquo;&nbsp;de premier niveau&nbsp;&raquo; dans l'entr&eacute;e doivent &ecirc;tre s&eacute;par&eacute;s par un ou plusieurs caract&egrave;res &laquo;&nbsp;blancs&nbsp;&raquo; (espace, tabulation, \r ou \n). Au minimum, un nombre de premier niveau doit &ecirc;tre suivi d'un blanc avant l'objet suivant. Les blancs ne sont pas n&eacute;cessaires <em>&agrave; l'int&eacute;rieur</em> d'un objet de premier niveau. Les commentaires, termin&eacute;s par '\n' ou '\r', sont permis partout dans les s&eacute;quences et ignor&eacute;s au premier niveau. Un appel de <tt>get</tt> lit un objet de premier niveau entier et &eacute;ventuellement un caract&egrave;re (blanc) de plus apr&egrave;s un nombre, m&ecirc;me si l'objet suivant a un d&eacute;but reconnaissable.</p>
+
+<p> <tt><a href="std_io.html#_1459_print">print</a></tt> et <tt>get</tt> permettent ensemble d'enregistrer un objet Euphoria sur disque puis de le relire. On pourrait ainsi r&eacute;aliser une base de donn&eacute;es form&eacute;e d'une ou plusieurs grandes s&eacute;quences stock&eacute;es dans des fichiers, lues en m&eacute;moire, mises &agrave; jour, puis r&eacute;&eacute;crites apr&egrave;s chaque s&eacute;rie de transactions. N'oubliez pas d'&eacute;crire un blanc (avec <tt><a href="std_io.html#_1479_puts">puts</a></tt>) apr&egrave;s chaque appel de <tt><a href="std_io.html#_1459_print">print</a></tt>, au moins apr&egrave;s un nombre de premier niveau.</p>
+
+<p> La valeur renvoy&eacute;e n'est pertinente que si l'&eacute;tat est <tt>GET_SUCCESS</tt>.</p>
+
+<!-- ..\include\std\get.e -->
+
+<a name="_2252_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#FF0055">-- If he types 77.5, get(0) would return:</font>
+<font color="#880033">{</font><font color="#330033">GET_SUCCESS, 77.5</font><font color="#880033">} </font>
+
+<font color="#FF0055">-- whereas gets(0) would return: </font>
+<font color="#330033">"77.5\n" </font>
+</pre>
+
+<!-- ..\include\std\get.e -->
+
+<a name="_2253_example2"></a><a name="example2"></a><h5>Exemple 2&nbsp;:</h5>
+<p> Voir <tt>.../euphoria/demo/mydata.ex</tt></p>
+
+<!-- ..\include\std\get.e -->
+
+<a name="_2254_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_get.html#_2256_value">value</a></p>
+
+<p> 
+<a name="stdgetvalue"></a> </p>
+
+<!-- ..\include\std\get.e -->
+
+<a name="_2256_value"></a><a name="value"></a><h4>8.14.3.2 value</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/get.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">stdget</font>
+<font color="#0000FF">public function </font><font color="#330033">value</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">st, </font><font color="#0000FF">integer </font><font color="#330033">start_point = 1, </font><font color="#0000FF">integer </font><font color="#330033">answer = GET_SHORT_ANSWER</font><font color="#880033">)</font>
+</pre>
+
+<p>   lit dans une cha&icirc;ne une repr&eacute;sentation lisible d'un objet Euphoria et la convertit en la valeur de cet objet.</p>
+
+<!-- ..\include\std\get.e -->
+
+<a name="_2257_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>st</tt>&nbsp;: une s&eacute;quence, le texte &agrave; lire
+</li><li><tt>offset</tt>&nbsp;: un entier, la position o&ugrave; commencer la lecture. 1 par d&eacute;faut.
+</li><li><tt>answer</tt>&nbsp;: un entier, <tt>GET_SHORT_ANSWER</tt> (par d&eacute;faut) ou <tt>GET_LONG_ANSWER</tt>.
+</li></ol>
+<!-- ..\include\std\get.e -->
+
+<a name="_2258_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Une <strong>s&eacute;quence</strong> de longueur deux (<tt>GET_SHORT_ANSWER</tt>) ou quatre (<tt>GET_LONG_ANSWER</tt>), compos&eacute;e de&nbsp;:</p>
+<ul><li>un entier, l'&eacute;tat renvoy&eacute;, l'un de<ul><li><tt>GET_SUCCESS</tt> -- l'objet a &eacute;t&eacute; lu avec succ&egrave;s
+</li><li><tt>GET_EOF</tt> -- fin du fichier avant que l'objet soit enti&egrave;rement lu
+</li><li><tt>GET_FAIL</tt> -- l'objet n'est pas correct syntaxiquement
+</li><li><tt>GET_NOTHING</tt> -- rien n'a &eacute;t&eacute; lu avant la fin de l'entr&eacute;e, pas m&ecirc;me une partie d'objet
+</li></ul>
+</li><li>un objet, la valeur lue. Valide seulement si l'&eacute;tat est <tt>GET_SUCCESS</tt>.
+</li><li>un entier, le nombre de caract&egrave;res lus. En cas d'erreur, l'endroit o&ugrave; elle a &eacute;t&eacute; d&eacute;tect&eacute;e.
+</li><li>un entier, la quantit&eacute; de blancs lus avant le premier caract&egrave;re significatif
+</li></ul>
+<!-- ..\include\std\get.e -->
+
+<a name="_2259_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Si <tt>answer</tt> n'est pas indiqu&eacute; ou vaut <tt>GET_SHORT_ANSWER</tt>, seuls les deux premiers &eacute;l&eacute;ments sont renvoy&eacute;s.</p>
+
+<p> Fonctionne comme <a href="std_get.html#_2248_get">get</a>, mais lit une cha&icirc;ne que vous fournissez et non un fichier ou p&eacute;riph&eacute;rique.</p>
+
+<p> Apr&egrave;s avoir lu une repr&eacute;sentation valide d'un objet Euphoria, <tt>value</tt> s'arr&ecirc;te et ignore les caract&egrave;res suivants. Par exemple, <tt>"36"</tt> et <tt>"36P"</tt> donnent tous deux <tt>{GET_SUCCESS, 36}</tt>.</p>
+
+<p> La fonction renvoie <tt>{return_status, value}</tt> si le type de r&eacute;ponse n'est pas indiqu&eacute; ou vaut <tt>GET_SHORT_ANSWER</tt>. Avec <tt>GET_LONG_ANSWER</tt>, le nombre de caract&egrave;res lus et la quantit&eacute; de blancs initiaux occupent les 3e et 4e positions. L'&eacute;tat <tt>GET_NOTHING</tt> n'est possible qu'avec la r&eacute;ponse longue.</p>
+
+<!-- ..\include\std\get.e -->
+
+<a name="_2260_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">s = value</font><font color="#880033">(</font><font color="#330033">"12345"</font><font color="#880033">}</font>
+<font color="#330033">s is </font><font color="#880033">{</font><font color="#330033">GET_SUCCESS, 12345</font><font color="#880033">} </font>
+</pre>
+
+<!-- ..\include\std\get.e -->
+
+<a name="_2261_example2"></a><a name="example2"></a><h5>Exemple 2&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">s = value</font><font color="#880033">(</font><font color="#330033">"{0, 1, -99.9}"</font><font color="#880033">)</font>
+<font color="#FF0055">-- s is {GET_SUCCESS, {0, 1, -99.9}} </font>
+</pre>
+
+<!-- ..\include\std\get.e -->
+
+<a name="_2262_example3"></a><a name="example3"></a><h5>Exemple 3&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">s = value</font><font color="#880033">(</font><font color="#330033">"+++"</font><font color="#880033">)</font>
+<font color="#FF0055">-- s is {GET_FAIL, 0} </font>
+</pre>
+
+<!-- ..\include\std\get.e -->
+
+<a name="_2263_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_get.html#_2248_get">get</a></p>
+
+<p> 
+<a name="stdgetdefaulted_value"></a><a name="value"></a> </p>
+
+<!-- ..\include\std\get.e -->
+
+<a name="_2265_defaulted_value"></a><a name="defaulted_value"></a><h4>8.14.3.3 defaulted_value</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/get.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">stdget</font>
+<font color="#0000FF">public function </font><font color="#330033">defaulted_value</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">st, </font><font color="#0000FF">object </font><font color="#330033">def, </font><font color="#0000FF">integer </font><font color="#330033">start_point = 1</font><font color="#880033">)</font>
+</pre>
+
+<p>   appelle la fonction <tt>value</tt> et renvoie la valeur obtenue en cas de succ&egrave;s, ou la valeur par d&eacute;faut en cas d'&eacute;chec.</p>
+
+<!-- ..\include\std\get.e -->
+
+<a name="_2266_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>st</tt>&nbsp;: objet dont on veut la valeur.
+</li><li><tt>def</tt>&nbsp;: la valeur renvoy&eacute;e si <tt>st</tt> est un atome ou si <tt>value(st)</tt> &eacute;choue.
+</li><li><tt>start_point</tt>&nbsp;: un entier, la position de <tt>st</tt> o&ugrave; commencer. 1 par d&eacute;faut
+</li></ol>
+<!-- ..\include\std\get.e -->
+
+<a name="_2267_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5><ul><li>Si <tt>st</tt> est un atome, <tt>def</tt> est renvoy&eacute;.
+</li><li>Si l'appel de <tt>value(st)</tt> r&eacute;ussit, <tt>value()[2]</tt> est renvoy&eacute;, sinon le param&egrave;tre <tt>def</tt>.
+</li></ul>
+<!-- ..\include\std\get.e -->
+
+<a name="_2268_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">object </font><font color="#330033">i = defaulted_value</font><font color="#880033">(</font><font color="#330033">"10"</font><font color="#330033">, 0</font><font color="#880033">)</font>
+<font color="#FF0055">-- i is 10 </font>
+
+<font color="#330033">i = defaulted_value</font><font color="#880033">(</font><font color="#330033">"abc"</font><font color="#330033">, 39</font><font color="#880033">) </font>
+<font color="#FF0055">-- i is 39 </font>
+
+<font color="#330033">i = defaulted_value</font><font color="#880033">(</font><font color="#330033">12, 42</font><font color="#880033">) </font>
+<font color="#FF0055">-- i is 42 </font>
+
+<font color="#330033">i = defaulted_value</font><font color="#880033">(</font><font color="#330033">"{1,2}"</font><font color="#330033">, 42</font><font color="#880033">) </font>
+<font color="#FF0055">-- i is {1,2} </font>
+</pre>
+
+<!-- ..\include\std\get.e -->
+
+<a name="_2269_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_get.html#_2256_value">value</a></p>
+
+<p> 
+<!-- ..\include\std\search.e -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_convert.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Haut</a></td>
+									<td><a href="std_search.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Outils fournis</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_convert.html">8.13 Conversion de types de donn&eacute;es</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="apiref.html">8 R&eacute;f&eacute;rence de l'API</a>
+									</td>
+									<td width="20%">
+										<a href="std_search.html">8.15 Recherche</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notes de version</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

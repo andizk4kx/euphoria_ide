@@ -1,0 +1,992 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="es">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria: el manual</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			b&uacute;squeda por nombre de <b>rutina</b> o de <b>constante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_net_url.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Arriba</a></td>
+									<td><a href="std_error.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Contenido</a></td>
+									<td><a href="key_index.html">&Iacute;ndice</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Herramientas incluidas</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_net_url.html">8.40 Manejo de URL</a>
+									</td>
+									<td width="20%">
+										Arriba: <a href="apiref.html">8 Referencia de la API</a>
+									</td>
+									<td width="20%">
+										<a href="std_error.html">8.42 Errores y advertencias</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notas de la versi&oacute;n</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5336_dynamiclinkingtoexternalcode"></a><a name="dynamiclinkingtoexternalcode"></a><h2>8.41 Enlace din&aacute;mico con c&oacute;digo externo</h2>
+<p> <div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="std_dll.html#_5336_dynamiclinkingtoexternalcode">8.41 Enlace din&aacute;mico con c&oacute;digo externo</a></div>
+<div class="toc_3"><a href="std_dll.html#_5337_ctypeconstants">8.41.1 Constantes de tipos de C</a></div>
+<div class="toc_4"><a href="std_dll.html#_5341_c_char">8.41.1.1 C_CHAR</a></div>
+<div class="toc_4"><a href="std_dll.html#_5343_c_byte">8.41.1.2 C_BYTE</a></div>
+<div class="toc_4"><a href="std_dll.html#_5345_c_uchar">8.41.1.3 C_UCHAR</a></div>
+<div class="toc_4"><a href="std_dll.html#_5347_c_ubyte">8.41.1.4 C_UBYTE</a></div>
+<div class="toc_4"><a href="std_dll.html#_5349_c_short">8.41.1.5 C_SHORT</a></div>
+<div class="toc_4"><a href="std_dll.html#_5351_c_word">8.41.1.6 C_WORD</a></div>
+<div class="toc_4"><a href="std_dll.html#_5353_c_ushort">8.41.1.7 C_USHORT</a></div>
+<div class="toc_4"><a href="std_dll.html#_5355_c_int">8.41.1.8 C_INT</a></div>
+<div class="toc_4"><a href="std_dll.html#_5357_c_bool">8.41.1.9 C_BOOL</a></div>
+<div class="toc_4"><a href="std_dll.html#_5359_c_uint">8.41.1.10 C_UINT</a></div>
+<div class="toc_4"><a href="std_dll.html#_5361_c_long">8.41.1.11 C_LONG</a></div>
+<div class="toc_4"><a href="std_dll.html#_5363_c_ulong">8.41.1.12 C_ULONG</a></div>
+<div class="toc_4"><a href="std_dll.html#_5365_c_size_t">8.41.1.13 C_SIZE_T</a></div>
+<div class="toc_4"><a href="std_dll.html#_5367_c_pointer">8.41.1.14 C_POINTER</a></div>
+<div class="toc_4"><a href="std_dll.html#_5369_c_longlong">8.41.1.15 C_LONGLONG</a></div>
+<div class="toc_4"><a href="std_dll.html#_5371_c_ulonglong">8.41.1.16 C_ULONGLONG</a></div>
+<div class="toc_4"><a href="std_dll.html#_5373_c_long_ptr">8.41.1.17 C_LONG_PTR</a></div>
+<div class="toc_4"><a href="std_dll.html#_5375_c_dword">8.41.1.18 C_DWORD</a></div>
+<div class="toc_4"><a href="std_dll.html#_5377_c_float">8.41.1.19 C_FLOAT</a></div>
+<div class="toc_4"><a href="std_dll.html#_5379_c_double">8.41.1.20 C_DOUBLE</a></div>
+<div class="toc_4"><a href="std_dll.html#_5381_c_dwordlong">8.41.1.21 C_DWORDLONG</a></div>
+<div class="toc_3"><a href="std_dll.html#_5382_externaleuphoriatypeconstants">8.41.2 Constantes de tipos externos de Euphoria</a></div>
+<div class="toc_4"><a href="std_dll.html#_5384_e_integer">8.41.2.1 E_INTEGER</a></div>
+<div class="toc_4"><a href="std_dll.html#_5386_e_atom">8.41.2.2 E_ATOM</a></div>
+<div class="toc_4"><a href="std_dll.html#_5388_e_sequence">8.41.2.3 E_SEQUENCE</a></div>
+<div class="toc_4"><a href="std_dll.html#_5390_e_object">8.41.2.4 E_OBJECT</a></div>
+<div class="toc_4"><a href="std_dll.html#_5392_sizeof">8.41.2.5 sizeof</a></div>
+<div class="toc_3"><a href="std_dll.html#_5394_constants">8.41.3 Constantes</a></div>
+<div class="toc_4"><a href="std_dll.html#_5396_null">8.41.3.1 NULL</a></div>
+<div class="toc_3"><a href="std_dll.html#_5397_routines">8.41.4 Rutinas</a></div>
+<div class="toc_4"><a href="std_dll.html#_5399_open_dll">8.41.4.1 open_dll</a></div>
+<div class="toc_4"><a href="std_dll.html#_5408_define_c_var">8.41.4.2 define_c_var</a></div>
+<div class="toc_4"><a href="std_dll.html#_5415_define_c_proc">8.41.4.3 define_c_proc</a></div>
+<div class="toc_4"><a href="std_dll.html#_5423_define_c_func">8.41.4.4 define_c_func</a></div>
+<div class="toc_4"><a href="std_dll.html#_5431_c_func">8.41.4.5 c_func</a></div>
+<div class="toc_4"><a href="std_dll.html#_5439_c_proc">8.41.4.6 c_proc</a></div>
+<div class="toc_4"><a href="std_dll.html#_5446_call_back">8.41.4.7 call_back</a></div>
+</div>
+</div>
+</p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5337_ctypeconstants"></a><a name="ctypeconstants"></a><h3>8.41.1 Constantes de tipos de C</h3>
+<p> Estas constantes de tipos de C se usan al definir funciones externas de C de una biblioteca compartida.</p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5338_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<p> V&eacute;ase <a href="std_dll.html#_5415_define_c_proc">define_c_proc</a></p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5339_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_dll.html#_5415_define_c_proc">define_c_proc</a>, <a href="std_dll.html#_5423_define_c_func">define_c_func</a>, <a href="std_dll.html#_5408_define_c_var">define_c_var</a></p>
+
+<p> 
+<a name="dllc_char"></a><a name="char"></a> </p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5341_c_char"></a><a name="c_char"></a><h4>8.41.1.1 C_CHAR</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/dll.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">dll</font>
+<font color="#0000FF">public constant </font><font color="#330033">C_CHAR</font>
+</pre>
+
+<p>  char 8 bits </p>
+
+<p> 
+<a name="dllc_byte"></a><a name="byte"></a> </p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5343_c_byte"></a><a name="c_byte"></a><h4>8.41.1.2 C_BYTE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/dll.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">dll</font>
+<font color="#0000FF">public constant </font><font color="#330033">C_BYTE</font>
+</pre>
+
+<p>  byte 8 bits </p>
+
+<p> 
+<a name="dllc_uchar"></a><a name="uchar"></a> </p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5345_c_uchar"></a><a name="c_uchar"></a><h4>8.41.1.3 C_UCHAR</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/dll.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">dll</font>
+<font color="#0000FF">public constant </font><font color="#330033">C_UCHAR</font>
+</pre>
+
+<p>  unsigned char 8 bits </p>
+
+<p> 
+<a name="dllc_ubyte"></a><a name="ubyte"></a> </p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5347_c_ubyte"></a><a name="c_ubyte"></a><h4>8.41.1.4 C_UBYTE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/dll.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">dll</font>
+<font color="#0000FF">public constant </font><font color="#330033">C_UBYTE</font>
+</pre>
+
+<p>  ubyte 8 bits </p>
+
+<p> 
+<a name="dllc_short"></a><a name="short"></a> </p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5349_c_short"></a><a name="c_short"></a><h4>8.41.1.5 C_SHORT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/dll.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">dll</font>
+<font color="#0000FF">public constant </font><font color="#330033">C_SHORT</font>
+</pre>
+
+<p>  short 16 bits </p>
+
+<p> 
+<a name="dllc_word"></a><a name="word"></a> </p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5351_c_word"></a><a name="c_word"></a><h4>8.41.1.6 C_WORD</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/dll.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">dll</font>
+<font color="#0000FF">public constant </font><font color="#330033">C_WORD</font>
+</pre>
+
+<p>  word 16 bits </p>
+
+<p> 
+<a name="dllc_ushort"></a><a name="ushort"></a> </p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5353_c_ushort"></a><a name="c_ushort"></a><h4>8.41.1.7 C_USHORT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/dll.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">dll</font>
+<font color="#0000FF">public constant </font><font color="#330033">C_USHORT</font>
+</pre>
+
+<p>  unsigned short 16 bits </p>
+
+<p> 
+<a name="dllc_int"></a><a name="int"></a> </p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5355_c_int"></a><a name="c_int"></a><h4>8.41.1.8 C_INT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/dll.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">dll</font>
+<font color="#0000FF">public constant </font><font color="#330033">C_INT</font>
+</pre>
+
+<p>  int 32 bits </p>
+
+<p> 
+<a name="dllc_bool"></a><a name="bool"></a> </p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5357_c_bool"></a><a name="c_bool"></a><h4>8.41.1.9 C_BOOL</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/dll.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">dll</font>
+<font color="#0000FF">public constant </font><font color="#330033">C_BOOL</font>
+</pre>
+
+<p>  bool 32 bits </p>
+
+<p> 
+<a name="dllc_uint"></a><a name="uint"></a> </p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5359_c_uint"></a><a name="c_uint"></a><h4>8.41.1.10 C_UINT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/dll.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">dll</font>
+<font color="#0000FF">public constant </font><font color="#330033">C_UINT</font>
+</pre>
+
+<p>  unsigned int 32 bits </p>
+
+<p> 
+<a name="dllc_long"></a><a name="long"></a> </p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5361_c_long"></a><a name="c_long"></a><h4>8.41.1.11 C_LONG</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/dll.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">dll</font>
+<font color="#0000FF">public constant </font><font color="#330033">C_LONG</font>
+</pre>
+
+<p>  long 32 bits, salvo en <em>Unix</em> de 64 bits, donde tiene 64 bits </p>
+
+<p> 
+<a name="dllc_ulong"></a><a name="ulong"></a> </p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5363_c_ulong"></a><a name="c_ulong"></a><h4>8.41.1.12 C_ULONG</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/dll.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">dll</font>
+<font color="#0000FF">public constant </font><font color="#330033">C_ULONG</font>
+</pre>
+
+<p>  unsigned long 32 bits, salvo en <em>Unix</em> de 64 bits, donde tiene 64 bits </p>
+
+<p> 
+<a name="dllc_size_t"></a><a name="size_t"></a> </p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5365_c_size_t"></a><a name="c_size_t"></a><h4>8.41.1.13 C_SIZE_T</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/dll.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">dll</font>
+<font color="#0000FF">public constant </font><font color="#330033">C_SIZE_T</font>
+</pre>
+
+<p>  size_t unsigned long 32 bits, salvo en <em>Unix</em> de 64 bits, donde tiene 64 bits </p>
+
+<p> 
+<a name="dllc_pointer"></a><a name="pointer"></a> </p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5367_c_pointer"></a><a name="c_pointer"></a><h4>8.41.1.14 C_POINTER</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/dll.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">dll</font>
+<font color="#0000FF">public constant </font><font color="#330033">C_POINTER</font>
+</pre>
+
+<p>  cualquier puntero v&aacute;lido </p>
+
+<p> 
+<a name="dllc_longlong"></a><a name="longlong"></a> </p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5369_c_longlong"></a><a name="c_longlong"></a><h4>8.41.1.15 C_LONGLONG</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/dll.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">dll</font>
+<font color="#0000FF">public constant </font><font color="#330033">C_LONGLONG</font>
+</pre>
+
+<p>  longlong 64 bits </p>
+
+<p> 
+<a name="dllc_ulonglong"></a><a name="ulonglong"></a> </p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5371_c_ulonglong"></a><a name="c_ulonglong"></a><h4>8.41.1.16 C_ULONGLONG</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/dll.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">dll</font>
+<font color="#0000FF">public constant </font><font color="#330033">C_ULONGLONG</font>
+</pre>
+
+<p>  unsigned longlong 64 bits </p>
+
+<p> 
+<a name="dllc_long_ptr"></a><a name="long_ptr"></a> </p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5373_c_long_ptr"></a><a name="c_long_ptr"></a><h4>8.41.1.17 C_LONG_PTR</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/dll.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">dll</font>
+<font color="#0000FF">public constant </font><font color="#330033">C_LONG_PTR</font>
+</pre>
+
+<p>  entero con signo del tama&ntilde;o de un puntero </p>
+
+<p> 
+<a name="dllc_dword"></a><a name="dword"></a> </p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5375_c_dword"></a><a name="c_dword"></a><h4>8.41.1.18 C_DWORD</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/dll.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">dll</font>
+<font color="#0000FF">public constant </font><font color="#330033">C_DWORD</font>
+</pre>
+
+<p>  dword 32 bits </p>
+
+<p> 
+<a name="dllc_float"></a><a name="float"></a> </p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5377_c_float"></a><a name="c_float"></a><h4>8.41.1.19 C_FLOAT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/dll.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">dll</font>
+<font color="#0000FF">public constant </font><font color="#330033">C_FLOAT</font>
+</pre>
+
+<p>  float 32 bits </p>
+
+<p> 
+<a name="dllc_double"></a><a name="double"></a> </p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5379_c_double"></a><a name="c_double"></a><h4>8.41.1.20 C_DOUBLE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/dll.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">dll</font>
+<font color="#0000FF">public constant </font><font color="#330033">C_DOUBLE</font>
+</pre>
+
+<p>  double 64 bits </p>
+
+<p> 
+<a name="dllc_dwordlong"></a><a name="dwordlong"></a> </p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5381_c_dwordlong"></a><a name="c_dwordlong"></a><h4>8.41.1.21 C_DWORDLONG</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/dll.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">dll</font>
+<font color="#0000FF">public constant </font><font color="#330033">C_DWORDLONG</font>
+</pre>
+
+<p>  dwordlong 64 bits </p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5382_externaleuphoriatypeconstants"></a><a name="externaleuphoriatypeconstants"></a><h3>8.41.2 Constantes de tipos externos de Euphoria</h3>
+<p> Se usan para los argumentos y el valor devuelto de una biblioteca compartida de Euphoria (<tt>.dll</tt>, <tt>.so</tt> o <tt>.dylib</tt>).</p>
+
+<p> 
+<a name="dlle_integer"></a><a name="integer"></a> </p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5384_e_integer"></a><a name="e_integer"></a><h4>8.41.2.1 E_INTEGER</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/dll.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">dll</font>
+<font color="#0000FF">public constant </font><font color="#330033">E_INTEGER</font>
+</pre>
+
+<p>  integer </p>
+
+<p> 
+<a name="dlle_atom"></a><a name="atom"></a> </p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5386_e_atom"></a><a name="e_atom"></a><h4>8.41.2.2 E_ATOM</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/dll.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">dll</font>
+<font color="#0000FF">public constant </font><font color="#330033">E_ATOM</font>
+</pre>
+
+<p>  atom </p>
+
+<p> 
+<a name="dlle_sequence"></a><a name="sequence"></a> </p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5388_e_sequence"></a><a name="e_sequence"></a><h4>8.41.2.3 E_SEQUENCE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/dll.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">dll</font>
+<font color="#0000FF">public constant </font><font color="#330033">E_SEQUENCE</font>
+</pre>
+
+<p>  sequence </p>
+
+<p> 
+<a name="dlle_object"></a><a name="object"></a> </p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5390_e_object"></a><a name="e_object"></a><h4>8.41.2.4 E_OBJECT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/dll.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">dll</font>
+<font color="#0000FF">public constant </font><font color="#330033">E_OBJECT</font>
+</pre>
+
+<p>  object </p>
+
+<p> 
+<a name="eusizeof"></a> </p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5392_sizeof"></a><a name="sizeof"></a><h4>8.41.2.5 sizeof</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function sizeof</font><font color="#880033">( </font><font color="#0000FF">atom </font><font color="#330033">data_type </font><font color="#880033">)</font>
+</pre>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5393_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>data_type</tt> Una constante de tipo de datos de C
+</li></ol>
+<p>Devuelve el tama&ntilde;o, en bytes, del tipo de datos indicado.</p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5394_constants"></a><a name="constants"></a><h3>8.41.3 Constantes</h3>
+<p> 
+<a name="dllnull"></a> </p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5396_null"></a><a name="null"></a><h4>8.41.3.1 NULL</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/dll.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">dll</font>
+<font color="#0000FF">public constant </font><font color="#330033">NULL</font>
+</pre>
+
+<p>   El puntero NULL de C</p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5397_routines"></a><a name="routines"></a><h3>8.41.4 Rutinas</h3>
+<p> 
+<a name="dllopen_dll"></a><a name="dll"></a> </p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5399_open_dll"></a><a name="open_dll"></a><h4>8.41.4.1 open_dll</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/dll.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">dll</font>
+<font color="#0000FF">public function </font><font color="#330033">open_dll</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">file_name</font><font color="#880033">)</font>
+</pre>
+
+<p>   abre una biblioteca de enlace din&aacute;mico de <em>Windows</em> (<tt>.dll</tt>) o una biblioteca compartida de <em>Unix</em> (<tt>.so</tt>).</p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5400_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>file_name</tt>: una secuencia, el nombre de la biblioteca compartida que se abre o una secuencia de nombres de archivo que se prueban.
+</li></ol>
+<!-- ..\include\std\dll.e -->
+
+<a name="_5401_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>&aacute;tomo</strong>, en realidad una direcci&oacute;n de 32 bits. Se devuelve 0 si no se encuentra la <tt>.dll</tt>.</p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5402_errors"></a><a name="errors"></a><h5>Errores:</h5>
+<p> La longitud de <tt>file_name</tt> (o de cualquier nombre de archivo que contenga) no deber&iacute;a superar los 1_024 caracteres.</p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5403_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> <tt>file_name</tt> puede ser un nombre de archivo relativo o absoluto. La mayor&iacute;a de los sistemas buscan los archivos no relativos en su ruta de b&uacute;squeda habitual.</p>
+
+<p> <tt>file_name</tt> puede ser una lista de nombres que se prueban. Sobre todo en las distintas plataformas Linux, el nombre no siempre es el mismo. Por ejemplo, puede probar <tt>libmylib.so, libmylib.so.1, libmylib.so.1.0, libmylib.so.1.0.0.</tt> Se devuelve la primera biblioteca que se cargue con &eacute;xito. Si no se puede cargar ninguna, se devuelve cero tras agotar la lista.</p>
+
+<p> El valor que devuelve <tt>open_dll</tt> se puede pasar a <tt>define_c_proc</tt>, <tt>define_c_func</tt> o <tt>define_c_var</tt>.</p>
+
+<p> Puede abrir varias veces el mismo archivo <tt>.dll</tt> o <tt>.so</tt>. No se usa m&aacute;s memoria y siempre obtiene el mismo n&uacute;mero.</p>
+
+<p> Euphoria cierra autom&aacute;ticamente la <tt>.dll</tt> o el <tt>.so</tt> al final de la ejecuci&oacute;n.</p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5404_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#0000FF">atom </font><font color="#330033">user32</font>
+<font color="#330033">user32 = open_dll</font><font color="#880033">(</font><font color="#330033">"user32.dll"</font><font color="#880033">) </font>
+<font color="#0000FF">if </font><font color="#330033">user32 = 0 </font><font color="#0000FF">then </font>
+<font color="#0000FF">   puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"Couldn't open user32.dll!\n"</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+</pre>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5405_example2"></a><a name="example2"></a><h5>Ejemplo 2:</h5>
+<pre class="examplecode"><font color="#0000FF">atom </font><font color="#330033">mysql_lib</font>
+<font color="#330033">mysql_lib = open_dll</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">"libmysqlclient.so"</font><font color="#330033">, </font><font color="#330033">"libmysqlclient.so.15"</font><font color="#330033">,  </font>
+<font color="#330033">                     "libmysqlclient.so.15.0"</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#0000FF">if </font><font color="#330033">mysql_lib = 0 </font><font color="#0000FF">then </font>
+<font color="#0000FF">  puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"Couldn't find the mysql client library\n"</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+</pre>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5406_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_dll.html#_5423_define_c_func">define_c_func</a>, <a href="std_dll.html#_5415_define_c_proc">define_c_proc</a>, <a href="std_dll.html#_5408_define_c_var">define_c_var</a>, <a href="std_dll.html#_5431_c_func">c_func</a>, <a href="std_dll.html#_5439_c_proc">c_proc</a></p>
+
+<p> 
+<a name="dlldefine_c_var"></a><a name="c_var"></a> </p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5408_define_c_var"></a><a name="define_c_var"></a><h4>8.41.4.2 define_c_var</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/dll.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">dll</font>
+<font color="#0000FF">public function </font><font color="#330033">define_c_var</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">lib, </font><font color="#0000FF">sequence </font><font color="#330033">variable_name</font><font color="#880033">)</font>
+</pre>
+
+<p>   obtiene la direcci&oacute;n de un s&iacute;mbolo de una biblioteca compartida o de la RAM.</p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5409_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>lib</tt>: un &aacute;tomo, la direcci&oacute;n de un <tt>.so</tt> de <em>Unix</em> o una <tt>.dll</tt> de <em>Windows</em>, tal como la devuelve <tt>open_dll</tt>.
+</li><li><tt>variable_name</tt>: una secuencia, el nombre de una variable p&uacute;blica de C definida en la biblioteca.
+</li></ol>
+<!-- ..\include\std\dll.e -->
+
+<a name="_5410_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>&aacute;tomo</strong>, la direcci&oacute;n de memoria de <tt>variable_name</tt>.</p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5411_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Una vez que tiene la direcci&oacute;n de una variable de C y conoce su tipo, puede usar <tt>peek</tt> y <tt>poke</tt> para leer o escribir su valor. Del mismo modo puede obtener la direcci&oacute;n de una funci&oacute;n de C y pasarla a cualquier rutina externa que necesite una direcci&oacute;n de retorno (callback).</p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5412_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<p> v&eacute;ase <tt>.../euphoria/demo/linux/mylib.ex</tt></p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5413_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_dll.html#_5439_c_proc">c_proc</a>, <a href="std_dll.html#_5423_define_c_func">define_c_func</a>, <a href="std_dll.html#_5431_c_func">c_func</a>, <a href="std_dll.html#_5399_open_dll">open_dll</a></p>
+
+<p> 
+<a name="dlldefine_c_proc"></a><a name="c_proc"></a> </p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5415_define_c_proc"></a><a name="define_c_proc"></a><h4>8.41.4.3 define_c_proc</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/dll.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">dll</font>
+<font color="#0000FF">public function </font><font color="#330033">define_c_proc</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">lib, </font><font color="#0000FF">object </font><font color="#330033">routine_name, </font><font color="#0000FF">sequence </font><font color="#330033">arg_types</font><font color="#880033">)</font>
+</pre>
+
+<p>   define las caracter&iacute;sticas de una funci&oacute;n de C o de una rutina en c&oacute;digo m&aacute;quina que quiere llamar como procedimiento desde su programa de Euphoria.</p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5416_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>lib</tt>: un objeto, un punto de entrada devuelto como &aacute;tomo por <a href="std_dll.html#_5399_open_dll">open_dll</a>, o <tt>""</tt> para una rutina cuya direcci&oacute;n en la RAM se conoce.
+</li><li><tt>routine_name</tt>: un objeto, el nombre de un procedimiento de un objeto compartido o la direcci&oacute;n de m&aacute;quina del procedimiento.
+</li><li><tt>argtypes</tt>: una secuencia de constantes de tipos.
+</li></ol>
+<!-- ..\include\std\dll.e -->
+
+<a name="_5417_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Se devuelve un <strong>entero</strong> peque&ntilde;o, conocido como identificador de rutina.</p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5418_errors"></a><a name="errors"></a><h5>Errores:</h5>
+<p> La longitud de <tt>name</tt> no deber&iacute;a superar los 1_024 caracteres.</p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5419_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Use el identificador devuelto como primer argumento de <a href="std_dll.html#_5439_c_proc">c_proc</a> cuando quiera llamar a la rutina desde Euphoria.</p>
+
+<p> Un valor <tt>-1</tt> indica que no se encontr&oacute; el procedimiento o que no se pudo enlazar con &eacute;l.</p>
+
+<p> En <em>Windows</em> puede anteponer un car&aacute;cter <tt>'+'</tt> al nombre del procedimiento. As&iacute; Euphoria sabe que la funci&oacute;n usa la convenci&oacute;n de llamada cdecl. Por defecto supone que las rutinas de C aceptan la convenci&oacute;n stdcall.</p>
+
+<p> Al definir una rutina en c&oacute;digo m&aacute;quina, <tt>lib</tt> debe ser la secuencia vac&iacute;a, <tt>""</tt> o <tt>{}</tt>, y <tt>routine_name</tt> indica la direcci&oacute;n de la rutina. Puede escribir con poke los bytes de c&oacute;digo m&aacute;quina en un bloque de memoria reservado con <tt>allocate</tt>. En <em>Windows</em> se espera normalmente que la rutina siga la convenci&oacute;n stdcall; si prefiere cdecl, escriba <tt>{'+', address}</tt> en lugar de address.</p>
+
+<p> <tt>argtypes</tt> se compone de constantes que describen los tipos de C de los argumentos del procedimiento. Tambi&eacute;n sirven para definir par&aacute;metros de c&oacute;digo m&aacute;quina.</p>
+
+<p> La funci&oacute;n de C que define puede haberla creado el traductor de Euphoria a C; en ese caso puede pasarle datos de Euphoria y recibirlos de ella. M&aacute;s arriba hay una lista de los tipos de Euphoria.</p>
+
+<p> Puede pasar cualquier tipo entero o puntero de C. Tambi&eacute;n puede pasar un &aacute;tomo de Euphoria como double o float de C.</p>
+
+<p> Los tipos de par&aacute;metro de 4 bytes o menos se pasan todos de la misma manera, as&iacute; que no hace falta ser exacto.</p>
+
+<p> Actualmente no se puede pasar una estructura de C por valor, solo un puntero a ella. Pero puede pasar un entero de 64 bits como si fueran dos C_LONG: primero la palabra doble inferior y despu&eacute;s la superior.</p>
+
+<p> La funci&oacute;n de C puede devolver un valor, pero se ignora. Si quiere usarlo, def&iacute;nala con <a href="std_dll.html#_5423_define_c_func">define_c_func</a> y ll&aacute;mela con <a href="std_dll.html#_5431_c_func">c_func</a>.</p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5420_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#0000FF">atom </font><font color="#330033">user32</font>
+<font color="#0000FF">integer </font><font color="#330033">ShowWindow </font>
+ 
+<font color="#FF0055">-- open user32.dll - it contains the ShowWindow C function </font>
+<font color="#330033">user32 = open_dll</font><font color="#880033">(</font><font color="#330033">"user32.dll"</font><font color="#880033">) </font>
+ 
+<font color="#FF0055">-- It has 2 parameters that are both C int. </font>
+<font color="#330033">ShowWindow = define_c_proc</font><font color="#880033">(</font><font color="#330033">user32, </font><font color="#330033">"ShowWindow"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">C_INT, C_INT</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#FF0055">-- If ShowWindow used the cdecl convention,  </font>
+<font color="#FF0055">-- we would have coded "+ShowWindow" here </font>
+ 
+<font color="#0000FF">if </font><font color="#330033">ShowWindow = -1 </font><font color="#0000FF">then </font>
+<font color="#0000FF">    puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"ShowWindow not found!\n"</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+</pre>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5421_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_dll.html#_5439_c_proc">c_proc</a>, <a href="std_dll.html#_5423_define_c_func">define_c_func</a>, <a href="std_dll.html#_5431_c_func">c_func</a>, <a href="std_dll.html#_5399_open_dll">open_dll</a></p>
+
+<p> 
+<a name="dlldefine_c_func"></a><a name="c_func"></a> </p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5423_define_c_func"></a><a name="define_c_func"></a><h4>8.41.4.4 define_c_func</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/dll.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">dll</font>
+<font color="#0000FF">public function </font><font color="#330033">define_c_func</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">lib, </font><font color="#0000FF">object </font><font color="#330033">routine_name, </font><font color="#0000FF">sequence </font><font color="#330033">arg_types,</font>
+<font color="#0000FF">        atom </font><font color="#330033">return_type</font><font color="#880033">)</font>
+</pre>
+
+<p>   define las caracter&iacute;sticas de una funci&oacute;n de C o de una rutina en c&oacute;digo m&aacute;quina que devuelve un valor.</p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5424_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>lib</tt>: un objeto, un punto de entrada devuelto como &aacute;tomo por <a href="std_dll.html#_5399_open_dll">open_dll</a>, o <tt>""</tt> para una rutina cuya direcci&oacute;n en la RAM se conoce.
+</li><li><tt>routine_name</tt>: un objeto, el nombre de un procedimiento de un objeto compartido o la direcci&oacute;n de m&aacute;quina del procedimiento.
+</li><li><tt>argtypes</tt>: una secuencia de constantes de tipos.
+</li><li><tt>return_type</tt>: un &aacute;tomo que indica el tipo que devuelve la funci&oacute;n.
+</li></ol>
+<!-- ..\include\std\dll.e -->
+
+<a name="_5425_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Se devuelve un <strong>entero</strong> peque&ntilde;o, conocido como identificador de rutina.</p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5426_errors"></a><a name="errors"></a><h5>Errores:</h5>
+<p> La longitud de <tt>name</tt> no deber&iacute;a superar los 1_024 caracteres.</p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5427_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Use el identificador devuelto como primer argumento de <a href="std_dll.html#_5439_c_proc">c_proc</a> cuando quiera llamar a la rutina desde Euphoria.</p>
+
+<p> Un valor <tt>-1</tt> indica que no se encontr&oacute; el procedimiento o que no se pudo enlazar con &eacute;l.</p>
+
+<p> En <em>Windows</em> puede anteponer un car&aacute;cter <tt>'+'</tt> al nombre de la funci&oacute;n. As&iacute; Euphoria sabe que la funci&oacute;n usa la convenci&oacute;n de llamada cdecl. Por defecto supone que las rutinas de C aceptan la convenci&oacute;n stdcall.</p>
+
+<p> Al definir una rutina en c&oacute;digo m&aacute;quina, <tt>x1</tt> debe ser la secuencia vac&iacute;a ( <tt>""</tt> o <tt>{}</tt>) y <tt>x2</tt> indica la direcci&oacute;n de la rutina. Puede escribir con poke los bytes de c&oacute;digo m&aacute;quina en un bloque de memoria reservado con <tt>allocate</tt>. En <em>Windows</em> se espera normalmente que la rutina siga la convenci&oacute;n stdcall; si prefiere cdecl, escriba <tt>{'+', address}</tt> en lugar de address para <tt>x2</tt>.</p>
+
+<p> La funci&oacute;n de C que define puede haberla creado el traductor de Euphoria a C; en ese caso puede pasarle datos de Euphoria y recibirlos de ella. En <tt>dll.e</tt> hay una lista de los tipos de Euphoria:</p>
+<ul><li>E_INTEGER = #06000004
+</li><li>E_ATOM    = #07000004
+</li><li>E_SEQUENCE= #08000004
+</li><li>E_OBJECT  = #09000004
+</li></ul>
+<p>Puede pasar o devolver cualquier tipo entero o puntero de C. Tambi&eacute;n puede pasar un &aacute;tomo de Euphoria como double o float de C, y recibir un double o float de C como &aacute;tomo de Euphoria.</p>
+
+<p> Los tipos de par&aacute;metro de 4 bytes o menos se pasan todos de la misma manera, as&iacute; que no hace falta ser exacto al elegir uno de 4 bytes. Pero la distinci&oacute;n entre con signo y sin signo puede ser importante en el tipo que devuelve una funci&oacute;n.</p>
+
+<p> Actualmente no se puede pasar una estructura de C por valor ni recibirla como resultado, solo un puntero a ella. Pero puede pasar un entero de 64 bits como dos <tt>C_LONG</tt>: primero la palabra doble inferior y despu&eacute;s la superior.</p>
+
+<p> Si no le interesa el valor que devuelve la funci&oacute;n de C, def&iacute;nala con <a href="std_dll.html#_5415_define_c_proc">define_c_proc</a> y ll&aacute;mela con <a href="std_dll.html#_5439_c_proc">c_proc</a>.</p>
+
+<p> Si usa euiw para llamar a una rutina de C cdecl que devuelve un valor de coma flotante, quiz&aacute; no funcione. La raz&oacute;n es que el compilador Watcom C (con el que se construye <tt>euiw</tt>) trata esos valores de una forma no est&aacute;ndar.</p>
+
+<p> Pasar valores de coma flotante a una rutina en c&oacute;digo m&aacute;quina es m&aacute;s r&aacute;pido con <tt>c_func</tt> que con <tt>call</tt>, porque no hace falta usar <tt>atom_to_float64</tt> y <tt>poke</tt> para ponerlos en memoria.</p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5428_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#0000FF">atom </font><font color="#330033">user32</font>
+<font color="#0000FF">integer </font><font color="#330033">LoadIcon </font>
+ 
+<font color="#FF0055">-- open user32.dll - it contains the LoadIconA C function </font>
+<font color="#330033">user32 = open_dll</font><font color="#880033">(</font><font color="#330033">"user32.dll"</font><font color="#880033">) </font>
+ 
+<font color="#FF0055">-- It takes a C pointer and a C int as parameters. </font>
+<font color="#FF0055">-- It returns a C int as a result. </font>
+<font color="#330033">LoadIcon = define_c_func</font><font color="#880033">(</font><font color="#330033">user32, </font><font color="#330033">"LoadIconA"</font><font color="#330033">, </font>
+<font color="#993333">                         {</font><font color="#330033">C_POINTER, C_INT</font><font color="#993333">}</font><font color="#330033">, C_INT</font><font color="#880033">) </font>
+<font color="#FF0055">-- We use "LoadIconA" here because we know that LoadIconA </font>
+<font color="#FF0055">-- needs the stdcall convention, as do </font>
+<font color="#FF0055">-- all standard .dll routines in the WINDOWS API.  </font>
+<font color="#FF0055">-- To specify the cdecl convention, we would have used "+LoadIconA". </font>
+
+<font color="#0000FF">if </font><font color="#330033">LoadIcon = -1 </font><font color="#0000FF">then </font>
+<font color="#0000FF">    puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"LoadIconA could not be found!\n"</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+</pre>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5429_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <tt>demo\callmach.ex</tt>, <a href="std_dll.html#_5431_c_func">c_func</a>, <a href="std_dll.html#_5415_define_c_proc">define_c_proc</a>, <a href="std_dll.html#_5439_c_proc">c_proc</a>, <a href="std_dll.html#_5399_open_dll">open_dll</a></p>
+
+<p> 
+<a name="euc_func"></a><a name="func"></a> </p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5431_c_func"></a><a name="c_func"></a><h4>8.41.4.5 c_func</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function c_func</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">rid, </font><font color="#0000FF">sequence </font><font color="#330033">args=</font><font color="#993333">{}</font><font color="#880033">)</font>
+</pre>
+
+<p> llama por identificador de rutina a una funci&oacute;n de C, una funci&oacute;n en c&oacute;digo m&aacute;quina o una funci&oacute;n de Euphoria traducida o compilada.</p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5432_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>rid</tt>: un entero, el routine_id de la funci&oacute;n externa que se llama.
+</li><li><tt>args</tt>: una secuencia, la lista de par&aacute;metros que se pasan a la funci&oacute;n
+</li></ol>
+<!-- ..\include\std\dll.e -->
+
+<a name="_5433_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>objeto</strong> cuyo tipo y significado se definieron al llamar a <a href="std_dll.html#_5423_define_c_func">define_c_func</a>.</p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5434_errors"></a><a name="errors"></a><h5>Errores:</h5>
+<p> Si <tt>rid</tt> no es un identificador de rutina v&aacute;lido, o los argumentos no se ajustan al prototipo de la rutina, se produce un error.</p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5435_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> <tt>rid</tt> debe proceder de <a href="std_dll.html#_5423_define_c_func">define_c_func</a>, <strong>no</strong> de <a href="std_machine.html#_5810_routine_id">routine_id</a>. Las comprobaciones de tipos son distintas y, en el mejor de los casos, obtendr&iacute;a una excepci&oacute;n de nivel de m&aacute;quina.</p>
+
+<p> Si la funci&oacute;n no recibe argumentos, <tt>args</tt> debe ser <tt>{}</tt>.</p>
+
+<p> Si pasa un argumento con parte fraccionaria donde la funci&oacute;n de C espera un tipo entero, se redondea hacia cero. Por ejemplo, <tt>5.9</tt> se pasa como <tt>5</tt> y <tt>-5.9</tt> como <tt>-5</tt>.</p>
+
+<p> La funci&oacute;n puede formar parte de una <tt>.dll</tt> o un <tt>.so</tt> creado por el traductor de Euphoria a C. En ese caso puede devolver un &aacute;tomo o una secuencia de Euphoria. Las funciones de C y de c&oacute;digo m&aacute;quina solo pueden devolver enteros o, m&aacute;s en general, &aacute;tomos (n&uacute;meros de coma flotante IEEE).</p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5436_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#0000FF">atom </font><font color="#330033">user32, hwnd, ps, hdc</font>
+<font color="#0000FF">integer </font><font color="#330033">BeginPaint </font>
+
+<font color="#FF0055">-- open user32.dll - it contains the BeginPaint C function </font>
+<font color="#330033">user32 = open_dll</font><font color="#880033">(</font><font color="#330033">"user32.dll"</font><font color="#880033">) </font>
+ 
+<font color="#FF0055">-- the C function BeginPaint takes a C int argument and </font>
+<font color="#FF0055">-- a C pointer, and returns a C int as a result: </font>
+<font color="#330033">BeginPaint = define_c_func</font><font color="#880033">(</font><font color="#330033">user32, </font><font color="#330033">"BeginPaint"</font><font color="#330033">, </font>
+<font color="#993333">                           {</font><font color="#330033">C_INT, C_POINTER</font><font color="#993333">}</font><font color="#330033">, C_INT</font><font color="#880033">) </font>
+ 
+<font color="#FF0055">-- call BeginPaint, passing hwnd and ps as the arguments, </font>
+<font color="#FF0055">-- hdc is assigned the result: </font>
+<font color="#330033">hdc = </font><font color="#0000FF">c_func</font><font color="#880033">(</font><font color="#330033">BeginPaint, </font><font color="#993333">{</font><font color="#330033">hwnd, ps</font><font color="#993333">}</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5437_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_dll.html#_5439_c_proc">c_proc</a>, <a href="std_dll.html#_5415_define_c_proc">define_c_proc</a>, <a href="std_dll.html#_5399_open_dll">open_dll</a>, <a href="platform.html#_594_platformspecificissues">Particularidades de las plataformas</a></p>
+
+<p> 
+<a name="euc_proc"></a><a name="proc"></a> </p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5439_c_proc"></a><a name="c_proc"></a><h4>8.41.4.6 c_proc</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">procedure c_proc</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">rid, </font><font color="#0000FF">sequence </font><font color="#330033">args=</font><font color="#993333">{}</font><font color="#880033">)</font>
+</pre>
+
+<p> llama por identificador de rutina a una funci&oacute;n void de C, una funci&oacute;n en c&oacute;digo m&aacute;quina o un procedimiento de Euphoria traducido o compilado.</p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5440_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>rid</tt>: un entero, el routine_id de la funci&oacute;n externa que se llama.
+</li><li><tt>args</tt>: una secuencia, la lista de par&aacute;metros que se pasan a la funci&oacute;n
+</li></ol>
+<!-- ..\include\std\dll.e -->
+
+<a name="_5441_errors"></a><a name="errors"></a><h5>Errores:</h5>
+<p> Si <tt>rid</tt> no es un identificador de rutina v&aacute;lido, o los argumentos no se ajustan al prototipo de la rutina, se produce un error.</p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5442_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> <tt>rid</tt> debe proceder de <a href="std_dll.html#_5415_define_c_proc">define_c_proc</a>, <strong>no</strong> de <a href="std_machine.html#_5810_routine_id">routine_id</a>. Las comprobaciones de tipos son distintas y, en el mejor de los casos, obtendr&iacute;a una excepci&oacute;n de nivel de m&aacute;quina.</p>
+
+<p> Si el procedimiento no recibe argumentos, <tt>args</tt> debe ser <tt>{}</tt>.</p>
+
+<p> Si pasa un argumento con parte fraccionaria donde la funci&oacute;n void de C espera un tipo entero, se redondea hacia cero. Por ejemplo, <tt>5.9</tt> se pasa como <tt>5</tt> y <tt>-5.9</tt> como <tt>-5</tt>.</p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5443_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#0000FF">atom </font><font color="#330033">user32, hwnd, rect</font>
+<font color="#0000FF">integer </font><font color="#330033">GetClientRect </font>
+ 
+<font color="#FF0055">-- open user32.dll - it contains the GetClientRect C function </font>
+<font color="#330033">user32 = open_dll</font><font color="#880033">(</font><font color="#330033">"user32.dll"</font><font color="#880033">) </font>
+ 
+<font color="#FF0055">-- GetClientRect is a VOID C function that takes a C int </font>
+<font color="#FF0055">-- and a C pointer as its arguments: </font>
+<font color="#330033">GetClientRect = define_c_proc</font><font color="#880033">(</font><font color="#330033">user32, </font><font color="#330033">"GetClientRect"</font><font color="#330033">, </font>
+<font color="#993333">                              {</font><font color="#330033">C_INT, C_POINTER</font><font color="#993333">}</font><font color="#880033">) </font>
+ 
+<font color="#FF0055">-- pass hwnd and rect as the arguments </font>
+<font color="#0000FF">c_proc</font><font color="#880033">(</font><font color="#330033">GetClientRect, </font><font color="#993333">{</font><font color="#330033">hwnd, rect</font><font color="#993333">}</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5444_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_dll.html#_5431_c_func">c_func</a>, <a href="std_dll.html#_5423_define_c_func">define_c_func</a>, <a href="std_dll.html#_5399_open_dll">open_dll</a>, <a href="platform.html#_594_platformspecificissues">Particularidades de las plataformas</a></p>
+
+<p> 
+<a name="dllcall_back"></a><a name="back"></a> </p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5446_call_back"></a><a name="call_back"></a><h4>8.41.4.7 call_back</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/dll.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">dll</font>
+<font color="#0000FF">public function </font><font color="#330033">call_back</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">id</font><font color="#880033">)</font>
+</pre>
+
+<p>   obtiene la direcci&oacute;n de m&aacute;quina de un procedimiento de Euphoria.</p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5447_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>id</tt>: un objeto, el identificador devuelto por <a href="std_machine.html#_5810_routine_id">routine_id</a> (de la funci&oacute;n o procedimiento) o un par <tt>{'+', id}</tt>.
+</li></ol>
+<!-- ..\include\std\dll.e -->
+
+<a name="_5448_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>&aacute;tomo</strong>, la direcci&oacute;n del c&oacute;digo m&aacute;quina de la rutina. <em>Windows</em>, una rutina externa de C de una <tt>.dll</tt> de <em>Windows</em> o una biblioteca compartida de <em>Unix</em> (<tt>.so</tt>) pueden usarla como direcci&oacute;n de retorno (&laquo;call-back&raquo;) de 32 bits para llamar a su rutina de Euphoria.</p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5449_errors"></a><a name="errors"></a><h5>Errores:</h5>
+<p> La longitud de <tt>name</tt> no deber&iacute;a superar los 1_024 caracteres.</p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5450_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Por defecto, su rutina funciona con la convenci&oacute;n stdcall. En <em>Windows</em> puede indicar su identificador como <tt>{'+', id}</tt>, y entonces funciona con la convenci&oacute;n cdecl. En plataformas <em>Unix</em> use solo identificadores sencillos, porque solo hay una convenci&oacute;n est&aacute;ndar, cdecl.</p>
+
+<p> Puede crear tantas funciones de retorno como quiera, pero todas deben ser funciones (o tipos) de Euphoria con <tt>0</tt> a <tt>9</tt> argumentos. Si su rutina no tiene nada que devolver (en realidad deber&iacute;a ser un procedimiento), devuelva por ejemplo <tt>0</tt>, y la rutina de C que la llama puede ignorar el resultado.</p>
+
+<p> Cuando se llama a su rutina, todos los argumentos son valores de 32 bits sin signo (positivos). Declare cada par&aacute;metro como atom, salvo que quiera una comprobaci&oacute;n m&aacute;s estricta. Su rutina debe devolver un valor entero de 32 bits.</p>
+
+<p> Tambi&eacute;n puede usar una direcci&oacute;n de retorno para indicar una rutina de Euphoria como gestor de excepciones en la funci&oacute;n <tt>signal</tt> de Linux o FreeBSD. Por ejemplo, quiz&aacute; quiera capturar la se&ntilde;al SIGTERM y cerrar el programa de forma ordenada. Algunos proveedores web env&iacute;an SIGTERM a un proceso CGI que ha usado demasiado tiempo de CPU.</p>
+
+<p> Una rutina de retorno que use la convenci&oacute;n cdecl y devuelva un resultado de coma flotante quiz&aacute; no funcione con euiw. La raz&oacute;n es que el compilador Watcom C (con el que se construye <tt>euiw</tt>) trata esos valores de una forma no est&aacute;ndar.</p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5451_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<p> V&eacute;ase: <tt>.../euphoria/demo/win32/window.exw</tt></p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5452_example2"></a><a name="example2"></a><h5>Ejemplo 2:</h5>
+<p> V&eacute;ase: <tt>.../euphoria/demo/linux/qsort.ex</tt></p>
+
+<!-- ..\include\std\dll.e -->
+
+<a name="_5453_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_machine.html#_5810_routine_id">routine_id</a></p>
+
+<p> 
+<!-- ..\include\std\error.e -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_net_url.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Arriba</a></td>
+									<td><a href="std_error.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Contenido</a></td>
+									<td><a href="key_index.html">&Iacute;ndice</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Herramientas incluidas</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_net_url.html">8.40 Manejo de URL</a>
+									</td>
+									<td width="20%">
+										Arriba: <a href="apiref.html">8 Referencia de la API</a>
+									</td>
+									<td width="20%">
+										<a href="std_error.html">8.42 Errores y advertencias</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notas de la versi&oacute;n</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

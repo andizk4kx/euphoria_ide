@@ -1,0 +1,581 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="fr">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria&nbsp;: le manuel</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			recherche par nom de <b>routine</b> ou de <b>constante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="lang_assignment.html"><img src="images/prev.png" /></a></td>
+									<td><a href="langref_index.html">Haut</a></td>
+									<td><a href="lang_loop.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="using.html">3 Utiliser Euphoria</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="lang_assignment.html">4.3 Instruction d'affectation</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="langref_index.html">4 R&eacute;f&eacute;rence du langage</a>
+									</td>
+									<td width="20%">
+										<a href="lang_loop.html">4.5 Instructions de boucle</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="syntax_toc.html">5 Syntaxe formelle</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							 </p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_142_branchingstatements"></a><a name="branchingstatements"></a><h2>4.4 Instructions de branchement</h2>
+<p> <div style="margin-left:2em"><div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="lang_branch.html#_142_branchingstatements">4.4 Instructions de branchement</a></div>
+<div class="toc_3"><a href="lang_branch.html#_146_ifstatement">4.4.1 Instruction if</a></div>
+<div class="toc_3"><a href="lang_branch.html#_149_switchstatement">4.4.2 Instruction switch</a></div>
+<div class="toc_3"><a href="lang_branch.html#_152_ifdefstatement">4.4.3 Instruction ifdef</a></div>
+<div class="toc_4"><a href="lang_branch.html#_153_euphoriaversiondefinitions">4.4.3.1 D&eacute;finitions de version d'Euphoria</a></div>
+<div class="toc_4"><a href="lang_branch.html#_154_platformdefinitions">4.4.3.2 D&eacute;finitions de plateforme</a></div>
+<div class="toc_4"><a href="lang_branch.html#_155_architecturedefinitions">4.4.3.3 D&eacute;finitions d'architecture</a></div>
+<div class="toc_4"><a href="lang_branch.html#_156_applicationdefinitions">4.4.3.4 D&eacute;finitions d'application</a></div>
+<div class="toc_4"><a href="lang_branch.html#_157_librarydefinitions">4.4.3.5 D&eacute;finitions de biblioth&egrave;que</a></div>
+<div class="toc_4"><a href="lang_branch.html#_158_usingifdef">4.4.3.6 Utiliser ifdef</a></div>
+</div>
+</div>
+ 
+<a name="then"></a> 
+<a name="else"></a></p>
+</div>
+<p>  
+<a name="elsif"></a> </p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_146_ifstatement"></a><a name="ifstatement"></a><h3>4.4.1 Instruction if</h3>
+<p> Une <strong>instruction if</strong> teste si une condition est vraie ou fausse, puis ex&eacute;cute l'ensemble d'instructions correspondant au r&eacute;sultat.</p>
+
+<p> La syntaxe de <tt>if</tt> est </p>
+
+<pre class="examplecode"><font color="#330033">IFSTMT  ==:  IFTEST </font><font color="#880033">[ </font><font color="#330033">ELSIF ...</font><font color="#880033">] [</font><font color="#330033">ELSE</font><font color="#880033">] </font><font color="#330033">ENDIF</font>
+<font color="#330033"> IFTEST  ==:  </font><font color="#0000FF">if </font><font color="#330033">ATOMEXPR </font><font color="#880033">[ </font><font color="#330033">LABEL </font><font color="#880033">] </font><font color="#0000FF">then </font><font color="#880033">[ </font><font color="#330033">STMTBLOCK </font><font color="#880033">]</font>
+<font color="#330033"> ELSIF   ==:  </font><font color="#0000FF">elsif </font><font color="#330033">ATOMEXPR </font><font color="#0000FF">then </font><font color="#880033">[ </font><font color="#330033">STMTBLOCK </font><font color="#880033">]</font>
+<font color="#330033"> ELSE    ==:  </font><font color="#0000FF">else </font><font color="#880033">[ </font><font color="#330033">STMTBLOCK </font><font color="#880033">]</font>
+<font color="#330033"> ENDIF   ==:  </font><font color="#0000FF">end if</font>
+</pre>
+
+<p> <strong>Description de la syntaxe</strong><br />
+<ul><li>Une <em>instruction if</em> se compose du mot-cl&eacute; <tt><strong>if</strong></tt>, suivi d'une <em>expression</em> dont le r&eacute;sultat est un atome, puis facultativement d'une clause <em>label</em>, puis du mot-cl&eacute; <tt><strong>then</strong></tt>. Viennent ensuite z&eacute;ro, une ou plusieurs instructions, puis z&eacute;ro, une ou plusieurs clauses <em>elsif</em>, puis une clause <em>else</em> facultative, et enfin le mot-cl&eacute; <tt><strong>end</strong></tt> suivi du mot-cl&eacute; <tt><strong>if</strong></tt>.
+</li><li>Une clause <em>elsif</em> se compose du mot-cl&eacute; <tt><strong>elsif</strong></tt>, suivi d'une <em>expression</em> dont le r&eacute;sultat est un atome, puis du mot-cl&eacute; <tt><strong>then</strong></tt>. Viennent ensuite z&eacute;ro, une ou plusieurs instructions.
+</li><li>Une clause <em>else</em> se compose du mot-cl&eacute; <tt><strong>else</strong></tt> suivi de z&eacute;ro, une ou plusieurs instructions.
+</li></ul>
+<p>En Euphoria, <em>faux</em> est repr&eacute;sent&eacute; par un atome de valeur z&eacute;ro et <em>vrai</em> par un atome de n'importe quelle valeur non nulle.</p>
+<ul><li>Lorsqu'une <em>expression</em> test&eacute;e est vraie, Euphoria ex&eacute;cute les instructions qui suivent le mot-cl&eacute; <tt><strong>then</strong></tt> plac&eacute; apr&egrave;s l'<em>expression</em>, jusqu'au <tt><strong>elsif</strong></tt> ou <tt><strong>else</strong></tt> correspondant suivant, puis saute au <tt><strong>end if</strong></tt> correspondant.
+</li><li>Lorsqu'une <em>expression</em> est fausse, Euphoria saute les instructions jusqu'au prochain <tt><strong>elsif</strong></tt> ou <tt><strong>else</strong></tt> correspondant. S'il s'agit d'un <tt><strong>elsif</strong></tt>, son <em>expression</em> est test&eacute;e&nbsp;; sinon, les instructions qui suivent le <tt><strong>else</strong></tt> sont ex&eacute;cut&eacute;es.
+</li></ul>
+<p>Par exemple&nbsp;: </p>
+
+<pre class="examplecode"><font color="#0000FF">if </font><font color="#330033">a &lt; b </font><font color="#0000FF">then</font>
+<font color="#330033">    x = 1</font>
+<font color="#0000FF">end if</font>
+
+<font color="#0000FF">if </font><font color="#330033">a = 9 </font><font color="#0000FF">and find</font><font color="#880033">(</font><font color="#330033">0, s</font><font color="#880033">) </font><font color="#0000FF">then</font>
+<font color="#330033">    x = 4</font>
+<font color="#330033">    y = 5</font>
+<font color="#0000FF">else</font>
+<font color="#330033">    z = 8</font>
+<font color="#0000FF">end if</font>
+
+<font color="#0000FF">if </font><font color="#330033">char = </font><font color="#330033">'a' </font><font color="#0000FF">then</font>
+<font color="#330033">    x = 1</font>
+<font color="#0000FF">elsif </font><font color="#330033">char = </font><font color="#330033">'b' </font><font color="#0000FF">or </font><font color="#330033">char = </font><font color="#330033">'B' </font><font color="#0000FF">then</font>
+<font color="#330033">    x = 2</font>
+<font color="#0000FF">elsif </font><font color="#330033">char = </font><font color="#330033">'c' </font><font color="#0000FF">then</font>
+<font color="#330033">    x = 3</font>
+<font color="#0000FF">else</font>
+<font color="#330033">    x = -1</font>
+<font color="#0000FF">end if</font>
+</pre>
+
+<p> <tt><strong>elsif</strong></tt> est une contraction de <em>else if</em>, mais plus propre, car il n'exige pas son propre <tt><strong>end if</strong></tt>. Il n'y a qu'un seul <tt><strong>end if</strong></tt> pour toute l'<em>instruction if</em>, m&ecirc;me si elle contient de nombreuses clauses <tt><strong>elsif</strong></tt>.</p>
+
+<p> Les expressions de <tt><strong>if</strong></tt> et <tt><strong>elsif</strong></tt> sont test&eacute;es avec l'<a href="lang_short_circuit.html#short_circuit">&eacute;valuation en court-circuit</a>.</p>
+
+<p> Une <em>instruction if</em> peut avoir une <em>clause label</em> juste avant le premier mot-cl&eacute; <tt><strong>then</strong></tt>. Voir la section <a href="lang_flow.html#_173_headerlabels">&Eacute;tiquettes d'en-t&ecirc;te</a>. Notez qu'une <em>clause elsif</em> ne peut pas avoir d'&eacute;tiquette.</p>
+
+<p> 
+<a name="case"></a>   
+<a name="do"></a> </p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_149_switchstatement"></a><a name="switchstatement"></a><h3>4.4.2 Instruction switch</h3>
+<p> L'instruction switch ex&eacute;cute un ensemble pr&eacute;cis d'instructions selon la valeur d'une expression. Elle remplace souvent une s&eacute;rie d'instructions if-elsif, car elle peut &ecirc;tre fortement optimis&eacute;e et donc bien plus rapide. Il y a toutefois des diff&eacute;rences importantes. Une instruction switch op&egrave;re sur la valeur d'une seule expression, et le programme se poursuit selon les cas d&eacute;finis. Syntaxe d'une instruction switch&nbsp;:</p>
+
+<pre class="examplecode"><font color="#0000FF">switch </font><font color="#330033">&lt;expr&gt; </font><font color="#880033">[</font><font color="#0000FF">with fallthru</font><font color="#880033">] [</font><font color="#0000FF">label </font><font color="#330033">"&lt;label name&gt;"</font><font color="#880033">] </font><font color="#0000FF">do</font>
+<font color="#0000FF">    case </font><font color="#330033">&lt;val&gt;</font><font color="#880033">[</font><font color="#330033">, &lt;val2&gt;, ...</font><font color="#880033">] </font><font color="#0000FF">then</font>
+<font color="#880033">        [</font><font color="#330033">code block</font><font color="#880033">]</font>
+<font color="#880033">        [</font><font color="#993333">[</font><font color="#0000FF">break </font><font color="#0000FF">[</font><font color="#0000FF">label</font><font color="#0000FF">]</font><font color="#993333">]</font><font color="#330033">|fallthru]</font>
+<font color="#0000FF">    case </font><font color="#330033">&lt;val&gt;</font><font color="#993333">[</font><font color="#330033">, &lt;val2&gt;, ...</font><font color="#993333">] </font><font color="#0000FF">then</font>
+<font color="#993333">        [</font><font color="#330033">code block</font><font color="#993333">]</font>
+<font color="#993333">        [</font><font color="#0000FF">[</font><font color="#0000FF">break </font><font color="#5500FF">[</font><font color="#0000FF">label</font><font color="#5500FF">]</font><font color="#0000FF">]</font><font color="#330033">|fallthru]</font>
+<font color="#0000FF">    case </font><font color="#330033">&lt;val&gt;</font><font color="#0000FF">[</font><font color="#330033">, &lt;val2&gt;, ...</font><font color="#0000FF">] </font><font color="#0000FF">then</font>
+<font color="#0000FF">        [</font><font color="#330033">code block</font><font color="#0000FF">]</font>
+<font color="#0000FF">        [</font><font color="#5500FF">[</font><font color="#0000FF">break </font><font color="#00FF00">[</font><font color="#0000FF">label</font><font color="#00FF00">]</font><font color="#5500FF">]</font><font color="#330033">|fallthru]</font>
+<font color="#330033">    ...</font>
+
+<font color="#5500FF">    [</font><font color="#0000FF">case else</font><font color="#5500FF">]</font>
+<font color="#5500FF">        [</font><font color="#330033">code block</font><font color="#5500FF">]</font>
+<font color="#5500FF">        [</font><font color="#00FF00">[</font><font color="#0000FF">break </font><font color="#330033">[</font><font color="#0000FF">label</font><font color="#330033">]</font><font color="#00FF00">]</font><font color="#330033">|fallthru]</font>
+<font color="#0000FF">end switch</font>
+</pre>
+
+<p> L'exemple ci-dessus pourrait s'&eacute;crire ainsi avec des instructions <tt>if</tt> .. </p>
+
+<pre class="examplecode"><font color="#0000FF">object </font><font color="#330033">temp = expression</font>
+<font color="#0000FF">object </font><font color="#330033">breaking = false</font>
+<font color="#0000FF">if equal</font><font color="#880033">(</font><font color="#330033">temp, val1</font><font color="#880033">) </font><font color="#0000FF">then</font>
+<font color="#880033">    [</font><font color="#330033">code block 1</font><font color="#880033">]</font>
+<font color="#880033">    [</font><font color="#330033">breaking = true</font><font color="#880033">]</font>
+<font color="#0000FF">end if</font>
+<font color="#0000FF">if not </font><font color="#330033">breaking </font><font color="#0000FF">and equal</font><font color="#880033">(</font><font color="#330033">temp, val2</font><font color="#880033">) </font><font color="#0000FF">then</font>
+<font color="#880033">    [</font><font color="#330033">code block 2</font><font color="#880033">]</font>
+<font color="#880033">    [</font><font color="#330033">breaking = true</font><font color="#880033">]</font>
+<font color="#0000FF">end if</font>
+<font color="#0000FF">if not </font><font color="#330033">breaking </font><font color="#0000FF">and equal</font><font color="#880033">(</font><font color="#330033">temp, val3</font><font color="#880033">) </font><font color="#0000FF">then</font>
+<font color="#880033">    [</font><font color="#330033">code block 3</font><font color="#880033">]</font>
+<font color="#880033">    [</font><font color="#330033">breaking = true</font><font color="#880033">]</font>
+<font color="#0000FF">end if</font>
+<font color="#330033"> ...</font>
+<font color="#0000FF">if not </font><font color="#330033">breaking </font><font color="#0000FF">then</font>
+<font color="#880033">    [</font><font color="#330033">code block 4</font><font color="#880033">]</font>
+<font color="#880033">    [</font><font color="#330033">breaking = true</font><font color="#880033">]</font>
+<font color="#0000FF">end if</font>
+</pre>
+
+<p> Le &lt;val&gt; d'un <tt>case</tt> doit &ecirc;tre un atome, une cha&icirc;ne litt&eacute;rale, une constante ou un enum. Plusieurs valeurs pour un m&ecirc;me <tt>case</tt> se s&eacute;parent par des virgules. Le m&ecirc;me symbole (ou litt&eacute;ral) ne peut pas servir plusieurs fois de <tt>case</tt> dans le m&ecirc;me <tt>switch</tt>. Si deux symboles diff&eacute;rents utilis&eacute;s comme valeurs de <tt>case</tt> ont la m&ecirc;me valeur, ils doivent figurer dans la m&ecirc;me instruction <tt>case...then</tt>, sinon une erreur se produit. Si l'analyseur peut d&eacute;terminer toutes les valeurs lors de l'analyse du <tt>switch</tt>, l'erreur est signal&eacute;e &agrave; la compilation&nbsp;; sinon, elle se produit &agrave; la premi&egrave;re rencontre du switch. De m&ecirc;me, lors de la traduction, si l'analyseur ne peut pas d&eacute;terminer toutes les valeurs lors de l'analyse des <tt>case</tt>, la compilation &eacute;choue &agrave; cause de valeurs <tt>case</tt> multiples dans le code C produit (on suppose que le programmeur a &eacute;limin&eacute; ce genre d'erreur en mode interpr&eacute;t&eacute;).</p>
+
+<p> Par d&eacute;faut, l'ex&eacute;cution passe &agrave; la fin du bloc <tt>switch</tt> lorsque le <tt>case</tt> suivant est rencontr&eacute;. Ce comportement peut &ecirc;tre modifi&eacute; de deux fa&ccedil;ons. Pour un bloc <tt>switch</tt> donn&eacute;, <tt>with fallthru</tt> dans l'instruction <tt>switch</tt> fait passer l'ex&eacute;cution &agrave; l'instruction suivante lorsqu'un nouveau case est rencontr&eacute;&nbsp;: </p>
+
+<pre class="examplecode"><font color="#0000FF">switch </font><font color="#330033">x </font><font color="#0000FF">with fallthru do</font>
+<font color="#0000FF">    case </font><font color="#330033">1 </font><font color="#0000FF">then</font>
+<font color="#330033">        ? 1</font>
+<font color="#0000FF">    case </font><font color="#330033">2 </font><font color="#0000FF">then</font>
+<font color="#330033">        ? 2</font>
+<font color="#0000FF">        break</font>
+<font color="#0000FF">    case else</font>
+<font color="#330033">        ? 0</font>
+<font color="#0000FF">end switch</font>
+</pre>
+
+<p> Avec <tt>with fallthru</tt>, l'instruction <tt>break</tt> permet de sortir du bloc <tt>switch</tt>. Le comportement de certains <tt>case</tt> peut &ecirc;tre modifi&eacute; avec l'instruction <tt>fallthru</tt>&nbsp;: </p>
+
+<pre class="examplecode"><font color="#0000FF">switch </font><font color="#330033">x </font><font color="#0000FF">do</font>
+<font color="#0000FF">    case </font><font color="#330033">1 </font><font color="#0000FF">then</font>
+<font color="#330033">        ? 1</font>
+<font color="#0000FF">        fallthru</font>
+<font color="#0000FF">    case </font><font color="#330033">2 </font><font color="#0000FF">then</font>
+<font color="#330033">        ? 2</font>
+<font color="#0000FF">    case else</font>
+<font color="#330033">        ? 0</font>
+<font color="#0000FF">end switch</font>
+</pre>
+
+<p> L'instruction <tt>break</tt> avant <tt>case else</tt> a &eacute;t&eacute; omise, car l'action &eacute;quivalente est effectu&eacute;e automatiquement par d&eacute;faut. </p>
+
+<pre class="examplecode"><font color="#0000FF">switch length</font><font color="#880033">(</font><font color="#330033">x</font><font color="#880033">) </font><font color="#0000FF">do</font>
+<font color="#0000FF">    case </font><font color="#330033">1 </font><font color="#0000FF">then</font>
+<font color="#FF0055">        -- do something</font>
+<font color="#0000FF">        fallthru</font>
+<font color="#0000FF">    case </font><font color="#330033">2 </font><font color="#0000FF">then</font>
+<font color="#FF0055">        -- do something extra</font>
+<font color="#0000FF">    case </font><font color="#330033">3 </font><font color="#0000FF">then</font>
+<font color="#FF0055">        -- do something usual</font>
+
+<font color="#0000FF">    case else</font>
+<font color="#FF0055">        -- do something else</font>
+<font color="#0000FF">end switch</font>
+</pre>
+
+<p> <tt>label "name"</tt> est facultatif et donne un nom au bloc switch. Ce nom peut servir dans des instructions <tt>break</tt> de switch imbriqu&eacute;s pour sortir d'un switch englobant et pas seulement du switch concern&eacute;. <br />
+Exemple&nbsp;: </p>
+
+<pre class="examplecode"><font color="#0000FF">switch </font><font color="#330033">opt </font><font color="#0000FF">label </font><font color="#330033">"LBLa" </font><font color="#0000FF">do</font>
+<font color="#0000FF">    case </font><font color="#330033">1, 5, 8 </font><font color="#0000FF">then</font>
+<font color="#330033">        FuncA</font><font color="#880033">()</font>
+
+
+<font color="#0000FF">    case </font><font color="#330033">4, 2, 7 </font><font color="#0000FF">then</font>
+<font color="#330033">        FuncB</font><font color="#880033">()</font>
+<font color="#0000FF">        switch </font><font color="#330033">alt </font><font color="#0000FF">label </font><font color="#330033">"LBLb" </font><font color="#0000FF">do</font>
+<font color="#0000FF">           case </font><font color="#330033">"X" </font><font color="#0000FF">then</font>
+<font color="#330033">                FuncC</font><font color="#880033">()</font>
+<font color="#0000FF">                break </font><font color="#330033">"LBLa"</font>
+
+<font color="#0000FF">           case </font><font color="#330033">"Y" </font><font color="#0000FF">then</font>
+<font color="#330033">                FuncD</font><font color="#880033">()</font>
+
+<font color="#0000FF">           case else</font>
+<font color="#330033">                FuncE</font><font color="#880033">()</font>
+<font color="#0000FF">       end switch</font>
+<font color="#330033">       FuncF</font><font color="#880033">()</font>
+
+<font color="#0000FF">    case </font><font color="#330033">3 </font><font color="#0000FF">then</font>
+<font color="#330033">       FuncG</font><font color="#880033">()</font>
+<font color="#0000FF">       break</font>
+
+<font color="#0000FF">    case else</font>
+<font color="#330033">        FuncH</font><font color="#880033">()</font>
+<font color="#0000FF">end switch</font>
+<font color="#330033">FuncM</font><font color="#880033">()</font>
+</pre>
+
+<p> Ci-dessus, si opt vaut 2 et alt &laquo;&nbsp;X&nbsp;&raquo;, ceci est ex&eacute;cut&eacute; ...<br />
+<div style="margin-left:2em"><div style="margin-left:2em"> FuncB() FuncC() FuncM()</p>
+</div></div>
+<p> Mais si opt vaut 2 et alt &laquo;&nbsp;Y&nbsp;&raquo;, ceci est ex&eacute;cut&eacute; ...<br />
+<div style="margin-left:2em"><div style="margin-left:2em"> FuncB() FuncD() FuncF() FuncM()</p>
+</div></div>
+<p> Autrement dit, <tt>break "LBLa"</tt> saute &agrave; la fin du switch nomm&eacute; &laquo;&nbsp;LBLa&nbsp;&raquo;, et non &agrave; celle du switch nomm&eacute; &laquo;&nbsp;LBLb&nbsp;&raquo;.</p>
+
+<p>  
+<a name="elsedef"></a>  
+<a name="elsifdef"></a> </p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_152_ifdefstatement"></a><a name="ifdefstatement"></a><h3>4.4.3 Instruction ifdef</h3>
+<p> L'instruction <tt>ifdef</tt> a une syntaxe semblable &agrave; celle de l'instruction <tt>if</tt>. </p>
+
+<pre class="examplecode"><font color="#0000FF">ifdef </font><font color="#330033">SOME_WORD </font><font color="#0000FF">then</font>
+<font color="#FF0055"> --... zero or more statements</font>
+<font color="#0000FF">elsifdef </font><font color="#330033">SOME_OTHER_WORD </font><font color="#0000FF">then</font>
+<font color="#FF0055"> --... zero or more statements</font>
+<font color="#0000FF">elsedef</font>
+<font color="#FF0055"> --... zero or more statements</font>
+<font color="#0000FF">end ifdef</font>
+</pre>
+
+<p> Les clauses <tt>elsifdef</tt> et <tt>elsedef</tt> sont bien s&ucirc;r facultatives, comme <tt>elsif</tt> et <tt>else</tt> dans une instruction <tt>if</tt>.</p>
+
+<p> Les principales diff&eacute;rences entre <tt>if</tt> et <tt>ifdef</tt>&nbsp;: <tt>ifdef</tt> est ex&eacute;cut&eacute; lors de l'analyse et non &agrave; l'ex&eacute;cution, et <tt>ifdef</tt> ne peut tester que l'existence d'un mot d&eacute;fini, alors que <tt>if</tt> peut tester n'importe quelle expression bool&eacute;enne.</p>
+
+<p> <strong>Remarque</strong>&nbsp;: comme l'instruction <tt>ifdef</tt> s'ex&eacute;cute lors de l'analyse, elle ne peut pas v&eacute;rifier des valeurs d'ex&eacute;cution, mais seulement des mots d&eacute;finis par l'option <tt>-D</tt> de la ligne de commande, par la directive <tt>with define</tt>, ou l'un des mots sp&eacute;ciaux pr&eacute;d&eacute;finis.</p>
+
+<p> <tt>ifdef</tt> permet de modifier tr&egrave;s efficacement le fonctionnement de votre programme. Au lieu de tester une condition &agrave; maintes reprises pendant l'ex&eacute;cution, <tt>ifdef</tt> la teste une fois lors de l'analyse et g&eacute;n&egrave;re exactement le code IL n&eacute;cessaire.</p>
+
+<p> Supposons par exemple que votre application contienne du code de d&eacute;bogage affichant des informations &agrave; l'&eacute;cran. Normalement, vous ne voulez pas les voir&nbsp;; vous posez donc une condition pour ne les afficher que lors d'une session de d&eacute;bogage. Le premier exemple ci-dessous le fait avec la seule instruction <tt>if</tt>, le second avec l'instruction <tt>idef</tt>. </p>
+
+<pre class="examplecode"><font color="#FF0055">-- Example 1. --</font>
+<font color="#0000FF">if find</font><font color="#880033">(</font><font color="#330033">"-DEBUG"</font><font color="#330033">, </font><font color="#0000FF">command_line</font><font color="#993333">()</font><font color="#880033">) </font><font color="#0000FF">then</font>
+<font color="#330033">    writefln</font><font color="#880033">(</font><font color="#330033">"Debug x=[], y=[]"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">x,y</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#0000FF">end if</font>
+</pre>
+
+<pre class="examplecode"><font color="#FF0055">-- Example 1. --</font>
+<font color="#0000FF">ifdef </font><font color="#330033">DEBUG </font><font color="#0000FF">then</font>
+<font color="#330033">    writefln</font><font color="#880033">(</font><font color="#330033">"Debug x=[], y=[]"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">x,y</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#0000FF">end ifdef</font>
+</pre>
+
+<p> Ils sont presque identiques. Mais dans le premier, chaque fois que le programme atteint ce point, il cherche l'option -DEBUG dans la ligne de commande avant de d&eacute;cider d'afficher ou non. Dans le second, l'existence de DEBUG est test&eacute;e <em>une seule fois</em>, lors de l'analyse, et si elle est av&eacute;r&eacute;e, Euphoria g&eacute;n&egrave;re le code IL de l'affichage. &Agrave; l'ex&eacute;cution, le programme ne v&eacute;rifie donc <strong>pas</strong> &agrave; chaque passage si DEBUG existe&nbsp;: il affiche directement. Si DEBUG n'existait pas lors de l'analyse, le code IL de l'affichage est simplement omis&nbsp;; &agrave; l'ex&eacute;cution, rien n'est v&eacute;rifi&eacute; ni affich&eacute;. Le programme peut y gagner nettement en vitesse.</p>
+
+<p> Euphoria pr&eacute;d&eacute;finit lui-m&ecirc;me certains mots&nbsp;:</p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_153_euphoriaversiondefinitions"></a><a name="euphoriaversiondefinitions"></a><h4>4.4.3.1 D&eacute;finitions de version d'Euphoria</h4><ul><li><strong>EU4</strong> - Version majeure d'Euphoria
+</li><li><strong>EU4_2</strong> - Versions majeure et mineure d'Euphoria
+</li><li><strong>EU4_2_0</strong> - Versions majeure, mineure et de r&eacute;vision d'Euphoria
+</li></ul>
+<p>Euphoria suit le sch&eacute;ma courant de num&eacute;rotation&nbsp;: majeure, mineure et r&eacute;vision, sous la forme major.minor.release. &Agrave; la sortie de 4.2.1, <tt>EU4_2_1</tt> sera d&eacute;fini, <tt>EU4</tt> le sera toujours, mais <tt>EU4_2_0</tt> ne le sera plus. &Agrave; la sortie de 4.3, <tt>EU4_2</tt> ne sera plus d&eacute;fini, mais <tt>EU4_3</tt> le sera. Enfin, &agrave; la sortie de 5.0, <tt>EU4</tt> ne sera plus d&eacute;fini, mais <tt>EU5</tt> le sera.</p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_154_platformdefinitions"></a><a name="platformdefinitions"></a><h4>4.4.3.2 D&eacute;finitions de plateforme</h4><ul><li><strong>CONSOLE</strong> - Euphoria s'ex&eacute;cute avec la version console de l'interpr&eacute;teur (sous Windows eui.exe, ailleurs eui)
+</li><li><strong>GUI</strong> - La plateforme est Windows et l'interpr&eacute;teur est la version graphique (euiw.exe)
+</li><li><strong>WINDOWS</strong> - La plateforme est Windows (GUI ou console)
+</li><li><strong>LINUX</strong> - La plateforme est Linux
+</li><li><strong>OSX</strong> - La plateforme est Mac OS X
+</li><li><strong>FREEBSD</strong> - La plateforme est FreeBSD
+</li><li><strong>OPENBSD</strong> - La plateforme est OpenBSD
+</li><li><strong>NETBSD</strong> - La plateforme est NetBSD
+</li><li><strong>BSD</strong> - La plateforme est une variante de BSD (FreeBSD, OpenBSD, NetBSD et OS X)
+</li><li><strong>UNIX</strong> - La plateforme est un Unix quelconque
+</li></ul>
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_155_architecturedefinitions"></a><a name="architecturedefinitions"></a><h4>4.4.3.3 D&eacute;finitions d'architecture</h4>
+<p> Architecture du processeur&nbsp;: </p>
+<ul><li><strong>X86</strong>
+</li><li><strong>X86_64</strong>
+</li><li><strong>ARM</strong>
+</li></ul>
+<p>Taille des pointeurs et des objets Euphoria. Cette information se d&eacute;duit de l'architecture du processeur, mais elle est fournie par commodit&eacute;. </p>
+<ul><li><strong>BITS32</strong>
+</li><li><strong>BITS64</strong>
+</li></ul>
+<p>Taille des entiers long. Sous Windows, ils ont toujours 32 bits. Sur les autres plateformes, ils ont la taille des pointeurs. Cette information se d&eacute;duit aussi d'une combinaison d'autres ifdef d'architecture et de plateforme, mais elle est fournie par commodit&eacute;. </p>
+<ul><li><strong>LONG32</strong>
+</li><li><strong>LONG64</strong>
+</li></ul>
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_156_applicationdefinitions"></a><a name="applicationdefinitions"></a><h4>4.4.3.4 D&eacute;finitions d'application</h4><ul><li><strong>EUI</strong> - L'application est interpr&eacute;t&eacute;e par <tt>eui</tt>.
+</li><li><strong>EUC</strong> - L'application est traduite par <tt>euc</tt>.
+</li><li><strong>EUC_DLL</strong> - L'application est traduite par <tt>euc</tt> en un fichier <em>DLL</em>.
+</li><li><strong>EUB</strong> - L'application est convertie en programme li&eacute; par <tt>eub</tt>.
+</li><li><strong>EUB_SHROUD</strong> - L'application est convertie en programme masqu&eacute; par <tt>eub</tt>.
+</li><li><strong>CONSOLE</strong> - L'application est traduite ou convertie en programme <em>console</em> li&eacute; par <tt>euc</tt> ou <tt>eub</tt>, respectivement.
+</li><li><strong>GUI</strong> - L'application est convertie en programme <em>Windows GUI</em> li&eacute; par <tt>eub</tt>.
+</li></ul>
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_157_librarydefinitions"></a><a name="librarydefinitions"></a><h4>4.4.3.5 D&eacute;finitions de biblioth&egrave;que</h4><ul><li><strong>DATA_EXECUTE</strong> - L'application obtient toujours de la m&eacute;moire ex&eacute;cutable de <tt>allocate</tt>, m&ecirc;me si la pr&eacute;vention de l'ex&eacute;cution des donn&eacute;es est activ&eacute;e sur le syst&egrave;me pour l'interpr&eacute;teur Euphoria.
+</li><li><strong>SAFE</strong> - Active des contr&ocirc;les de s&ucirc;ret&eacute; &agrave; l'ex&eacute;cution pour les routines de <tt>machine.e</tt> et <tt>dll.e</tt>
+</li><li><strong>UCSTYPE_DEBUG</strong> - Se trouve dans <tt>include/std/ucstypes.e</tt>
+</li><li><strong>CRASH</strong> - Se trouve dans <tt>include/std/unittest.e</tt>
+</li></ul>
+<p>Autres exemples </p>
+
+<pre class="examplecode"><font color="#FF0055">-- file: myproj.ex</font>
+<font color="#0000FF">puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"Hello, I am "</font><font color="#880033">)</font>
+<font color="#0000FF">ifdef </font><font color="#330033">EUC </font><font color="#0000FF">then</font>
+<font color="#0000FF">    puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"a translated"</font><font color="#880033">)</font>
+<font color="#0000FF">end ifdef</font>
+<font color="#0000FF">ifdef </font><font color="#330033">EUI </font><font color="#0000FF">then</font>
+<font color="#0000FF">    puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"an interpreted"</font><font color="#880033">)</font>
+<font color="#0000FF">end ifdef</font>
+<font color="#0000FF">ifdef </font><font color="#330033">EUB </font><font color="#0000FF">then</font>
+<font color="#0000FF">    puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"a bound"</font><font color="#880033">)</font>
+<font color="#0000FF">end ifdef</font>
+<font color="#0000FF">ifdef </font><font color="#330033">EUB_SHROUD </font><font color="#0000FF">then</font>
+<font color="#0000FF">    puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">", shrouded"</font><font color="#880033">)</font>
+<font color="#0000FF">end ifdef</font>
+<font color="#0000FF">puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">" program.\n"</font><font color="#880033">)</font>
+</pre>
+
+<p> 
+<pre>C:\myproj&gt; eui myproj.ex
+Hello, I am an interpreted program.
+C:\myproj&gt; euc -con myprog.ex
+... translating ...
+... compiling ...
+C:\myproj&gt; myprog.exe
+Hello, I am a translated program.
+C:\myproj&gt; bind myprog.ex
+...
+C:\myproj&gt; myprog.exe
+Hello, I am a bound program.
+C:\myproj&gt; shroud myprog.ex
+...
+C:\myproj&gt; eub myprog.il
+Hello, I am a bound, shrouded program.
+</pre>
+
+<p> Plusieurs des d&eacute;finitions ci-dessus peuvent &ecirc;tre vraies en m&ecirc;me temps. Par exemple, <tt>EUC</tt> et <tt>EUC_DLL</tt> le sont toutes deux lorsque le fichier source a &eacute;t&eacute; traduit en DLL. Pour savoir si votre fichier source est traduit sans &ecirc;tre une DLL, vous pouvez &eacute;crire</p>
+
+<pre class="examplecode"><font color="#0000FF">ifdef </font><font color="#330033">EUC </font><font color="#0000FF">and not </font><font color="#330033">EUC_DLL </font><font color="#0000FF">then</font>
+<font color="#FF0055">    -- translated to an application</font>
+<font color="#0000FF">end ifdef</font>
+</pre>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_158_usingifdef"></a><a name="usingifdef"></a><h4>4.4.3.6 Utiliser ifdef</h4>
+<p> Vous pouvez d&eacute;finir vos propres mots dans le source&nbsp;:</p>
+
+<pre class="examplecode"><font color="#0000FF">with </font><font color="#330033">define MY_WORD       </font><font color="#FF0055">-- defines</font>
+<font color="#0000FF">without </font><font color="#330033">define OTHER_WORD </font><font color="#FF0055">-- undefines</font>
+</pre>
+
+<p> ou en ligne de commande&nbsp;:</p>
+
+<p> 
+<pre>eui -D MY_WORD myprog.ex
+</pre>
+
+<p> Cela permet bien des choses&nbsp;: changer le comportement de votre application selon qu'elle s'ex&eacute;cute sous <em>Linux</em> ou <em>Windows</em>, activer ou d&eacute;sactiver du code de d&eacute;bogage, ou distinguer les versions de d&eacute;monstration ou shareware des versions enregistr&eacute;es.</p>
+
+<p> Entourez le code non portable de <tt>ifdef</tt>, par exemple&nbsp;: </p>
+
+<pre class="examplecode"><font color="#0000FF">ifdef </font><font color="#330033">WINDOWS </font><font color="#0000FF">then</font>
+<font color="#FF0055">   -- Windows specific code.</font>
+<font color="#0000FF">elsedef</font>
+<font color="#0000FF">   include </font><font color="#330033">std/error.e</font>
+<font color="#330033">   crash</font><font color="#880033">(</font><font color="#330033">"This program must be run with the Windows interpreter."</font><font color="#880033">)</font>
+<font color="#0000FF">end ifdef</font>
+</pre>
+
+<p> Lorsque vous &eacute;crivez des <strong>fichiers d'inclusion</strong> inutilisables sur certaines plateformes, placez un appel &agrave; crash dans le <strong>fichier d'inclusion</strong>. Veillez <strong>n&eacute;anmoins</strong> &agrave; d&eacute;finir aussi les constantes et proc&eacute;dures publiques pour la plateforme non prise en charge.</p>
+
+<pre class="examplecode"><font color="#0000FF">ifdef </font><font color="#330033">UNIX </font><font color="#0000FF">then</font>
+<font color="#0000FF">     include </font><font color="#330033">std/bash.e</font>
+<font color="#0000FF">end ifdef</font>
+
+<font color="#FF0055">-- define exported and public constants and procedures for</font>
+<font color="#FF0055">-- OSX as well</font>
+<font color="#0000FF">ifdef </font><font color="#330033">WINDOWS </font><font color="#0000FF">or </font><font color="#330033">OSX </font><font color="#0000FF">then</font>
+<font color="#FF0055">    -- OSX is not supported but we define public symbols for it anyhow.</font>
+</pre>
+
+<p> Ainsi, l'utilisateur qui inclut votre fichier voit un message &laquo;&nbsp;OS non pris en charge&nbsp;&raquo; au lieu de &laquo;&nbsp;r&eacute;f&eacute;rence non d&eacute;finie&nbsp;&raquo;.</p>
+
+<p> Les mots d&eacute;finis suivent les m&ecirc;mes r&egrave;gles que les identificateurs&nbsp;: ils commencent par une lettre ou un soulignement et contiennent un m&eacute;lange quelconque de lettres, chiffres et soulignements. Il est d'usage de les &eacute;crire en majuscules, mais ce n'est pas obligatoire.</p>
+
+<p> Quelques exemples&nbsp;:</p>
+
+<pre class="examplecode"><font color="#0000FF">for </font><font color="#330033">a = 1 </font><font color="#0000FF">to length</font><font color="#880033">(</font><font color="#330033">lines</font><font color="#880033">) </font><font color="#0000FF">do</font>
+<font color="#0000FF">    ifdef </font><font color="#330033">DEBUG </font><font color="#0000FF">then</font>
+<font color="#0000FF">        printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"Line %i is %i characters long\n"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">a, </font><font color="#0000FF">length</font><font color="#0000FF">(</font><font color="#330033">lines</font><font color="#5500FF">[</font><font color="#330033">a</font><font color="#5500FF">]</font><font color="#0000FF">)</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#0000FF">    end ifdef</font>
+<font color="#0000FF">end for</font>
+
+<font color="#0000FF">sequence </font><font color="#330033">os_name</font>
+<font color="#0000FF">ifdef </font><font color="#330033">UNIX </font><font color="#0000FF">then</font>
+<font color="#0000FF">    include </font><font color="#330033">unix_ftp.e</font>
+<font color="#0000FF">elsifdef </font><font color="#330033">WINDOWS </font><font color="#0000FF">then</font>
+<font color="#0000FF">    include </font><font color="#330033">win32_ftp.e</font>
+<font color="#0000FF">elsedef</font>
+<font color="#330033">    crash</font><font color="#880033">(</font><font color="#330033">"Operating system is not supported"</font><font color="#880033">)</font>
+<font color="#0000FF">end ifdef</font>
+
+<font color="#0000FF">ifdef </font><font color="#330033">SHAREWARE </font><font color="#0000FF">then</font>
+<font color="#0000FF">  if </font><font color="#330033">record_count &gt; 100 </font><font color="#0000FF">then</font>
+<font color="#330033">     message</font><font color="#880033">(</font><font color="#330033">"Shareware version can only contain 100 records. Please register"</font><font color="#880033">)</font>
+<font color="#0000FF">     abort</font><font color="#880033">(</font><font color="#330033">1</font><font color="#880033">)</font>
+<font color="#0000FF">  end if</font>
+<font color="#0000FF">end ifdef</font>
+</pre>
+
+<p> L'instruction <tt>ifdef</tt> est tr&egrave;s efficace&nbsp;: elle ne d&eacute;cide qu'une fois, lors de l'analyse, et ne transmet &agrave; l'interpr&eacute;teur que les parties <tt>TRUE</tt> du code. Dans les boucles r&eacute;p&eacute;t&eacute;es de nombreuses fois, la d&eacute;cision ne co&ucirc;te donc rien. Exemple&nbsp;:</p>
+
+<pre class="examplecode"><font color="#0000FF">while </font><font color="#330033">1 </font><font color="#0000FF">do</font>
+<font color="#0000FF">    ifdef </font><font color="#330033">DEBUG </font><font color="#0000FF">then</font>
+<font color="#0000FF">        puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"Hello, I am a debug message\n"</font><font color="#880033">)</font>
+<font color="#0000FF">    end ifdef</font>
+<font color="#FF0055">    -- more code</font>
+<font color="#0000FF">end while</font>
+</pre>
+
+<p> Si <tt>DEBUG</tt> est d&eacute;fini, l'interpr&eacute;teur/traducteur voit en fait ce code&nbsp;:</p>
+
+<pre class="examplecode"><font color="#0000FF">while </font><font color="#330033">1 </font><font color="#0000FF">do</font>
+<font color="#0000FF">    puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"Hello, I am a debug message\n"</font><font color="#880033">)</font>
+<font color="#FF0055">    -- more code</font>
+<font color="#0000FF">end while</font>
+</pre>
+
+<p> Si <tt>DEBUG</tt> n'est pas d&eacute;fini, l'interpr&eacute;teur/traducteur voit ce code&nbsp;:</p>
+
+<pre class="examplecode"><font color="#0000FF">while </font><font color="#330033">1 </font><font color="#0000FF">do</font>
+<font color="#FF0055">    -- more code</font>
+<font color="#0000FF">end while</font>
+</pre>
+
+<p> Prenez soin de placer les nombres apr&egrave;s le nom de la plateforme pour <em>Windows</em>&nbsp;:</p>
+
+<pre class="examplecode"><font color="#FF0055">-- This puts() routine will never be called</font>
+<font color="#FF0055">-- even when run by the Windows interpreter!</font>
+<font color="#0000FF">ifdef </font><font color="#330033">WINDOWS </font><font color="#0000FF">then</font>
+<font color="#0000FF">     puts</font><font color="#880033">(</font><font color="#330033">1,</font><font color="#330033">"I am on Windows\n"</font><font color="#880033">)</font>
+<font color="#0000FF">end ifdef</font>
+</pre>
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="lang_assignment.html"><img src="images/prev.png" /></a></td>
+									<td><a href="langref_index.html">Haut</a></td>
+									<td><a href="lang_loop.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="using.html">3 Utiliser Euphoria</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="lang_assignment.html">4.3 Instruction d'affectation</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="langref_index.html">4 R&eacute;f&eacute;rence du langage</a>
+									</td>
+									<td width="20%">
+										<a href="lang_loop.html">4.5 Instructions de boucle</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="syntax_toc.html">5 Syntaxe formelle</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

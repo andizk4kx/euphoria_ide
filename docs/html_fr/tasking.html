@@ -1,0 +1,266 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="fr">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria&nbsp;: le manuel</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			recherche par nom de <b>routine</b> ou de <b>constante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="dynamic.html"><img src="images/prev.png" /></a></td>
+									<td><a href="miniguide.html">Haut</a></td>
+									<td><a href="database.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="syntax_toc.html">5 Syntaxe formelle</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="dynamic.html">6.5 Appel indirect de routines</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="miniguide.html">6 Petits guides</a>
+									</td>
+									<td width="20%">
+										<a href="database.html">6.7 Syst&egrave;me de base de donn&eacute;es Euphoria (EDS)</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="tools.html">7 Outils fournis</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\docs\tasking.txt -->
+
+<a name="_537_multitaskingineuphoria"></a><a name="multitaskingineuphoria"></a><h2>6.6 Multit&acirc;che en Euphoria</h2>
+<p> <div style="margin-left:2em"><div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="tasking.html#_537_multitaskingineuphoria">6.6 Multit&acirc;che en Euphoria</a></div>
+<div class="toc_3"><a href="tasking.html#_538_introduction">6.6.1 Introduction</a></div>
+<div class="toc_3"><a href="tasking.html#_539_whymultitask">6.6.2 Pourquoi le multit&acirc;che&nbsp;?</a></div>
+<div class="toc_3"><a href="tasking.html#_540_typesoftasks">6.6.3 Types de t&acirc;ches</a></div>
+<div class="toc_3"><a href="tasking.html#_541_asmallexample">6.6.4 Un petit exemple</a></div>
+<div class="toc_3"><a href="tasking.html#_542_comparisonwithearliermultitaskingschemes">6.6.5 Comparaison avec les anciens m&eacute;canismes multit&acirc;ches</a></div>
+<div class="toc_3"><a href="tasking.html#_543_comparisonwithmultithreading">6.6.6 Comparaison avec le multithreading</a></div>
+<div class="toc_3"><a href="tasking.html#_544_summary">6.6.7 R&eacute;sum&eacute;</a></div>
+</div>
+</div>
+</p>
+</div>
+<!-- ..\docs\tasking.txt -->
+
+<a name="_538_introduction"></a><a name="introduction"></a><h3>6.6.1 Introduction</h3>
+<p> Euphoria vous permet de cr&eacute;er plusieurs t&acirc;ches ind&eacute;pendantes. Chacune a sa propre instruction en cours, sa propre pile d'appels et son propre ensemble de variables priv&eacute;es. Les t&acirc;ches s'ex&eacute;cutent en parall&egrave;le&nbsp;: avant qu'une t&acirc;che ait termin&eacute; son travail, d'autres peuvent s'ex&eacute;cuter. L'ordonnanceur d'Euphoria d&eacute;cide quelle t&acirc;che est active &agrave; un moment donn&eacute;.</p>
+
+<!-- ..\docs\tasking.txt -->
+
+<a name="_539_whymultitask"></a><a name="whymultitask"></a><h3>6.6.2 Pourquoi le multit&acirc;che&nbsp;?</h3>
+<p> La plupart des programmes n'ont pas besoin du multit&acirc;che et n'en tireraient aucun profit. Il est toutefois tr&egrave;s utile dans certains cas&nbsp;:</p>
+<ul><li>Les jeux d'action o&ugrave; de nombreux personnages, projectiles, etc. doivent &ecirc;tre affich&eacute;s de fa&ccedil;on r&eacute;aliste, comme s'ils &eacute;taient tous ind&eacute;pendants. Language War en est un bon exemple.
+</li><li>Les situations o&ugrave; votre programme doit parfois attendre une saisie humaine ou un autre ordinateur. Pendant qu'une t&acirc;che attend, une autre peut calculer, chercher sur le disque, etc.
+</li><li>Tous les syst&egrave;mes d'exploitation actuels ont des routines d'API qui lancent une entr&eacute;e/sortie et permettent de poursuivre sans en attendre la fin. Une t&acirc;che peut v&eacute;rifier p&eacute;riodiquement si elle est termin&eacute;e pendant qu'une autre fait un calcul utile ou en lance une nouvelle.
+</li><li>Les situations o&ugrave; votre programme doit servir de nombreux utilisateurs &agrave; la fois. Avec plusieurs t&acirc;ches, il est facile de suivre l'&eacute;tat des &eacute;changes avec chacun.
+</li><li>Vous pouvez peut-&ecirc;tre diviser votre programme en deux processus logiques, avec une t&acirc;che pour chacun. L'un produit des donn&eacute;es et les stocke, l'autre les lit et les traite. Le premier est peut-&ecirc;tre critique dans le temps, car il interagit avec l'utilisateur, tandis que le second s'ex&eacute;cute dans les moments calmes, lorsque l'utilisateur r&eacute;fl&eacute;chit ou fait quelque chose qui n'exige pas de r&eacute;ponse rapide.
+</li></ul>
+<!-- ..\docs\tasking.txt -->
+
+<a name="_540_typesoftasks"></a><a name="typesoftasks"></a><h3>6.6.3 Types de t&acirc;ches</h3>
+<p> Euphoria prend en charge deux types de t&acirc;ches&nbsp;: temps r&eacute;el et temps partag&eacute;.</p>
+
+<p> Les <strong>t&acirc;ches temps r&eacute;el</strong> sont planifi&eacute;es &agrave; intervalles donn&eacute;s en secondes ou fractions de seconde. L'une peut &ecirc;tre activ&eacute;e toutes les 3 secondes, une autre toutes les 0.1 seconde. Dans Language War, lorsque le vaisseau Euphoria se d&eacute;place en distorsion 4 ou qu'une torpille traverse l'&eacute;cran, il importe que le mouvement soit r&eacute;gulier et cadenc&eacute;.</p>
+
+<p> Les <strong>t&acirc;ches en temps partag&eacute;</strong> ont besoin d'une part du processeur, mais sans planification stricte selon une horloge.</p>
+
+<p> Une t&acirc;che peut &ecirc;tre replanifi&eacute;e &agrave; tout moment, en changeant sa cadence ou sa part du processeur. Vous pouvez m&ecirc;me la convertir dynamiquement d'un type &agrave; l'autre.</p>
+
+<!-- ..\docs\tasking.txt -->
+
+<a name="_541_asmallexample"></a><a name="asmallexample"></a><h3>6.6.4 Un petit exemple</h3>
+<p> Dans cet exemple, la t&acirc;che principale (par laquelle commencent tous les programmes Euphoria) cr&eacute;e deux t&acirc;ches temps r&eacute;el suppl&eacute;mentaires. On les appelle ainsi parce qu'elles sont planifi&eacute;es pour prendre la main toutes les quelques secondes.</p>
+
+<p> Copiez et ex&eacute;cutez cet exemple. Vous verrez que la t&acirc;che 1 prend la main toutes les 2.5 &agrave; 3 secondes, et la t&acirc;che 2 toutes les 5 &agrave; 5.1 secondes. Entre-temps, la t&acirc;che principale (t&acirc;che 0) a la main et guette un caract&egrave;re 'q' pour interrompre l'ex&eacute;cution.</p>
+
+<pre class="examplecode"><font color="#0000FF">constant </font><font color="#330033">TRUE = 1, FALSE = 0</font>
+
+<font color="#0000FF">type </font><font color="#330033">boolean</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">x</font><font color="#880033">)</font>
+<font color="#0000FF">	return </font><font color="#330033">x = 0 </font><font color="#0000FF">or </font><font color="#330033">x = 1</font>
+<font color="#0000FF">end type</font>
+
+<font color="#330033">boolean t1_running, t2_running</font>
+
+<font color="#0000FF">procedure </font><font color="#330033">task1</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">message</font><font color="#880033">)</font>
+<font color="#0000FF">	for </font><font color="#330033">i = 1 </font><font color="#0000FF">to </font><font color="#330033">10 </font><font color="#0000FF">do</font>
+<font color="#0000FF">		printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"task1 (%d) %s\n"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">i, message</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#0000FF">		task_yield</font><font color="#880033">()</font>
+<font color="#0000FF">	end for</font>
+<font color="#330033">	t1_running = FALSE</font>
+<font color="#0000FF">end procedure</font>
+
+<font color="#0000FF">procedure </font><font color="#330033">task2</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">message</font><font color="#880033">)</font>
+<font color="#0000FF">	for </font><font color="#330033">i = 1 </font><font color="#0000FF">to </font><font color="#330033">10 </font><font color="#0000FF">do</font>
+<font color="#0000FF">		printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"task2 (%d) %s\n"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">i, message</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#0000FF">		task_yield</font><font color="#880033">()</font>
+<font color="#0000FF">	end for</font>
+<font color="#330033">	t2_running = FALSE</font>
+<font color="#0000FF">end procedure</font>
+
+<font color="#0000FF">puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"main task: start\n"</font><font color="#880033">)</font>
+
+<font color="#0000FF">atom </font><font color="#330033">t1, t2</font>
+
+<font color="#330033">t1 = </font><font color="#0000FF">task_create</font><font color="#880033">(</font><font color="#0000FF">routine_id</font><font color="#993333">(</font><font color="#330033">"task1"</font><font color="#993333">)</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">"Hello"</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#330033">t2 = </font><font color="#0000FF">task_create</font><font color="#880033">(</font><font color="#0000FF">routine_id</font><font color="#993333">(</font><font color="#330033">"task2"</font><font color="#993333">)</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">"Goodbye"</font><font color="#993333">}</font><font color="#880033">)</font>
+
+<font color="#0000FF">task_schedule</font><font color="#880033">(</font><font color="#330033">t1, </font><font color="#993333">{</font><font color="#330033">2.5, 3</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#0000FF">task_schedule</font><font color="#880033">(</font><font color="#330033">t2, </font><font color="#993333">{</font><font color="#330033">5, 5.1</font><font color="#993333">}</font><font color="#880033">)</font>
+
+<font color="#330033">t1_running = TRUE</font>
+<font color="#330033">t2_running = TRUE</font>
+
+<font color="#0000FF">while </font><font color="#330033">t1_running </font><font color="#0000FF">or </font><font color="#330033">t2_running </font><font color="#0000FF">do</font>
+<font color="#0000FF">	if get_key</font><font color="#880033">() </font><font color="#330033">= </font><font color="#330033">'q' </font><font color="#0000FF">then</font>
+<font color="#0000FF">		exit</font>
+<font color="#0000FF">	end if</font>
+<font color="#0000FF">	task_yield</font><font color="#880033">()</font>
+<font color="#0000FF">end while</font>
+
+<font color="#0000FF">puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"main task: stop\n"</font><font color="#880033">)</font>
+<font color="#FF0055">-- program ends when main task is finished</font>
+</pre>
+
+<!-- ..\docs\tasking.txt -->
+
+<a name="_542_comparisonwithearliermultitaskingschemes"></a><a name="comparisonwithearliermultitaskingschemes"></a><h3>6.6.5 Comparaison avec les anciens m&eacute;canismes multit&acirc;ches</h3>
+<p> Dans les versions ant&eacute;rieures d'Euphoria, Language War avait d&eacute;j&agrave; un m&eacute;canisme multit&acirc;che, et certains utilisateurs avaient propos&eacute; les leurs. Tous &eacute;taient &eacute;crits en code Euphoria ordinaire, alors que cette nouvelle fonction est int&eacute;gr&eacute;e &agrave; l'interpr&eacute;teur. Dans l'ancien m&eacute;canisme de Language War, un ordonnanceur *appelait* une t&acirc;che, qui devait finir par *revenir* &agrave; l'ordonnanceur pour qu'il lance la suivante.</p>
+
+<p> Dans le nouveau syst&egrave;me, une t&acirc;che peut appeler la proc&eacute;dure int&eacute;gr&eacute;e <tt>task_yield</tt> &agrave; tout endroit, m&ecirc;me &agrave; de nombreux niveaux d'appel, et l'ordonnanceur, qui fait d&eacute;sormais partie de l'interpr&eacute;teur, peut passer la main &agrave; n'importe quelle autre t&acirc;che. Lorsque la t&acirc;che d'origine reprend la main, elle continue &agrave; l'instruction qui suit <tt>task_yield</tt>, avec sa pile d'appels et ses variables priv&eacute;es intactes. Chaque t&acirc;che a sa pile d'appels, son compteur de programme (l'instruction en cours) et ses variables priv&eacute;es. Plusieurs t&acirc;ches peuvent ex&eacute;cuter la m&ecirc;me routine en m&ecirc;me temps, chacune avec ses propres valeurs de variables priv&eacute;es. Les variables globales et locales sont partag&eacute;es entre les t&acirc;ches.</p>
+
+<p> Il est assez facile de transformer un morceau de code en t&acirc;che. Ins&eacute;rez simplement quelques instructions <tt>task_yield</tt> pour qu'il n'accapare pas le processeur.</p>
+
+<!-- ..\docs\tasking.txt -->
+
+<a name="_543_comparisonwithmultithreading"></a><a name="comparisonwithmultithreading"></a><h3>6.6.6 Comparaison avec le multithreading</h3>
+<p> Quand on parle de threads, on d&eacute;signe en g&eacute;n&eacute;ral un m&eacute;canisme fourni par le syst&egrave;me d'exploitation. C'est pourquoi nous pr&eacute;f&eacute;rons le terme &laquo;&nbsp;multit&acirc;che&nbsp;&raquo;. Les threads sont en g&eacute;n&eacute;ral &laquo;&nbsp;pr&eacute;emptifs&nbsp;&raquo;, alors que le multit&acirc;che d'Euphoria est &laquo;&nbsp;coop&eacute;ratif&nbsp;&raquo;. Avec des threads pr&eacute;emptifs, le syst&egrave;me peut imposer un changement de thread presque &agrave; tout moment. En multit&acirc;che coop&eacute;ratif, chaque t&acirc;che d&eacute;cide quand c&eacute;der le processeur. Une t&acirc;che &laquo;&nbsp;gourmande&nbsp;&raquo; pourrait le garder longtemps. Mais comme un programme est &eacute;crit par une personne ou un groupe qui veut qu'il fonctionne bien, il serait absurde de favoriser ainsi une t&acirc;che. On cherchera un &eacute;quilibre convenant &agrave; l'utilisateur. Un syst&egrave;me d'exploitation peut ex&eacute;cuter de nombreux threads et programmes &eacute;crits par des personnes diff&eacute;rentes, et il est utile d'y imposer un partage raisonnable. La pr&eacute;emption a donc du sens pour tout le syst&egrave;me, bien moins &agrave; l'int&eacute;rieur d'un m&ecirc;me programme.</p>
+
+<p> De plus, les threads sont r&eacute;put&eacute;s pour causer des erreurs subtiles. De mauvaises surprises surviennent lorsqu'une t&acirc;che perd la main au mauvais moment. Elle &eacute;tait peut-&ecirc;tre en train de modifier une variable globale et la laisse dans un &eacute;tat incoh&eacute;rent. M&ecirc;me l'incr&eacute;mentation d'une variable peut mal tourner si le changement de thread tombe mal. Prenons deux threads. L'un a&nbsp;:</p>
+
+<pre class="examplecode"><font color="#330033">x = x + 1</font>
+</pre>
+
+<p> et l'autre a aussi&nbsp;:</p>
+
+<pre class="examplecode"><font color="#330033">x = x + 1</font>
+</pre>
+
+<p> Au niveau machine, la premi&egrave;re t&acirc;che charge la valeur de x dans un registre, puis perd la main au profit de la seconde, qui incr&eacute;mente x et range le r&eacute;sultat dans x en m&eacute;moire. La premi&egrave;re reprend ensuite la main et incr&eacute;mente aussi x *avec la valeur du registre*, puis la range dans x en m&eacute;moire. x n'a donc &eacute;t&eacute; incr&eacute;ment&eacute; qu'une fois au lieu de deux. Pour &eacute;viter ce probl&egrave;me, chaque thread aurait besoin de quelque chose comme&nbsp;:</p>
+
+<pre class="examplecode"><font color="#330033">lock x</font>
+<font color="#330033">x = x + 1</font>
+<font color="#330033">unlock x</font>
+</pre>
+
+<p> o&ugrave; lock et unlock seraient des primitives sp&eacute;ciales s&ucirc;res pour les threads. Souvent, les programmeurs oublient de verrouiller des donn&eacute;es, et leur programme semble bien fonctionner. Puis un jour, des mois apr&egrave;s l'&eacute;criture du code, il plante myst&eacute;rieusement.</p>
+
+<p> Le multit&acirc;che coop&eacute;ratif est bien plus s&ucirc;r et demande bien moins de verrouillages co&ucirc;teux. Les t&acirc;ches c&egrave;dent la main en des points s&ucirc;rs, une fois une op&eacute;ration logique termin&eacute;e.</p>
+
+<!-- ..\docs\tasking.txt -->
+
+<a name="_544_summary"></a><a name="summary"></a><h3>6.6.7 R&eacute;sum&eacute;</h3>
+<p> Pour une r&eacute;f&eacute;rence compl&egrave;te des fonctions, voir dans la documentation de la biblioth&egrave;que <a href="std_task.html#_1841_multitasking">Multit&acirc;che</a>.</p>
+
+<p> 
+<!-- ..\docs\database.txt -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="dynamic.html"><img src="images/prev.png" /></a></td>
+									<td><a href="miniguide.html">Haut</a></td>
+									<td><a href="database.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="syntax_toc.html">5 Syntaxe formelle</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="dynamic.html">6.5 Appel indirect de routines</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="miniguide.html">6 Petits guides</a>
+									</td>
+									<td width="20%">
+										<a href="database.html">6.7 Syst&egrave;me de base de donn&eacute;es Euphoria (EDS)</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="tools.html">7 Outils fournis</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

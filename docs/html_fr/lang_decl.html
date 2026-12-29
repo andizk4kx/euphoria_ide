@@ -1,0 +1,995 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="fr">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria&nbsp;: le manuel</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			recherche par nom de <b>routine</b> ou de <b>constante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="lang_def.html"><img src="images/prev.png" /></a></td>
+									<td><a href="langref_index.html">Haut</a></td>
+									<td><a href="lang_assignment.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="using.html">3 Utiliser Euphoria</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="lang_def.html">4.1 D&eacute;finition</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="langref_index.html">4 R&eacute;f&eacute;rence du langage</a>
+									</td>
+									<td width="20%">
+										<a href="lang_assignment.html">4.3 Instruction d'affectation</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="syntax_toc.html">5 Syntaxe formelle</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							 </p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_110_declarations"></a><a name="declarations"></a><h2>4.2 D&eacute;clarations</h2>
+<p> <div style="margin-left:2em"><div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="lang_decl.html#_110_declarations">4.2 D&eacute;clarations</a></div>
+<div class="toc_3"><a href="lang_decl.html#_111_identifiers">4.2.1 Identificateurs</a></div>
+<div class="toc_4"><a href="lang_decl.html#_113_procedures">4.2.1.1 proc&eacute;dures</a></div>
+<div class="toc_4"><a href="lang_decl.html#_114_functions">4.2.1.2 fonctions</a></div>
+<div class="toc_4"><a href="lang_decl.html#_115_returnstatement">4.2.1.3 Instruction return</a></div>
+<div class="toc_4"><a href="lang_decl.html#_116_types">4.2.1.4 types</a></div>
+<div class="toc_4"><a href="lang_decl.html#_117_variables">4.2.1.5 variables</a></div>
+<div class="toc_4"><a href="lang_decl.html#_118_constants">4.2.1.6 constantes</a></div>
+<div class="toc_4"><a href="lang_decl.html#_119_enum">4.2.1.7 enum</a></div>
+<div class="toc_4"><a href="lang_decl.html#_120_enumtype">4.2.1.8 Type enum</a></div>
+<div class="toc_3"><a href="lang_decl.html#_121_specifyingthetypeofavariable">4.2.2 Indiquer le type d'une variable</a></div>
+<div class="toc_4"><a href="lang_decl.html#_123_userdefinedtypes">4.2.2.1 Types d&eacute;finis par l'utilisateur</a></div>
+<div class="toc_4"><a href="lang_decl.html#_125_integer">4.2.2.2 integer</a></div>
+<div class="toc_4"><a href="lang_decl.html#_126_atom">4.2.2.3 atom</a></div>
+<div class="toc_4"><a href="lang_decl.html#_127_sequence">4.2.2.4 sequence</a></div>
+<div class="toc_4"><a href="lang_decl.html#_128_object">4.2.2.5 object</a></div>
+<div class="toc_3"><a href="lang_decl.html#_129_scope">4.2.3 Port&eacute;e</a></div>
+<div class="toc_4"><a href="lang_decl.html#_130_whyscopesandwhatarethey">4.2.3.1 Pourquoi des port&eacute;es, et que sont-elles&nbsp;?</a></div>
+<div class="toc_4"><a href="lang_decl.html#_131_definingthescopeofanidentifier">4.2.3.2 D&eacute;finir la port&eacute;e d'un identificateur</a></div>
+<div class="toc_4"><a href="lang_decl.html#_132_usingnamespaces">4.2.3.3 Utiliser les espaces de noms</a></div>
+<div class="toc_4"><a href="lang_decl.html#_134_thevisibilityofpublicandexportidentifiers">4.2.3.4 La visibilit&eacute; des identificateurs public et export</a></div>
+<div class="toc_4"><a href="lang_decl.html#_135_thecompletesetofresolutionrules">4.2.3.5 L'ensemble complet des r&egrave;gles de r&eacute;solution</a></div>
+<div class="toc_4"><a href="lang_decl.html#_137_theoverridequalifier">4.2.3.6 Le qualificatif override</a></div>
+<div class="toc_3"><a href="lang_decl.html#_139_deprecation">4.2.4 Obsolescence</a></div>
+</div>
+</div>
+ </p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_111_identifiers"></a><a name="identifiers"></a><h3>4.2.1 Identificateurs</h3></div>
+<p> Les <strong>identificateurs</strong>, c'est-&agrave;-dire tous les noms de variables, de constantes ou de routines d&eacute;clar&eacute;s explicitement, peuvent avoir n'importe quelle longueur. Majuscules et minuscules sont distingu&eacute;es. Ils doivent commencer par une lettre ou un soulignement, suivi de n'importe quelle combinaison de lettres, chiffres et soulignements. Les <strong>mots r&eacute;serv&eacute;s</strong> suivants ont un sens particulier en Euphoria et ne peuvent pas servir d'identificateurs&nbsp;:</p>
+
+<pre class="examplecode"><font color="#0000FF">and             export           public</font>
+<font color="#0000FF">as              fallthru         retry  </font>
+<font color="#0000FF">break           for              return </font>
+<font color="#0000FF">by              function         routine</font>
+<font color="#0000FF">case            global           switch </font>
+<font color="#0000FF">constant        goto             then</font>
+<font color="#0000FF">continue        if               to </font>
+<font color="#0000FF">do              ifdef            type </font>
+<font color="#0000FF">else            include          </font><font color="#330033">until</font>
+<font color="#0000FF">elsedef         label            while</font>
+<font color="#0000FF">elsif           loop             with </font>
+<font color="#0000FF">elsifdef        namespace        without</font>
+<font color="#0000FF">end             not              xor </font>
+<font color="#0000FF">entry           or</font>
+<font color="#0000FF">enum            override</font>
+<font color="#0000FF">exit            procedure</font>
+</pre>
+
+<p> L'&eacute;diteur <tt>edx</tt>, par exemple, affiche ces mots en bleu.</p>
+
+<p> Voici les routines int&eacute;gr&eacute;es d'Euphoria. Mieux vaut ne pas utiliser ces noms pour vos propres identificateurs&nbsp;:</p>
+
+<pre class="examplecode"><font color="#0000FF">abort           getenv          peek4s          system</font>
+<font color="#0000FF">and_bits        gets            peek4u          system_exec</font>
+<font color="#0000FF">append          hash            peeks           tail</font>
+<font color="#0000FF">arctan          head            platform        tan</font>
+<font color="#0000FF">atom            include_paths   poke            task_clock_start</font>
+<font color="#0000FF">c_func          insert          poke2           task_clock_stop</font>
+<font color="#0000FF">c_proc          integer         poke4           task_create</font>
+<font color="#0000FF">call            length          position        task_list</font>
+<font color="#0000FF">call_func       log             power           task_schedule</font>
+<font color="#0000FF">call_proc       machine_func    prepend         task_self</font>
+<font color="#0000FF">clear_screen    machine_proc    print           task_status</font>
+<font color="#0000FF">close           match           printf          task_suspend</font>
+<font color="#0000FF">command_line    </font><font color="#330033">match_from      </font><font color="#0000FF">puts            task_yield</font>
+<font color="#0000FF">compare         mem_copy        rand            time</font>
+<font color="#0000FF">cos             mem_set         remainder       trace</font>
+<font color="#0000FF">date            not_bits        remove          xor_bits</font>
+<font color="#0000FF">delete          object          repeat          </font><font color="#330033">?</font>
+<font color="#0000FF">delete_routine  open            replace         </font><font color="#330033">&amp;</font>
+<font color="#0000FF">equal           option_switches routine_id      </font><font color="#330033">$</font>
+<font color="#0000FF">find            or_bits         sequence        </font>
+<font color="#330033">find_from       </font><font color="#0000FF">peek            sin             </font>
+<font color="#0000FF">floor           peek_string     splice          </font>
+<font color="#0000FF">get_key         peek2s          sprintf</font>
+<font color="#0000FF">getc            peek2u          sqrt</font>
+</pre>
+
+<p> Les identificateurs servent &agrave; nommer&nbsp;:</p>
+<ul><li>proc&eacute;dures
+</li><li>fonctions
+</li><li>types
+</li><li>variables
+</li><li>constantes
+</li><li>enums
+</li></ul>
+<p>
+<a name="end"></a> </p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_113_procedures"></a><a name="procedures"></a><h4>4.2.1.1 proc&eacute;dures</h4>
+<p> Elles effectuent un calcul et peuvent avoir une liste de param&egrave;tres, par ex.</p>
+
+<pre class="examplecode"><font color="#0000FF">procedure </font><font color="#330033">empty</font><font color="#880033">()</font>
+<font color="#0000FF">end procedure</font>
+
+<font color="#0000FF">procedure </font><font color="#330033">plot</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">x, </font><font color="#0000FF">integer </font><font color="#330033">y</font><font color="#880033">)</font>
+<font color="#0000FF">    position</font><font color="#880033">(</font><font color="#330033">x, y</font><font color="#880033">)</font>
+<font color="#0000FF">    puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">'*'</font><font color="#880033">)</font>
+<font color="#0000FF">end procedure</font>
+</pre>
+
+<p> Le nombre de param&egrave;tres nomm&eacute;s est fixe, mais ce n'est pas une contrainte, car n'importe quel param&egrave;tre peut &ecirc;tre une s&eacute;quence de longueur variable d'objets quelconques. Dans beaucoup de langages, les listes de param&egrave;tres de longueur variable sont impossibles. En C, il faut mettre en place des m&eacute;canismes &eacute;tranges, si complexes que le programmeur moyen ne s'en sort pas sans consulter un manuel ou un gourou local.</p>
+
+<p> C'est une copie de la valeur de chaque argument qui est transmise. Les param&egrave;tres formels peuvent &ecirc;tre modifi&eacute;s dans la proc&eacute;dure sans que cela affecte la valeur des arguments. Le passage par r&eacute;f&eacute;rence peut s'obtenir avec des indices dans une s&eacute;quence fixe.</p>
+
+<p> <dl>
+<dt><strong>Remarque sur les performances&nbsp;:</strong>
+</dt>
+<dd>En r&eacute;alit&eacute;, l'interpr&eacute;teur ne copie les s&eacute;quences et les nombres &agrave; virgule flottante que si cela devient n&eacute;cessaire. Par exemple, </p>
+
+<pre class="examplecode"><font color="#330033">y = </font><font color="#880033">{</font><font color="#330033">1,2,3,4,5,6,7,8.5,</font><font color="#330033">"ABC"</font><font color="#880033">}</font>
+<font color="#330033">x = y</font>
+</pre>
+
+<p> L'instruction <tt>x = y</tt> ne cr&eacute;e pas r&eacute;ellement de nouvelle copie de <tt>y</tt>. <tt>x</tt> et <tt>y</tt> &laquo;&nbsp;pointent&nbsp;&raquo; simplement vers la m&ecirc;me s&eacute;quence. Si l'on ex&eacute;cute ensuite <tt>x[3] = 9</tt>, une s&eacute;quence distincte est cr&eacute;&eacute;e en m&eacute;moire pour <tt>x</tt> (il n'y aura pourtant toujours qu'une copie partag&eacute;e de <tt>8.5</tt> et de <tt>"ABC"</tt>). Il en va de m&ecirc;me pour les &laquo;&nbsp;copies&nbsp;&raquo; d'arguments transmis aux sous-programmes.</dd>
+</dl>
+Pour certaines proc&eacute;dures ou fonctions -- voir plus bas --, des param&egrave;tres ont souvent la m&ecirc;me valeur. La valeur la plus attendue d'un param&egrave;tre peut &ecirc;tre d&eacute;finie comme valeur par d&eacute;faut. Pour transmettre celle-ci, &eacute;crivez un point d'interrogation <tt>?</tt> ou omettez la valeur. Si le param&egrave;tre n'est pas le dernier de la liste, mieux vaut &eacute;crire <tt>?</tt> par souci de clart&eacute; plut&ocirc;t que d'avoir des virgules cons&eacute;cutives.</p>
+
+<pre class="examplecode"><font color="#0000FF">procedure </font><font color="#330033">foo</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">s, </font><font color="#0000FF">integer </font><font color="#330033">n=1</font><font color="#880033">)</font>
+<font color="#330033">    ? n + </font><font color="#0000FF">length</font><font color="#880033">(</font><font color="#330033">s</font><font color="#880033">)</font>
+<font color="#0000FF">end procedure</font>
+
+<font color="#330033">foo</font><font color="#880033">(</font><font color="#330033">"abc"</font><font color="#880033">)     </font><font color="#FF0055">-- prints out 4 = 3 + 1. n was not specified, so was set to 1.</font>
+<font color="#330033">foo</font><font color="#880033">(</font><font color="#330033">"abc"</font><font color="#330033">, ? </font><font color="#880033">) </font><font color="#FF0055">-- prints out 4 = 3 + 1. n was not specified, so was set to 1.</font>
+<font color="#330033">foo</font><font color="#880033">(</font><font color="#330033">"abc"</font><font color="#330033">, 3</font><font color="#880033">)  </font><font color="#FF0055">-- prints out 6 = 3 + 3</font>
+</pre>
+
+<p> Cela ne se limite pas aux derniers param&egrave;tres&nbsp;:</p>
+
+<pre class="examplecode"><font color="#0000FF">procedure </font><font color="#330033">bar</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">s=</font><font color="#330033">"abc"</font><font color="#330033">, </font><font color="#0000FF">integer </font><font color="#330033">n, </font><font color="#0000FF">integer </font><font color="#330033">p=1</font><font color="#880033">)</font>
+<font color="#330033">    ? </font><font color="#0000FF">length</font><font color="#880033">(</font><font color="#330033">s</font><font color="#880033">)</font><font color="#330033">+n+p</font>
+<font color="#0000FF">end procedure</font>
+
+<font color="#330033">bar</font><font color="#880033">(</font><font color="#330033">?, 2</font><font color="#880033">)     </font><font color="#FF0055">-- prints out 6 = 3 + 2 + 1</font>
+<font color="#330033">bar</font><font color="#880033">(</font><font color="#330033">, 2</font><font color="#880033">)      </font><font color="#FF0055">-- prints out 6 = 3 + 2 + 1.  Legal, but considered bad form.</font>
+<font color="#330033">bar</font><font color="#880033">(</font><font color="#330033">2</font><font color="#880033">)        </font><font color="#FF0055">-- errors out, as 2 is not a sequence</font>
+<font color="#330033">bar</font><font color="#880033">(</font><font color="#330033">?, 2, ?</font><font color="#880033">)  </font><font color="#FF0055">-- same as bar(,2)</font>
+<font color="#330033">bar</font><font color="#880033">(</font><font color="#330033">?, 2, 3</font><font color="#880033">)  </font><font color="#FF0055">-- prints out 8 = 3 + 22 + 3</font>
+<font color="#330033">bar</font><font color="#880033">(</font><font color="#993333">{}</font><font color="#330033">, 2, ?</font><font color="#880033">) </font><font color="#FF0055">-- prints out 3 = 0 + 2 + 1</font>
+<font color="#330033">bar</font><font color="#880033">()         </font><font color="#FF0055">-- errors out, second parameter is omitted,</font>
+<font color="#FF0055">              -- but doesn't have a default value</font>
+</pre>
+
+<p> N'importe quelle expression peut servir de valeur par d&eacute;faut. Les param&egrave;tres d&eacute;j&agrave; mentionn&eacute;s peuvent m&ecirc;me en faire partie&nbsp;:</p>
+
+<pre class="examplecode"><font color="#0000FF">procedure </font><font color="#330033">baz</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">s, </font><font color="#0000FF">integer </font><font color="#330033">n=</font><font color="#0000FF">length</font><font color="#993333">(</font><font color="#330033">s</font><font color="#993333">)</font><font color="#880033">)</font>
+<font color="#330033">    ? n</font>
+<font color="#0000FF">end procedure</font>
+
+<font color="#330033">baz</font><font color="#880033">(</font><font color="#330033">"abcd"</font><font color="#880033">) </font><font color="#FF0055">-- prints out 4</font>
+</pre>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_114_functions"></a><a name="functions"></a><h4>4.2.1.2 fonctions</h4>
+<p> Elles sont comme les proc&eacute;dures, mais renvoient une valeur et peuvent &ecirc;tre utilis&eacute;es dans une expression, par ex.</p>
+
+<pre class="examplecode"><font color="#0000FF">function </font><font color="#330033">max</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">a, </font><font color="#0000FF">atom </font><font color="#330033">b</font><font color="#880033">)</font>
+<font color="#0000FF">    if </font><font color="#330033">a &gt;= b </font><font color="#0000FF">then</font>
+<font color="#0000FF">        return </font><font color="#330033">a</font>
+<font color="#0000FF">    else</font>
+<font color="#0000FF">        return </font><font color="#330033">b</font>
+<font color="#0000FF">    end if</font>
+<font color="#0000FF">end function</font>
+</pre>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_115_returnstatement"></a><a name="returnstatement"></a><h4>4.2.1.3 Instruction return</h4>
+<p> N'importe quel objet Euphoria peut &ecirc;tre renvoy&eacute;. On peut en fait avoir plusieurs valeurs de retour en renvoyant une s&eacute;quence d'objets, par ex.</p>
+
+<pre class="examplecode"><font color="#0000FF">return </font><font color="#880033">{</font><font color="#330033">x_pos, y_pos</font><font color="#880033">}</font>
+</pre>
+
+<p> Euphoria n'a cependant pas de listes de variables. Lorsque vous renvoyez une s&eacute;quence, il faut encore en r&eacute;partir le contenu entre des variables. Et vous ne pouvez pas transmettre une s&eacute;quence de param&egrave;tres &agrave; une routine, sauf avec <a href="std_machine.html#_5820_call_func">call_func</a> ou <a href="std_machine.html#_5828_call_proc">call_proc</a>, ce qui co&ucirc;te en performances.</p>
+
+<p> Nous employons le terme g&eacute;n&eacute;ral &laquo;&nbsp;sous-programme&nbsp;&raquo; ou simplement &laquo;&nbsp;routine&nbsp;&raquo; lorsqu'une remarque vaut pour les proc&eacute;dures comme pour les fonctions.</p>
+
+<p> Les param&egrave;tres par d&eacute;faut s'utilisent dans les fonctions exactement comme dans les proc&eacute;dures. Voir la section ci-dessus pour quelques exemples.</p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_116_types"></a><a name="types"></a><h4>4.2.1.4 types</h4>
+<p> Ce sont des fonctions sp&eacute;ciales qui servent &agrave; d&eacute;clarer les valeurs permises d'une variable. Un type doit avoir exactement un param&egrave;tre et renvoyer un atome vrai (non nul) ou faux (z&eacute;ro). Les types peuvent aussi &ecirc;tre appel&eacute;s comme les autres fonctions. Voir <a href="lang_decl.html#_121_specifyingthetypeofavariable">Indiquer le type d'une variable</a>.</p>
+
+<p> Rien n'interdit d'utiliser des param&egrave;tres par d&eacute;faut avec les types, mais comme un type a exactement un param&egrave;tre, leur utilit&eacute; pratique est faible.</p>
+
+<p> Un type ne peut pas servir &agrave; ajuster la valeur v&eacute;rifi&eacute;e, ne serait-ce que parce que cette valeur peut &ecirc;tre le r&eacute;sultat temporaire d'une expression et non une v&eacute;ritable variable.</p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_117_variables"></a><a name="variables"></a><h4>4.2.1.5 variables</h4>
+<p> Elles peuvent recevoir des valeurs pendant l'ex&eacute;cution, par ex.</p>
+
+<pre class="examplecode"><font color="#FF0055">-- x may only be assigned integer values</font>
+<font color="#0000FF">integer </font><font color="#330033">x</font>
+<font color="#330033">x = 25</font>
+
+<font color="#FF0055">-- a, b and c may be assigned *any* value</font>
+<font color="#0000FF">object </font><font color="#330033">a, b, c</font>
+<font color="#330033">a = </font><font color="#880033">{}</font>
+<font color="#330033">b = a</font>
+<font color="#330033">c = 0</font>
+</pre>
+
+<p> En d&eacute;clarant une variable, vous la nommez (ce qui vous prot&egrave;ge des fautes de frappe ult&eacute;rieures) et vous d&eacute;finissez quelles valeurs peuvent l&eacute;galement lui &ecirc;tre affect&eacute;es pendant l'ex&eacute;cution.</p>
+
+<p> Le simple fait de d&eacute;clarer une variable ne lui affecte aucune valeur. Si vous tentez de la lire avant de lui en affecter une, Euphoria produit une erreur d'ex&eacute;cution&nbsp;: &laquo;&nbsp;variable xyz has never been assigned a value&nbsp;&raquo;.</p>
+
+<p> Pour ne pas oublier d'initialiser une variable, et aussi parce que le code peut y gagner en clart&eacute;, vous pouvez r&eacute;unir d&eacute;claration et affectation&nbsp;:</p>
+
+<pre class="examplecode"><font color="#0000FF">integer </font><font color="#330033">n = 5</font>
+</pre>
+
+<p> Cela &eacute;quivaut &agrave;</p>
+
+<pre class="examplecode"><font color="#0000FF">integer </font><font color="#330033">n</font>
+<font color="#330033">n = 5</font>
+</pre>
+
+<p> Il n'est pas rare de d&eacute;finir une variable priv&eacute;e portant le m&ecirc;me nom qu'une autre d&eacute;j&agrave; visible. Vous pouvez r&eacute;utiliser la valeur de cette derni&egrave;re lors de l'initialisation &agrave; la d&eacute;claration, au moyen d'un espace de noms par d&eacute;faut pour le <a class="external" href="file:">fichier</a> courant&nbsp;:</p>
+
+<pre class="examplecode"><font color="#0000FF">namespace </font><font color="#330033">app</font>
+
+<font color="#0000FF">integer </font><font color="#330033">n</font>
+<font color="#330033">n=5</font>
+
+<font color="#0000FF">procedure </font><font color="#330033">foo</font><font color="#880033">()</font>
+<font color="#0000FF">    integer </font><font color="#330033">n = app:n + 2</font>
+<font color="#330033">    ? n</font>
+<font color="#0000FF">end procedure</font>
+
+<font color="#330033">foo</font><font color="#880033">() </font><font color="#FF0055">-- prints out 7</font>
+</pre>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_118_constants"></a><a name="constants"></a><h4>4.2.1.6 constantes</h4>
+<p> Ce sont des variables auxquelles on affecte une valeur initiale qui ne peut jamais changer, par ex.</p>
+
+<pre class="examplecode"><font color="#0000FF">constant </font><font color="#330033">MAX = 100</font>
+<font color="#0000FF">constant </font><font color="#330033">Upper = MAX - 10, Lower = 5</font>
+<font color="#0000FF">constant </font><font color="#330033">name_list = </font><font color="#880033">{</font><font color="#330033">"Fred"</font><font color="#330033">, </font><font color="#330033">"George"</font><font color="#330033">, </font><font color="#330033">"Larry"</font><font color="#880033">}</font>
+</pre>
+
+<p> Le r&eacute;sultat de n'importe quelle expression peut &ecirc;tre affect&eacute; &agrave; une constante, m&ecirc;me avec des appels &agrave; des fonctions d&eacute;j&agrave; d&eacute;finies, mais une fois l'affectation faite, la valeur est &laquo;&nbsp;verrouill&eacute;e&nbsp;&raquo;.</p>
+
+<p> Les constantes ne peuvent pas &ecirc;tre d&eacute;clar&eacute;es dans un sous-programme.</p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_119_enum"></a><a name="enum"></a><h4>4.2.1.7 enum</h4>
+<p> Une valeur &eacute;num&eacute;r&eacute;e est une forme particuli&egrave;re de constante&nbsp;: la premi&egrave;re vaut 1 par d&eacute;faut et chacune des suivantes est augment&eacute;e de 1 par d&eacute;faut. Le mot-cl&eacute; facultatif <tt>by</tt> permet de changer l'incr&eacute;ment. Comme les s&eacute;quences, les enum peuvent se terminer par <tt>$</tt>, ce qui facilite la modification de listes <tt>enum</tt> qui changent souvent en cours de d&eacute;veloppement.</p>
+
+<pre class="examplecode"><font color="#0000FF">enum </font><font color="#330033">ONE, TWO, THREE, FOUR</font>
+
+<font color="#FF0055">-- ONE is 1, TWO is 2, THREE is 3, FOUR is 4</font>
+</pre>
+
+<p> Vous pouvez changer la valeur d'un &eacute;l&eacute;ment en lui affectant une valeur num&eacute;rique. Les enum n'acceptent que des valeurs num&eacute;riques. La valeur de d&eacute;part ne peut pas &ecirc;tre une expression ni une autre variable. Les valeurs suivantes valent toujours la pr&eacute;c&eacute;dente plus un, sauf si elles re&ccedil;oivent elles aussi une valeur.</p>
+
+<pre class="examplecode"><font color="#0000FF">enum </font><font color="#330033">ONE, TWO, THREE, ABC=10, DEF, XYZ</font>
+
+<font color="#FF0055">-- ONE is 1, TWO is 2, THREE is 3</font>
+<font color="#FF0055">-- ABC is 10, DEF is 11, XYZ is 12</font>
+</pre>
+
+<p> Les s&eacute;quences Euphoria utilisent des indices entiers, mais avec <tt>enum</tt> vous pouvez &eacute;crire ceci&nbsp;:</p>
+
+<pre class="examplecode"><font color="#0000FF">enum </font><font color="#330033">X, Y</font>
+<font color="#0000FF">sequence </font><font color="#330033">point = </font><font color="#880033">{ </font><font color="#330033">0,0 </font><font color="#880033">}</font>
+<font color="#330033">point</font><font color="#880033">[</font><font color="#330033">X</font><font color="#880033">] </font><font color="#330033">= 3</font>
+<font color="#330033">point</font><font color="#880033">[</font><font color="#330033">Y</font><font color="#880033">] </font><font color="#330033">= 4</font>
+</pre>
+
+<p> Par d&eacute;faut, un membre d'enum auquel aucune valeur n'est donn&eacute;e vaut un de plus que le pr&eacute;c&eacute;dent, la premi&egrave;re valeur par d&eacute;faut &eacute;tant <tt>1</tt>. Ce comportement peut &ecirc;tre modifi&eacute;. La syntaxe est&nbsp;:</p>
+
+<pre class="examplecode"><font color="#0000FF">enum by </font><font color="#330033">DELTA member1, member2, ... ,memberN</font>
+</pre>
+
+<p> o&ugrave; <tt>'DELTA'</tt> est un nombre litt&eacute;ral pr&eacute;c&eacute;d&eacute; &eacute;ventuellement d'un code d'op&eacute;ration (<tt>*, +, -, /</tt>).</p>
+
+<p> Exemples&nbsp;: </p>
+
+<pre class="examplecode"><font color="#0000FF">enum by </font><font color="#330033">2 A,B,C=6,D      </font><font color="#FF0055">--&gt; values are 1,3,6,8</font>
+<font color="#0000FF">enum by </font><font color="#330033">-2 A=10,B,C,D    </font><font color="#FF0055">--&gt; values are 10,8,6,4</font>
+<font color="#0000FF">enum by </font><font color="#330033">* 2 A,B,C,D,E    </font><font color="#FF0055">--&gt; values are 1,2,4,8,16</font>
+<font color="#0000FF">enum by </font><font color="#330033">/ 3 A=81,B,C,D,E </font><font color="#FF0055">--&gt; values are 81,27,9,3,1</font>
+</pre>
+
+<p> Notez aussi que les membres d'un enum ne sont pas forc&eacute;ment des entiers. </p>
+
+<pre class="examplecode"><font color="#0000FF">enum by </font><font color="#330033">/ 2 A=5,B,C </font><font color="#FF0055">--&gt; values are 5, 2.5, 1.25</font>
+</pre>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_120_enumtype"></a><a name="enumtype"></a><h4>4.2.1.8 Type enum</h4>
+<p> Il existe aussi une forme particuli&egrave;re d'<tt>enum</tt>, l'<em>enum type</em>. C'est une fa&ccedil;on simple d'&eacute;crire un type d&eacute;fini par l'utilisateur fond&eacute; sur l'ensemble des valeurs d'un groupe enum. Le type ainsi cr&eacute;&eacute; s'utilise partout o&ugrave; un type d&eacute;fini par l'utilisateur est permis.</p>
+
+<p> Par exemple, </p>
+
+<pre class="examplecode"><font color="#0000FF">enum type </font><font color="#330033">RGBA RED, GREEN, BLUE, ALPHA </font><font color="#0000FF">end type</font>
+
+<font color="#FF0055">-- Only allow values of RED, GREEN, BLUE, or ALPHA as parameters</font>
+<font color="#0000FF">procedure </font><font color="#330033">xyz</font><font color="#880033">( </font><font color="#330033">RGBA x, RGBA y</font><font color="#880033">)</font>
+<font color="#FF0055">	-- do stuff...</font>
+<font color="#0000FF">end procedure</font>
+</pre>
+
+<p> Il y a toutefois une diff&eacute;rence importante pour les types enum. Pour un type normal, l'appel de la fonction de type renvoie <tt>0</tt> ou <tt>1</tt>. La fonction d'un type enum renvoie <tt>0</tt> si l'argument n'est pas membre de l'ensemble enum, et un atome non nul s'il en est membre. Cette valeur peut &ecirc;tre <tt>1</tt> ou non. Ne comptez pas sur la valeur un. En EUPHORIA, tout atome diff&eacute;rent de <tt>0</tt> est vrai. La valeur non nulle renvoy&eacute;e diff&egrave;re entre 4.0 et 4.1.</p>
+
+<p> Par exemple, </p>
+
+<pre class="examplecode"><font color="#0000FF">enum type </font><font color="#330033">color RED=4, GREEN=7, BLACK=1, BLUE=3 , PINK=10 </font><font color="#0000FF">end type</font>
+
+<font color="#FF0055">-- color(RED)   --&gt; TRUE but might not be 1.</font>
+<font color="#0000FF">if </font><font color="#330033">color</font><font color="#880033">(</font><font color="#330033">GREEN</font><font color="#880033">) </font><font color="#0000FF">then </font><font color="#FF0055">-- good.</font>
+<font color="#FF0055">   -- do stuff</font>
+<font color="#0000FF">end if</font>
+
+<font color="#FF0055">-- color(BLUE)  --&gt; also TRUE but might not be 1.</font>
+<font color="#0000FF">if </font><font color="#330033">color</font><font color="#880033">(</font><font color="#330033">BLUE</font><font color="#880033">) </font><font color="#330033">= 1 </font><font color="#0000FF">then </font><font color="#FF0055">-- BAD, very BAD.</font>
+<font color="#FF0055">	                -- BLUE is a color but this branch might not get executed.</font>
+<font color="#FF0055">   -- do stuff</font>
+<font color="#0000FF">end if</font>
+
+<font color="#FF0055">-- As a matter of style you may compare to 0.</font>
+<font color="#0000FF">if </font><font color="#330033">color</font><font color="#880033">(</font><font color="#330033">BLACK</font><font color="#880033">) </font><font color="#330033">!= 0 </font><font color="#0000FF">then </font><font color="#FF0055">-- good.  Any non-zero is true in EUPHORIA</font>
+<font color="#FF0055">                          -- So, compare to 0 if you wish.</font>
+<font color="#FF0055">   -- do stuff</font>
+<font color="#0000FF">end if</font>
+
+</pre>
+
+<pre class="examplecode"><font color="#0000FF">enum by </font><font color="#330033">DELTA member1, member2, ... ,memberN</font>
+</pre>
+
+<p> o&ugrave; <tt>'DELTA'</tt> est un nombre litt&eacute;ral pr&eacute;c&eacute;d&eacute; &eacute;ventuellement d'un code d'op&eacute;ration (<tt>*, +, -, /</tt>).</p>
+
+<p> Exemples&nbsp;: </p>
+
+<pre class="examplecode"><font color="#0000FF">enum by </font><font color="#330033">2 A,B,C=6,D      </font><font color="#FF0055">--&gt; values are 1,3,6,8</font>
+<font color="#0000FF">enum by </font><font color="#330033">-2 A=10,B,C,D    </font><font color="#FF0055">--&gt; values are 10,8,6,4</font>
+<font color="#0000FF">enum by </font><font color="#330033">* 2 A,B,C,D,E    </font><font color="#FF0055">--&gt; values are 1,2,4,8,16</font>
+<font color="#0000FF">enum by </font><font color="#330033">/ 3 A=81,B,C,D,E </font><font color="#FF0055">--&gt; values are 81,27,9,3,1</font>
+</pre>
+
+<p> Notez aussi que les membres d'un enum ne sont pas forc&eacute;ment des entiers. </p>
+
+<pre class="examplecode"><font color="#0000FF">enum by </font><font color="#330033">/ 2 A=5,B,C </font><font color="#FF0055">--&gt; values are 5, 2.5, 1.25</font>
+</pre>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_121_specifyingthetypeofavariable"></a><a name="specifyingthetypeofavariable"></a><h3>4.2.2 Indiquer le type d'une variable</h3>
+<p> Vous avez d&eacute;j&agrave; vu quelques exemples de types de variables&nbsp;; d&eacute;finissons-les maintenant plus pr&eacute;cis&eacute;ment.</p>
+
+<p> Une d&eacute;claration de variables comporte un nom de type suivi de la liste des variables d&eacute;clar&eacute;es. Par exemple,</p>
+
+<pre class="examplecode"><font color="#0000FF">object </font><font color="#330033">a</font>
+
+<font color="#0000FF">global integer </font><font color="#330033">x, y, z</font>
+
+<font color="#0000FF">procedure </font><font color="#330033">fred</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">q, </font><font color="#0000FF">sequence </font><font color="#330033">r</font><font color="#880033">)</font>
+</pre>
+
+<p> Les types <strong>object</strong>, <strong>sequence</strong>, <strong>atom</strong> et <strong>integer</strong> sont <strong>pr&eacute;d&eacute;finis</strong>. Les variables de type <strong>object</strong> peuvent prendre <em>n'importe quelle</em> valeur. Celles de type <strong>sequence</strong> doivent toujours &ecirc;tre des s&eacute;quences. Celles de type <strong>atom</strong> doivent toujours &ecirc;tre des atomes.</p>
+
+<p> Les variables de type <strong>integer</strong> doivent &ecirc;tre des atomes &agrave; valeur enti&egrave;re de <tt>-1073741824</tt> &agrave; <tt>+1073741823</tt> inclus. Des calculs exacts sont possibles sur des entiers plus grands, jusqu'&agrave; environ <tt>15</tt> chiffres d&eacute;cimaux, mais d&eacute;clarez-les alors <strong>atom</strong> plut&ocirc;t qu'integer.</p>
+
+<p> <dl>
+<dt><strong>Remarque&nbsp;:</strong>
+</dt>
+<dd>Dans une liste de param&egrave;tres de proc&eacute;dure ou de fonction comme celle de <tt>fred</tt> ci-dessus, un nom de type ne peut &ecirc;tre suivi que d'un seul nom de param&egrave;tre.</dd>
+</dl>
+<dl>
+<dt><strong>Remarque sur les performances&nbsp;:</strong>
+</dt>
+<dd>Les calculs avec des variables d&eacute;clar&eacute;es integer sont en g&eacute;n&eacute;ral un peu plus rapides qu'avec des variables d&eacute;clar&eacute;es atom. Si votre machine poss&egrave;de une unit&eacute; mat&eacute;rielle de virgule flottante, Euphoria l'utilise pour les atomes non entiers. Sinon (sur de vieux PC 386 ou 486), Euphoria appelle des routines logicielles contenues dans <strong>euid.exe</strong> (ou dans <em>Windows</em>). Vous pouvez forcer <tt>eui.exe</tt> &agrave; ignorer le mat&eacute;riel de virgule flottante en d&eacute;finissant une variable d'environnement&nbsp;: </p>
+
+<pre class="examplecode"><font color="#330033">SET NO87=1</font>
+</pre>
+
+<p> Les routines logicielles, plus lentes, sont alors utilis&eacute;es, ce qui peut &ecirc;tre un avantage si vous craignez l'erreur de virgule flottante de certains des premiers Pentium.</dd>
+</dl>
+
+<a name="udt"></a> </p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_123_userdefinedtypes"></a><a name="userdefinedtypes"></a><h4>4.2.2.1 Types d&eacute;finis par l'utilisateur</h4>
+<p> Pour compl&eacute;ter les <a href="lang_def.html#predefinedtypes">types pr&eacute;d&eacute;finis</a>, vous pouvez cr&eacute;er des <strong>types d&eacute;finis par l'utilisateur</strong>. Il suffit de d&eacute;finir une fonction &agrave; un seul param&egrave;tre, mais de la d&eacute;clarer avec <strong>type ... end type</strong> au lieu de <strong>function ... end function</strong>. Par exemple,</p>
+
+<pre class="examplecode"><font color="#0000FF">type </font><font color="#330033">hour</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">x</font><font color="#880033">)</font>
+<font color="#0000FF">    return </font><font color="#330033">x &gt;= 0 </font><font color="#0000FF">and </font><font color="#330033">x &lt;= 23</font>
+<font color="#0000FF">end type</font>
+
+<font color="#330033">hour h1, h2</font>
+
+<font color="#330033">h1 = 10      </font><font color="#FF0055">-- ok</font>
+<font color="#330033">h2 = 25      </font><font color="#FF0055">-- error! program aborts with a message</font>
+</pre>
+
+<p> Les variables <tt>h1</tt> et <tt>h2</tt> ne peuvent recevoir que des valeurs enti&egrave;res de <tt>0</tt> &agrave; <tt>23</tt> inclus. Apr&egrave;s chaque affectation &agrave; <tt>h1</tt> ou <tt>h2</tt>, l'interpr&eacute;teur appelle <tt>hour</tt> avec la nouvelle valeur. Il v&eacute;rifie d'abord qu'il s'agit d'un entier (&agrave; cause de &laquo;&nbsp;integer x&nbsp;&raquo;). Si oui, l'instruction return est ex&eacute;cut&eacute;e pour tester la valeur de <tt>x</tt> (la nouvelle valeur de <tt>h1</tt> ou <tt>h2</tt>). Si <tt>hour</tt> renvoie vrai, l'ex&eacute;cution continue normalement. Si <tt>hour</tt> renvoie faux, le programme est interrompu avec un message de diagnostic appropri&eacute;.</p>
+
+<p> &laquo;&nbsp;hour&nbsp;&raquo; peut aussi servir &agrave; d&eacute;clarer des param&egrave;tres de sous-programmes&nbsp;:</p>
+
+<pre class="examplecode"><font color="#0000FF">procedure </font><font color="#330033">set_time</font><font color="#880033">(</font><font color="#330033">hour h</font><font color="#880033">)</font>
+</pre>
+
+<p> <tt>set_time</tt> ne peut &ecirc;tre appel&eacute;e qu'avec une valeur raisonnable pour le param&egrave;tre <tt>h</tt>, sinon le programme s'arr&ecirc;te avec un message.</p>
+
+<p> Le type d'une variable est v&eacute;rifi&eacute; apr&egrave;s chaque affectation (sauf si le compilateur peut d&eacute;terminer d'avance que c'est inutile), et le programme s'arr&ecirc;te imm&eacute;diatement si la fonction de type renvoie faux. Les types des param&egrave;tres sont v&eacute;rifi&eacute;s &agrave; chaque appel du sous-programme. Cette v&eacute;rification garantit qu'une variable ne peut jamais avoir une valeur &eacute;trang&egrave;re &agrave; son type.</p>
+
+<p> Contrairement &agrave; d'autres langages, le type d'une variable n'influe ni sur les calculs, ni sur l'affichage de son contenu. Seule sa valeur compte dans une expression. Le type sert uniquement de contr&ocirc;le contre toute &laquo;&nbsp;corruption&nbsp;&raquo; de la variable. Les types d&eacute;finis par l'utilisateur peuvent d&eacute;tecter des erreurs de logique inattendues dans votre programme. Ils ne sont pas faits pour d&eacute;tecter ou corriger des erreurs de saisie. En particulier, ils ne peuvent pas remplacer une valeur erron&eacute;e par une autre, suppos&eacute;e l&eacute;gale.</p>
+
+<p> 
+<a name="type_check"></a><a name="check"></a> La v&eacute;rification des types peut &ecirc;tre d&eacute;sactiv&eacute;e ou activ&eacute;e entre les sous-programmes avec <tt>type_check</tt> pr&eacute;c&eacute;d&eacute; de with ou <tt>without type_check</tt> (voir <a href="lang_toplevel.html#specialstatements">instructions sp&eacute;ciales</a>). Elle est activ&eacute;e par d&eacute;faut.</p>
+
+<p> <dl>
+<dt><strong>Remarque pour ceux qui font des bancs d'essai&nbsp;:</strong>
+</dt>
+<dd>Pour comparer la vitesse de programmes Euphoria &agrave; celle de programmes &eacute;crits dans d'autres langages, &eacute;crivez <strong>without type_check</strong> en t&ecirc;te du fichier. Euphoria peut alors sauter les v&eacute;rifications de types &agrave; l'ex&eacute;cution et gagner du temps. Tous les autres contr&ocirc;les restent effectu&eacute;s&nbsp;: indices, variables non initialis&eacute;es, etc. M&ecirc;me dans ce cas, Euphoria se r&eacute;serve le droit de v&eacute;rifier &agrave; des endroits strat&eacute;giques, car cela peut souvent rendre votre programme <em>plus rapide</em>. Un &eacute;chec de v&eacute;rification de type reste donc possible. Que la v&eacute;rification soit activ&eacute;e ou non, vous n'obtiendrez jamais d'exception au <strong><em>niveau machine</em></strong>. <strong>Vous obtenez toujours un message compr&eacute;hensible d'Euphoria lorsque quelque chose ne va pas</strong>. (<em>Ce n'est pas forc&eacute;ment le cas si vous &eacute;crivez directement en m&eacute;moire avec <a href="std_machine.html#_5682_poke">poke</a> ou appelez des routines &eacute;crites en C ou en code machine.</em>)</dd>
+</dl>
+La mani&egrave;re dont Euphoria d&eacute;finit les types est plus simple que dans d'autres langages, et offre pourtant au programmeur une <em>plus grande</em> souplesse pour d&eacute;finir les valeurs l&eacute;gales. N'importe quel algorithme peut inclure ou exclure des valeurs. Vous pouvez m&ecirc;me d&eacute;clarer une variable de type object, qui accepte <em>n'importe quelle</em> valeur. Des routines peuvent &ecirc;tre &eacute;crites pour des types tr&egrave;s sp&eacute;cifiques ou tr&egrave;s g&eacute;n&eacute;raux.</p>
+
+<p> Pour beaucoup de programmes, d&eacute;finir de nouveaux types pr&eacute;sente peu d'int&eacute;r&ecirc;t, et les quatre <a href="lang_def.html#predefinedtypes">types pr&eacute;d&eacute;finis</a> suffisent. Contrairement &agrave; d'autres langages, le m&eacute;canisme de types d'Euphoria est facultatif. Vous n'en avez pas besoin pour cr&eacute;er un programme.</p>
+
+<p> Pour des programmes plus gros, toutefois, des d&eacute;finitions strictes facilitent le d&eacute;bogage. Les erreurs de logique sont d&eacute;tect&eacute;es pr&egrave;s de leur origine et ne se propagent pas sournoisement dans le reste du programme. De plus, il est plus facile de raisonner sur le mauvais comportement d'un morceau de code lorsqu'on est s&ucirc;r que les variables ont toujours eu une valeur l&eacute;gale, &agrave; d&eacute;faut d'&ecirc;tre la valeur voulue.</p>
+
+<p> Les types constituent aussi une documentation pertinente et v&eacute;rifiable par la machine, qui aide &agrave; comprendre votre code plus tard. Associ&eacute;e aux contr&ocirc;les toujours pr&eacute;sents (indices, variables non initialis&eacute;es, etc.), la v&eacute;rification stricte &agrave; l'ex&eacute;cution rend le d&eacute;bogage bien plus facile en Euphoria que dans la plupart des langages. Elle augmente aussi la fiabilit&eacute; du programme final, car beaucoup d'erreurs latentes, qui auraient surv&eacute;cu aux tests dans d'autres langages, sont d&eacute;tect&eacute;es par Euphoria.</p>
+
+<p> <dl>
+<dt><strong>Anecdote 1&nbsp;:</strong>
+</dt>
+<dd>Lors du portage d'un gros programme C vers Euphoria, plusieurs erreurs latentes ont &eacute;t&eacute; d&eacute;couvertes. Ce programme C passait pour parfaitement &laquo;&nbsp;correct&nbsp;&raquo;, et pourtant nous avons trouv&eacute;&nbsp;: une variable non initialis&eacute;e qui &eacute;tait lue&nbsp;; un endroit o&ugrave; l'&eacute;l&eacute;ment num&eacute;ro &laquo;&nbsp;-1&nbsp;&raquo; d'un tableau &eacute;tait r&eacute;guli&egrave;rement &eacute;crit et lu&nbsp;; et une &eacute;criture juste en dehors de l'&eacute;cran. Ces probl&egrave;mes causaient des erreurs peu visibles pour un observateur occasionnel et avaient donc surv&eacute;cu aux tests du code C.</dd>
+</dl>
+<dl>
+<dt><strong>Anecdote 2&nbsp;:</strong>
+</dt>
+<dd>L'algorithme Quick Sort pr&eacute;sent&eacute; &agrave; la page 117 de <em>Writing Efficient Programs</em> de Jon Bentley contient une erreur d'indice&nbsp;! L'algorithme lit parfois l'&eacute;l&eacute;ment situ&eacute; juste <em>avant</em> le d&eacute;but du tableau &agrave; trier, et parfois celui situ&eacute; juste <em>apr&egrave;s</em> la fin. Quoi qu'il lise, l'algorithme fonctionne quand m&ecirc;me&nbsp;; c'est sans doute pourquoi l'erreur n'a jamais &eacute;t&eacute; remarqu&eacute;e. Mais s'il n'y a pas de m&eacute;moire (virtuelle) juste avant ou apr&egrave;s le tableau&nbsp;? Bentley modifie plus loin l'algorithme de sorte que l'erreur dispara&icirc;t, mais il pr&eacute;sentait cette version comme correcte. <strong><em>M&ecirc;me les experts ont besoin du contr&ocirc;le des indices&nbsp;!</em></strong></dd>
+</dl>
+<dl>
+<dt><strong>Remarque sur les performances&nbsp;:</strong>
+</dt>
+<dd>Lorsque des types courants d&eacute;finis par l'utilisateur sont largement utilis&eacute;s, la v&eacute;rification n'ajoute que 20 &agrave; 40 pour cent au temps d'ex&eacute;cution. Laissez-la activ&eacute;e, sauf si vous avez vraiment besoin de vitesse. Vous pouvez aussi la d&eacute;sactiver pour quelques routines tr&egrave;s sollicit&eacute;es seulement. Le <a href="debug.html#_475_profiling">profilage</a> aide &agrave; en d&eacute;cider.</dd>
+</dl>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_125_integer"></a><a name="integer"></a><h4>4.2.2.2 integer</h4>
+<p> Un <tt>integer</tt> Euphoria est un entier math&eacute;matique limit&eacute; &agrave; l'intervalle de <tt>-1,073,741,824</tt> &agrave; <tt>+1,073,741,823</tt>. Une variable de ce type permet donc les calculs les plus rapides, mais ne peut pas contenir d'adresses machine de 32 bits, bien que ce soient des entiers math&eacute;matiques. Utilisez pour cela le type <a href="lang_decl.html#_126_atom">atom</a>. De m&ecirc;me, le produit de deux entiers est un entier math&eacute;matique, mais il peut ne pas tenir dans un integer et doit alors &ecirc;tre conserv&eacute; dans un atom.</p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_126_atom"></a><a name="atom"></a><h4>4.2.2.3 atom</h4>
+<p> Un <tt>atom</tt> peut contenir trois sortes de donn&eacute;es&nbsp;: </p>
+<ul><li>Des entiers math&eacute;matiques de <tt>-power(2,53)</tt> &agrave; +<tt>power(2,53)</tt>
+</li><li>Des nombres &agrave; virgule flottante, de <tt>-power(2,1024)+1</tt> &agrave; <tt>+power(2,1024)-1</tt>
+</li><li>De grands entiers math&eacute;matiques dans le m&ecirc;me intervalle, mais avec une impr&eacute;cision qui cro&icirc;t avec leur ordre de grandeur.
+</li></ul>
+<p><tt>power(2,53)</tt> est l&eacute;g&egrave;rement sup&eacute;rieur &agrave; 9.10<sup>15</sup>, <tt>power(2,1024)</tt> est de l'ordre de 10<sup>308</sup>.</p>
+
+<p> Ces contraintes, dues en partie &agrave; des limites mat&eacute;rielles courantes, demandent quelques pr&eacute;cautions dans certains cas&nbsp;: </p>
+<ul><li>La somme ou le produit de deux entiers est un <tt>atom</tt>, mais pas forc&eacute;ment un <tt>integer</tt>.
+</li><li>Les adresses m&eacute;moire et les descripteurs obtenus de tout ce qui n'est pas Euphoria, y compris du syst&egrave;me d'exploitation, <strong>doivent</strong> &ecirc;tre stock&eacute;s dans un <tt>atom</tt>.
+</li><li>Avec de grands nombres, les op&eacute;rations usuelles peuvent donner des r&eacute;sultats &eacute;tranges&nbsp;:
+</li></ul>
+<pre class="examplecode"><font color="#0000FF">integer </font><font color="#330033">n = </font><font color="#0000FF">power</font><font color="#880033">(</font><font color="#330033">2, 27</font><font color="#880033">) </font><font color="#FF0055">-- ok</font>
+<font color="#0000FF">integer </font><font color="#330033">n_plus = n + 1, n_minus = n - 1 </font><font color="#FF0055">-- ok</font>
+<font color="#0000FF">atom </font><font color="#330033">a = n * n </font><font color="#FF0055">-- ok</font>
+<font color="#0000FF">atom </font><font color="#330033">a1 = n_plus * n_minus </font><font color="#FF0055">-- still ok</font>
+<font color="#330033">? a - a1 </font><font color="#FF0055">-- prints 0, should be 1 mathematically</font>
+</pre>
+
+<p> <em>Ce n'est pas une erreur d'Euphoria</em>. La norme IEEE 754 pr&eacute;voit 53 bits de pr&eacute;cision pour tout nombre r&eacute;el, et un calcul exact de <tt>a-a1</tt> en demanderait 54. Les FPU d'Intel ont bien des registres de 64 bits de pr&eacute;cision, mais les 16 bits de poids faible ne servent qu'en interne, et Intel d&eacute;conseille de les utiliser pour l'arithm&eacute;tique de haute pr&eacute;cision. Leur jeu d'instructions SIMD n'utilise que le format d&eacute;fini par IEEE 754.</p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_127_sequence"></a><a name="sequence"></a><h4>4.2.2.4 sequence</h4>
+<p> Une s&eacute;quence est un type <em>conteneur</em>. Elle a des <em>&eacute;l&eacute;ments</em>, accessibles par leur <em>indice</em>, comme dans <tt>my_sequence[3]</tt>. Les <tt>sequence</tt> sont si g&eacute;n&eacute;riques qu'elles peuvent contenir toutes sortes de structures de donn&eacute;es&nbsp;: cha&icirc;nes, arbres, listes, n'importe quoi. Les limites sont toujours v&eacute;rifi&eacute;es lors des acc&egrave;s, si bien qu'il est impossible de lire ou d'&eacute;crire un &eacute;l&eacute;ment inexistant. De nombreuses op&eacute;rations d'extraction et de transformation sont disponibles, int&eacute;gr&eacute;es ou en biblioth&egrave;que. Les &eacute;l&eacute;ments d'une s&eacute;quence peuvent &ecirc;tre de n'importe quel type.</p>
+
+<p> Les <tt>sequence</tt> sont mises en &oelig;uvre tr&egrave;s efficacement. Les programmeurs habitu&eacute;s aux pointeurs remarqueront vite que la plupart des op&eacute;rations usuelles sur les pointeurs peuvent se faire avec des indices de s&eacute;quence. La perte d'efficacit&eacute; est en g&eacute;n&eacute;ral &agrave; peine perceptible, et le gain en s&ucirc;ret&eacute; du code et en pr&eacute;vention d'erreurs la compense largement.</p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_128_object"></a><a name="object"></a><h4>4.2.2.5 object</h4>
+<p> Ce type peut contenir toute donn&eacute;e g&eacute;r&eacute;e par Euphoria, atomes et s&eacute;quences.</p>
+
+<p> Le type <tt>object</tt> renvoie 0 si une variable n'est pas initialis&eacute;e, sinon <tt>1</tt>.</p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_129_scope"></a><a name="scope"></a><h3>4.2.3 Port&eacute;e</h3>
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_130_whyscopesandwhatarethey"></a><a name="whyscopesandwhatarethey"></a><h4>4.2.3.1 Pourquoi des port&eacute;es, et que sont-elles&nbsp;?</h4>
+<p> La <em>port&eacute;e</em> d'un identificateur est la partie du programme o&ugrave; sa d&eacute;claration est en vigueur, c'est-&agrave;-dire o&ugrave; il est <em>visible</em>.</p>
+
+<p> Euphoria poss&egrave;de de nombreux types, proc&eacute;dures et fonctions pr&eacute;d&eacute;finis, d&eacute;finis automatiquement au d&eacute;but de tout programme. L'&eacute;diteur <tt>edx</tt>, par exemple, les affiche en magenta. Ces noms ne sont pas r&eacute;serv&eacute;s. Vous pouvez les remplacer par vos propres variables ou routines.</p>
+
+<p> Un identificateur d&eacute;fini par l'utilisateur peut &ecirc;tre utilis&eacute; avant sa d&eacute;claration, &agrave; condition d'&ecirc;tre d&eacute;clar&eacute; plus loin dans le programme.</p>
+
+<p> Par exemple, proc&eacute;dures, fonctions et types peuvent s'appeler eux-m&ecirc;mes ou l'un l'autre <em>r&eacute;cursivement</em>. La r&eacute;cursion mutuelle, o&ugrave; la routine A appelle la routine B qui appelle A directement ou non, implique que l'une des deux soit appel&eacute;e avant d'&ecirc;tre d&eacute;finie. C'&eacute;tait autrefois la situation la plus fr&eacute;quente exigeant le m&eacute;canisme <a href="std_machine.html#_5810_routine_id">routine_id</a>, mais elle est d&eacute;sormais prise en charge directement. Voir <a href="dynamic.html#_528_indirectroutinecalling">Appel indirect de routines</a> pour plus de d&eacute;tails sur le m&eacute;canisme <a href="std_machine.html#_5810_routine_id">routine_id</a>.</p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_131_definingthescopeofanidentifier"></a><a name="definingthescopeofanidentifier"></a><h4>4.2.3.2 D&eacute;finir la port&eacute;e d'un identificateur</h4>
+<p> La port&eacute;e d'un identificateur d&eacute;crit quel code peut y &laquo;&nbsp;acc&eacute;der&nbsp;&raquo;. Le code situ&eacute; dans sa port&eacute;e y a acc&egrave;s, le code ext&eacute;rieur non.</p>
+
+<p> La port&eacute;e d'une <strong>variable</strong> d&eacute;pend du lieu et du mode de sa d&eacute;claration. </p>
+<ul><li>D&eacute;clar&eacute;e dans un <tt><strong>for</strong></tt>, <tt><strong>while</strong></tt>, <tt><strong>loop</strong></tt> ou <tt><strong>switch</strong></tt>, sa port&eacute;e commence &agrave; la d&eacute;claration et se termine &agrave; l'instruction <tt><strong>end</strong></tt> correspondante.
+</li><li>Dans une instruction <tt><strong>if</strong></tt>, la port&eacute;e commence &agrave; la d&eacute;claration et se termine au prochain <tt><strong>else</strong></tt>, <tt><strong>elsif</strong></tt> ou <tt><strong>end if</strong></tt>.
+</li><li>Si une variable est d&eacute;clar&eacute;e dans une routine (variable dite priv&eacute;e) et hors des structures &eacute;num&eacute;r&eacute;es ci-dessus, sa port&eacute;e commence &agrave; la d&eacute;claration et se termine &agrave; l'instruction <tt><strong>end</strong></tt> de la routine.
+</li><li>Si une variable est d&eacute;clar&eacute;e hors d'une routine (variable dite de module) sans modificateur de port&eacute;e, sa port&eacute;e commence &agrave; la d&eacute;claration et se termine &agrave; la fin du fichier o&ugrave; elle est d&eacute;clar&eacute;e.
+</li></ul>
+<p>La port&eacute;e d'une <strong>constante</strong> sans modificateur de port&eacute;e commence &agrave; la d&eacute;claration et se termine &agrave; la fin du fichier o&ugrave; elle est d&eacute;clar&eacute;e.</p>
+
+<p> La port&eacute;e d'un <strong>enum</strong> sans modificateur de port&eacute;e commence &agrave; la d&eacute;claration et se termine &agrave; la fin du fichier o&ugrave; il est d&eacute;clar&eacute;.</p>
+
+<p> La port&eacute;e de toutes les <strong>proc&eacute;dures</strong>, <strong>fonctions</strong> et de tous les <strong>types</strong> sans modificateur de port&eacute;e va du d&eacute;but &agrave; la fin du fichier source o&ugrave; ils sont d&eacute;clar&eacute;s. Autrement dit, tout code du m&ecirc;me fichier y a acc&egrave;s.</p>
+
+<p> Les constantes, enum, variables de module, proc&eacute;dures, fonctions et types sans modificateur de port&eacute;e sont dits <strong>locaux</strong>. Leur d&eacute;claration peut toutefois &ecirc;tre pr&eacute;c&eacute;d&eacute;e d'un modificateur qui &eacute;tend leur port&eacute;e au-del&agrave; du fichier o&ugrave; ils sont d&eacute;clar&eacute;s. </p>
+<ul><li>Si le mot-cl&eacute; <strong>global</strong> pr&eacute;c&egrave;de la d&eacute;claration, la port&eacute;e de ces identificateurs s'&eacute;tend &agrave; toute l'application. Tout code des fichiers de l'application y a acc&egrave;s.
+</li><li>Si le mot-cl&eacute; <strong>public</strong> pr&eacute;c&egrave;de la d&eacute;claration, la port&eacute;e s'&eacute;tend &agrave; tout fichier qui inclut explicitement celui o&ugrave; l'identificateur est d&eacute;clar&eacute;, ou qui inclut un fichier incluant &agrave; son tour, par <tt>public include</tt>, le fichier contenant la d&eacute;claration <tt>public</tt>.
+</li><li>Si le mot-cl&eacute; <strong>export</strong> pr&eacute;c&egrave;de la d&eacute;claration, la port&eacute;e s'&eacute;tend seulement aux fichiers qui incluent directement celui o&ugrave; l'identificateur est d&eacute;clar&eacute;.
+</li></ul>
+<p>Lorsque vous <strong><a href="syntax.html#_199_include">incluez</a></strong> un fichier Euphoria dans un autre, seuls les identificateurs d&eacute;clar&eacute;s avec un modificateur de port&eacute;e sont accessibles au fichier qui inclut. Les autres d&eacute;clarations du fichier inclus lui sont invisibles&nbsp;; si vous essayez de les utiliser, vous obtenez le message d'erreur &laquo;&nbsp;<tt>Errors resolving the following references</tt>&nbsp;&raquo;.</p>
+
+<p> Il existe une variante de l'instruction <strong>include</strong>, appel&eacute;e <strong>public include</strong>, trait&eacute;e plus loin et qui se comporte autrement pour les symboles <strong>public</strong>.</p>
+
+<p> Notez que les d&eacute;clarations <strong>constant</strong> et <strong>enum</strong> doivent se trouver hors de tout sous-programme.</p>
+
+<p> Euphoria vous incite &agrave; restreindre la port&eacute;e des identificateurs. S'ils &eacute;taient tous automatiquement globaux, les conflits de noms seraient nombreux, surtout dans un gros programme compos&eacute; de fichiers &eacute;crits par de nombreux programmeurs. Un tel conflit peut provoquer un message d'erreur du compilateur, ou une erreur tr&egrave;s subtile o&ugrave; diff&eacute;rentes parties d'un programme modifient par accident la m&ecirc;me variable sans le savoir. Utilisez la port&eacute;e la plus restrictive possible. Rendez les variables <strong>priv&eacute;es</strong> &agrave; une routine lorsque c'est possible, sinon <strong>locales</strong> &agrave; un fichier, plut&ocirc;t que <strong>globales</strong> &agrave; tout le programme. Et lorsqu'un identificateur ne doit &ecirc;tre connu que de quelques fichiers, rendez-le <strong>public</strong> ou <strong>export</strong> afin de le cacher &agrave; ceux qui n'ont pas &agrave; le voir -- et qui pourraient un jour d&eacute;finir le m&ecirc;me identificateur.</p>
+
+<p> Par exemple&nbsp;: </p>
+
+<pre class="examplecode"><font color="#FF0055">-- sublib.e</font>
+<font color="#0000FF">export procedure </font><font color="#330033">bar</font><font color="#880033">()</font>
+<font color="#330033">?0</font>
+<font color="#0000FF">end procedure</font>
+
+<font color="#FF0055">-- some_lib.e</font>
+<font color="#0000FF">include </font><font color="#330033">sublib.e</font>
+<font color="#0000FF">export procedure </font><font color="#330033">foo</font><font color="#880033">()</font>
+<font color="#330033">?1</font>
+<font color="#0000FF">end procedure</font>
+<font color="#330033">bar</font><font color="#880033">() </font><font color="#FF0055">-- ok, declared in sublib.e</font>
+
+<font color="#FF0055">-- my_app.exw</font>
+<font color="#0000FF">include </font><font color="#330033">some_lib.e</font>
+<font color="#330033">foo</font><font color="#880033">() </font><font color="#FF0055">-- ok, declared in some_lib.e</font>
+<font color="#330033">bar</font><font color="#880033">() </font><font color="#FF0055">-- error! bar() is not declared here</font>
+</pre>
+
+<p> Pourquoi ne pas d&eacute;clarer <tt>foo</tt> global, puisqu'il est destin&eacute; &agrave; &ecirc;tre utilis&eacute; partout&nbsp;? On le pourrait, mais cela augmente les risques de conflits de noms. C'est pourquoi tous les identificateurs publics de la biblioth&egrave;que standard ont la port&eacute;e <strong>public</strong>. <strong>global</strong> devrait &ecirc;tre utilis&eacute; rarement, voire jamais. Comme les anciennes versions d'Euphoria n'avaient ni <strong>public</strong> ni <strong>export</strong>, il doit subsister encore quelque temps. Soyez tout &agrave; fait s&ucirc;r de ne polluer la table des symboles d'aucun fichier &eacute;tranger avant d'utiliser la port&eacute;e <strong>global</strong>. Les identificateurs int&eacute;gr&eacute;s se comportent comme s'ils &eacute;taient d&eacute;clar&eacute;s <strong>global</strong> -- mais ils ne sont d&eacute;clar&eacute;s dans aucun fichier &eacute;crit en Euphoria.</p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_132_usingnamespaces"></a><a name="usingnamespaces"></a><h4>4.2.3.3 Utiliser les espaces de noms</h4>
+<p> 
+<a name="namespace"></a></p>
+
+<p> Les espaces de noms d'Euphoria servent &agrave; distinguer des symboles (routines, variables, constantes, etc.) de m&ecirc;me nom situ&eacute;s dans des fichiers diff&eacute;rents. Ils peuvent &ecirc;tre d&eacute;clar&eacute;s comme espace de noms par d&eacute;faut dans un fichier, pour la commodit&eacute; de ses utilisateurs, ou &agrave; l'endroit o&ugrave; le fichier est inclus. Contrairement &agrave; certains langages, ils n'isolent pas les symboles du fichier. C'est simplement un moyen facile d'indiquer &agrave; Euphoria de chercher un symbole dans un fichier donn&eacute;.</p>
+
+<p> Les identificateurs marqu&eacute;s <tt>global</tt>, <tt>public</tt> ou <tt>export</tt> sont dits <em>expos&eacute;s</em>, car ils peuvent &ecirc;tre utilis&eacute;s dans d'autres fichiers que celui de leur d&eacute;claration.</p>
+
+<p> Tous les autres ne peuvent &ecirc;tre utilis&eacute;s que dans leur propre fichier. Cette information est utile pour maintenir ou am&eacute;liorer le fichier, ou pour apprendre &agrave; s'en servir. Vous pouvez modifier les routines et variables internes sans examiner d'autres fichiers ni pr&eacute;venir les autres utilisateurs du fichier d'inclusion.</p>
+
+<p> Parfois, en utilisant des fichiers d'inclusion &eacute;crits par d'autres, vous rencontrerez un conflit de noms&nbsp;: l'un des auteurs a utilis&eacute; le m&ecirc;me nom qu'un autre pour un identificateur expos&eacute;. Si vous avez le source, vous pouvez simplement corriger l'un des fichiers, mais il faudrait recommencer &agrave; chaque nouvelle version.</p>
+
+<p> Euphoria offre une solution plus simple. Avec une extension de l'instruction include, vous pouvez &eacute;crire par exemple&nbsp;:</p>
+
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">johns_file.e </font><font color="#0000FF">as </font><font color="#330033">john</font>
+<font color="#0000FF">include </font><font color="#330033">bills_file.e </font><font color="#0000FF">as </font><font color="#330033">bill</font>
+
+<font color="#330033">john:x += 1</font>
+<font color="#330033">bill:x += 2</font>
+</pre>
+
+<p> Ici, la variable <tt>x</tt> a &eacute;t&eacute; d&eacute;clar&eacute;e dans deux fichiers diff&eacute;rents, et vous voulez utiliser les deux dans votre fichier. Avec l'<em>identificateur d'espace de noms</em> <tt>john</tt> ou <tt>bill</tt>, vous pouvez pr&eacute;fixer <tt>x</tt> pour indiquer de quel <tt>x</tt> il s'agit. On dit parfois que <tt>john</tt> d&eacute;signe un <em>espace de noms</em>, et <tt>bill</tt> un autre <em>espace de noms</em>. Vous pouvez attacher un identificateur d'espace de noms &agrave; toute variable, constante, proc&eacute;dure ou fonction d&eacute;finie par l'utilisateur, pour r&eacute;soudre un conflit ou simplement pour plus de clart&eacute;. Il a une port&eacute;e locale&nbsp;: il n'est connu que dans le fichier qui le d&eacute;clare, c'est-&agrave;-dire celui qui contient l'instruction include. Diff&eacute;rents fichiers peuvent d&eacute;finir diff&eacute;rents identificateurs pour le m&ecirc;me fichier inclus.</p>
+
+<p> Il existe un espace de noms sp&eacute;cial r&eacute;serv&eacute;, <tt><strong>eu</strong></tt>, pour d&eacute;signer les routines int&eacute;gr&eacute;es d'Euphoria. C'est utile lorsqu'une routine int&eacute;gr&eacute;e a &eacute;t&eacute; remplac&eacute;e&nbsp;:</p>
+
+<pre class="examplecode"><font color="#0000FF">procedure puts</font><font color="#880033">( </font><font color="#0000FF">integer </font><font color="#330033">fn, </font><font color="#0000FF">object </font><font color="#330033">text </font><font color="#880033">)</font>
+<font color="#330033">    eu:</font><font color="#0000FF">puts</font><font color="#880033">(</font><font color="#330033">fn, </font><font color="#330033">"Overloaded puts says: "</font><font color="#330033">&amp; text </font><font color="#880033">)</font>
+<font color="#0000FF">end procedure</font>
+
+<font color="#0000FF">puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"Hello, world!\n"</font><font color="#880033">)</font>
+<font color="#330033">eu:</font><font color="#0000FF">puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"Hello, world!\n"</font><font color="#880033">)</font>
+</pre>
+
+<p> Un fichier peut aussi d&eacute;clarer un espace de noms par d&eacute;faut. Lorsqu'un tel fichier est inclus et que l'instruction include n'indique pas d'espace de noms, celui par d&eacute;faut est automatiquement d&eacute;clar&eacute; dans le fichier qui inclut. Si l'instruction include en d&eacute;clare un, c'est lui qui est disponible &agrave; la place. Deux fichiers ne peuvent pas utiliser le m&ecirc;me identificateur d'espace de noms. Si deux fichiers ayant le m&ecirc;me espace de noms par d&eacute;faut sont inclus, il faut en indiquer un autre pour au moins l'un d'eux.</p>
+
+<p> Pour d&eacute;clarer un espace de noms par d&eacute;faut dans un fichier, le premier &eacute;l&eacute;ment (espaces et commentaires sont ignor&eacute;s) doit &ecirc;tre 'namespace' suivi du nom voulu&nbsp;:</p>
+
+<pre class="examplecode"><font color="#FF0055">-- foo.e :  this file does some stuff</font>
+<font color="#0000FF">namespace </font><font color="#330033">foo</font>
+</pre>
+
+<p> Un espace de noms d&eacute;clar&eacute; dans une instruction <tt>include</tt> est local au fichier o&ugrave; se trouve l'instruction <tt>include</tt>. Un espace de noms par d&eacute;faut d&eacute;clar&eacute; dans un fichier est consid&eacute;r&eacute; comme un symbole public de ce fichier. Les espaces de noms et les autres symboles (variables, fonctions, proc&eacute;dures et types) peuvent porter le m&ecirc;me nom sans conflit. Un espace de noms d&eacute;clar&eacute; par une instruction <tt>include</tt> masque un espace de noms par d&eacute;faut d&eacute;clar&eacute; dans un autre fichier, tout comme une variable locale masque une variable publique d'un autre fichier. Dans ce cas, au lieu de l'espace de noms par d&eacute;faut, d&eacute;clarez-en un nouveau avec l'instruction <tt>include</tt>.</p>
+
+<p> Notez que d&eacute;clarer un espace de noms, par l'instruction include ou par d&eacute;faut, n'<strong>exige</strong> pas que chaque r&eacute;f&eacute;rence &agrave; un symbole soit qualifi&eacute;e. Cela <strong>permet</strong> simplement de lever les conflits entre symboles de m&ecirc;me nom de diff&eacute;rents fichiers, d'indiquer clairement d'o&ugrave; viennent les symboles, ou d'&eacute;viter de futurs conflits.</p>
+
+<p> Une r&eacute;f&eacute;rence qualifi&eacute;e ne se limite pas strictement aux symboles situ&eacute;s dans le fichier indiqu&eacute;. Elle peut aussi concerner des symboles inclus par ce fichier. C'est particuli&egrave;rement utile pour les biblioth&egrave;ques &agrave; plusieurs fichiers&nbsp;: on peut utiliser un seul espace de noms pour la biblioth&egrave;que, m&ecirc;me si certains symboles visibles ne sont pas d&eacute;clar&eacute;s dans le <a class="external" href="file:">fichier</a> principal</p>
+
+<pre class="examplecode"><font color="#FF0055">-- lib.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">lib</font>
+
+<font color="#0000FF">public include </font><font color="#330033">sublib.e</font>
+
+<font color="#0000FF">public procedure </font><font color="#330033">main</font><font color="#880033">()</font>
+<font color="#330033">...</font>
+
+<font color="#FF0055">-- sublib.e</font>
+<font color="#0000FF">public procedure </font><font color="#330033">sub</font><font color="#880033">()</font>
+<font color="#330033">...</font>
+
+<font color="#FF0055">-- app.ex</font>
+<font color="#0000FF">include </font><font color="#330033">lib.e</font>
+
+<font color="#330033">lib:main</font><font color="#880033">()</font>
+<font color="#330033">lib:sub</font><font color="#880033">()</font>
+</pre>
+
+<p> Que se passe-t-il maintenant si vous n'utilisez pas &laquo;&nbsp;public include&nbsp;&raquo;&nbsp;?</p>
+
+<pre class="examplecode"><font color="#FF0055">-- lib2.e</font>
+<font color="#0000FF">include </font><font color="#330033">sublib.e</font>
+<font color="#330033">...</font>
+
+<font color="#FF0055">-- app2.ex</font>
+<font color="#0000FF">include </font><font color="#330033">lib.e</font>
+<font color="#330033">lib:main</font><font color="#880033">()</font>
+<font color="#330033">lib:sub</font><font color="#880033">() </font><font color="#FF0055">-- error.  sub() is visible in lib2.e but not in app2.ex</font>
+</pre>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_134_thevisibilityofpublicandexportidentifiers"></a><a name="thevisibilityofpublicandexportidentifiers"></a><h4>4.2.3.4 La visibilit&eacute; des identificateurs public et export</h4>
+<p> Lorsqu'un fichier doit voir les identificateurs public ou export d'un autre fichier qui inclut le premier, le premier doit inclure cet autre fichier.</p>
+
+<p> Par exemple, </p>
+
+<pre class="examplecode"><font color="#FF0055">-- Parent file: foo.e --</font>
+<font color="#0000FF">public integer </font><font color="#330033">Foo = 1</font>
+<font color="#0000FF">include </font><font color="#330033">bar.e </font><font color="#FF0055">-- bar.e needs to see Foo</font>
+<font color="#330033">showit</font><font color="#880033">() </font><font color="#FF0055">-- execute a routine in bar.e</font>
+</pre>
+
+<pre class="examplecode"><font color="#FF0055">-- Included file: bar.e --</font>
+<font color="#0000FF">include </font><font color="#330033">foo.e </font><font color="#FF0055">-- included so I can see Foo</font>
+<font color="#0000FF">constant </font><font color="#330033">xyz = Foo + 1</font>
+
+<font color="#0000FF">public procedure </font><font color="#330033">showit</font><font color="#880033">()</font>
+<font color="#330033">? xyz</font>
+<font color="#0000FF">end procedure</font>
+</pre>
+
+<p> Les symboles <em>public</em> ne sont visibles que du fichier qui inclut explicitement celui o&ugrave; ils sont d&eacute;clar&eacute;s.</p>
+
+<p> Par exemple, </p>
+
+<pre class="examplecode"><font color="#FF0055">-- Parent file: foo.e --</font>
+<font color="#0000FF">include </font><font color="#330033">bar.e</font>
+<font color="#330033">showit</font><font color="#880033">() </font><font color="#FF0055">-- execute a public routine in bar.e</font>
+</pre>
+
+<p> Si toutefois un fichier veut qu'un troisi&egrave;me voie aussi les symboles qu'il voit lui-m&ecirc;me, il doit utiliser <tt>public include</tt>.</p>
+
+<p> Par exemple, </p>
+
+<pre class="examplecode"><font color="#FF0055">-- Parent file: foo.e --</font>
+<font color="#0000FF">public include </font><font color="#330033">bar.e</font>
+<font color="#330033">showit</font><font color="#880033">() </font><font color="#FF0055">-- execute a public routine in bar.e</font>
+
+<font color="#0000FF">public procedure </font><font color="#330033">fooer</font><font color="#880033">()</font>
+<font color="#330033">   . . .</font>
+<font color="#0000FF">end procedure</font>
+</pre>
+
+<pre class="examplecode"><font color="#FF0055">-- Appl file: runner.ex --</font>
+<font color="#0000FF">include </font><font color="#330033">foo.e</font>
+<font color="#330033">showit</font><font color="#880033">() </font><font color="#FF0055">-- execute a public routine that foo.e can see in bar.e</font>
+<font color="#330033">fooer</font><font color="#880033">()  </font><font color="#FF0055">-- execute a public routine in foo.e</font>
+</pre>
+
+<p> Le m&eacute;canisme <tt>public include</tt> est con&ccedil;u pour qu'une biblioth&egrave;que compos&eacute;e de plusieurs fichiers soit facile &agrave; utiliser par une application. Le fichier principal peut exposer les symboles des fichiers qu'<em>il</em> inclut comme si l'application les avait elle-m&ecirc;me inclus. Les symboles destin&eacute;s &agrave; l'utilisateur final peuvent ainsi &ecirc;tre d&eacute;clar&eacute;s ailleurs que dans le fichier principal, et l'auteur peut organiser la biblioth&egrave;que &agrave; sa guise sans incidence pour l'utilisateur final.</p>
+
+<p> <strong>Un autre exemple</strong><br />
+Soit deux fichiers LIBA.e et LIBB.e ... <div style="margin-left:2em"> </p>
+
+<pre class="examplecode"><font color="#FF0055">-- LIBA.e --</font>
+<font color="#0000FF">public constant</font>
+<font color="#330033">    foo1 = 1,</font>
+<font color="#330033">    foo2 = 2</font>
+
+<font color="#0000FF">export function </font><font color="#330033">foobarr1</font><font color="#880033">()</font>
+<font color="#0000FF">    return </font><font color="#330033">0</font>
+<font color="#0000FF">end function</font>
+
+<font color="#0000FF">export function </font><font color="#330033">foobarr2</font><font color="#880033">()</font>
+<font color="#0000FF">    return </font><font color="#330033">0</font>
+<font color="#0000FF">end function</font>
+</pre>
+
+<p> </div>  and <div style="margin-left:2em"> </p>
+
+<pre class="examplecode"><font color="#FF0055">-- LIBB.e --</font>
+<font color="#FF0055">-- I want to pass on just the constants not</font>
+<font color="#FF0055">-- the functions from LIBA.e.</font>
+<font color="#0000FF">public include </font><font color="#330033">LIBA.e</font>
+</pre>
+
+<p> </div>  Le modificateur de port&eacute;e export limite l'acc&egrave;s aux symboles. Il fonctionne comme <tt>public</tt>, sauf que les symboles <tt>export</tt> ne remontent jamais que d'un seul niveau. Autrement dit, si un fichier veut utiliser un symbole <tt>export</tt>, il doit inclure explicitement le fichier correspondant.</p>
+
+<p> Dans l'exemple ci-dessus, le code de LIBB.e voit les symboles public et export d&eacute;clar&eacute;s dans LIBA.e (<tt>foo1, foo2 foobarr1</tt> et <tt>foobarr2</tt>), car il inclut explicitement LIBA.e. Et gr&acirc;ce au pr&eacute;fixe <tt>public</tt> sur l'<tt>include</tt> de LIBA.e, tout fichier qui inclut (<tt>includes</tt>) LIBB.e a acc&egrave;s aux symboles <tt>public</tt> de LIBA.e, mais ne voit aucun symbole <tt>export</tt> d&eacute;clar&eacute; dans LIBA.e.</p>
+
+<p> En bref, <tt>public include</tt> sert &agrave; exposer d'un niveau vers le haut les symboles <tt>public</tt> inclus, mais pas les symboles <tt>export</tt>.</p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_135_thecompletesetofresolutionrules"></a><a name="thecompletesetofresolutionrules"></a><h4>4.2.3.5 L'ensemble complet des r&egrave;gles de r&eacute;solution</h4>
+<p> La <strong>r&eacute;solution</strong> est le processus par lequel l'interpr&eacute;teur d&eacute;termine quel symbole pr&eacute;cis est utilis&eacute; en un point donn&eacute; du code. C'est en g&eacute;n&eacute;ral tr&egrave;s facile, car la plupart des noms sont uniques dans une port&eacute;e donn&eacute;e. Mais lorsque le m&ecirc;me nom est utilis&eacute; dans des port&eacute;es diff&eacute;rentes et embo&icirc;t&eacute;es, Euphoria doit d&eacute;cider &agrave; quel symbole le programmeur fait r&eacute;f&eacute;rence.</p>
+
+<p> Lorsqu'Euphoria rencontre un identificateur, il cherche sa d&eacute;claration &agrave; partir de la port&eacute;e courante, puis en remontant dans les port&eacute;es englobantes jusqu'&agrave; la trouver.</p>
+
+<p> La hi&eacute;rarchie des port&eacute;es peut &ecirc;tre vue ainsi ... 
+<pre>global/public/export
+  file
+     routine
+        block 1
+           block 2
+           ...
+              block n
+</pre>
+Si un nom est utilis&eacute; au niveau <tt>block</tt>, Euphoria cherche donc d'abord sa d&eacute;claration dans le m&ecirc;me bloc, puis dans les blocs englobants jusqu'au niveau de la routine (noms de param&egrave;tres compris), puis dans le fichier o&ugrave; le bloc est d&eacute;clar&eacute;, et enfin parmi les symboles global/public/export.</p>
+
+<p> Au passage, Euphoria n'autorise pas la d&eacute;claration d'un nom d&eacute;j&agrave; d&eacute;clar&eacute; dans la m&ecirc;me port&eacute;e, dans un <tt>block</tt> englobant ou dans une <tt>routine</tt> englobante. Les exemples suivants sont donc ill&eacute;gaux ... </p>
+
+<pre class="examplecode"><font color="#0000FF">integer </font><font color="#330033">a</font>
+<font color="#0000FF">if </font><font color="#330033">x </font><font color="#0000FF">then</font>
+<font color="#0000FF">   integer </font><font color="#330033">a </font><font color="#FF0055">-- redefinition not allowed.</font>
+<font color="#0000FF">end if</font>
+</pre>
+
+<pre class="examplecode"><font color="#0000FF">if </font><font color="#330033">x </font><font color="#0000FF">then</font>
+<font color="#0000FF">   integer </font><font color="#330033">a</font>
+<font color="#0000FF">   if </font><font color="#330033">y </font><font color="#0000FF">then</font>
+<font color="#0000FF">      integer </font><font color="#330033">a </font><font color="#FF0055">-- redefinition not allowed.</font>
+<font color="#0000FF">   end if</font>
+<font color="#0000FF">end if</font>
+</pre>
+
+<pre class="examplecode"><font color="#0000FF">procedure </font><font color="#330033">foo</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">a</font><font color="#880033">)</font>
+<font color="#0000FF">if </font><font color="#330033">x </font><font color="#0000FF">then</font>
+<font color="#0000FF">  integer </font><font color="#330033">a </font><font color="#FF0055">-- redefinition not allowed.</font>
+<font color="#0000FF">end if</font>
+<font color="#0000FF">end procedure</font>
+</pre>
+
+<p> Mais ce qui suit est valide ... </p>
+
+<pre class="examplecode"><font color="#0000FF">integer </font><font color="#330033">a = 1</font>
+<font color="#0000FF">procedure </font><font color="#330033">foo</font><font color="#880033">()</font>
+<font color="#0000FF">    integer </font><font color="#330033">a = 2</font>
+<font color="#330033">    ? a</font>
+<font color="#0000FF">end procedure</font>
+<font color="#330033">? a</font>
+</pre>
+
+<p> Ici, on dit que la seconde d&eacute;claration de &laquo;&nbsp;a&nbsp;&raquo; <em>masque</em> la premi&egrave;re. La sortie de cet exemple est ... <div style="margin-left:2em"> 
+<pre>2
+1
+</pre>
+</div>
+<p> Les symboles d&eacute;clar&eacute;s dans un m&ecirc;me fichier (dans des blocs, des routines ou au niveau du fichier) sont faciles &agrave; contr&ocirc;ler pour Euphoria. Un probl&egrave;me peut toutefois se poser lorsque des noms d&eacute;clar&eacute;s global/public/export dans diff&eacute;rents fichiers se retrouvent dans la m&ecirc;me port&eacute;e lors du traitement <tt>include</tt>. Ces fichiers pouvant venir de d&eacute;veloppeurs ind&eacute;pendants ignorant les noms des autres, le risque de conflit est &eacute;lev&eacute;. Il y a conflit lorsque le m&ecirc;me nom est d&eacute;clar&eacute; dans la m&ecirc;me port&eacute;e mais dans des fichiers diff&eacute;rents. Euphoria ne peut en g&eacute;n&eacute;ral pas d&eacute;cider duquel il s'agit et a besoin de votre aide. C'est l&agrave; qu'intervient la notion de <tt>namespace</tt> (espace de noms).</p>
+
+<p> Un espace de noms est simplement un nom que vous donnez &agrave; un fichier d'inclusion pour que votre code puisse indiquer pr&eacute;cis&eacute;ment d'o&ugrave; vient un identificateur. Par exemple&nbsp;: </p>
+
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">somefile.e </font><font color="#0000FF">as </font><font color="#330033">my_lib</font>
+<font color="#0000FF">include </font><font color="#330033">another.e</font>
+<font color="#330033">my_lib:foo</font><font color="#880033">()</font>
+</pre>
+
+<p> permet &agrave; Euphoria de r&eacute;soudre l'identificateur (<tt>foo</tt>) comme provenant explicitement du fichier associ&eacute; &agrave; l'espace de noms &laquo;&nbsp;my_lib&nbsp;&raquo;. Si <tt>foo</tt> &eacute;tait aussi d&eacute;clar&eacute; global/public/export dans <em>another.e</em>, ce <tt>foo</tt> serait ignor&eacute; et le <tt>foo</tt> de <em>somefile.e</em> serait utilis&eacute;. Sans cet espace de noms, Euphoria aurait protest&eacute; (<tt>Errors resolving the following references:</tt>)</p>
+
+<p> Si vous avez besoin des deux symboles <tt>foo</tt>, c'est possible avec deux espaces de noms diff&eacute;rents. Par exemple&nbsp;: </p>
+
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">somefile.e </font><font color="#0000FF">as </font><font color="#330033">my_lib</font>
+<font color="#0000FF">include </font><font color="#330033">another.e  </font><font color="#0000FF">as </font><font color="#330033">her_ns</font>
+<font color="#330033">my_lib:foo</font><font color="#880033">() </font><font color="#FF0055">-- Calls the one in somefile.e</font>
+<font color="#330033">her_ns:foo</font><font color="#880033">() </font><font color="#FF0055">-- Calls the one in another.e</font>
+</pre>
+
+<p> Notez qu'un nom d'espace de noms r&eacute;serv&eacute; est toujours en usage. L'espace de noms sp&eacute;cial <strong><tt>eu</tt></strong> indique &agrave; Euphoria que vous acc&eacute;dez &agrave; un symbole int&eacute;gr&eacute; et non &agrave; un symbole de m&ecirc;me nom d&eacute;clar&eacute; dans le fichier de quelqu'un.</p>
+
+<p> Par exemple ... </p>
+
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">somefile.e </font><font color="#0000FF">as </font><font color="#330033">my_lib</font>
+<font color="#330033"> result = my_lib:</font><font color="#0000FF">find</font><font color="#880033">(</font><font color="#330033">something</font><font color="#880033">) </font><font color="#FF0055">-- Calls the 'find' in somefile.e</font>
+<font color="#330033"> xy = eu:</font><font color="#0000FF">find</font><font color="#880033">(</font><font color="#330033">X, Y</font><font color="#880033">) </font><font color="#FF0055">-- Calls Euphoria's built-in 'find'</font>
+</pre>
+
+<p> La variable de contr&ocirc;le d'une <a href="lang_loop.html#_164_forstatement">instruction for</a> est particuli&egrave;re. Elle est d&eacute;clar&eacute;e automatiquement au d&eacute;but du bloc de la boucle, et sa port&eacute;e se termine &agrave; la fin de la boucle. Si la boucle se trouve dans une fonction ou une proc&eacute;dure, la variable de boucle ne peut pas porter le nom d'une autre variable d&eacute;clar&eacute;e dans la routine ou le bloc englobant. Au premier niveau, hors de toute routine, elle ne peut pas porter le nom d'une autre variable de port&eacute;e fichier. Le m&ecirc;me nom peut servir dans de nombreuses boucles for tant qu'elles ne sont pas imbriqu&eacute;es. On ne d&eacute;clare pas les variables de boucle comme les autres, car elles sont automatiquement d&eacute;clar&eacute;es atom. L'intervalle indiqu&eacute; dans l'instruction for d&eacute;finit les valeurs l&eacute;gales de la variable de boucle.</p>
+
+<p> Les variables d&eacute;clar&eacute;es dans d'autres types de blocs, comme une instruction <strong>loop</strong>, <strong>while</strong>, <strong>if</strong> ou <strong>switch</strong>, suivent les m&ecirc;mes r&egrave;gles de port&eacute;e que l'indice d'une boucle for.</p>
+
+<p> 
+<a name="override"></a> </p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_137_theoverridequalifier"></a><a name="theoverridequalifier"></a><h4>4.2.3.6 Le qualificatif override</h4>
+<p> Il faut parfois remplacer un identificateur global, public ou export, typiquement pour &eacute;tendre les capacit&eacute;s d'une routine, ou peut-&ecirc;tre pour supplanter le type d&eacute;fini par l'utilisateur d'une variable public, export ou global, car le type lui-m&ecirc;me n'est pas forc&eacute;ment global.</p>
+
+<p> On y parvient en d&eacute;clarant l'identificateur <strong>override</strong>&nbsp;: </p>
+
+<pre class="examplecode"><font color="#0000FF">override procedure puts</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">channel,</font><font color="#0000FF">sequence </font><font color="#330033">text</font><font color="#880033">)</font>
+<font color="#330033">    eu:</font><font color="#0000FF">puts</font><font color="#880033">(</font><font color="#330033">log_file, text</font><font color="#880033">)</font>
+<font color="#330033">    eu:</font><font color="#0000FF">puts</font><font color="#880033">(</font><font color="#330033">channel, text</font><font color="#880033">)</font>
+<font color="#0000FF">end procedure</font>
+</pre>
+
+<p> Un avertissement est &eacute;mis dans ce cas, car il peut &ecirc;tre tr&egrave;s d&eacute;routant, et sans doute source de pannes, que la nouvelle routine change le comportement de l'ancienne. Le code qui appelait l'ancienne routine attend le m&ecirc;me service&nbsp;; il ne devrait donc y avoir aucune diff&eacute;rence.</p>
+
+<p> Si un identificateur est d&eacute;clar&eacute; global, public ou export, mais pas override, et qu'il existe une routine int&eacute;gr&eacute;e de m&ecirc;me nom, Euphoria ne suppose pas de remplacement et choisit la routine int&eacute;gr&eacute;e. Un avertissement est alors &eacute;mis.</p>
+
+<p> 
+<a name="deprecate"></a> </p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_139_deprecation"></a><a name="deprecation"></a><h3>4.2.4 Obsolescence</h3>
+<p> Depuis Euphoria 4.1, les proc&eacute;dures et fonctions peuvent &ecirc;tre marqu&eacute;es comme obsol&egrave;tes. En informatique, ce statut indique qu'un &eacute;l&eacute;ment est &agrave; &eacute;viter, g&eacute;n&eacute;ralement parce qu'il a &eacute;t&eacute; remplac&eacute;. Les routines obsol&egrave;tes restent dans le langage ou la biblioth&egrave;que, mais ne devraient plus &ecirc;tre utilis&eacute;es.</p>
+
+<p> Le modificateur <tt>deprecate</tt> provoque un avertissement si la routine est utilis&eacute;e. C'est son seul r&ocirc;le, mais c'est un moyen puissant de garder propre, l&eacute;g&egrave;re et adapt&eacute;e une biblioth&egrave;que qui &eacute;volue. Plut&ocirc;t que de supprimer une ancienne routine, il est conseill&eacute; aux auteurs de la marquer avec <tt>deprecate</tt> et de la conserver au moins jusqu'&agrave; la version majeure suivante. Elle peut ensuite &ecirc;tre retir&eacute;e. Vos utilisateurs ont ainsi le temps d'adapter leur code &agrave; la nouvelle routine recommand&eacute;e. Votre manuel devrait mentionner les routines obsol&egrave;tes, quand et pourquoi elles le sont devenues, et comment accomplir d&eacute;sormais la m&ecirc;me t&acirc;che.</p>
+
+<pre class="examplecode"><font color="#FF0055">--**</font>
+<font color="#FF0055">-- Say hello to someone</font>
+<font color="#FF0055">--</font>
+<font color="#FF0055">-- Parameters:</font>
+<font color="#FF0055">--   * name - name of person to say hello to</font>
+<font color="#FF0055">--</font>
+<font color="#FF0055">-- Deprecated:</font>
+<font color="#FF0055">--   ##say_hello## has been deprecated in favor of the new greet routine.</font>
+<font color="#FF0055">--</font>
+
+<font color="#0000FF">deprecate public procedure </font><font color="#330033">say_hello</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">name</font><font color="#880033">)</font>
+<font color="#0000FF">    printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"Hello, %s\n"</font><font color="#330033">, </font><font color="#993333">{ </font><font color="#330033">name </font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#0000FF">end procedure</font>
+
+<font color="#0000FF">public procedure </font><font color="#330033">greet</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">name=</font><font color="#330033">"World"</font><font color="#330033">, </font><font color="#0000FF">sequence </font><font color="#330033">greeting=</font><font color="#330033">"Hello"</font><font color="#880033">)</font>
+<font color="#0000FF">    printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"%s, %s\n"</font><font color="#330033">, </font><font color="#993333">{ </font><font color="#330033">greeting, name </font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#0000FF">end procedure</font>
+</pre>
+
+<p> Pour rendre une routine obsol&egrave;te, le mot-cl&eacute; <tt>deprecate</tt> doit pr&eacute;c&eacute;der tout modificateur de port&eacute;e.</p>
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="lang_def.html"><img src="images/prev.png" /></a></td>
+									<td><a href="langref_index.html">Haut</a></td>
+									<td><a href="lang_assignment.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="using.html">3 Utiliser Euphoria</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="lang_def.html">4.1 D&eacute;finition</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="langref_index.html">4 R&eacute;f&eacute;rence du langage</a>
+									</td>
+									<td width="20%">
+										<a href="lang_assignment.html">4.3 Instruction d'affectation</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="syntax_toc.html">5 Syntaxe formelle</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

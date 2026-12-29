@@ -1,0 +1,430 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="es">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria: el manual</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			b&uacute;squeda por nombre de <b>rutina</b> o de <b>constante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_pipeio.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Arriba</a></td>
+									<td><a href="std_task.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Contenido</a></td>
+									<td><a href="key_index.html">&Iacute;ndice</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Herramientas incluidas</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_pipeio.html">8.8 Entrada y salida por tuber&iacute;as</a>
+									</td>
+									<td width="20%">
+										Arriba: <a href="apiref.html">8 Referencia de la API</a>
+									</td>
+									<td width="20%">
+										<a href="std_task.html">8.10 Multitarea</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notas de la versi&oacute;n</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\include\std\pretty.e -->
+
+<a name="_1801_prettyprinting"></a><a name="prettyprinting"></a><h2>8.9 Salida con formato (pretty print)</h2>
+<p> <div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="std_pretty.html#_1801_prettyprinting">8.9 Salida con formato (pretty print)</a></div>
+<div class="toc_4"><a href="std_pretty.html#_1803_pretty_default">8.9.0.1 PRETTY_DEFAULT</a></div>
+<div class="toc_4"><a href="std_pretty.html#_1805_display_ascii">8.9.0.2 DISPLAY_ASCII</a></div>
+<div class="toc_4"><a href="std_pretty.html#_1807_indent">8.9.0.3 INDENT</a></div>
+<div class="toc_4"><a href="std_pretty.html#_1809_start_column">8.9.0.4 START_COLUMN</a></div>
+<div class="toc_4"><a href="std_pretty.html#_1811_wrap">8.9.0.5 WRAP</a></div>
+<div class="toc_4"><a href="std_pretty.html#_1813_int_format">8.9.0.6 INT_FORMAT</a></div>
+<div class="toc_4"><a href="std_pretty.html#_1815_fp_format">8.9.0.7 FP_FORMAT</a></div>
+<div class="toc_4"><a href="std_pretty.html#_1817_min_ascii">8.9.0.8 MIN_ASCII</a></div>
+<div class="toc_4"><a href="std_pretty.html#_1819_max_ascii">8.9.0.9 MAX_ASCII</a></div>
+<div class="toc_4"><a href="std_pretty.html#_1821_max_lines">8.9.0.10 MAX_LINES</a></div>
+<div class="toc_4"><a href="std_pretty.html#_1823_line_breaks">8.9.0.11 LINE_BREAKS</a></div>
+<div class="toc_3"><a href="std_pretty.html#_1824_routines">8.9.1 Rutinas</a></div>
+<div class="toc_4"><a href="std_pretty.html#_1826_pretty_print">8.9.1.1 pretty_print</a></div>
+<div class="toc_4"><a href="std_pretty.html#_1835_pretty_sprint">8.9.1.2 pretty_sprint</a></div>
+</div>
+</div>
+</p>
+
+<p> 
+<a name="prettypretty_default"></a><a name="default"></a> </p>
+
+<!-- ..\include\std\pretty.e -->
+
+<a name="_1803_pretty_default"></a><a name="pretty_default"></a><h4>8.9.0.1 PRETTY_DEFAULT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/pretty.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">pretty</font>
+<font color="#0000FF">public constant </font><font color="#330033">PRETTY_DEFAULT</font>
+</pre>
+
+<p> 
+<a name="prettydisplay_ascii"></a><a name="ascii"></a> </p>
+
+<!-- ..\include\std\pretty.e -->
+
+<a name="_1805_display_ascii"></a><a name="display_ascii"></a><h4>8.9.0.2 DISPLAY_ASCII</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/pretty.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">pretty</font>
+<font color="#0000FF">public enum </font><font color="#330033">DISPLAY_ASCII</font>
+</pre>
+
+<p> 
+<a name="prettyindent"></a> </p>
+
+<!-- ..\include\std\pretty.e -->
+
+<a name="_1807_indent"></a><a name="indent"></a><h4>8.9.0.3 INDENT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/pretty.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">pretty</font>
+<font color="#0000FF">public enum </font><font color="#330033">INDENT</font>
+</pre>
+
+<p> 
+<a name="prettystart_column"></a><a name="column"></a> </p>
+
+<!-- ..\include\std\pretty.e -->
+
+<a name="_1809_start_column"></a><a name="start_column"></a><h4>8.9.0.4 START_COLUMN</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/pretty.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">pretty</font>
+<font color="#0000FF">public enum </font><font color="#330033">START_COLUMN</font>
+</pre>
+
+<p> 
+<a name="prettywrap"></a> </p>
+
+<!-- ..\include\std\pretty.e -->
+
+<a name="_1811_wrap"></a><a name="wrap"></a><h4>8.9.0.5 WRAP</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/pretty.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">pretty</font>
+<font color="#0000FF">public enum </font><font color="#330033">WRAP</font>
+</pre>
+
+<p> 
+<a name="prettyint_format"></a><a name="format"></a> </p>
+
+<!-- ..\include\std\pretty.e -->
+
+<a name="_1813_int_format"></a><a name="int_format"></a><h4>8.9.0.6 INT_FORMAT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/pretty.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">pretty</font>
+<font color="#0000FF">public enum </font><font color="#330033">INT_FORMAT</font>
+</pre>
+
+<p> 
+<a name="prettyfp_format"></a><a name="format"></a> </p>
+
+<!-- ..\include\std\pretty.e -->
+
+<a name="_1815_fp_format"></a><a name="fp_format"></a><h4>8.9.0.7 FP_FORMAT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/pretty.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">pretty</font>
+<font color="#0000FF">public enum </font><font color="#330033">FP_FORMAT</font>
+</pre>
+
+<p> 
+<a name="prettymin_ascii"></a><a name="ascii"></a> </p>
+
+<!-- ..\include\std\pretty.e -->
+
+<a name="_1817_min_ascii"></a><a name="min_ascii"></a><h4>8.9.0.8 MIN_ASCII</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/pretty.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">pretty</font>
+<font color="#0000FF">public enum </font><font color="#330033">MIN_ASCII</font>
+</pre>
+
+<p> 
+<a name="prettymax_ascii"></a><a name="ascii"></a> </p>
+
+<!-- ..\include\std\pretty.e -->
+
+<a name="_1819_max_ascii"></a><a name="max_ascii"></a><h4>8.9.0.9 MAX_ASCII</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/pretty.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">pretty</font>
+<font color="#0000FF">public enum </font><font color="#330033">MAX_ASCII</font>
+</pre>
+
+<p> 
+<a name="prettymax_lines"></a><a name="lines"></a> </p>
+
+<!-- ..\include\std\pretty.e -->
+
+<a name="_1821_max_lines"></a><a name="max_lines"></a><h4>8.9.0.10 MAX_LINES</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/pretty.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">pretty</font>
+<font color="#0000FF">public enum </font><font color="#330033">MAX_LINES</font>
+</pre>
+
+<p> 
+<a name="prettyline_breaks"></a><a name="breaks"></a> </p>
+
+<!-- ..\include\std\pretty.e -->
+
+<a name="_1823_line_breaks"></a><a name="line_breaks"></a><h4>8.9.0.11 LINE_BREAKS</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/pretty.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">pretty</font>
+<font color="#0000FF">public enum </font><font color="#330033">LINE_BREAKS</font>
+</pre>
+
+<!-- ..\include\std\pretty.e -->
+
+<a name="_1824_routines"></a><a name="routines"></a><h3>8.9.1 Rutinas</h3>
+<p> 
+<a name="prettypretty_print"></a><a name="print"></a> </p>
+
+<!-- ..\include\std\pretty.e -->
+
+<a name="_1826_pretty_print"></a><a name="pretty_print"></a><h4>8.9.1.1 pretty_print</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/pretty.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">pretty</font>
+<font color="#0000FF">public procedure </font><font color="#330033">pretty_print</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">fn, </font><font color="#0000FF">object </font><font color="#330033">x, </font><font color="#0000FF">sequence </font><font color="#330033">options = PRETTY_DEFAULT</font><font color="#880033">)</font>
+</pre>
+
+<p>   escribe un objeto en un archivo o dispositivo con llaves <tt>{ , , , }</tt>, sangr&iacute;as y varias l&iacute;neas que muestran su estructura.</p>
+
+<!-- ..\include\std\pretty.e -->
+
+<a name="_1827_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>fn</tt>: un entero, el n&uacute;mero del archivo o dispositivo de salida
+</li><li><tt>x</tt>: el objeto que se muestra o se convierte a una forma imprimible
+</li><li><tt>options</tt>: una secuencia de opciones de hasta 10 elementos.
+</li></ol>
+<!-- ..\include\std\pretty.e -->
+
+<a name="_1828_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Indique <tt>{}</tt> en <tt>options</tt> para los valores por defecto, o defina las opciones as&iacute;: </p>
+<ol><li>mostrar los caracteres ASCII:<ul><li>0 -- nunca
+</li><li>1 -- junto a cualquier entero del intervalo ASCII imprimible (por defecto)
+</li><li>2 -- mostrar como "string" si todos los enteros de una secuencia est&aacute;n en el intervalo ASCII
+</li><li>3 -- mostrar las cadenas, y caracteres entre comillas (solo) para los enteros del intervalo ASCII, adem&aacute;s de los caracteres: \t \r \n
+</li></ul>
+</li><li>sangr&iacute;a de cada nivel de anidamiento -- por defecto: 2
+</li><li>columna de inicio -- por defecto: 1
+</li><li>columna aproximada de salto de l&iacute;nea -- por defecto: 78
+</li><li>formato de los enteros -- por defecto: "%d"
+</li><li>formato de los n&uacute;meros de coma flotante -- por defecto: "%.10g"
+</li><li>valor m&iacute;nimo del ASCII imprimible -- por defecto 32
+</li><li>valor m&aacute;ximo del ASCII imprimible -- por defecto 127
+</li><li>n&uacute;mero m&aacute;ximo de l&iacute;neas que se escriben
+</li><li>saltos de l&iacute;nea entre elementos -- por defecto 1 (0 = ninguno, -1 = solo para ajustar la l&iacute;nea)
+</li></ol>
+<p>Si la longitud es menor que diez, las opciones que faltan al final conservan su valor por defecto. Por ejemplo, <tt>{0, 5}</tt> elige <tt>"never display ASCII"</tt> y una sangr&iacute;a de 5 caracteres, con los dem&aacute;s valores por defecto.</p>
+
+<p> La constante p&uacute;blica <tt>PRETTY_DEFAULT</tt> da las opciones por defecto; se accede a los elementos con este enum p&uacute;blico:</p>
+<ol><li><tt>DISPLAY_ASCII</tt>
+</li><li><tt>INDENT</tt>
+</li><li><tt>START_COLUMN</tt>
+</li><li><tt>WRAP</tt>
+</li><li><tt>INT_FORMAT</tt>
+</li><li><tt>FP_FORMAT</tt>
+</li><li><tt>MIN_ASCII</tt>
+</li><li><tt>MAX_ASCII</tt>
+</li><li><tt>MAX_LINES</tt>
+</li><li><tt>LINE_BREAKS</tt>
+</li></ol>
+<p>La salida empieza en la posici&oacute;n actual del cursor. Normalmente conviene llamar a <tt>pretty_print</tt> cuando el cursor est&aacute; en la columna 1 (tras escribir un car&aacute;cter <tt>\n</tt>). Para empezar en otra columna, llame a <tt>position</tt> e indique un valor en la opci&oacute;n <tt>[3]</tt>. As&iacute; la primera y la &uacute;ltima llave de una secuencia quedan alineadas verticalmente.</p>
+
+<p> En el formato de los enteros y de los n&uacute;meros de coma flotante puede a&ntilde;adir alg&uacute;n adorno, por ejemplo <tt>"(%d)"</tt> o <tt>"$ %.2f"</tt> .</p>
+
+<!-- ..\include\std\pretty.e -->
+
+<a name="_1829_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">pretty_print</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"ABC"</font><font color="#330033">, </font><font color="#993333">{}</font><font color="#880033">)</font>
+
+<font color="#880033">{</font><font color="#330033">65</font><font color="#330033">'A'</font><font color="#330033">,66</font><font color="#330033">'B'</font><font color="#330033">,67</font><font color="#330033">'C'</font><font color="#880033">} </font>
+</pre>
+
+<!-- ..\include\std\pretty.e -->
+
+<a name="_1830_example2"></a><a name="example2"></a><h5>Ejemplo 2:</h5>
+<pre class="examplecode"><font color="#330033">pretty_print</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#993333">{</font><font color="#0000FF">{</font><font color="#330033">1,2,3</font><font color="#0000FF">}</font><font color="#330033">, </font><font color="#0000FF">{</font><font color="#330033">4,5,6</font><font color="#0000FF">}</font><font color="#993333">}</font><font color="#330033">, </font><font color="#993333">{}</font><font color="#880033">)</font>
+ 
+<font color="#880033">{ </font>
+<font color="#993333">  {</font><font color="#330033">1,2,3</font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#993333">  {</font><font color="#330033">4,5,6</font><font color="#993333">} </font>
+<font color="#880033">} </font>
+</pre>
+
+<!-- ..\include\std\pretty.e -->
+
+<a name="_1831_example3"></a><a name="example3"></a><h5>Ejemplo 3:</h5>
+<pre class="examplecode"><font color="#330033">pretty_print</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#993333">{</font><font color="#330033">"Euphoria"</font><font color="#330033">, </font><font color="#330033">"Programming"</font><font color="#330033">, </font><font color="#330033">"Language"</font><font color="#993333">}</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">2</font><font color="#993333">}</font><font color="#880033">)</font>
+
+<font color="#880033">{ </font>
+<font color="#330033">  "Euphoria"</font><font color="#330033">, </font>
+<font color="#330033">  "Programming"</font><font color="#330033">, </font>
+<font color="#330033">  "Language" </font>
+<font color="#880033">} </font>
+</pre>
+
+<!-- ..\include\std\pretty.e -->
+
+<a name="_1832_example4"></a><a name="example4"></a><h5>Ejemplo 4:</h5>
+<pre class="examplecode"><font color="#0000FF">puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"word_list = "</font><font color="#880033">) </font><font color="#FF0055">-- moves cursor to column 13</font>
+<font color="#330033">pretty_print</font><font color="#880033">(</font><font color="#330033">1,  </font>
+<font color="#993333">    {</font><font color="#0000FF">{</font><font color="#330033">"Euphoria"</font><font color="#330033">, 8, 5.3</font><font color="#0000FF">}</font><font color="#330033">,  </font>
+<font color="#0000FF">     {</font><font color="#330033">"Programming"</font><font color="#330033">, 11, -2.9</font><font color="#0000FF">}</font><font color="#330033">,  </font>
+<font color="#0000FF">     {</font><font color="#330033">"Language"</font><font color="#330033">, 8, 9.8</font><font color="#0000FF">}</font><font color="#993333">}</font><font color="#330033">,  </font>
+<font color="#993333">     {</font><font color="#330033">2, 4, 13, 78, </font><font color="#330033">"%03d"</font><font color="#330033">, </font><font color="#330033">"%.3f"</font><font color="#993333">}</font><font color="#880033">) </font><font color="#FF0055">-- first 6 of 8 options </font>
+
+<font color="#330033">word_list = </font><font color="#880033">{ </font>
+<font color="#993333">    { </font>
+<font color="#330033">        "Euphoria"</font><font color="#330033">, </font>
+<font color="#330033">        008, </font>
+<font color="#330033">        5.300 </font>
+<font color="#993333">    }</font><font color="#330033">, </font>
+<font color="#993333">    { </font>
+<font color="#330033">        "Programming"</font><font color="#330033">, </font>
+<font color="#330033">        011, </font>
+<font color="#330033">        -2.900 </font>
+<font color="#993333">    }</font><font color="#330033">, </font>
+<font color="#993333">    { </font>
+<font color="#330033">        "Language"</font><font color="#330033">, </font>
+<font color="#330033">        008, </font>
+<font color="#330033">        9.800 </font>
+<font color="#993333">    } </font>
+<font color="#880033">} </font>
+</pre>
+
+<!-- ..\include\std\pretty.e -->
+
+<a name="_1833_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_io.html#_1459_print">print</a>, <a href="std_text.html#_3263_sprint">sprint</a>, <a href="std_io.html#_1468_printf">printf</a>, <a href="std_text.html#_3256_sprintf">sprintf</a>, <a href="std_pretty.html#_1835_pretty_sprint">pretty_sprint</a></p>
+
+<p> 
+<a name="prettypretty_sprint"></a><a name="sprint"></a> </p>
+
+<!-- ..\include\std\pretty.e -->
+
+<a name="_1835_pretty_sprint"></a><a name="pretty_sprint"></a><h4>8.9.1.2 pretty_sprint</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/pretty.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">pretty</font>
+<font color="#0000FF">public function </font><font color="#330033">pretty_sprint</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">x, </font><font color="#0000FF">sequence </font><font color="#330033">options = PRETTY_DEFAULT</font><font color="#880033">)</font>
+</pre>
+
+<p>   da formato a un objeto con llaves { , , , }, sangr&iacute;as y varias l&iacute;neas que muestran su estructura.</p>
+
+<!-- ..\include\std\pretty.e -->
+
+<a name="_1836_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>x</tt>: el objeto que se muestra
+</li><li><tt>options</tt>: una secuencia de opciones de hasta 10 elementos. Indique {} para los valores por defecto, o defina las opciones
+</li></ol>
+<!-- ..\include\std\pretty.e -->
+
+<a name="_1837_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Una <strong>secuencia</strong> de caracteres imprimibles que representan <tt>x</tt> de forma legible.</p>
+
+<!-- ..\include\std\pretty.e -->
+
+<a name="_1838_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Esta funci&oacute;n da formato a los objetos igual que <a href="std_pretty.html#_1826_pretty_print">pretty_print</a>, pero devuelve la secuencia obtenida en lugar de enviarla a un archivo.</p>
+
+<!-- ..\include\std\pretty.e -->
+
+<a name="_1839_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_pretty.html#_1826_pretty_print">pretty_print</a>, <a href="std_text.html#_3263_sprint">sprint</a></p>
+
+<p> 
+<!-- ..\include\std\task.e -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_pipeio.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Arriba</a></td>
+									<td><a href="std_task.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Contenido</a></td>
+									<td><a href="key_index.html">&Iacute;ndice</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Herramientas incluidas</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_pipeio.html">8.8 Entrada y salida por tuber&iacute;as</a>
+									</td>
+									<td width="20%">
+										Arriba: <a href="apiref.html">8 Referencia de la API</a>
+									</td>
+									<td width="20%">
+										<a href="std_task.html">8.10 Multitarea</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notas de la versi&oacute;n</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

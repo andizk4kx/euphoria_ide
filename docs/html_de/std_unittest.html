@@ -1,0 +1,576 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="de">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria-Handbuch</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			Suche nach dem Namen einer <b>Routine</b> oder <b>Konstante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="euphoria_tokenize.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Nach oben</a></td>
+									<td><a href="euphoria_debug_debug.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Mitgelieferte Werkzeuge</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="euphoria_tokenize.html">8.53 Tokenizer f&uuml;r Euphoria-Quelltext</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="apiref.html">8 API-Referenz</a>
+									</td>
+									<td width="20%">
+										<a href="euphoria_debug_debug.html">8.55 Debugging-Werkzeuge</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Versionshinweise</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6360_unittestingframework"></a><a name="unittestingframework"></a><h2>8.54 Framework f&uuml;r Unit-Tests</h2>
+<p> <div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="std_unittest.html#_6360_unittestingframework">8.54 Framework f&uuml;r Unit-Tests</a></div>
+<div class="toc_3"><a href="std_unittest.html#_6361_background">8.54.1 Hintergrund</a></div>
+<div class="toc_3"><a href="std_unittest.html#_6362_constants">8.54.2 Konstanten</a></div>
+<div class="toc_4"><a href="std_unittest.html#_6364_test_quiet">8.54.2.1 TEST_QUIET</a></div>
+<div class="toc_4"><a href="std_unittest.html#_6366_test_show_failed_only">8.54.2.2 TEST_SHOW_FAILED_ONLY</a></div>
+<div class="toc_4"><a href="std_unittest.html#_6368_test_show_all">8.54.2.3 TEST_SHOW_ALL</a></div>
+<div class="toc_3"><a href="std_unittest.html#_6369_setuproutines">8.54.3 Einrichtungsroutinen</a></div>
+<div class="toc_4"><a href="std_unittest.html#_6371_set_test_verbosity">8.54.3.1 set_test_verbosity</a></div>
+<div class="toc_4"><a href="std_unittest.html#_6376_set_wait_on_summary">8.54.3.2 set_wait_on_summary</a></div>
+<div class="toc_4"><a href="std_unittest.html#_6381_set_accumulate_summary">8.54.3.3 set_accumulate_summary</a></div>
+<div class="toc_4"><a href="std_unittest.html#_6385_set_test_abort">8.54.3.4 set_test_abort</a></div>
+<div class="toc_3"><a href="std_unittest.html#_6389_reporting">8.54.4 Berichte</a></div>
+<div class="toc_4"><a href="std_unittest.html#_6391_test_report">8.54.4.1 test_report</a></div>
+<div class="toc_3"><a href="std_unittest.html#_6394_tests">8.54.5 Tests</a></div>
+<div class="toc_4"><a href="std_unittest.html#_6396_test_equal">8.54.5.1 test_equal</a></div>
+<div class="toc_4"><a href="std_unittest.html#_6401_test_not_equal">8.54.5.2 test_not_equal</a></div>
+<div class="toc_4"><a href="std_unittest.html#_6406_test_true">8.54.5.3 test_true</a></div>
+<div class="toc_4"><a href="std_unittest.html#_6411_assert">8.54.5.4 assert</a></div>
+<div class="toc_4"><a href="std_unittest.html#_6416_test_false">8.54.5.5 test_false</a></div>
+<div class="toc_4"><a href="std_unittest.html#_6421_test_fail">8.54.5.6 test_fail</a></div>
+<div class="toc_4"><a href="std_unittest.html#_6425_test_pass">8.54.5.7 test_pass</a></div>
+</div>
+</div>
+</p>
+
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6361_background"></a><a name="background"></a><h3>8.54.1 Hintergrund</h3>
+<p> Beim Testen von Modulen (Unit-Tests) wird sichergestellt, dass die kleinsten Programmeinheiten tats&auml;chlich das leisten, was ihre Spezifikation verlangt. Diese Einheiten sind meist einzelne Routinen und keine ganzen Programme oder Anwendungen.</p>
+
+<p> Dahinter steht die &Uuml;berlegung: Arbeiten die Bestandteile eines Systems richtig, l&auml;sst sich mit hoher Wahrscheinlichkeit auch das System zum richtigen Arbeiten bringen.</p>
+
+<p> F&uuml;r Euphoria bietet dieses Framework Werkzeuge, mit denen sich Funktionen und Prozeduren einfach und einheitlich testen und die Ergebnisse berichten lassen. Es bietet eine einfache M&ouml;glichkeit, einen Testfall zu schreiben und die Ergebnisse auszugeben.<br />
+Beispiel: </p>
+
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/unittest.e</font>
+
+<font color="#330033">test_equal</font><font color="#880033">( </font><font color="#330033">"Power function test #1"</font><font color="#330033">, 4, </font><font color="#0000FF">power</font><font color="#993333">(</font><font color="#330033">2, 2</font><font color="#993333">)</font><font color="#880033">) </font>
+<font color="#330033">test_equal</font><font color="#880033">( </font><font color="#330033">"Power function test #2"</font><font color="#330033">, 4, </font><font color="#0000FF">power</font><font color="#993333">(</font><font color="#330033">16, 0.5</font><font color="#993333">)</font><font color="#880033">) </font>
+
+<font color="#330033">test_report</font><font color="#880033">() </font>
+</pre>
+
+<p> Benennen Sie Ihre Testdatei nach dem besonderen Muster <tt>t_NAME.e</tt> und starten Sie dann einfach <tt>eutest</tt> in diesem Verzeichnis.</p>
+
+<p> 
+<pre>C:\Euphoria&gt; eutest
+t_math.e:
+failed: Bad math, expected: 100 but got: 8
+2 tests run, 1 passed, 1 failed, 50.0% success
+
+Test failure summary:
+FAIL: t_math.e
+
+2 file(s) run 1 file(s) failed, 50.0% success--
+</pre>
+
+<p> In diesem Beispiel halten wir das Testergebnis mit <tt>test_equal</tt> fest. Der erste Parameter ist der Name des Tests; er ist beliebig und wird angezeigt, wenn der Test fehlschl&auml;gt. Der zweite ist das erwartete Ergebnis, also was die getestete Funktion zur&uuml;ckgeben soll. Der dritte ist das tats&auml;chlich zur&uuml;ckgegebene Ergebnis; meist schreibt man hier den Aufruf der Funktion selbst.</p>
+
+<p> &Uuml;blicherweise schreibt man so viele Testf&auml;lle, wie n&ouml;tig sind, um sicher zu sein, dass die Funktion wirklich ausgereizt wird. Dazu geh&ouml;ren Aufrufe mit typischen Werten sowie mit Grenz- und Ausnahmewerten. N&uuml;tzlich ist auch, die Fehlerbehandlung mit falschen Parametern zu testen.</p>
+
+<p> Schl&auml;gt ein Test fehl, zeigt das Framework den Namen des Tests, das erwartete und das tats&auml;chliche Ergebnis an. Sie k&ouml;nnen es so einstellen, dass jeder Testlauf angezeigt wird, ob er fehlschl&auml;gt oder nicht.</p>
+
+<p> Nach einer Reihe von Tests k&ouml;nnen Sie mit der Prozedur <tt>test_report</tt> eine Zusammenfassung ausgeben. Um ein besseres Gef&uuml;hl f&uuml;r Unit-Tests zu bekommen, sehen Sie sich die mitgelieferten Testf&auml;lle der Standardbibliothek im Verzeichnis <em>tests</em> an.</p>
+
+<p> Ist <tt>unittest.e</tt> in Ihr Programm eingebunden, richtet es eine Absturzroutine ein, die einen Absturz als Fehlschlag aufzeichnet.</p>
+
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6362_constants"></a><a name="constants"></a><h3>8.54.2 Konstanten</h3>
+<p> 
+<a name="unittesttest_quiet"></a><a name="quiet"></a> </p>
+
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6364_test_quiet"></a><a name="test_quiet"></a><h4>8.54.2.1 TEST_QUIET</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/unittest.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">unittest</font>
+<font color="#0000FF">public enum </font><font color="#330033">TEST_QUIET</font>
+</pre>
+
+<p> 
+<a name="unittesttest_show_failed_only"></a><a name="show_failed_only"></a> </p>
+
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6366_test_show_failed_only"></a><a name="test_show_failed_only"></a><h4>8.54.2.2 TEST_SHOW_FAILED_ONLY</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/unittest.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">unittest</font>
+<font color="#0000FF">public enum </font><font color="#330033">TEST_SHOW_FAILED_ONLY</font>
+</pre>
+
+<p> 
+<a name="unittesttest_show_all"></a><a name="show_all"></a> </p>
+
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6368_test_show_all"></a><a name="test_show_all"></a><h4>8.54.2.3 TEST_SHOW_ALL</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/unittest.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">unittest</font>
+<font color="#0000FF">public enum </font><font color="#330033">TEST_SHOW_ALL</font>
+</pre>
+
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6369_setuproutines"></a><a name="setuproutines"></a><h3>8.54.3 Einrichtungsroutinen</h3>
+<p> 
+<a name="unittestset_test_verbosity"></a><a name="test_verbosity"></a> </p>
+
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6371_set_test_verbosity"></a><a name="set_test_verbosity"></a><h4>8.54.3.1 set_test_verbosity</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/unittest.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">unittest</font>
+<font color="#0000FF">public procedure </font><font color="#330033">set_test_verbosity</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">verbosity</font><font color="#880033">)</font>
+</pre>
+
+<p>   legt fest, wie viele Informationen &uuml;ber bestandene und fehlgeschlagene Tests ausgegeben werden.</p>
+
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6372_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>verbosity</tt> : ein Atom mit einem vordefinierten Wert f&uuml;r die Ausf&uuml;hrlichkeit.
+</li></ol>
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6373_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Folgende Werte sind f&uuml;r <tt>verbosity</tt> zul&auml;ssig: </p>
+<ul><li><tt>TEST_QUIET</tt> --  0,
+</li><li><tt>TEST_SHOW_FAILED_ONLY</tt> --  1
+</li><li><tt>TEST_SHOW_ALL</tt> -- 2
+</li></ul>
+<p>Alles unter <tt>TEST_SHOW_FAILED_ONLY</tt> wird jedoch wie <tt>TEST_QUIET</tt> behandelt und alles &uuml;ber <tt>TEST_SHOW_ALL</tt> wie <tt>TEST_SHOW_ALL</tt>.</p>
+<ul><li>Auf der niedrigsten Stufe wird nur das Ergebnis angezeigt, also das Verh&auml;ltnis bestandene Tests/alle Tests.
+</li><li>Auf der mittleren Stufe werden bei fehlgeschlagenen Tests zus&auml;tzlich Name, erwartetes und tats&auml;chliches Ergebnis angezeigt. Das ist die Anfangseinstellung.
+</li><li>Auf der h&ouml;chsten Stufe wird jeder Test als bestanden oder fehlgeschlagen gemeldet.
+</li></ul>
+<p>St&uuml;rzt eine Datei unerwartet ab, wird dies auf jeder Stufe gemeldet.</p>
+
+<p> Der Kommandozeilenschalter <tt>"-failed"</tt> stellt beim Start die mittlere Stufe ein, <tt>"-all"</tt> die h&ouml;chste.</p>
+
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6374_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_unittest.html#_6391_test_report">test_report</a></p>
+
+<p> 
+<a name="unittestset_wait_on_summary"></a><a name="wait_on_summary"></a> </p>
+
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6376_set_wait_on_summary"></a><a name="set_wait_on_summary"></a><h4>8.54.3.2 set_wait_on_summary</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/unittest.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">unittest</font>
+<font color="#0000FF">public procedure </font><font color="#330033">set_wait_on_summary</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">to_wait</font><font color="#880033">)</font>
+</pre>
+
+<p>   veranlasst, dass der Testbericht vor dem Beenden wartet.</p>
+
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6377_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>to_wait</tt> : ein integer; null: nicht warten, ungleich null: warten.
+</li></ol>
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6378_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Je nach Umgebung sind die Testergebnisse eventuell nicht zu sehen, wenn vorher nicht <tt>set_wait_on_summary(1)</tt> aufgerufen wurde, da dies nicht die Vorgabe ist. Der Kommandozeilenschalter <tt>"-wait"</tt> f&uuml;hrt diesen Aufruf aus.</p>
+
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6379_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_unittest.html#_6391_test_report">test_report</a></p>
+
+<p> 
+<a name="unittestset_accumulate_summary"></a><a name="accumulate_summary"></a> </p>
+
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6381_set_accumulate_summary"></a><a name="set_accumulate_summary"></a><h4>8.54.3.3 set_accumulate_summary</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/unittest.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">unittest</font>
+<font color="#0000FF">public procedure </font><font color="#330033">set_accumulate_summary</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">accumulate</font><font color="#880033">)</font>
+</pre>
+
+<p>   veranlasst, dass der Testbericht vor dem Beenden Statistiken in <tt>"unittest.dat"</tt> speichert.</p>
+
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6382_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>accumulate</tt> : ein integer; null: nicht sammeln, ungleich null: sammeln.
+</li></ol>
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6383_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> An die Datei &bdquo;unittest.dat&ldquo; wird {t,f} angeh&auml;ngt<br />
+<div style="margin-left:2em"> where <div style="margin-left:2em"> <em>t</em> ist die Gesamtzahl der ausgef&uuml;hrten Tests <br />
+ <em>f</em> ist die Gesamtzahl der fehlgeschlagenen Tests</p>
+</div></div>
+<p> 
+<a name="unittestset_test_abort"></a><a name="test_abort"></a> </p>
+
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6385_set_test_abort"></a><a name="set_test_abort"></a><h4>8.54.3.4 set_test_abort</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/unittest.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">unittest</font>
+<font color="#0000FF">public function </font><font color="#330033">set_test_abort</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">abort_test</font><font color="#880033">)</font>
+</pre>
+
+<p>   legt das Verhalten bei fehlgeschlagenen Tests fest und gibt den vorherigen Wert zur&uuml;ck.</p>
+
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6386_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>abort_test</tt> : ein integer, der neue Wert dieser Einstellung.
+</li></ol>
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6387_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>integer</strong>, der vorherige Wert der Einstellung.</p>
+
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6388_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Standardm&auml;&szlig;ig laufen die Tests weiter, auch wenn eine Datei abgest&uuml;rzt ist.</p>
+
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6389_reporting"></a><a name="reporting"></a><h3>8.54.4 Berichte</h3>
+<p> 
+<a name="unittesttest_report"></a><a name="report"></a> </p>
+
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6391_test_report"></a><a name="test_report"></a><h4>8.54.4.1 test_report</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/unittest.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">unittest</font>
+<font color="#0000FF">public procedure </font><font color="#330033">test_report</font><font color="#880033">()</font>
+</pre>
+
+<p>   gibt den Testbericht aus.</p>
+
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6392_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Die Bestandteile des Berichts sind in den Anmerkungen zu <a href="std_unittest.html#_6371_set_test_verbosity">set_test_verbosity</a> beschrieben. Alles wird auf der Standardfehlerausgabe ausgegeben.</p>
+
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6393_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_unittest.html#_6371_set_test_verbosity">set_test_verbosity</a></p>
+
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6394_tests"></a><a name="tests"></a><h3>8.54.5 Tests</h3>
+<p> 
+<a name="unittesttest_equal"></a><a name="equal"></a> </p>
+
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6396_test_equal"></a><a name="test_equal"></a><h4>8.54.5.1 test_equal</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/unittest.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">unittest</font>
+<font color="#0000FF">public procedure </font><font color="#330033">test_equal</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">name, </font><font color="#0000FF">object </font><font color="#330033">expected, </font><font color="#0000FF">object </font><font color="#330033">outcome</font><font color="#880033">)</font>
+</pre>
+
+<p>   h&auml;lt durch Vergleich zweier Werte fest, ob ein Test bestanden ist.</p>
+
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6397_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>name</tt> : eine Zeichenkette, der Name des Tests
+</li><li><tt>expected</tt> : ein Objekt, das erwartete Ergebnis einer Aktion
+</li><li><tt>outcome</tt> : ein Objekt, der tats&auml;chliche Wert, der gleich der Referenz <tt>expected</tt> sein sollte.
+</li></ol>
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6398_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5><ul><li>Bei Gleitkommazahlen wird f&uuml;r den Vergleich eine Toleranz von <tt>1e-9</tt> verwendet.
+</li></ul>
+<p>Ein Test gilt als bestanden, wenn <tt>expected</tt> und <tt>outcome</tt> gleich sind. Letzteres ist meist ein Funktionsaufruf oder eine durch eine vorherige Aktion gesetzte Variable.</p>
+
+<p> <tt>expected</tt> und <tt>outcome</tt> werden zwar symmetrisch verarbeitet, aber nicht symmetrisch aufgezeichnet. Achten Sie daher darauf, <tt>expected</tt> vor <tt>outcome</tt> zu &uuml;bergeben, um bessere Fehlerberichte zu erhalten.</p>
+
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6399_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_unittest.html#_6401_test_not_equal">test_not_equal</a>, <a href="std_unittest.html#_6406_test_true">test_true</a>, <a href="std_unittest.html#_6416_test_false">test_false</a>, <a href="std_unittest.html#_6425_test_pass">test_pass</a>, <a href="std_unittest.html#_6421_test_fail">test_fail</a></p>
+
+<p> 
+<a name="unittesttest_not_equal"></a><a name="not_equal"></a> </p>
+
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6401_test_not_equal"></a><a name="test_not_equal"></a><h4>8.54.5.2 test_not_equal</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/unittest.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">unittest</font>
+<font color="#0000FF">public procedure </font><font color="#330033">test_not_equal</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">name, </font><font color="#0000FF">object </font><font color="#330033">a, </font><font color="#0000FF">object </font><font color="#330033">b</font><font color="#880033">)</font>
+</pre>
+
+<p>   h&auml;lt durch Vergleich zweier Werte fest, ob ein Test bestanden ist.</p>
+
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6402_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>name</tt> : eine Zeichenkette, der Name des Tests
+</li><li><tt>expected</tt> : ein Objekt, das erwartete Ergebnis einer Aktion
+</li><li><tt>outcome</tt> : ein Objekt, der tats&auml;chliche Wert, der gleich der Referenz <tt>expected</tt> sein sollte.
+</li></ol>
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6403_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5><ul><li>Bei Atomen wird f&uuml;r den Vergleich eine Toleranz von <tt>1e-9</tt> verwendet.
+</li><li>Bei Sequenzen gibt es keine solche Toleranz.
+</li></ul>
+<p>Ein Test gilt als bestanden, wenn <tt>expected</tt> und <tt>outcome</tt> nicht gleich sind. Letzteres ist meist ein Funktionsaufruf oder eine durch eine vorherige Aktion gesetzte Variable.</p>
+
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6404_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_unittest.html#_6396_test_equal">test_equal</a>, <a href="std_unittest.html#_6406_test_true">test_true</a>, <a href="std_unittest.html#_6416_test_false">test_false</a>, <a href="std_unittest.html#_6425_test_pass">test_pass</a>, <a href="std_unittest.html#_6421_test_fail">test_fail</a></p>
+
+<p> 
+<a name="unittesttest_true"></a><a name="true"></a> </p>
+
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6406_test_true"></a><a name="test_true"></a><h4>8.54.5.3 test_true</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/unittest.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">unittest</font>
+<font color="#0000FF">public procedure </font><font color="#330033">test_true</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">name, </font><font color="#0000FF">object </font><font color="#330033">outcome</font><font color="#880033">)</font>
+</pre>
+
+<p>   h&auml;lt fest, ob ein Test bestanden ist.</p>
+
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6407_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>name</tt> : eine Zeichenkette, der Name des Tests
+</li><li><tt>outcome</tt> : ein Objekt, der tats&auml;chliche Wert, der nicht null sein sollte.
+</li></ol>
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6408_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Hier wird ein von 0 verschiedener Wert erwartet. Bei der Pr&uuml;fung, ob ein Atom null ist, gilt keine Toleranz. Verwenden Sie in diesem Fall stattdessen <a href="std_unittest.html#_6396_test_equal">test_equal</a>.</p>
+
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6409_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_unittest.html#_6396_test_equal">test_equal</a>, <a href="std_unittest.html#_6401_test_not_equal">test_not_equal</a>, <a href="std_unittest.html#_6416_test_false">test_false</a>, <a href="std_unittest.html#_6425_test_pass">test_pass</a>, <a href="std_unittest.html#_6421_test_fail">test_fail</a></p>
+
+<p> 
+<a name="unittestassert"></a> </p>
+
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6411_assert"></a><a name="assert"></a><h4>8.54.5.4 assert</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/unittest.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">unittest</font>
+<font color="#0000FF">public procedure </font><font color="#330033">assert</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">name, </font><font color="#0000FF">object </font><font color="#330033">outcome</font><font color="#880033">)</font>
+</pre>
+
+<p>   h&auml;lt fest, ob ein Test bestanden ist. Schl&auml;gt er fehl, bricht auch das Programm ab.</p>
+
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6412_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>name</tt> : eine Zeichenkette, der Name des Tests
+</li><li><tt>outcome</tt> : ein Objekt, der tats&auml;chliche Wert, der nicht null sein sollte.
+</li></ol>
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6413_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Entspricht <tt>test_true</tt>, nur wird bei einem Fehlschlag auch das Programm an dieser Stelle abgebrochen.</p>
+
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6414_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_unittest.html#_6396_test_equal">test_equal</a>, <a href="std_unittest.html#_6401_test_not_equal">test_not_equal</a>, <a href="std_unittest.html#_6416_test_false">test_false</a>, <a href="std_unittest.html#_6425_test_pass">test_pass</a>, <a href="std_unittest.html#_6421_test_fail">test_fail</a></p>
+
+<p> 
+<a name="unittesttest_false"></a><a name="false"></a> </p>
+
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6416_test_false"></a><a name="test_false"></a><h4>8.54.5.5 test_false</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/unittest.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">unittest</font>
+<font color="#0000FF">public procedure </font><font color="#330033">test_false</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">name, </font><font color="#0000FF">object </font><font color="#330033">outcome</font><font color="#880033">)</font>
+</pre>
+
+<p>   h&auml;lt durch Vergleich zweier Werte fest, ob ein Test bestanden ist.</p>
+
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6417_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>name</tt> : eine Zeichenkette, der Name des Tests
+</li><li><tt>outcome</tt> : ein Objekt, der tats&auml;chliche Wert, der null sein sollte
+</li></ol>
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6418_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Hier wird der Wert 0 erwartet. Bei der Pr&uuml;fung, ob ein Atom null ist, gilt keine Toleranz. Verwenden Sie in diesem Fall stattdessen <a href="std_unittest.html#_6396_test_equal">test_equal</a>.</p>
+
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6419_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_unittest.html#_6396_test_equal">test_equal</a>, <a href="std_unittest.html#_6401_test_not_equal">test_not_equal</a>, <a href="std_unittest.html#_6406_test_true">test_true</a>, <a href="std_unittest.html#_6425_test_pass">test_pass</a>, <a href="std_unittest.html#_6421_test_fail">test_fail</a></p>
+
+<p> 
+<a name="unittesttest_fail"></a><a name="fail"></a> </p>
+
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6421_test_fail"></a><a name="test_fail"></a><h4>8.54.5.6 test_fail</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/unittest.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">unittest</font>
+<font color="#0000FF">public procedure </font><font color="#330033">test_fail</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">name</font><font color="#880033">)</font>
+</pre>
+
+<p>   h&auml;lt fest, dass ein Test fehlgeschlagen ist.</p>
+
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6422_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>name</tt> : eine Zeichenkette, der Name des Tests
+</li></ol>
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6423_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_unittest.html#_6396_test_equal">test_equal</a>, <a href="std_unittest.html#_6401_test_not_equal">test_not_equal</a>, <a href="std_unittest.html#_6406_test_true">test_true</a>, <a href="std_unittest.html#_6416_test_false">test_false</a>, <a href="std_unittest.html#_6425_test_pass">test_pass</a></p>
+
+<p> 
+<a name="unittesttest_pass"></a><a name="pass"></a> </p>
+
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6425_test_pass"></a><a name="test_pass"></a><h4>8.54.5.7 test_pass</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/unittest.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">unittest</font>
+<font color="#0000FF">public procedure </font><font color="#330033">test_pass</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">name</font><font color="#880033">)</font>
+</pre>
+
+<p>   h&auml;lt fest, dass ein Test bestanden ist.</p>
+
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6426_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>name</tt> : eine Zeichenkette, der Name des Tests
+</li></ol>
+<!-- ..\include\std\unittest.e -->
+
+<a name="_6427_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_unittest.html#_6396_test_equal">test_equal</a>,  <a href="std_unittest.html#_6401_test_not_equal">test_not_equal</a>,<a href="std_unittest.html#_6406_test_true">test_true</a>, <a href="std_unittest.html#_6416_test_false">test_false</a>, <a href="std_unittest.html#_6421_test_fail">test_fail</a></p>
+
+<p> 
+<!-- ..\include\euphoria\debug\debug.e -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="euphoria_tokenize.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Nach oben</a></td>
+									<td><a href="euphoria_debug_debug.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Mitgelieferte Werkzeuge</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="euphoria_tokenize.html">8.53 Tokenizer f&uuml;r Euphoria-Quelltext</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="apiref.html">8 API-Referenz</a>
+									</td>
+									<td width="20%">
+										<a href="euphoria_debug_debug.html">8.55 Debugging-Werkzeuge</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Versionshinweise</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

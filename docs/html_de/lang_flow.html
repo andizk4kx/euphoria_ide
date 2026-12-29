@@ -1,0 +1,465 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="de">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria-Handbuch</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			Suche nach dem Namen einer <b>Routine</b> oder <b>Konstante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="lang_loop.html"><img src="images/prev.png" /></a></td>
+									<td><a href="langref_index.html">Nach oben</a></td>
+									<td><a href="lang_short_circuit.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="using.html">3 Euphoria verwenden</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="lang_loop.html">4.5 Schleifenanweisungen</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="langref_index.html">4 Sprachreferenz</a>
+									</td>
+									<td width="20%">
+										<a href="lang_short_circuit.html">4.7 Kurzschlussauswertung</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="syntax_toc.html">5 Formale Syntax</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							 </p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_165_flowcontrolstatements"></a><a name="flowcontrolstatements"></a><h2>4.6 Anweisungen zur Ablaufsteuerung</h2>
+<p> <div style="margin-left:2em"><div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="lang_flow.html#_165_flowcontrolstatements">4.6 Anweisungen zur Ablaufsteuerung</a></div>
+<div class="toc_3"><a href="lang_flow.html#_166_exitstatement">4.6.1 exit-Anweisung</a></div>
+<div class="toc_3"><a href="lang_flow.html#_167_breakstatement">4.6.2 break-Anweisung</a></div>
+<div class="toc_3"><a href="lang_flow.html#_168_continuestatement">4.6.3 continue-Anweisung</a></div>
+<div class="toc_3"><a href="lang_flow.html#_169_retrystatement">4.6.4 retry-Anweisung</a></div>
+<div class="toc_3"><a href="lang_flow.html#_171_withentrystatement">4.6.5 with-entry-Anweisung</a></div>
+<div class="toc_3"><a href="lang_flow.html#_172_gotostatement">4.6.6 goto-Anweisung</a></div>
+<div class="toc_3"><a href="lang_flow.html#_173_headerlabels">4.6.7 Kopf-Labels</a></div>
+</div>
+</div>
+</p>
+</div>
+<p> Der Programmablauf ist die Reihenfolge, in der die Anweisungen eines Programms ausgef&uuml;hrt werden. Standardm&auml;&szlig;ig folgt auf die aktuelle Anweisung die <em>im Quelltext</em> n&auml;chste.<br />
+Beispiel: </p>
+
+<pre class="examplecode"><font color="#330033">a = b + c</font>
+<font color="#0000FF">printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"The result of adding %d and %d is %d"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">b,c,a</font><font color="#993333">}</font><font color="#880033">)</font>
+</pre>
+
+<p> In diesem Beispiel wird <tt>b</tt> zu <tt>c</tt> addiert, das Ergebnis <tt>a</tt> zugewiesen und die Information dann mit der <tt>printf</tt>-Anweisung auf dem Bildschirm ausgegeben.</p>
+
+<p> Oft muss die Ausf&uuml;hrungsreihenfolge jedoch von der Standardreihenfolge abweichen, damit die Aufgabe erledigt wird. Euphoria bietet daf&uuml;r mehrere <em>Anweisungen zur Ablaufsteuerung</em>.</p>
+
+<p> Eine Gruppe von Anweisungen, die in der Reihenfolge ihres Auftretens ausgef&uuml;hrt werden, hei&szlig;t <em>Block</em>. Bl&ouml;cke gliedern Code in leicht erkennbare Abschnitte. Manchmal ist es aber w&uuml;nschenswert, einen Block vor seinem Ende zu verlassen oder den Ablauf leicht zu ver&auml;ndern.<br />
+
+<p> Folgende Schl&uuml;sselw&ouml;rter zur Ablaufsteuerung sind verf&uuml;gbar.</p>
+
+<pre class="examplecode"><font color="#0000FF">break retry entry exit continue return goto end</font>
+</pre>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_166_exitstatement"></a><a name="exitstatement"></a><h3>4.6.1 exit-Anweisung</h3>
+<p> Eine Schleife wird mit dem Schl&uuml;sselwort <strong>exit</strong> verlassen. Der Ablauf verl&auml;sst sofort die aktuelle Schleife und wird mit der ersten Anweisung nach deren Ende fortgesetzt. </p>
+
+<pre class="examplecode"><font color="#0000FF">for </font><font color="#330033">i = a </font><font color="#0000FF">to </font><font color="#330033">b </font><font color="#0000FF">do</font>
+<font color="#330033">    c = i</font>
+<font color="#0000FF">    if </font><font color="#330033">doSomething</font><font color="#880033">(</font><font color="#330033">i</font><font color="#880033">) </font><font color="#330033">= 0 </font><font color="#0000FF">then</font>
+<font color="#0000FF">        exit </font><font color="#FF0055">-- Stop executing code inside the 'for' block.</font>
+<font color="#0000FF">    end if</font>
+<font color="#0000FF">end for</font>
+
+<font color="#FF0055">-- Flow restarts here.</font>
+<font color="#0000FF">if </font><font color="#330033">c = a </font><font color="#0000FF">then </font><font color="#330033">...</font>
+</pre>
+
+<p> Manchmal m&uuml;ssen Sie aber einen Block verlassen, der den aktuellen umgibt. Euphoria bietet daf&uuml;r zwei Wege. Der im Hinblick auf sp&auml;tere Wartung sicherste: Sie geben dem Block einen Namen und verwenden ihn in der exit-Anweisung. Der andere: Sie geben in der exit-Anweisung eine Zahl an, die sich auf die Tiefe bezieht, aus der Sie herausspringen m&ouml;chten.</p>
+
+<p> Der Name eines Blocks ist immer eine Literalzeichenkette und nichts anderes. In einer exit-Anweisung k&ouml;nnen Sie keine Variable verwenden, die den Blocknamen enth&auml;lt. Der Name steht nach dem Schl&uuml;sselwort <tt>label</tt>, unmittelbar vor dem Schl&uuml;sselwort <tt>do</tt>.<br />
+Beispiel: </p>
+
+<pre class="examplecode"><font color="#0000FF">integer </font><font color="#330033">b</font>
+<font color="#330033">  b = 0</font>
+<font color="#0000FF">  for </font><font color="#330033">i = 1 </font><font color="#0000FF">to </font><font color="#330033">20 </font><font color="#0000FF">label </font><font color="#330033">"main" </font><font color="#0000FF">do</font>
+<font color="#0000FF">    for </font><font color="#330033">j = 1 </font><font color="#0000FF">to </font><font color="#330033">20 </font><font color="#0000FF">do</font>
+<font color="#330033">      b  += i + j</font>
+<font color="#330033">      ? </font><font color="#880033">{</font><font color="#330033">i, j, b</font><font color="#880033">}</font>
+<font color="#0000FF">      if </font><font color="#330033">b &gt; 50 </font><font color="#0000FF">then</font>
+<font color="#330033">        b  = 0</font>
+<font color="#0000FF">        exit </font><font color="#330033">"main"</font>
+<font color="#0000FF">      end if</font>
+<font color="#0000FF">    end for</font>
+<font color="#0000FF">  end for</font>
+<font color="#330033">  ? b</font>
+</pre>
+
+<p> Die Ausgabe lautet ...</p>
+
+<pre class="examplecode"><font color="#880033">{</font><font color="#330033">1, 1,  2</font><font color="#880033">}</font>
+<font color="#880033">{</font><font color="#330033">1, 2,  5</font><font color="#880033">}</font>
+<font color="#880033">{</font><font color="#330033">1, 3,  9</font><font color="#880033">}</font>
+<font color="#880033">{</font><font color="#330033">1, 4, 14</font><font color="#880033">}</font>
+<font color="#880033">{</font><font color="#330033">1, 5, 20</font><font color="#880033">}</font>
+<font color="#880033">{</font><font color="#330033">1, 6, 27</font><font color="#880033">}</font>
+<font color="#880033">{</font><font color="#330033">1, 7, 35</font><font color="#880033">}</font>
+<font color="#880033">{</font><font color="#330033">1, 8, 44</font><font color="#880033">}</font>
+<font color="#880033">{</font><font color="#330033">1, 9, 54</font><font color="#880033">}</font>
+<font color="#330033">0</font>
+</pre>
+
+<p> <strong>exit "main"</strong> bewirkt, dass der Ablauf den <strong>for</strong>-Block namens <em>main</em> verl&auml;sst.</p>
+
+<p> Dasselbe l&auml;sst sich mit der Form <strong>exit N</strong> erreichen ...</p>
+
+<pre class="examplecode"><font color="#0000FF">integer </font><font color="#330033">b</font>
+<font color="#330033">  b = 0</font>
+<font color="#0000FF">for </font><font color="#330033">i = 1 </font><font color="#0000FF">to </font><font color="#330033">20 </font><font color="#0000FF">do</font>
+<font color="#0000FF">    for </font><font color="#330033">j = 1 </font><font color="#0000FF">to </font><font color="#330033">20 </font><font color="#0000FF">do</font>
+<font color="#330033">        b  += i + j</font>
+<font color="#330033">        ? </font><font color="#880033">{</font><font color="#330033">i, j, b</font><font color="#880033">}</font>
+<font color="#0000FF">        if </font><font color="#330033">b &gt; 50 </font><font color="#0000FF">then</font>
+<font color="#330033">            b  = 0</font>
+<font color="#0000FF">            exit </font><font color="#330033">2 </font><font color="#FF0055">-- exit 2 levels of depth</font>
+<font color="#0000FF">        end if</font>
+<font color="#0000FF">    end for</font>
+<font color="#0000FF">end for</font>
+
+<font color="#330033">? b</font>
+</pre>
+
+<p> Dabei m&uuml;ssen Sie beim &Auml;ndern des Programms aber sorgf&auml;ltiger sein: &Auml;ndert sich die Tiefe, m&uuml;ssen Sie auch die <em>exit</em>-Anweisung anpassen.</p>
+
+<p> <dl>
+<dt>Hinweis:
+</dt>
+<dd>Eine besondere Form von <strong>exit N</strong> ist <tt>exit 0</tt>. Damit werden alle Schleifenebenen verlassen, unabh&auml;ngig von der Tiefe. Der Ablauf wird nach dem &auml;u&szlig;ersten Schleifenblock fortgesetzt. Entsprechend verl&auml;sst <tt>exit -1</tt> die zweit&auml;u&szlig;erste Schleife und so weiter.</dd>
+</dl>
+F&uuml;r eine einfachere und sicherere Programmwartung ist die Form mit ausdr&uuml;cklichem Label vorzuziehen. Die anderen Formen reagieren unterschiedlich empfindlich auf &Auml;nderungen im Programmaufbau. In kurzen, kurzlebigen Programmen k&ouml;nnen sie aber praktischer sein und sind haupts&auml;chlich daf&uuml;r gedacht.</p>
+
+<p> Wie Sie einem Codeblock eine Zeichenkette zuordnen, steht im Abschnitt <a href="lang_flow.html#_173_headerlabels">Kopf-Labels</a>.</p>
+
+<p> Ein <strong>exit</strong> ohne Label oder Zahl in einer <a href="lang_loop.html#_160_whilestatement">while-Anweisung</a> oder <a href="lang_loop.html#_164_forstatement">for-Anweisung</a> beendet die Schleife sofort; der Ablauf geht zur ersten Anweisung nach der Schleife &uuml;ber.<br />
+Beispiel: </p>
+
+<pre class="examplecode"><font color="#0000FF">for </font><font color="#330033">i = 1 </font><font color="#0000FF">to </font><font color="#330033">100 </font><font color="#0000FF">do</font>
+<font color="#0000FF">    if </font><font color="#330033">a</font><font color="#880033">[</font><font color="#330033">i</font><font color="#880033">] </font><font color="#330033">= x </font><font color="#0000FF">then</font>
+<font color="#330033">        location = i</font>
+<font color="#0000FF">        exit</font>
+<font color="#0000FF">    end if</font>
+<font color="#0000FF">end for</font>
+</pre>
+
+<p> Recht h&auml;ufig sieht man auch so etwas:</p>
+
+<pre class="examplecode"><font color="#0000FF">constant </font><font color="#330033">TRUE = 1</font>
+
+<font color="#0000FF">while </font><font color="#330033">TRUE </font><font color="#0000FF">do</font>
+<font color="#330033">    ...</font>
+<font color="#0000FF">    if </font><font color="#330033">some_condition </font><font color="#0000FF">then</font>
+<font color="#0000FF">        exit</font>
+<font color="#0000FF">    end if</font>
+<font color="#330033">    ...</font>
+<font color="#0000FF">end while</font>
+</pre>
+
+<p> d. h. eine &bdquo;endlose&ldquo; while-Schleife, die tats&auml;chlich &uuml;ber eine <strong>exit-Anweisung</strong> an einer beliebigen Stelle im Schleifenrumpf endet.</p>
+
+<p> <dl>
+<dt><strong>Hinweis zur Leistung:</strong>
+</dt>
+<dd>Euphoria optimiert diese Art von Schleife. Zur Laufzeit findet am Schleifenanfang keine Pr&uuml;fung statt, sondern nur ein einfacher unbedingter Sprung von <strong>end while</strong> zur&uuml;ck zur ersten Anweisung in der Schleife.</dd>
+</dl>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_167_breakstatement"></a><a name="breakstatement"></a><h3>4.6.2 break-Anweisung</h3>
+<p> Funktioniert genau wie die <strong>exit-Anweisung</strong>, gilt aber f&uuml;r <strong>if-Anweisungen</strong> oder <strong>switch-Anweisungen</strong> statt f&uuml;r Schleifen. Beispiel:</p>
+
+<pre class="examplecode"><font color="#0000FF">if </font><font color="#330033">s</font><font color="#880033">[</font><font color="#330033">1</font><font color="#880033">] </font><font color="#330033">= </font><font color="#330033">'E' </font><font color="#0000FF">then</font>
+<font color="#330033">    a = 3</font>
+<font color="#0000FF">    if </font><font color="#330033">s</font><font color="#880033">[</font><font color="#330033">2</font><font color="#880033">] </font><font color="#330033">= </font><font color="#330033">'u' </font><font color="#0000FF">then</font>
+<font color="#330033">        b = 1</font>
+<font color="#0000FF">        if </font><font color="#330033">s</font><font color="#880033">[</font><font color="#330033">3</font><font color="#880033">] </font><font color="#330033">= </font><font color="#330033">'p' </font><font color="#0000FF">then</font>
+<font color="#0000FF">            break </font><font color="#330033">0 </font><font color="#FF0055">-- leave topmost if block</font>
+<font color="#0000FF">        end if</font>
+<font color="#330033">        a = 2</font>
+<font color="#0000FF">    else</font>
+<font color="#330033">        b = 4</font>
+<font color="#0000FF">    end if</font>
+<font color="#0000FF">else</font>
+<font color="#330033">    a = 0</font>
+<font color="#330033">    b = 0</font>
+<font color="#0000FF">end if</font>
+</pre>
+
+<p> Dieser Code ergibt:</p>
+<ul><li>"Dur" -&gt; a=0 b=0
+</li><li>"Exe" -&gt; a=3 b=4
+</li><li>"Eux" -&gt;  a=2 b=1
+</li><li>"Eup" -&gt;  a=3 b=1
+</li></ul>
+<p>Bei der <strong>break</strong>-Anweisung sind dieselben optionalen Parameter m&ouml;glich wie bei der <strong>exit</strong>-Anweisung, sie gelten aber nat&uuml;rlich nur f&uuml;r if- und switch-Bl&ouml;cke statt f&uuml;r Schleifen.</p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_168_continuestatement"></a><a name="continuestatement"></a><h3>4.6.3 continue-Anweisung</h3>
+<p> Den Rest eines Durchlaufs in einem Codeblock &uuml;berspringen Sie mit einem einzigen Schl&uuml;sselwort: <strong>continue</strong>. Die <strong>continue-Anweisung</strong> setzt die Schleife, f&uuml;r die sie gilt, sofort mit dem n&auml;chsten Durchlauf fort. Das bedeutet, dass eine Bedingung gepr&uuml;ft wird (bei <strong>while</strong> und <strong>loop</strong>) oder der Variablenindex der <strong>for</strong>-Schleife ge&auml;ndert und gepr&uuml;ft wird, ob er noch innerhalb der Grenzen liegt.</p>
+
+<pre class="examplecode"><font color="#0000FF">for </font><font color="#330033">i = 3 </font><font color="#0000FF">to </font><font color="#330033">6 </font><font color="#0000FF">do</font>
+<font color="#330033">    ? i</font>
+<font color="#0000FF">    if </font><font color="#330033">i = 4 </font><font color="#0000FF">then</font>
+<font color="#0000FF">        puts</font><font color="#880033">(</font><font color="#330033">1,</font><font color="#330033">"(2)\n"</font><font color="#880033">)</font>
+<font color="#0000FF">        continue</font>
+<font color="#0000FF">    end if</font>
+<font color="#330033">    ? i * i</font>
+<font color="#0000FF">end for</font>
+</pre>
+
+<p> Ausgegeben wird 3, 9, 4, (2), 5 25, 6 36.</p>
+
+<pre class="examplecode"><font color="#0000FF">integer </font><font color="#330033">b</font>
+<font color="#330033">  b = 0</font>
+<font color="#0000FF">for </font><font color="#330033">i = 1 </font><font color="#0000FF">to </font><font color="#330033">20 </font><font color="#0000FF">label </font><font color="#330033">"main" </font><font color="#0000FF">do</font>
+<font color="#0000FF">    for </font><font color="#330033">j = 1 </font><font color="#0000FF">to </font><font color="#330033">20 </font><font color="#0000FF">do</font>
+<font color="#330033">        b  += i + j</font>
+<font color="#0000FF">        if </font><font color="#330033">b &gt; 50 </font><font color="#0000FF">then</font>
+<font color="#0000FF">            printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"%d "</font><font color="#330033">, b</font><font color="#880033">)</font>
+<font color="#330033">            b  = 0</font>
+<font color="#0000FF">            continue </font><font color="#330033">"main"</font>
+<font color="#0000FF">        end if</font>
+<font color="#0000FF">    end for</font>
+<font color="#0000FF">end for</font>
+
+<font color="#330033">? b</font>
+</pre>
+
+<p> Die optionalen Parameter der <strong>exit</strong>-Anweisung k&ouml;nnen auch bei der <strong>continue</strong>-Anweisung verwendet werden.</p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_169_retrystatement"></a><a name="retrystatement"></a><h3>4.6.4 retry-Anweisung</h3>
+<p> Die <strong>retry-Anweisung</strong> wiederholt den aktuellen Durchlauf der Schleife, f&uuml;r die sie gilt. Sie springt zur ersten Anweisung der bezeichneten Schleife, ohne etwas zu pr&uuml;fen oder den Index der for-Schleife zu erh&ouml;hen.</p>
+
+<p> Normalerweise enth&auml;lt ein Unterblock mit einer <strong>retry-Anweisung</strong> noch ein weiteres Schl&uuml;sselwort zur Ablaufsteuerung, da der Durchlauf sonst endlos ausgef&uuml;hrt w&uuml;rde.</p>
+
+<pre class="examplecode"><font color="#330033">errors = 0</font>
+<font color="#0000FF">for </font><font color="#330033">i = 1 </font><font color="#0000FF">to length</font><font color="#880033">(</font><font color="#330033">files_to_open</font><font color="#880033">) </font><font color="#0000FF">do</font>
+<font color="#330033">    fh = </font><font color="#0000FF">open</font><font color="#880033">(</font><font color="#330033">files_to_open</font><font color="#993333">[</font><font color="#330033">i</font><font color="#993333">]</font><font color="#330033">, </font><font color="#330033">"rb"</font><font color="#880033">)</font>
+<font color="#0000FF">    if </font><font color="#330033">fh=-1 </font><font color="#0000FF">then</font>
+<font color="#0000FF">        if </font><font color="#330033">errors &gt; 5 </font><font color="#0000FF">then</font>
+<font color="#0000FF">            exit</font>
+<font color="#0000FF">        else</font>
+<font color="#330033">            errors += 1</font>
+<font color="#0000FF">            retry</font>
+<font color="#0000FF">        end if</font>
+<font color="#0000FF">    end if</font>
+<font color="#330033">    file_handles</font><font color="#880033">[</font><font color="#330033">i</font><font color="#880033">] </font><font color="#330033">= fh</font>
+<font color="#0000FF">end for</font>
+</pre>
+
+<p> Da <strong>retry</strong> den Wert von i nicht &auml;ndert und erneut versucht, dieselbe Datei zu &ouml;ffnen, muss es einen Weg aus der Schleife geben; diesen bietet die <strong>exit-Anweisung</strong>.</p>
+
+<p> Die optionalen Parameter der <strong>exit</strong>-Anweisung k&ouml;nnen auch bei der <strong>retry</strong>-Anweisung verwendet werden.</p>
+
+<p> 
+<a name="entry"></a> </p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_171_withentrystatement"></a><a name="withentrystatement"></a><h3>4.6.5 with-entry-Anweisung</h3>
+<p> Oft ist der erste Durchlauf einer Schleife in irgendeiner Weise besonders. Manches muss vor Beginn der Schleife geschehen und steht daher vor der Anweisung, die sie einleitet. Ebenso oft muss oder soll aber manches in dieser Initialisierungsphase nicht geschehen. Das Schl&uuml;sselwort <strong>entry</strong> ist die Alternative dazu, st&auml;ndig Flags zu setzen und ihre Aktualisierung zu vergessen. F&uuml;gen Sie einfach das Schl&uuml;sselwort <strong>entry</strong> an der Stelle ein, an der der erste Durchlauf beginnen soll.</p>
+
+<pre class="examplecode"><font color="#0000FF">public function </font><font color="#330033">find_all</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">x, </font><font color="#0000FF">sequence </font><font color="#330033">source, </font><font color="#0000FF">integer </font><font color="#330033">from</font><font color="#880033">)</font>
+<font color="#0000FF">    sequence </font><font color="#330033">ret = </font><font color="#880033">{}</font>
+
+<font color="#0000FF">    while </font><font color="#330033">from &gt; 0 </font><font color="#0000FF">with entry do</font>
+<font color="#330033">        ret &amp;= from</font>
+<font color="#330033">        from += 1</font>
+<font color="#0000FF">    entry</font>
+<font color="#330033">        from = find_from</font><font color="#880033">(</font><font color="#330033">x, source, from</font><font color="#880033">)</font>
+<font color="#0000FF">    end while</font>
+
+<font color="#0000FF">    return </font><font color="#330033">ret</font>
+<font color="#0000FF">end function</font>
+</pre>
+
+<p> Statt eine Anfangspr&uuml;fung durchzuf&uuml;hren, die abst&uuml;rzen k&ouml;nnte, weil from noch kein Wert zugewiesen wurde, springt der erste Durchlauf an die Stelle, an der from berechnet wird. Die folgenden Durchl&auml;ufe sind normal. Um zu betonen, dass der erste Durchlauf nicht normal ist, muss die entry-Klausel im Schleifenkopf nach der Bedingung erg&auml;nzt werden.</p>
+
+<p> Die entry-Anweisung wird f&uuml;r <tt>for</tt>-Schleifen nicht unterst&uuml;tzt, da diese von Natur aus starrer aufgebaut sind als while- oder loop-Konstrukte.</p>
+
+<p> <dl>
+<dt>Hinweis zu Endlosschleifen.
+</dt>
+<dd>Bei <strong>eui.exe</strong> oder <strong>eui</strong> beendet Strg-C Ihr Programm immer sofort. Bei <tt>euiw.exe</tt> ohne Konsolenausgabe m&uuml;ssen Sie die Anwendung &uuml;ber den <em>Windows</em>-Task-Manager beenden.</dd>
+</dl>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_172_gotostatement"></a><a name="gotostatement"></a><h3>4.6.6 goto-Anweisung</h3>
+<p> <tt>goto</tt> weist den Computer an, die Codeausf&uuml;hrung an einer Stelle fortzusetzen, die nicht auf die Anweisung folgt. Diese Stelle hei&szlig;t <em>Ziel</em> der Anweisung. Sie muss in der aktuellen Routine liegen oder, au&szlig;erhalb jeder Routine, in der aktuellen Datei.</p>
+
+<p> Die Syntax lautet: </p>
+
+<pre class="examplecode"><font color="#0000FF">goto </font><font color="#330033">"label string"</font>
+</pre>
+
+<p> Das Ziel einer <tt>goto</tt>-Anweisung kann jede erreichbare <tt>label</tt>-Anweisung sein: </p>
+
+<pre class="examplecode"><font color="#0000FF">label </font><font color="#330033">"label string"</font>
+</pre>
+
+<p> Labelnamen m&uuml;ssen konstante Zeichenketten in doppelten Anf&uuml;hrungszeichen sein. Zeichen, die in einem Euphoria-Bezeichner unzul&auml;ssig w&auml;ren, sind in einem Labelnamen erlaubt, da er eine normale Zeichenkette ist.</p>
+
+<p> <a href="lang_flow.html#_173_headerlabels">Kopf-Labels</a> gelten nicht als m&ouml;gliche goto-Ziele.</p>
+
+<p> Verwenden Sie <tt>goto</tt> in produktivem Code, wenn alle folgenden Punkte zutreffen: </p>
+<ul><li>Sie m&ouml;chten mit einer Anweisung fortfahren, die nicht die n&auml;chste ist;
+</li><li>die verschiedenen strukturierten Konstrukte eignen sich nicht oder nur sehr umst&auml;ndlich;
+</li><li>Sie erwarten von einem solchen direkten Sprung einen deutlichen Gewinn an Geschwindigkeit oder Zuverl&auml;ssigkeit;
+</li><li>der Codeablauf bleibt f&uuml;r Au&szlig;enstehende trotzdem verst&auml;ndlich.
+</li></ul>
+<p>In einer fr&uuml;hen Entwicklungsphase, in der der Code noch nicht fest strukturiert ist, kann es praktisch sein. Die meisten Vorkommen von <tt>goto</tt> sollten jedoch so bald wie m&ouml;glich in strukturierten Konstrukten aufgehen, wenn der Code reift. Sie werden feststellen, dass Programme mit goto-Anweisungen meist schwieriger zu &auml;ndern sind als solche ohne.</p>
+
+<p> In folgenden Situationen kann <tt>goto</tt> helfen: </p>
+<ul><li>Eine Routine hat mehrere return-Anweisungen, und vor der R&uuml;ckkehr ist, egal von wo, eine Verarbeitung n&ouml;tig. Klarer kann es sein, mit goto zu einem einzigen R&uuml;ckkehrpunkt zu springen und die Verarbeitung nur dort auszuf&uuml;hren.
+</li><li>Eine exit-Anweisung in einer Schleife entspricht einem vorzeitigen Ausstieg, und die normale Verarbeitung direkt nach der Schleife ist nicht relevant. Hier kann es helfen, eine exit-Anweisung mit anschlie&szlig;enden Flag-Pr&uuml;fungen durch ein einziges goto zu ersetzen.
+</li></ul>
+<p>Aussagekr&auml;ftige Labelnamen erleichtern die Wartung enorm. Denken Sie daran, dass ihr Inhalt nicht beschr&auml;nkt ist.</p>
+
+<p> Ein goto in einen G&uuml;ltigkeitsbereich hinein (etwa einen if-Block, eine for-Schleife, ...) tut genau das. Manche Variablen sind wom&ouml;glich nur dort definiert und haben sinnvolle Werte oder auch nicht. Es liegt am Programmierer, hier geeignete Ma&szlig;nahmen zu treffen.</p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_173_headerlabels"></a><a name="headerlabels"></a><h3>4.6.7 Kopf-Labels</h3>
+<p> Wie im obigen Abschnitt zur Ablaufsteuerung gezeigt, k&ouml;nnen die meisten dieser Anweisungen ein eigenes Label haben. Dazu setzen Sie eine <tt>label</tt>-Klausel unmittelbar vor das abschlie&szlig;ende Schl&uuml;sselwort der Anweisung (<tt>then</tt> / <tt>do</tt>).</p>
+
+<p> Eine <tt>label</tt>-Klausel besteht aus dem Schl&uuml;sselwort <strong><tt>label</tt></strong>, gefolgt von einer Literalzeichenkette. Die Zeichenkette ist der Labelname.</p>
+
+<p> Beispiele: </p>
+
+<pre class="examplecode"><font color="#0000FF">if </font><font color="#330033">n=0 </font><font color="#0000FF">label </font><font color="#330033">"an_if_block" </font><font color="#0000FF">then</font>
+<font color="#330033">    ...</font>
+<font color="#0000FF">end if</font>
+
+<font color="#0000FF">while </font><font color="#330033">TRUE </font><font color="#0000FF">label </font><font color="#330033">"a_while_block" </font><font color="#0000FF">do</font>
+<font color="#330033">    ...</font>
+<font color="#0000FF">end while</font>
+
+<font color="#0000FF">loop label </font><font color="#330033">"a_loop_block" </font><font color="#0000FF">do</font>
+<font color="#330033">    ...</font>
+<font color="#0000FF">   until </font><font color="#330033">TRUE</font>
+<font color="#0000FF">end loop</font>
+
+<font color="#0000FF">switch </font><font color="#330033">x </font><font color="#0000FF">label </font><font color="#330033">"a_switch_block" </font><font color="#0000FF">do</font>
+<font color="#330033">   ...</font>
+<font color="#0000FF">end switch</font>
+</pre>
+
+<p> <strong>Hinweis</strong>: Hat eine Anweisung zur Ablaufsteuerung sowohl eine <tt>entry</tt>- als auch eine <tt>label</tt>-Klausel, muss die <tt>entry</tt>-Klausel vor der <tt>label</tt>-Klausel stehen:</p>
+
+<pre class="examplecode"><font color="#0000FF">while </font><font color="#330033">1 </font><font color="#0000FF">label </font><font color="#330033">"top" </font><font color="#0000FF">with entry do </font><font color="#FF0055">-- WRONG</font>
+
+<font color="#0000FF">while </font><font color="#330033">1 </font><font color="#0000FF">with entry label </font><font color="#330033">"top" </font><font color="#0000FF">do </font><font color="#FF0055">-- CORRECT</font>
+</pre>
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="lang_loop.html"><img src="images/prev.png" /></a></td>
+									<td><a href="langref_index.html">Nach oben</a></td>
+									<td><a href="lang_short_circuit.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="using.html">3 Euphoria verwenden</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="lang_loop.html">4.5 Schleifenanweisungen</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="langref_index.html">4 Sprachreferenz</a>
+									</td>
+									<td width="20%">
+										<a href="lang_short_circuit.html">4.7 Kurzschlussauswertung</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="syntax_toc.html">5 Formale Syntax</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

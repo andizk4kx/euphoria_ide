@@ -1,0 +1,1237 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="fr">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria&nbsp;: le manuel</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			recherche par nom de <b>routine</b> ou de <b>constante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_cmdline.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Haut</a></td>
+									<td><a href="std_datetime.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Outils fournis</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_cmdline.html">8.2 Traitement de la ligne de commande</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="apiref.html">8 R&eacute;f&eacute;rence de l'API</a>
+									</td>
+									<td width="20%">
+										<a href="std_datetime.html">8.4 Date et heure</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notes de version</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_769_console"></a><a name="console"></a><h2>8.3 Console</h2>
+<p> <div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="std_console.html#_769_console">8.3 Console</a></div>
+<div class="toc_3"><a href="std_console.html#_770_information">8.3.1 Informations</a></div>
+<div class="toc_4"><a href="std_console.html#_772_has_console">8.3.1.1 has_console</a></div>
+<div class="toc_4"><a href="std_console.html#_777_key_codes">8.3.1.2 key_codes</a></div>
+<div class="toc_3"><a href="std_console.html#_782_keycodenames">8.3.2 Noms des codes de touches</a></div>
+<div class="toc_4"><a href="std_console.html#_785_kc_lbutton">8.3.2.1 KC_LBUTTON</a></div>
+<div class="toc_4"><a href="std_console.html#_787_set_keycodes">8.3.2.2 set_keycodes</a></div>
+<div class="toc_3"><a href="std_console.html#_793_cursorstyleconstants">8.3.3 Constantes de style du curseur</a></div>
+<div class="toc_4"><a href="std_console.html#_796_no_cursor">8.3.3.1 NO_CURSOR</a></div>
+<div class="toc_4"><a href="std_console.html#_798_underline_cursor">8.3.3.2 UNDERLINE_CURSOR</a></div>
+<div class="toc_4"><a href="std_console.html#_800_thick_underline_cursor">8.3.3.3 THICK_UNDERLINE_CURSOR</a></div>
+<div class="toc_4"><a href="std_console.html#_802_half_block_cursor">8.3.3.4 HALF_BLOCK_CURSOR</a></div>
+<div class="toc_4"><a href="std_console.html#_804_block_cursor">8.3.3.5 BLOCK_CURSOR</a></div>
+<div class="toc_3"><a href="std_console.html#_805_keyboardrelatedroutines">8.3.4 Routines li&eacute;es au clavier</a></div>
+<div class="toc_4"><a href="std_console.html#_807_get_key">8.3.4.1 get_key</a></div>
+<div class="toc_4"><a href="std_console.html#_813_allow_break">8.3.4.2 allow_break</a></div>
+<div class="toc_4"><a href="std_console.html#_819_check_break">8.3.4.3 check_break</a></div>
+<div class="toc_4"><a href="std_console.html#_825_wait_key">8.3.4.4 wait_key</a></div>
+<div class="toc_4"><a href="std_console.html#_829_any_key">8.3.4.5 any_key</a></div>
+<div class="toc_4"><a href="std_console.html#_836_maybe_any_key">8.3.4.6 maybe_any_key</a></div>
+<div class="toc_4"><a href="std_console.html#_843_prompt_number">8.3.4.7 prompt_number</a></div>
+<div class="toc_4"><a href="std_console.html#_852_prompt_string">8.3.4.8 prompt_string</a></div>
+<div class="toc_3"><a href="std_console.html#_858_crossplatformtextgraphics">8.3.5 Graphismes texte multiplateformes</a></div>
+<div class="toc_4"><a href="std_console.html#_860_positive_int">8.3.5.1 positive_int</a></div>
+<div class="toc_4"><a href="std_console.html#_862_clear_screen">8.3.5.2 clear_screen</a></div>
+<div class="toc_4"><a href="std_console.html#_866_get_screen_char">8.3.5.3 get_screen_char</a></div>
+<div class="toc_4"><a href="std_console.html#_874_put_screen_char">8.3.5.4 put_screen_char</a></div>
+<div class="toc_4"><a href="std_console.html#_882_attr_to_colors">8.3.5.5 attr_to_colors</a></div>
+<div class="toc_4"><a href="std_console.html#_888_colors_to_attr">8.3.5.6 colors_to_attr</a></div>
+<div class="toc_4"><a href="std_console.html#_894_display_text_image">8.3.5.7 display_text_image</a></div>
+<div class="toc_4"><a href="std_console.html#_900_save_text_image">8.3.5.8 save_text_image</a></div>
+<div class="toc_4"><a href="std_console.html#_907_text_rows">8.3.5.9 text_rows</a></div>
+<div class="toc_4"><a href="std_console.html#_914_cursor">8.3.5.10 cursor</a></div>
+<div class="toc_4"><a href="std_console.html#_921_free_console">8.3.5.11 free_console</a></div>
+<div class="toc_4"><a href="std_console.html#_925_display">8.3.5.12 display</a></div>
+</div>
+</div>
+</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_770_information"></a><a name="information"></a><h3>8.3.1 Informations</h3>
+<p> 
+<a name="consolehas_console"></a><a name="console"></a> </p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_772_has_console"></a><a name="has_console"></a><h4>8.3.1.1 has_console</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/console.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">console</font>
+<font color="#0000FF">public function </font><font color="#330033">has_console</font><font color="#880033">()</font>
+</pre>
+
+<p>   d&eacute;termine si le processus a une fen&ecirc;tre de console (terminal).</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_773_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>atome</strong>&nbsp;: </p>
+<ul><li><tt>1</tt> si plusieurs processus sont attach&eacute;s &agrave; la console courante,
+</li><li><tt>0</tt> si aucune console n'existe ou si un seul processus (Euphoria) est attach&eacute; &agrave; la console courante.
+</li></ul>
+<!-- ..\include\std\console.e -->
+
+<a name="_774_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5><ul><li>Sur les syst&egrave;mes <em>Unix</em>, renvoie toujours <tt>1</tt> .
+</li><li>Sur les syst&egrave;mes clients <em>Windows</em> ant&eacute;rieurs &agrave; Windows XP, la fonction renvoie toujours <tt>0</tt> .
+</li><li>Sur les syst&egrave;mes serveurs <em>Windows</em> ant&eacute;rieurs &agrave; Windows Server 2003, la fonction renvoie toujours <tt>0</tt> .
+</li></ul>
+<!-- ..\include\std\console.e -->
+
+<a name="_775_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/console.e</font>
+
+<font color="#0000FF">if </font><font color="#330033">has_console</font><font color="#880033">() </font><font color="#0000FF">then </font>
+<font color="#0000FF">    printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"Hello Console!"</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+</pre>
+
+<p> 
+<a name="consolekey_codes"></a><a name="codes"></a> </p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_777_key_codes"></a><a name="key_codes"></a><h4>8.3.1.2 key_codes</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/console.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">console</font>
+<font color="#0000FF">public function </font><font color="#330033">key_codes</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">codes = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   lit et d&eacute;finit les codes de clavier utilis&eacute;s en interne par Euphoria.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_778_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>codes</tt>&nbsp;: soit une s&eacute;quence d'exactement 256 entiers, soit un atome (par d&eacute;faut).
+</li></ol>
+<!-- ..\include\std\console.e -->
+
+<a name="_779_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Une <strong>s&eacute;quence</strong>, les 256 codes de clavier actuels, avant toute modification par cette fonction.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_780_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Si <tt>codes</tt> est un atome, les codes existants ne changent pas&nbsp;; sinon, l'ensemble des 256 entiers de <tt>codes</tt> remplace enti&egrave;rement les codes existants.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_781_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/console.e</font>
+<font color="#0000FF">sequence </font><font color="#330033">kc </font>
+<font color="#330033">kc = key_codes</font><font color="#880033">() </font><font color="#FF0055">-- Get existing set. </font>
+<font color="#330033">kc</font><font color="#880033">[</font><font color="#330033">KC_LEFT</font><font color="#880033">] </font><font color="#330033">= 263 </font><font color="#FF0055">-- Change the code for the left-arrow press. </font>
+<font color="#330033">key_codes</font><font color="#880033">(</font><font color="#330033">kc</font><font color="#880033">) </font><font color="#FF0055">-- Set the new codes. </font>
+</pre>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_782_keycodenames"></a><a name="keycodenames"></a><h3>8.3.2 Noms des codes de touches</h3>
+<p> Voici les noms des indices de chacun des 256 codes de touches.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_783_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_console.html#_777_key_codes">key_codes</a></p>
+
+<p> 
+<a name="consolekc_lbutton"></a><a name="lbutton"></a> </p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_785_kc_lbutton"></a><a name="kc_lbutton"></a><h4>8.3.2.1 KC_LBUTTON</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/console.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">console</font>
+<font color="#0000FF">public constant </font><font color="#330033">KC_LBUTTON</font>
+</pre>
+
+<p> 
+<a name="consoleset_keycodes"></a><a name="keycodes"></a> </p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_787_set_keycodes"></a><a name="set_keycodes"></a><h4>8.3.2.2 set_keycodes</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/console.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">console</font>
+<font color="#0000FF">public function </font><font color="#330033">set_keycodes</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">kcfile</font><font color="#880033">)</font>
+</pre>
+
+<p>   change les codes par d&eacute;faut renvoy&eacute;s par le clavier.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_788_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>kcfile</tt>&nbsp;: soit le nom d'un fichier texte, soit le descripteur d'un fichier texte ouvert en lecture.
+</li></ol>
+<!-- ..\include\std\console.e -->
+
+<a name="_789_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>entier</strong>&nbsp;: </p>
+<ul><li><tt>0</tt>&nbsp;: aucune erreur.
+</li><li><tt>-1</tt>&nbsp;: le fichier fourni n'a pas pu &ecirc;tre charg&eacute; dans une <a href="std_map.html#_4384_map">map</a>.
+</li><li><tt>-2</tt>&nbsp;: une nouvelle valeur de touche n'&eacute;tait pas un entier.
+</li><li><tt>-3</tt>&nbsp;: un nom de touche inconnu a &eacute;t&eacute; trouv&eacute; dans le fichier.
+</li></ul>
+<!-- ..\include\std\console.e -->
+
+<a name="_790_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Le fichier texte doit contenir des associations pour un ou plusieurs codes de clavier.</p>
+
+<p> Le fichier se compose de lignes, une par association, de la forme <tt>KEYNAME = NEWVALUE</tt>. <tt>KEYNAME</tt> est le nom de la constante sans le pr&eacute;fixe &laquo;&nbsp;<tt>KC_</tt>&nbsp;&raquo;. Les associations peuvent &ecirc;tre dans n'importe quel ordre.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_791_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<p> 
+<pre>-- doskeys.txt file containing some key bindings
+F1 = 260
+F2 = 261
+INSERT = 456
+</pre>
+
+<pre class="examplecode"><font color="#330033">set_keycodes</font><font color="#880033">( </font><font color="#330033">"doskeys.txt" </font><font color="#880033">)</font>
+</pre>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_792_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_console.html#_777_key_codes">key_codes</a></p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_793_cursorstyleconstants"></a><a name="cursorstyleconstants"></a><h3>8.3.3 Constantes de style du curseur</h3>
+<p> Dans les constantes de curseur, les deuxi&egrave;me et quatri&egrave;me chiffres hexad&eacute;cimaux (depuis la gauche) d&eacute;terminent les lignes de pixels sup&eacute;rieure et inf&eacute;rieure du curseur. Le premier chiffre d&eacute;termine si le curseur est visible. Par exemple, <tt>#0407</tt> active les lignes 4 &agrave; 7.</p>
+
+<p> Remarque&nbsp;: <em>Windows</em> uniquement.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_794_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_console.html#_914_cursor">cursor</a></p>
+
+<p> 
+<a name="consoleno_cursor"></a><a name="cursor"></a> </p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_796_no_cursor"></a><a name="no_cursor"></a><h4>8.3.3.1 NO_CURSOR</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/console.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">console</font>
+<font color="#0000FF">public constant </font><font color="#330033">NO_CURSOR</font>
+</pre>
+
+<p> 
+<a name="consoleunderline_cursor"></a><a name="cursor"></a> </p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_798_underline_cursor"></a><a name="underline_cursor"></a><h4>8.3.3.2 UNDERLINE_CURSOR</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/console.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">console</font>
+<font color="#0000FF">public constant </font><font color="#330033">UNDERLINE_CURSOR</font>
+</pre>
+
+<p> 
+<a name="consolethick_underline_cursor"></a><a name="underline_cursor"></a> </p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_800_thick_underline_cursor"></a><a name="thick_underline_cursor"></a><h4>8.3.3.3 THICK_UNDERLINE_CURSOR</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/console.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">console</font>
+<font color="#0000FF">public constant </font><font color="#330033">THICK_UNDERLINE_CURSOR</font>
+</pre>
+
+<p> 
+<a name="consolehalf_block_cursor"></a><a name="block_cursor"></a> </p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_802_half_block_cursor"></a><a name="half_block_cursor"></a><h4>8.3.3.4 HALF_BLOCK_CURSOR</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/console.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">console</font>
+<font color="#0000FF">public constant </font><font color="#330033">HALF_BLOCK_CURSOR</font>
+</pre>
+
+<p> 
+<a name="consoleblock_cursor"></a><a name="cursor"></a> </p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_804_block_cursor"></a><a name="block_cursor"></a><h4>8.3.3.5 BLOCK_CURSOR</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/console.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">console</font>
+<font color="#0000FF">public constant </font><font color="#330033">BLOCK_CURSOR</font>
+</pre>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_805_keyboardrelatedroutines"></a><a name="keyboardrelatedroutines"></a><h3>8.3.4 Routines li&eacute;es au clavier</h3>
+<p> 
+<a name="euget_key"></a><a name="key"></a> </p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_807_get_key"></a><a name="get_key"></a><h4>8.3.4.1 get_key</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function get_key</font><font color="#880033">()</font>
+</pre>
+
+<p> renvoie la touche press&eacute;e par l'utilisateur, sans attendre. Des codes sp&eacute;ciaux sont renvoy&eacute;s pour les touches de fonction, les fl&egrave;ches, etc.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_808_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>entier</strong>&nbsp;: -1 si aucune touche n'est en attente, sinon le code de la prochaine touche du tampon du clavier.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_809_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Le syst&egrave;me d'exploitation peut garder un petit nombre de frappes dans son tampon. <tt>get_key</tt> renvoie la suivante, ou <tt>-1</tt> si le tampon est vide.</p>
+
+<p> Ex&eacute;cutez le programme <tt>.../euphoria/demo/key.ex</tt> pour voir le code g&eacute;n&eacute;r&eacute; par chaque touche de votre clavier.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_810_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">integer </font><font color="#330033">n = </font><font color="#0000FF">get_key</font><font color="#880033">()</font>
+<font color="#0000FF">if </font><font color="#330033">n=-1 </font><font color="#0000FF">then </font>
+<font color="#0000FF">    puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"No key waiting.\n"</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+</pre>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_811_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_console.html#_825_wait_key">wait_key</a></p>
+
+<p> 
+<a name="consoleallow_break"></a><a name="break"></a> </p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_813_allow_break"></a><a name="allow_break"></a><h4>8.3.4.2 allow_break</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/console.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">console</font>
+<font color="#0000FF">public procedure </font><font color="#330033">allow_break</font><font color="#880033">(</font><font color="#330033">types :boolean b</font><font color="#880033">)</font>
+</pre>
+
+<p>   d&eacute;finit le comportement de Control+C et Control+Break.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_814_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>b</tt>&nbsp;: un bool&eacute;en, TRUE ( != 0 ) pour activer la prise en compte de Control+C et Control+Break, FALSE ( 0 ) pour la d&eacute;sactiver.
+</li></ol>
+<!-- ..\include\std\console.e -->
+
+<a name="_815_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Si <tt>b</tt> vaut <tt>1</tt> (vrai), Control+C et Control+Break peuvent terminer votre programme lorsqu'il tente de lire le clavier. Si <tt>b</tt> vaut <tt>0</tt> (faux), ils ne le terminent pas.</p>
+
+<p> Au d&eacute;part, votre programme peut &ecirc;tre termin&eacute; partout o&ugrave; il tente de lire le clavier.</p>
+
+<p> <a href="std_console.html#_819_check_break">check_break</a> permet de savoir si l'utilisateur a appuy&eacute; sur Control+C ou Control+Break.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_816_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">allow_break</font><font color="#880033">(</font><font color="#330033">0</font><font color="#880033">)  </font><font color="#FF0055">-- don't let the user kill the program!</font>
+</pre>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_817_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_console.html#_819_check_break">check_break</a></p>
+
+<p> 
+<a name="consolecheck_break"></a><a name="break"></a> </p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_819_check_break"></a><a name="check_break"></a><h4>8.3.4.3 check_break</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/console.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">console</font>
+<font color="#0000FF">public function </font><font color="#330033">check_break</font><font color="#880033">()</font>
+</pre>
+
+<p> renvoie le nombre d'appuis sur Control+C et Control+Break.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_820_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>entier</strong>, le nombre d'appuis sur Control+C ou Control+Break depuis le dernier appel de <tt>check_break</tt>, ou depuis le d&eacute;but du programme au premier appel.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_821_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Utile apr&egrave;s <a href="std_console.html#_813_allow_break">allow_break</a>(0), qui emp&ecirc;che Control+C ou Control+Break de terminer votre programme. <tt>check_break</tt> indique si l'utilisateur a appuy&eacute; sur l'une de ces touches&nbsp;; vous pouvez alors par exemple arr&ecirc;ter proprement votre programme.</p>
+
+<p> Ni Control+C ni Control+Break ne sont renvoy&eacute;s comme caract&egrave;res lors de la lecture du clavier. Seul <tt>check_break</tt> permet de les d&eacute;tecter.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_822_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">k = </font><font color="#0000FF">get_key</font><font color="#880033">()</font>
+<font color="#0000FF">if </font><font color="#330033">check_break</font><font color="#880033">() </font><font color="#0000FF">then  </font><font color="#FF0055">-- ^C or ^Break was hit once or more </font>
+<font color="#330033">    temp = graphics_mode</font><font color="#880033">(</font><font color="#330033">-1</font><font color="#880033">) </font>
+<font color="#0000FF">    puts</font><font color="#880033">(</font><font color="#330033">STDOUT, </font><font color="#330033">"Shutting down..."</font><font color="#880033">) </font>
+<font color="#330033">    save_all_user_data</font><font color="#880033">() </font>
+<font color="#0000FF">    abort</font><font color="#880033">(</font><font color="#330033">1</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+</pre>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_823_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_console.html#_813_allow_break">allow_break</a></p>
+
+<p> 
+<a name="consolewait_key"></a><a name="key"></a> </p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_825_wait_key"></a><a name="wait_key"></a><h4>8.3.4.4 wait_key</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/console.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">console</font>
+<font color="#0000FF">public function </font><font color="#330033">wait_key</font><font color="#880033">()</font>
+</pre>
+
+<p> attend que l'utilisateur appuie sur une touche, sauf si une frappe est en attente, et renvoie son code.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_826_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>entier</strong>, un code de touche. Si une frappe attend dans le tampon du clavier, elle est renvoy&eacute;e&nbsp;; sinon, la fonction en attend une.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_827_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_console.html#_807_get_key">get_key</a>, <a href="std_io.html#_1487_getc">getc</a></p>
+
+<p> 
+<a name="consoleany_key"></a><a name="key"></a> </p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_829_any_key"></a><a name="any_key"></a><h4>8.3.4.5 any_key</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/console.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">console</font>
+<font color="#0000FF">public procedure </font><font color="#330033">any_key</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">prompt = </font><font color="#330033">"Press Any Key to continue..."</font><font color="#330033">, </font><font color="#0000FF">integer </font><font color="#330033">con = 1</font><font color="#880033">)</font>
+</pre>
+
+<p> affiche une invite et attend n'importe quelle touche.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_830_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>prompt</tt>&nbsp;: invite &agrave; afficher, <tt>"Press Any Key to continue..."</tt> par d&eacute;faut.
+</li><li><tt>con</tt>&nbsp;: <tt>1</tt> (stdout) ou <tt>2</tt> (stderr). <tt>1</tt> par d&eacute;faut.
+</li></ol>
+<!-- ..\include\std\console.e -->
+
+<a name="_831_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Enveloppe <a href="std_console.html#_825_wait_key">wait_key</a> en indiquant &agrave; l'utilisateur qu'il doit appuyer sur une touche, et peut-&ecirc;tre faire autre chose.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_832_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">any_key</font><font color="#880033">() </font><font color="#FF0055">-- "Press Any Key to continue..."</font>
+</pre>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_833_example2"></a><a name="example2"></a><h5>Exemple 2&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">any_key</font><font color="#880033">(</font><font color="#330033">"Press Any Key to quit"</font><font color="#880033">)</font>
+</pre>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_834_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_console.html#_825_wait_key">wait_key</a></p>
+
+<p> 
+<a name="consolemaybe_any_key"></a><a name="any_key"></a> </p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_836_maybe_any_key"></a><a name="maybe_any_key"></a><h4>8.3.4.6 maybe_any_key</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/console.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">console</font>
+<font color="#0000FF">public procedure </font><font color="#330033">maybe_any_key</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">prompt = </font><font color="#330033">"Press Any Key to continue..."</font><font color="#330033">,</font>
+<font color="#0000FF">        integer </font><font color="#330033">con = 1</font><font color="#880033">)</font>
+</pre>
+
+<p> affiche une invite et attend n'importe quelle touche, <em>uniquement</em> si l'utilisateur se trouve dans un environnement graphique.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_837_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>prompt</tt>&nbsp;: invite &agrave; afficher, <tt>"Press Any Key to continue..."</tt> par d&eacute;faut
+</li><li><tt>con</tt>&nbsp;: 1 (stdout) ou 2 (stderr). 1 par d&eacute;faut.
+</li></ol>
+<!-- ..\include\std\console.e -->
+
+<a name="_838_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Enveloppe <a href="std_console.html#_825_wait_key">wait_key</a> en indiquant &agrave; l'utilisateur qu'il doit appuyer sur une touche, et peut-&ecirc;tre faire autre chose.</p>
+
+<p> Exige Windows XP ou Windows 2003 ou ult&eacute;rieur. Les versions ant&eacute;rieures de <em>Windows</em> attendent toujours, m&ecirc;me inutilement.</p>
+
+<p> Sur les syst&egrave;mes <em>Unix</em>, la fonction n'attend jamais, m&ecirc;me si ce serait utile.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_839_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">maybe_any_key</font><font color="#880033">() </font><font color="#FF0055">-- "Press Any Key to continue..."</font>
+</pre>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_840_example2"></a><a name="example2"></a><h5>Exemple 2&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">maybe_any_key</font><font color="#880033">(</font><font color="#330033">"Press Any Key to quit"</font><font color="#880033">)</font>
+</pre>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_841_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_console.html#_825_wait_key">wait_key</a></p>
+
+<p> 
+<a name="consoleprompt_number"></a><a name="number"></a> </p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_843_prompt_number"></a><a name="prompt_number"></a><h4>8.3.4.7 prompt_number</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/console.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">console</font>
+<font color="#0000FF">public function </font><font color="#330033">prompt_number</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">prompt, </font><font color="#0000FF">sequence </font><font color="#330033">range = </font><font color="#993333">{}</font><font color="#880033">)</font>
+</pre>
+
+<p> Affiche une invite, attend que l'utilisateur saisisse un nombre et le renvoie.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_844_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>prompt</tt>&nbsp;: une cha&icirc;ne de texte affich&eacute;e &agrave; l'&eacute;cran avant la saisie.
+</li><li><tt>range</tt>&nbsp;: soit une s&eacute;quence vide (par d&eacute;faut), soit une s&eacute;quence d'exactement deux atomes {lower, upper} d&eacute;limitant les valeurs permises. Si <tt>range</tt> est vide, {}, il n'y a pas de restriction.
+</li></ol>
+<!-- ..\include\std\console.e -->
+
+<a name="_845_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>atome</strong>, le nombre saisi par l'utilisateur. Une <strong>s&eacute;quence</strong> si l'utilisateur a annul&eacute; avec Control+Z.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_846_errors"></a><a name="errors"></a><h5>Erreurs&nbsp;:</h5>
+<p> Si <a href="std_io.html#_1479_puts">puts</a> ne peut pas afficher <tt>prompt</tt> sur la sortie standard, ou si l'un des &eacute;l&eacute;ments de <tt>range</tt> est une s&eacute;quence, une erreur d'ex&eacute;cution se produit.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_847_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Si le nombre saisi est hors de <tt>range</tt>, l'invite est r&eacute;p&eacute;t&eacute;e.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_848_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">age = prompt_number</font><font color="#880033">(</font><font color="#330033">"What is your age? "</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">0, 150</font><font color="#993333">}</font><font color="#880033">)</font>
+</pre>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_849_example2"></a><a name="example2"></a><h5>Exemple 2&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">t = prompt_number</font><font color="#880033">(</font><font color="#330033">"Enter a temperature in Celcius:\n"</font><font color="#330033">, </font><font color="#993333">{}</font><font color="#880033">)</font>
+</pre>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_850_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_io.html#_1479_puts">puts</a>, <a href="std_console.html#_852_prompt_string">prompt_string</a></p>
+
+<p> 
+<a name="consoleprompt_string"></a><a name="string"></a> </p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_852_prompt_string"></a><a name="prompt_string"></a><h4>8.3.4.8 prompt_string</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/console.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">console</font>
+<font color="#0000FF">public function </font><font color="#330033">prompt_string</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">prompt</font><font color="#880033">)</font>
+</pre>
+
+<p>   invite l'utilisateur &agrave; saisir une cha&icirc;ne de texte.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_853_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>prompt</tt>&nbsp;: une cha&icirc;ne affich&eacute;e &agrave; l'&eacute;cran.
+</li></ol>
+<!-- ..\include\std\console.e -->
+
+<a name="_854_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Une <strong>s&eacute;quence</strong>, la cha&icirc;ne saisie, sans caract&egrave;re de fin de ligne.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_855_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Si l'utilisateur tape Control+Z (fin de fichier), "" est renvoy&eacute;.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_856_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">name = prompt_string</font><font color="#880033">(</font><font color="#330033">"What is your name? "</font><font color="#880033">)</font>
+</pre>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_857_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_console.html#_843_prompt_number">prompt_number</a></p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_858_crossplatformtextgraphics"></a><a name="crossplatformtextgraphics"></a><h3>8.3.5 Graphismes texte multiplateformes</h3>
+<p> 
+<a name="consolepositive_int"></a><a name="int"></a> </p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_860_positive_int"></a><a name="positive_int"></a><h4>8.3.5.1 positive_int</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/console.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">console</font>
+<font color="#0000FF">public type </font><font color="#330033">positive_int</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">x</font><font color="#880033">)</font>
+</pre>
+
+<p> 
+<a name="euclear_screen"></a><a name="screen"></a> </p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_862_clear_screen"></a><a name="clear_screen"></a><h4>8.3.5.2 clear_screen</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">procedure clear_screen</font><font color="#880033">()</font>
+</pre>
+
+<p> efface l'&eacute;cran avec la couleur de fond actuelle.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_863_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> La couleur de fond se d&eacute;finit avec <a href="std_graphics.html#_5993_bk_color">bk_color</a> ).</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_864_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_graphics.html#_5993_bk_color">bk_color</a></p>
+
+<p> 
+<a name="consoleget_screen_char"></a><a name="screen_char"></a> </p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_866_get_screen_char"></a><a name="get_screen_char"></a><h4>8.3.5.3 get_screen_char</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/console.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">console</font>
+<font color="#0000FF">public function </font><font color="#330033">get_screen_char</font><font color="#880033">(</font><font color="#330033">positive_atom line, positive_atom column, </font><font color="#0000FF">integer </font><font color="#330033">fgbg = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   donne la valeur et l'attribut du caract&egrave;re &agrave; une position donn&eacute;e de l'&eacute;cran.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_867_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>line</tt>&nbsp;: le num&eacute;ro de ligne de la position, &agrave; partir de 1.
+</li><li><tt>column</tt>&nbsp;: le num&eacute;ro de colonne de la position, &agrave; partir de 1.
+</li><li><tt>fgbg</tt>&nbsp;: un entier&nbsp;; <tt>0</tt> (par d&eacute;faut) renvoie un attribute_code, toute autre valeur les num&eacute;ros des couleurs de texte et de fond.
+</li></ol>
+<!-- ..\include\std\console.e -->
+
+<a name="_868_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5><ul><li>Si fgbg est z&eacute;ro, une <strong>s&eacute;quence</strong> de <em>deux</em> &eacute;l&eacute;ments, <tt>{character, attribute_code}</tt>, pour la position indiqu&eacute;e.
+</li><li>Si fgbg n'est pas z&eacute;ro, une <strong>s&eacute;quence</strong> de <em>trois</em> &eacute;l&eacute;ments, <tt>{characterfg_color, bg_color}</tt>.
+</li></ul>
+<!-- ..\include\std\console.e -->
+
+<a name="_869_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5><ul><li>Cette fonction examine un seul caract&egrave;re de la <em>page active</em>.
+</li><li>attribute_code est un atome contenant les couleurs de texte et de fond du caract&egrave;re, et &eacute;ventuellement d'autres informations propres au syst&egrave;me d&eacute;crivant son apparence.
+</li><li><tt>get_screen_char</tt> et <tt>put_screen_char</tt> permettent de sauvegarder et de r&eacute;tablir un caract&egrave;re de l'&eacute;cran avec son attribute_code.
+</li><li><tt>fg_color</tt> et <tt>bg_color</tt> sont des entiers de <tt>0</tt> &agrave; <tt>15</tt> correspondant aux valeurs du tableau&nbsp;:
+</li></ul>
+<p>Tableau des couleurs</p>
+<table><tr><th> num&eacute;ro de couleur </th>
+<th> nom </th>
+</tr>
+<tr><td>       0       </td>
+<td> black      </td>
+</tr>
+<tr><td>       1       </td>
+<td> bleu fonc&eacute;      </td>
+</tr>
+<tr><td>       2       </td>
+<td> green      </td>
+</tr>
+<tr><td>       3       </td>
+<td> cyan      </td>
+</tr>
+<tr><td>       4       </td>
+<td> crimson      </td>
+</tr>
+<tr><td>       5       </td>
+<td> purple      </td>
+</tr>
+<tr><td>       6       </td>
+<td> brown      </td>
+</tr>
+<tr><td>       7       </td>
+<td> gris clair      </td>
+</tr>
+<tr><td>       8       </td>
+<td> gris fonc&eacute;      </td>
+</tr>
+<tr><td>       9       </td>
+<td> blue      </td>
+</tr>
+<tr><td>       10      </td>
+<td> vert vif      </td>
+</tr>
+<tr><td>       11      </td>
+<td> bleu clair      </td>
+</tr>
+<tr><td>       12      </td>
+<td> red      </td>
+</tr>
+<tr><td>       13      </td>
+<td> magenta      </td>
+</tr>
+<tr><td>       14      </td>
+<td> yellow      </td>
+</tr>
+<tr><td>       15      </td>
+<td> white      </td>
+</tr>
+</table>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_870_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#FF0055">-- read character and attributes at top left corner</font>
+<font color="#330033">s = get_screen_char</font><font color="#880033">(</font><font color="#330033">1,1</font><font color="#880033">) </font>
+<font color="#FF0055">-- s could be {'A', 92} </font>
+<font color="#FF0055">-- store character and attributes at line 25, column 10 </font>
+<font color="#330033">put_screen_char</font><font color="#880033">(</font><font color="#330033">25, 10, s</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_871_example2"></a><a name="example2"></a><h5>Exemple 2&nbsp;:</h5>
+<pre class="examplecode"><font color="#FF0055">-- read character and colors at line 25, column 10.</font>
+<font color="#330033">s = get_screen_char</font><font color="#880033">(</font><font color="#330033">25,10, 1</font><font color="#880033">) </font>
+<font color="#FF0055">-- s could be {'A', 12, 5} </font>
+</pre>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_872_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_console.html#_874_put_screen_char">put_screen_char</a>, <a href="std_console.html#_900_save_text_image">save_text_image</a></p>
+
+<p> 
+<a name="consoleput_screen_char"></a><a name="screen_char"></a> </p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_874_put_screen_char"></a><a name="put_screen_char"></a><h4>8.3.5.4 put_screen_char</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/console.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">console</font>
+<font color="#0000FF">public procedure </font><font color="#330033">put_screen_char</font><font color="#880033">(</font><font color="#330033">positive_atom line, positive_atom column, </font><font color="#0000FF">sequence </font><font color="#330033">char_attr</font><font color="#880033">)</font>
+</pre>
+
+<p>   stocke et affiche &agrave; une position donn&eacute;e une s&eacute;quence de caract&egrave;res avec attributs.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_875_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>line</tt>&nbsp;: la ligne, &agrave; partir de 1, o&ugrave; commencer &agrave; &eacute;crire.
+</li><li><tt>column</tt>&nbsp;: la colonne, &agrave; partir de 1, o&ugrave; commencer &agrave; &eacute;crire.
+</li><li><tt>char_attr</tt>&nbsp;: une s&eacute;quence o&ugrave; alternent caract&egrave;res et codes d'attributs.
+</li></ol>
+<!-- ..\include\std\console.e -->
+
+<a name="_876_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> <tt>char_attr</tt> doit &ecirc;tre de la forme <tt>{character, attribute code, character, attribute code, ...}</tt>.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_877_errors"></a><a name="errors"></a><h5>Erreurs&nbsp;:</h5>
+<p> La longueur de <tt>char_attr</tt> doit &ecirc;tre un multiple de deux.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_878_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> L'atome d'attributs contient la couleur du texte, celle du fond et &eacute;ventuellement d'autres informations propres &agrave; la plateforme. Si <tt>char_attr</tt> est de longueur <tt>0</tt>, rien n'est &eacute;crit. Les caract&egrave;res sont &eacute;crits sur la <em>page active</em>. Il est plus rapide d'&eacute;crire plusieurs caract&egrave;res en un seul appel de <tt>put_screen_char</tt> qu'un par un.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_879_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#FF0055">-- write AZ to the top left of the screen</font>
+<font color="#FF0055">-- (attributes are platform-dependent) </font>
+<font color="#330033">put_screen_char</font><font color="#880033">(</font><font color="#330033">1, 1, </font><font color="#993333">{</font><font color="#330033">'A'</font><font color="#330033">, 152, </font><font color="#330033">'Z'</font><font color="#330033">, 131</font><font color="#993333">}</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_880_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_console.html#_866_get_screen_char">get_screen_char</a>, <a href="std_console.html#_894_display_text_image">display_text_image</a></p>
+
+<p> 
+<a name="consoleattr_to_colors"></a><a name="to_colors"></a> </p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_882_attr_to_colors"></a><a name="attr_to_colors"></a><h4>8.3.5.5 attr_to_colors</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/console.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">console</font>
+<font color="#0000FF">public function </font><font color="#330033">attr_to_colors</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">attr_code</font><font color="#880033">)</font>
+</pre>
+
+<p>   d&eacute;compose un code d'attribut en couleur de texte et couleur de fond.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_883_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>attr_code</tt>&nbsp;: entier, un code d'attribut.
+</li></ol>
+<!-- ..\include\std\console.e -->
+
+<a name="_884_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Une <strong>s&eacute;quence</strong> de deux &eacute;l&eacute;ments -- <tt>{fgcolor, bgcolor}</tt></p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_885_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">? attr_to_colors</font><font color="#880033">(</font><font color="#330033">92</font><font color="#880033">) </font><font color="#FF0055">--&gt; {12, 5}</font>
+</pre>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_886_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_console.html#_866_get_screen_char">get_screen_char</a>, <a href="std_console.html#_888_colors_to_attr">colors_to_attr</a></p>
+
+<p> 
+<a name="consolecolors_to_attr"></a><a name="to_attr"></a> </p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_888_colors_to_attr"></a><a name="colors_to_attr"></a><h4>8.3.5.6 colors_to_attr</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/console.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">console</font>
+<font color="#0000FF">public function </font><font color="#330033">colors_to_attr</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">fgbg, </font><font color="#0000FF">integer </font><font color="#330033">bg = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   convertit une paire de couleurs de texte et de fond en code d'attribut.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_889_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>fgbg</tt>&nbsp;: une s&eacute;quence <tt>{fgcolor, bgcolor}</tt> ou simplement un entier fgcolor.
+</li><li><tt>bg</tt>&nbsp;: un entier bgcolor. Utilis&eacute; seulement si <tt>fgbg</tt> est un entier.
+</li></ol>
+<!-- ..\include\std\console.e -->
+
+<a name="_890_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>entier</strong>, un code d'attribut.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_891_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">? colors_to_attr</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">12, 5</font><font color="#993333">}</font><font color="#880033">) </font><font color="#FF0055">--&gt; 92</font>
+<font color="#330033">? colors_to_attr</font><font color="#880033">(</font><font color="#330033">12, 5</font><font color="#880033">) </font><font color="#FF0055">--&gt; 92 </font>
+</pre>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_892_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_console.html#_866_get_screen_char">get_screen_char</a>, <a href="std_console.html#_874_put_screen_char">put_screen_char</a>, <a href="std_console.html#_882_attr_to_colors">attr_to_colors</a></p>
+
+<p> 
+<a name="consoledisplay_text_image"></a><a name="text_image"></a> </p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_894_display_text_image"></a><a name="display_text_image"></a><h4>8.3.5.7 display_text_image</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/console.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">console</font>
+<font color="#0000FF">public procedure </font><font color="#330033">display_text_image</font><font color="#880033">(</font><font color="#330033">text_point xy, </font><font color="#0000FF">sequence </font><font color="#330033">text</font><font color="#880033">)</font>
+</pre>
+
+<p>   affiche une image texte dans n'importe quel mode texte.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_895_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>xy</tt>&nbsp;: une paire de coordonn&eacute;es &agrave; partir de 1, le point o&ugrave; commencer &agrave; &eacute;crire.
+</li><li><tt>text</tt>&nbsp;: une liste de s&eacute;quences o&ugrave; alternent caract&egrave;res et attributs.
+</li></ol>
+<!-- ..\include\std\console.e -->
+
+<a name="_896_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Cette routine &eacute;crit sur la page de texte active et ne fonctionne qu'en mode texte.</p>
+
+<p> <a href="std_console.html#_900_save_text_image">save_text_image</a> et <a href="std_console.html#_894_display_text_image">display_text_image</a> servent par exemple, dans une interface en mode texte, &agrave; faire appara&icirc;tre et dispara&icirc;tre des bo&icirc;tes de dialogue et des menus d&eacute;roulants sans perdre ce qui &eacute;tait &agrave; l'&eacute;cran.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_897_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">clear_screen</font><font color="#880033">()</font>
+<font color="#330033">display_text_image</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1,1</font><font color="#993333">}</font><font color="#330033">, </font><font color="#993333">{</font><font color="#0000FF">{</font><font color="#330033">'A'</font><font color="#330033">, WHITE, </font><font color="#330033">'B'</font><font color="#330033">, GREEN</font><font color="#0000FF">}</font><font color="#330033">, </font>
+<font color="#0000FF">                           {</font><font color="#330033">'C'</font><font color="#330033">, RED+16*WHITE</font><font color="#0000FF">}</font><font color="#330033">, </font>
+<font color="#0000FF">                           {</font><font color="#330033">'D'</font><font color="#330033">, BLUE</font><font color="#0000FF">}</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#FF0055">-- displays: </font>
+<font color="#FF0055">--     AB </font>
+<font color="#FF0055">--     C </font>
+<font color="#FF0055">--     D </font>
+<font color="#FF0055">-- at the top left corner of the screen. </font>
+<font color="#FF0055">-- 'A' will be white with black (0) background color, </font>
+<font color="#FF0055">-- 'B' will be green on black, </font>
+<font color="#FF0055">-- 'C' will be red on white, and </font>
+<font color="#FF0055">-- 'D' will be blue on black. </font>
+</pre>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_898_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_console.html#_900_save_text_image">save_text_image</a>, <a href="std_console.html#_874_put_screen_char">put_screen_char</a></p>
+
+<p> 
+<a name="consolesave_text_image"></a><a name="text_image"></a> </p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_900_save_text_image"></a><a name="save_text_image"></a><h4>8.3.5.8 save_text_image</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/console.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">console</font>
+<font color="#0000FF">public function </font><font color="#330033">save_text_image</font><font color="#880033">(</font><font color="#330033">text_point top_left, text_point bottom_right</font><font color="#880033">)</font>
+</pre>
+
+<p>   copie un bloc rectangulaire de texte depuis la m&eacute;moire d'&eacute;cran.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_901_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>top_left</tt>&nbsp;: les coordonn&eacute;es, sous forme de paire, du coin sup&eacute;rieur gauche de la zone &agrave; sauvegarder.
+</li><li><tt>bottom_right</tt>&nbsp;: les coordonn&eacute;es, sous forme de paire, du coin inf&eacute;rieur droit de la zone &agrave; sauvegarder.
+</li></ol>
+<!-- ..\include\std\console.e -->
+
+<a name="_902_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Une <strong>s&eacute;quence</strong> de listes <tt>{character, attribute, character, ...}</tt>.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_903_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> La valeur renvoy&eacute;e est trait&eacute;e comme il convient par <a href="std_console.html#_894_display_text_image">display_text_image</a>.</p>
+
+<p> Cette routine lit la page de texte active et ne fonctionne qu'en mode texte.</p>
+
+<p> Cette fonction permet par exemple, dans une interface en mode texte, de sauvegarder une partie de l'&eacute;cran avant d'afficher un menu d&eacute;roulant, une bo&icirc;te de dialogue ou une alerte.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_904_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#FF0055">-- Top 2 lines are: Hello and World</font>
+<font color="#330033">s = save_text_image</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1,1</font><font color="#993333">}</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">2,5</font><font color="#993333">}</font><font color="#880033">) </font>
+
+<font color="#FF0055">-- s is something like: {"H-e-l-l-o-", "W-o-r-l-d-"} </font>
+</pre>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_905_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_console.html#_894_display_text_image">display_text_image</a>, <a href="std_console.html#_866_get_screen_char">get_screen_char</a></p>
+
+<p> 
+<a name="consoletext_rows"></a><a name="rows"></a> </p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_907_text_rows"></a><a name="text_rows"></a><h4>8.3.5.9 text_rows</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/console.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">console</font>
+<font color="#0000FF">public function </font><font color="#330033">text_rows</font><font color="#880033">(</font><font color="#330033">positive_int rows</font><font color="#880033">)</font>
+</pre>
+
+<p>   d&eacute;finit le nombre de lignes d'un &eacute;cran en mode texte.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_908_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>rows</tt>&nbsp;: un entier, le nombre de lignes voulu.
+</li></ol>
+<!-- ..\include\std\console.e -->
+
+<a name="_909_platform"></a><a name="platform"></a><h5>Plateforme&nbsp;:</h5>
+<p> <em>Windows</em></p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_910_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>entier</strong>, le nombre r&eacute;el de lignes de texte.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_911_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> La plupart des cartes vid&eacute;o acceptent 25, 28, 43 et 50 lignes.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_912_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_graphics.html#_6020_graphics_mode">graphics_mode</a>, <a href="std_graphcst.html#_5962_video_config">video_config</a></p>
+
+<p> 
+<a name="consolecursor"></a> </p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_914_cursor"></a><a name="cursor"></a><h4>8.3.5.10 cursor</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/console.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">console</font>
+<font color="#0000FF">public procedure </font><font color="#330033">cursor</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">style</font><font color="#880033">)</font>
+</pre>
+
+<p>   choisit un style de curseur.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_915_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>style</tt>&nbsp;: un entier d&eacute;finissant la forme du curseur.
+</li></ol>
+<!-- ..\include\std\console.e -->
+
+<a name="_916_platform"></a><a name="platform"></a><h5>Plateforme&nbsp;:</h5>
+<p> <em>Windows</em></p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_917_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Dans les modes graphiques en pixels, aucun curseur n'est affich&eacute;.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_918_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">cursor</font><font color="#880033">(</font><font color="#330033">BLOCK_CURSOR</font><font color="#880033">)</font>
+</pre>
+
+<p> Constantes de types de curseur&nbsp;: </p>
+<ul><li><a href="std_console.html#_796_no_cursor">NO_CURSOR</a>
+</li><li><a href="std_console.html#_798_underline_cursor">UNDERLINE_CURSOR</a>
+</li><li><a href="std_console.html#_800_thick_underline_cursor">THICK_UNDERLINE_CURSOR</a>
+</li><li><a href="std_console.html#_802_half_block_cursor">HALF_BLOCK_CURSOR</a>
+</li><li><a href="std_console.html#_804_block_cursor">BLOCK_CURSOR</a>
+</li></ul>
+<!-- ..\include\std\console.e -->
+
+<a name="_919_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_graphics.html#_6020_graphics_mode">graphics_mode</a>, <a href="std_console.html#_907_text_rows">text_rows</a></p>
+
+<p> 
+<a name="consolefree_console"></a><a name="console"></a> </p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_921_free_console"></a><a name="free_console"></a><h4>8.3.5.11 free_console</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/console.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">console</font>
+<font color="#0000FF">public procedure </font><font color="#330033">free_console</font><font color="#880033">()</font>
+</pre>
+
+<p>   lib&egrave;re (supprime) toute fen&ecirc;tre de console associ&eacute;e &agrave; votre programme.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_922_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Euphoria cr&eacute;e une fen&ecirc;tre de console texte la premi&egrave;re fois que votre programme &eacute;crit &agrave; l'&eacute;cran, lit le clavier ou a besoin d'une console. Sous <em>Windows</em>, cette fen&ecirc;tre dispara&icirc;t &agrave; la fin du programme, mais <tt>free_console</tt> la fait dispara&icirc;tre plus t&ocirc;t. Sous <em>Unix</em>, la console en mode texte est toujours l&agrave;, mais une fen&ecirc;tre xterm dispara&icirc;t apr&egrave;s l'invite <tt>"Press Enter"</tt> d'Euphoria &agrave; la fin de l'ex&eacute;cution.</p>
+
+<p> Sous <em>Unix</em>, <tt>free_console</tt> r&eacute;tablit les param&egrave;tres normaux du terminal et annule l'effet de curses sur l'&eacute;cran.</p>
+
+<p> Dans un terminal <em>Unix</em>, un appel de <tt>free_console</tt> (sans autre &eacute;criture &agrave; l'&eacute;cran ni lecture du clavier) supprime l'invite &laquo;&nbsp;Press Enter&nbsp;&raquo; qu'Euphoria affiche normalement &agrave; la fin.</p>
+
+<p> Apr&egrave;s avoir lib&eacute;r&eacute; la console, vous pouvez en cr&eacute;er une nouvelle en &eacute;crivant &agrave; l'&eacute;cran ou en appelant <tt>clear_screen</tt>, <tt>position</tt> ou toute autre routine ayant besoin d'une console.</p>
+
+<p> Lorsque vous utilisez la trace, ou en cas d'erreur, Euphoria cr&eacute;e automatiquement une console pour afficher les informations de trace, les messages d'erreur, etc.</p>
+
+<p> Il existe une routine de l'API WINDOWS, FreeConsole(), semblable &agrave; <tt>free_console</tt>. Utilisez celle d'Euphoria, car elle informe l'interpr&eacute;teur qu'il n'y a plus de console o&ugrave; &eacute;crire ou lire.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_923_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_console.html#_862_clear_screen">clear_screen</a></p>
+
+<p> 
+<a name="consoledisplay"></a> </p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_925_display"></a><a name="display"></a><h4>8.3.5.12 display</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/console.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">console</font>
+<font color="#0000FF">public procedure </font><font color="#330033">display</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">data_in, </font><font color="#0000FF">object </font><font color="#330033">args = 1, </font><font color="#0000FF">integer </font><font color="#330033">finalnl = - 918_273_645</font><font color="#880033">)</font>
+</pre>
+
+<p>   affiche les donn&eacute;es fournies sur la console, &agrave; la position actuelle du curseur.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_926_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>data_in</tt>&nbsp;: un objet quelconque.
+</li><li><tt>args</tt>&nbsp;: arguments facultatifs de mise en forme. <tt>1</tt> par d&eacute;faut.
+</li><li><tt>finalnl</tt>&nbsp;: facultatif. D&eacute;termine si un saut de ligne suit les donn&eacute;es. Par d&eacute;faut, oui.
+</li></ol>
+<!-- ..\include\std\console.e -->
+
+<a name="_927_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5><ul><li>Si <tt>data_in</tt> est un atome ou un entier, il est simplement affich&eacute;.
+</li></ul><ul><li>Si <tt>data_in</tt> est une simple cha&icirc;ne de texte, <tt>args</tt> permet une sortie mise en forme&nbsp;: <tt>data_in</tt> fournit la cha&icirc;ne de format <a href="std_text.html#textformat">text:format</a> et <tt>args</tt> est la s&eacute;quence des donn&eacute;es &agrave; mettre en forme.<ul><li>Si le dernier caract&egrave;re de <tt>data_in</tt> est un soulignement, il est retir&eacute; et <tt>finalnl</tt> est mis &agrave; z&eacute;ro&nbsp;; <strong>aucun</strong> saut de ligne n'est alors &eacute;crit.
+</li><li>Les codes de format de <tt>data_in</tt> sont ceux de <a href="std_text.html#textformat">text:format</a>. Ils ne sont pas obligatoires&nbsp;; si <tt>data_in</tt> n'en contient pas, il est simplement affich&eacute; et <tt>args</tt> est ignor&eacute;.
+</li></ul>
+</li></ul><ul><li>Si <tt>data_in</tt> est une s&eacute;quence contenant des nombres &agrave; virgule flottante, des sous-s&eacute;quences ou des entiers qui ne sont pas des caract&egrave;res, elle est transmise &agrave; <a href="std_pretty.html#_1826_pretty_print">pretty_print</a> pour affichage.<ul><li>Si <tt>args</tt> est une s&eacute;quence non vide, elle est cens&eacute;e contenir les options de mise en forme de pretty_print.
+</li><li>si <tt>args</tt> est un atome ou une s&eacute;quence vide, les options de pretty_print utilis&eacute;es sont <tt>{2}</tt>.
+</li></ul>
+</li></ul>
+<p>Apr&egrave;s les donn&eacute;es, la routine &eacute;crit normalement un saut de ligne. Pour l'&eacute;viter, le dernier param&egrave;tre doit &ecirc;tre z&eacute;ro. Autrement dit, si le dernier param&egrave;tre est z&eacute;ro, <strong>aucun</strong> saut de ligne n'est &eacute;crit.</p>
+
+<!-- ..\include\std\console.e -->
+
+<a name="_928_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">display</font><font color="#880033">(</font><font color="#330033">"Some plain text"</font><font color="#880033">)</font>
+<font color="#FF0055">        -- Displays this string on the console plus a new line. </font>
+<font color="#330033">display</font><font color="#880033">(</font><font color="#330033">"Your answer:"</font><font color="#330033">,0</font><font color="#880033">)   </font>
+<font color="#FF0055">       -- Displays this string on the console without a new line. </font>
+<font color="#330033">display</font><font color="#880033">(</font><font color="#330033">"cat"</font><font color="#880033">) </font>
+<font color="#330033">display</font><font color="#880033">(</font><font color="#330033">"Your answer:"</font><font color="#330033">,,0</font><font color="#880033">)  </font>
+<font color="#FF0055">        -- Displays this string on the console without a new line. </font>
+<font color="#330033">display</font><font color="#880033">(</font><font color="#330033">""</font><font color="#880033">) </font>
+<font color="#330033">display</font><font color="#880033">(</font><font color="#330033">"Your answer:_"</font><font color="#880033">)    </font>
+<font color="#FF0055">       -- Displays this string,  </font>
+<font color="#FF0055">       -- except the '_', on the console without a new line. </font>
+<font color="#330033">display</font><font color="#880033">(</font><font color="#330033">"dog"</font><font color="#880033">) </font>
+<font color="#330033">display</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">"abc"</font><font color="#330033">, 3.44554</font><font color="#993333">}</font><font color="#880033">)  </font>
+<font color="#FF0055">       -- Displays the contents of 'res' on the console. </font>
+<font color="#330033">display</font><font color="#880033">(</font><font color="#330033">"The answer to [1] was [2]"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">"'why'"</font><font color="#330033">, 42</font><font color="#993333">}</font><font color="#880033">)  </font>
+<font color="#FF0055">       -- formats these with a new line. </font>
+<font color="#330033">display</font><font color="#880033">(</font><font color="#330033">""</font><font color="#330033">,2</font><font color="#880033">) </font>
+<font color="#330033">display</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">51,362,71</font><font color="#993333">}</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">1</font><font color="#993333">}</font><font color="#880033">) </font>
+</pre>
+
+<p> La sortie serait&nbsp;: 
+<pre>Some plain text
+Your answer:cat
+Your answer:
+Your answer:dog
+{
+"abc",
+3.44554
+}
+The answer to 'why' was 42
+""
+{51'3',362,71'G'}
+</pre>
+
+<p> 
+<!-- ..\include\std\datetime.e -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_cmdline.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Haut</a></td>
+									<td><a href="std_datetime.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Outils fournis</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_cmdline.html">8.2 Traitement de la ligne de commande</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="apiref.html">8 R&eacute;f&eacute;rence de l'API</a>
+									</td>
+									<td width="20%">
+										<a href="std_datetime.html">8.4 Date et heure</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notes de version</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

@@ -1,0 +1,1609 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="es">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria: el manual</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			b&uacute;squeda por nombre de <b>rutina</b> o de <b>constante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_hash.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Arriba</a></td>
+									<td><a href="std_stack.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Contenido</a></td>
+									<td><a href="key_index.html">&Iacute;ndice</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Herramientas incluidas</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_hash.html">8.32 Algoritmos de hash</a>
+									</td>
+									<td width="20%">
+										Arriba: <a href="apiref.html">8 Referencia de la API</a>
+									</td>
+									<td width="20%">
+										<a href="std_stack.html">8.34 Pila</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notas de la versi&oacute;n</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4364_maphashtable"></a><a name="maphashtable"></a><h2>8.33 Map (tabla hash)</h2>
+<p> <div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="std_map.html#_4364_maphashtable">8.33 Map (tabla hash)</a></div>
+<div class="toc_3"><a href="std_map.html#_4365_operationcodesforput">8.33.1 C&oacute;digos de operaci&oacute;n de put</a></div>
+<div class="toc_4"><a href="std_map.html#_4367_put">8.33.1.1 PUT</a></div>
+<div class="toc_4"><a href="std_map.html#_4369_add">8.33.1.2 ADD</a></div>
+<div class="toc_4"><a href="std_map.html#_4371_subtract">8.33.1.3 SUBTRACT</a></div>
+<div class="toc_4"><a href="std_map.html#_4373_multiply">8.33.1.4 MULTIPLY</a></div>
+<div class="toc_4"><a href="std_map.html#_4375_divide">8.33.1.5 DIVIDE</a></div>
+<div class="toc_4"><a href="std_map.html#_4377_append">8.33.1.6 APPEND</a></div>
+<div class="toc_4"><a href="std_map.html#_4379_concat">8.33.1.7 CONCAT</a></div>
+<div class="toc_4"><a href="std_map.html#_4381_leave">8.33.1.8 LEAVE</a></div>
+<div class="toc_3"><a href="std_map.html#_4382_types">8.33.2 Tipos</a></div>
+<div class="toc_4"><a href="std_map.html#_4384_map">8.33.2.1 map</a></div>
+<div class="toc_3"><a href="std_map.html#_4387_routines">8.33.3 Rutinas</a></div>
+<div class="toc_4"><a href="std_map.html#_4389_calc_hash">8.33.3.1 calc_hash</a></div>
+<div class="toc_4"><a href="std_map.html#_4395_threshold">8.33.3.2 threshold</a></div>
+<div class="toc_4"><a href="std_map.html#_4399_type_of">8.33.3.3 type_of</a></div>
+<div class="toc_4"><a href="std_map.html#_4403_rehash">8.33.3.4 rehash</a></div>
+<div class="toc_4"><a href="std_map.html#_4408_new">8.33.3.5 new</a></div>
+<div class="toc_4"><a href="std_map.html#_4414_new_extra">8.33.3.6 new_extra</a></div>
+<div class="toc_4"><a href="std_map.html#_4420_compare">8.33.3.7 compare</a></div>
+<div class="toc_4"><a href="std_map.html#_4425_has">8.33.3.8 has</a></div>
+<div class="toc_4"><a href="std_map.html#_4431_get">8.33.3.9 get</a></div>
+<div class="toc_4"><a href="std_map.html#_4437_nested_get">8.33.3.10 nested_get</a></div>
+<div class="toc_4"><a href="std_map.html#_4440_put">8.33.3.11 put</a></div>
+<div class="toc_4"><a href="std_map.html#_4446_nested_put">8.33.3.12 nested_put</a></div>
+<div class="toc_4"><a href="std_map.html#_4452_remove">8.33.3.13 remove</a></div>
+<div class="toc_4"><a href="std_map.html#_4458_clear">8.33.3.14 clear</a></div>
+<div class="toc_4"><a href="std_map.html#_4464_size">8.33.3.15 size</a></div>
+<div class="toc_4"><a href="std_map.html#_4471_num_entries">8.33.3.16 NUM_ENTRIES</a></div>
+<div class="toc_4"><a href="std_map.html#_4473_num_in_use">8.33.3.17 NUM_IN_USE</a></div>
+<div class="toc_4"><a href="std_map.html#_4475_num_buckets">8.33.3.18 NUM_BUCKETS</a></div>
+<div class="toc_4"><a href="std_map.html#_4477_largest_bucket">8.33.3.19 LARGEST_BUCKET</a></div>
+<div class="toc_4"><a href="std_map.html#_4479_smallest_bucket">8.33.3.20 SMALLEST_BUCKET</a></div>
+<div class="toc_4"><a href="std_map.html#_4481_average_bucket">8.33.3.21 AVERAGE_BUCKET</a></div>
+<div class="toc_4"><a href="std_map.html#_4483_stdev_bucket">8.33.3.22 STDEV_BUCKET</a></div>
+<div class="toc_4"><a href="std_map.html#_4485_statistics">8.33.3.23 statistics</a></div>
+<div class="toc_4"><a href="std_map.html#_4490_keys">8.33.3.24 keys</a></div>
+<div class="toc_4"><a href="std_map.html#_4497_values">8.33.3.25 values</a></div>
+<div class="toc_4"><a href="std_map.html#_4505_pairs">8.33.3.26 pairs</a></div>
+<div class="toc_4"><a href="std_map.html#_4512_optimize">8.33.3.27 optimize</a></div>
+<div class="toc_4"><a href="std_map.html#_4517_load_map">8.33.3.28 load_map</a></div>
+<div class="toc_4"><a href="std_map.html#_4524_sm_text">8.33.3.29 SM_TEXT</a></div>
+<div class="toc_4"><a href="std_map.html#_4526_sm_raw">8.33.3.30 SM_RAW</a></div>
+<div class="toc_4"><a href="std_map.html#_4528_save_map">8.33.3.31 save_map</a></div>
+<div class="toc_4"><a href="std_map.html#_4535_copy">8.33.3.32 copy</a></div>
+<div class="toc_4"><a href="std_map.html#_4543_new_from_kvpairs">8.33.3.33 new_from_kvpairs</a></div>
+<div class="toc_4"><a href="std_map.html#_4548_new_from_string">8.33.3.34 new_from_string</a></div>
+<div class="toc_4"><a href="std_map.html#_4554_for_each">8.33.3.35 for_each</a></div>
+</div>
+</div>
+</p>
+
+<p> Un <strong>map</strong> es una matriz especial, llamada a menudo matriz asociativa o diccionario; en un map, los <strong>valores</strong> (cualquier objeto de Euphoria) se indexan con <strong>claves</strong> (tambi&eacute;n cualquier objeto de Euphoria).</p>
+
+<p> Al programar, piense en pares <em>clave:valor</em>. Por ejemplo, se puede escribir: </p>
+
+<pre class="examplecode"><font color="#330033">custrec = new</font><font color="#880033">() </font><font color="#FF0055">-- Create a new map</font>
+<font color="#330033">   put</font><font color="#880033">(</font><font color="#330033">custrec, </font><font color="#330033">"Name"</font><font color="#330033">, </font><font color="#330033">"Joe Blow"</font><font color="#880033">) </font>
+<font color="#330033">   put</font><font color="#880033">(</font><font color="#330033">custrec, </font><font color="#330033">"Address"</font><font color="#330033">, </font><font color="#330033">"555 High Street"</font><font color="#880033">) </font>
+<font color="#330033">   put</font><font color="#880033">(</font><font color="#330033">custrec, </font><font color="#330033">"Phone"</font><font color="#330033">, 555675632</font><font color="#880033">) </font>
+</pre>
+
+<p> Esto crea tres elementos en el map, indexados con <tt>"Name"</tt>, <tt>"Address"</tt> y <tt>"Phone"</tt>. Para obtener los datos asociados a esas claves se escribe: </p>
+
+<pre class="examplecode"><font color="#0000FF">object </font><font color="#330033">data = get</font><font color="#880033">(</font><font color="#330033">custrec, </font><font color="#330033">"Phone"</font><font color="#880033">)</font>
+<font color="#FF0055">   -- data now set to 555675632 </font>
+</pre>
+
+<p> Tenga en cuenta que en un map <em>solo puede haber una aparici&oacute;n de cada clave</em>; por ejemplo, no podr&iacute;a haber dos valores <tt>"Name"</tt> distintos en el map <tt>custrec</tt> anterior.</p>
+
+<p> Los maps crecen autom&aacute;ticamente para dar cabida a todos los elementos.</p>
+
+<p> Las matrices asociativas se pueden implementar de muchas formas, seg&uacute;n el equilibrio de eficacia elegido. Esta implementaci&oacute;n permite indicar cu&aacute;ntos elementos espera que contenga el map, o empezar simplemente con el tama&ntilde;o por defecto.</p>
+
+<p> A medida que aumenta el n&uacute;mero de elementos, el map puede aumentar su tama&ntilde;o.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4365_operationcodesforput"></a><a name="operationcodesforput"></a><h3>8.33.1 C&oacute;digos de operaci&oacute;n de put</h3>
+<p> 
+<a name="mapput"></a> </p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4367_put"></a><a name="put"></a><h4>8.33.1.1 PUT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/map.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">map</font>
+<font color="#0000FF">public enum </font><font color="#330033">PUT</font>
+</pre>
+
+<p> 
+<a name="mapadd"></a> </p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4369_add"></a><a name="add"></a><h4>8.33.1.2 ADD</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/map.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">map</font>
+<font color="#0000FF">public enum </font><font color="#330033">ADD</font>
+</pre>
+
+<p> 
+<a name="mapsubtract"></a> </p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4371_subtract"></a><a name="subtract"></a><h4>8.33.1.3 SUBTRACT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/map.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">map</font>
+<font color="#0000FF">public enum </font><font color="#330033">SUBTRACT</font>
+</pre>
+
+<p> 
+<a name="mapmultiply"></a> </p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4373_multiply"></a><a name="multiply"></a><h4>8.33.1.4 MULTIPLY</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/map.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">map</font>
+<font color="#0000FF">public enum </font><font color="#330033">MULTIPLY</font>
+</pre>
+
+<p> 
+<a name="mapdivide"></a> </p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4375_divide"></a><a name="divide"></a><h4>8.33.1.5 DIVIDE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/map.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">map</font>
+<font color="#0000FF">public enum </font><font color="#330033">DIVIDE</font>
+</pre>
+
+<p> 
+<a name="mapappend"></a> </p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4377_append"></a><a name="append"></a><h4>8.33.1.6 APPEND</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/map.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">map</font>
+<font color="#0000FF">public enum </font><font color="#330033">APPEND</font>
+</pre>
+
+<p> 
+<a name="mapconcat"></a> </p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4379_concat"></a><a name="concat"></a><h4>8.33.1.7 CONCAT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/map.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">map</font>
+<font color="#0000FF">public enum </font><font color="#330033">CONCAT</font>
+</pre>
+
+<p> 
+<a name="mapleave"></a> </p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4381_leave"></a><a name="leave"></a><h4>8.33.1.8 LEAVE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/map.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">map</font>
+<font color="#0000FF">public enum </font><font color="#330033">LEAVE</font>
+</pre>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4382_types"></a><a name="types"></a><h3>8.33.2 Tipos</h3>
+<p> 
+<a name="mapmap"></a> </p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4384_map"></a><a name="map"></a><h4>8.33.2.1 map</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/map.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">map</font>
+<font color="#0000FF">public type </font><font color="#330033">map</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">m</font><font color="#880033">)</font>
+</pre>
+
+<p>   define el tipo de datos 'map'.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4385_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Se usa para declarar una variable map.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4386_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">map SymbolTable = new</font><font color="#880033">() </font><font color="#FF0055">-- Create a new map to hold the symbol table.</font>
+</pre>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4387_routines"></a><a name="routines"></a><h3>8.33.3 Rutinas</h3>
+<p> 
+<a name="mapcalc_hash"></a><a name="hash"></a> </p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4389_calc_hash"></a><a name="calc_hash"></a><h4>8.33.3.1 calc_hash</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/map.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">map</font>
+<font color="#0000FF">public function </font><font color="#330033">calc_hash</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">key_p, </font><font color="#0000FF">integer </font><font color="#330033">max_hash_p</font><font color="#880033">)</font>
+</pre>
+
+<p>   calcula un valor hash de los datos indicados.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4390_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>key_p</tt>: los datos cuyo valor hash se quiere calcular.
+</li><li><tt>max_hash_p</tt>: el valor devuelto no ser&aacute; mayor que este.
+</li></ol>
+<!-- ..\include\std\map.e -->
+
+<a name="_4391_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>entero</strong> cuyo valor solo depende de los datos indicados.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4392_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Se usa siempre que un solo n&uacute;mero deba representar los datos. Se calcula a partir de todos los datos dados, que pueden ser un &aacute;tomo o una secuencia de cualquier valor.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4393_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#0000FF">integer </font><font color="#330033">h1</font>
+<font color="#FF0055">-- calculate a hash value and ensure it will be a value from 1 to 4097. </font>
+<font color="#330033">h1 = calc_hash</font><font color="#880033">( </font><font color="#330033">symbol_name, 4097 </font><font color="#880033">) </font>
+</pre>
+
+<p> 
+<a name="mapthreshold"></a> </p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4395_threshold"></a><a name="threshold"></a><h4>8.33.3.2 threshold</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/map.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">map</font>
+<font color="#0000FF">public function </font><font color="#330033">threshold</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">new_value_p = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   en desuso.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4396_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>new_value_p</tt>: valor sin usar.
+</li></ol>
+<!-- ..\include\std\map.e -->
+
+<a name="_4397_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Cero.</p>
+
+<p> 
+<a name="maptype_of"></a><a name="of"></a> </p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4399_type_of"></a><a name="type_of"></a><h4>8.33.3.3 type_of</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/map.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">map</font>
+<font color="#0000FF">public function </font><font color="#330033">type_of</font><font color="#880033">(</font><font color="#330033">map the_map_p</font><font color="#880033">)</font>
+</pre>
+
+<p>   deprecated</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4400_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>m</tt>: un map
+</li></ol>
+<!-- ..\include\std\map.e -->
+
+<a name="_4401_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Cero.</p>
+
+<p> 
+<a name="maprehash"></a> </p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4403_rehash"></a><a name="rehash"></a><h4>8.33.3.4 rehash</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/map.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">map</font>
+<font color="#0000FF">public procedure </font><font color="#330033">rehash</font><font color="#880033">(</font><font color="#330033">map the_map_p, </font><font color="#0000FF">integer </font><font color="#330033">requested_size_p = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   cambia la anchura (es decir, el n&uacute;mero de cubetas) de un map.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4404_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>m</tt>: el map cuyo tama&ntilde;o se cambia
+</li><li><tt>requested_size_p</tt>: un l&iacute;mite inferior para el nuevo tama&ntilde;o.
+</li></ol>
+<!-- ..\include\std\map.e -->
+
+<a name="_4405_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Si <tt>requested_size_p</tt> no es mayor que cero, se obtiene autom&aacute;ticamente una nueva anchura a partir de la actual.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4406_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_map.html#_4485_statistics">statistics</a>, <a href="std_map.html#_4512_optimize">optimize</a></p>
+
+<p> 
+<a name="mapnew"></a> </p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4408_new"></a><a name="new"></a><h4>8.33.3.5 new</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/map.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">map</font>
+<font color="#0000FF">public function </font><font color="#330033">new</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">initial_size_p = DEFAULT_SIZE</font><font color="#880033">)</font>
+</pre>
+
+<p>   crea una nueva estructura de datos map.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4409_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>initial_size_p</tt>: una estimaci&oacute;n de cu&aacute;ntos elementos iniciales se guardar&aacute;n en el map.
+</li></ol>
+<!-- ..\include\std\map.e -->
+
+<a name="_4410_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>map</strong> vac&iacute;o.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4411_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Se crea un nuevo objeto de tipo map. Los recursos asignados se liberan autom&aacute;ticamente cuando el n&uacute;mero de referencias del valor devuelto llega a cero o cuando se pasa a <a href="std_machine.html#_5792_delete">delete</a>.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4412_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">map m = new</font><font color="#880033">()  </font><font color="#FF0055">-- m is now an empty map</font>
+<font color="#330033">x = new</font><font color="#880033">()    </font><font color="#FF0055">-- the resources for the map previously stored in x are released automatically </font>
+<font color="#0000FF">delete</font><font color="#880033">( </font><font color="#330033">m </font><font color="#880033">)  </font><font color="#FF0055">-- the resources for the map are released </font>
+</pre>
+
+<p> 
+<a name="mapnew_extra"></a><a name="extra"></a> </p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4414_new_extra"></a><a name="new_extra"></a><h4>8.33.3.6 new_extra</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/map.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">map</font>
+<font color="#0000FF">public function </font><font color="#330033">new_extra</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">the_map_p, </font><font color="#0000FF">integer </font><font color="#330033">initial_size_p = 8</font><font color="#880033">)</font>
+</pre>
+
+<p>   devuelve el map indicado o uno nuevo.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4415_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>the_map_p</tt>: un objeto que puede ser un map existente
+</li><li><tt>initial_size_p</tt>: una estimaci&oacute;n de cu&aacute;ntos elementos iniciales se guardar&aacute;n en un map nuevo.
+</li></ol>
+<!-- ..\include\std\map.e -->
+
+<a name="_4416_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>map</strong>: si <tt>m</tt> es un map existente, se devuelve ese; si no, un nuevo <strong>map</strong> vac&iacute;o.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4417_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Sirve para obtener un map nuevo si la variable indicada no es ya un map.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4418_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">map m = new_extra</font><font color="#880033">( </font><font color="#330033">foo</font><font color="#993333">() </font><font color="#880033">) </font><font color="#FF0055">-- If foo() returns a map it is used, otherwise</font>
+<font color="#FF0055">                           --  a new map is created. </font>
+</pre>
+
+<p> 
+<a name="mapcompare"></a> </p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4420_compare"></a><a name="compare"></a><h4>8.33.3.7 compare</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/map.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">map</font>
+<font color="#0000FF">public function compare</font><font color="#880033">(</font><font color="#330033">map map_1_p, map map_2_p, </font><font color="#0000FF">integer </font><font color="#330033">scope_p = </font><font color="#330033">'d'</font><font color="#880033">)</font>
+</pre>
+
+<p>   compara dos maps para comprobar si son iguales.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4421_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>map_1_p</tt>: un map
+</li><li><tt>map_2_p</tt>: un map
+</li><li><tt>scope_p</tt>: un entero que indica qu&eacute; se compara.<ul><li>'k' o 'K' para comparar solo las claves.
+</li><li>'v' o 'V' para comparar solo los valores.
+</li><li>'d' o 'D' para comparar claves y valores. Es el valor por defecto.
+</li></ul>
+</li></ol>
+<!-- ..\include\std\map.e -->
+
+<a name="_4422_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>entero</strong>: </p>
+<ul><li>-1 si no son iguales.
+</li><li>0 si son literalmente el mismo map.
+</li><li>1 si contienen las mismas claves y/o valores.
+</li></ul>
+<!-- ..\include\std\map.e -->
+
+<a name="_4423_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">map map_1_p = foo</font><font color="#880033">()</font>
+<font color="#330033">map map_2_p = bar</font><font color="#880033">() </font>
+<font color="#0000FF">if compare</font><font color="#880033">(</font><font color="#330033">map_1_p, map_2_p, </font><font color="#330033">'k'</font><font color="#880033">) </font><font color="#330033">&gt;= 0 </font><font color="#0000FF">then </font>
+<font color="#330033">     ... </font><font color="#FF0055">-- two maps have the same keys </font>
+</pre>
+
+<p> 
+<a name="maphas"></a> </p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4425_has"></a><a name="has"></a><h4>8.33.3.8 has</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/map.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">map</font>
+<font color="#0000FF">public function </font><font color="#330033">has</font><font color="#880033">(</font><font color="#330033">map the_map_p, </font><font color="#0000FF">object </font><font color="#330033">key</font><font color="#880033">)</font>
+</pre>
+
+<p>   comprueba si un map tiene una clave dada.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4426_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>the_map_p</tt>: el map que se examina
+</li><li><tt>the_key_p</tt>: un objeto que se busca
+</li></ol>
+<!-- ..\include\std\map.e -->
+
+<a name="_4427_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>entero</strong>: 0 si no est&aacute;, 1 si est&aacute;.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4428_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">map the_map_p</font>
+<font color="#330033">the_map_p = new</font><font color="#880033">() </font>
+<font color="#330033">put</font><font color="#880033">(</font><font color="#330033">the_map_p, </font><font color="#330033">"name"</font><font color="#330033">, </font><font color="#330033">"John"</font><font color="#880033">) </font>
+<font color="#330033">? has</font><font color="#880033">(</font><font color="#330033">the_map_p, </font><font color="#330033">"name"</font><font color="#880033">) </font><font color="#FF0055">-- 1 </font>
+<font color="#330033">? has</font><font color="#880033">(</font><font color="#330033">the_map_p, </font><font color="#330033">"age"</font><font color="#880033">)  </font><font color="#FF0055">-- 0 </font>
+</pre>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4429_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_map.html#_4431_get">get</a></p>
+
+<p> 
+<a name="mapget"></a> </p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4431_get"></a><a name="get"></a><h4>8.33.3.9 get</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/map.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">map</font>
+<font color="#0000FF">public function </font><font color="#330033">get</font><font color="#880033">(</font><font color="#330033">map the_map_p, </font><font color="#0000FF">object </font><font color="#330033">key, </font><font color="#0000FF">object </font><font color="#330033">default = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   obtiene el valor asociado a una clave de un map.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4432_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>the_map_p</tt>: el map que se examina
+</li><li><tt>the_key_p</tt>: un objeto, la clave que se busca
+</li><li><tt>default_value_p</tt>: un objeto, el valor que se devuelve si no se encuentra <tt>the_key_p</tt>. 0 por defecto.
+</li></ol>
+<!-- ..\include\std\map.e -->
+
+<a name="_4433_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>objeto</strong>, el valor que corresponde a <tt>the_key_p</tt> en <tt>the_map_p</tt>. Si <tt>the_key_p</tt> no est&aacute; en <tt>the_map_p</tt>, se devuelve <tt>default_value_p</tt>.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4434_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">map ages</font>
+<font color="#330033">ages = new</font><font color="#880033">() </font>
+<font color="#330033">put</font><font color="#880033">(</font><font color="#330033">ages, </font><font color="#330033">"Andy"</font><font color="#330033">, 12</font><font color="#880033">) </font>
+<font color="#330033">put</font><font color="#880033">(</font><font color="#330033">ages, </font><font color="#330033">"Budi"</font><font color="#330033">, 13</font><font color="#880033">) </font>
+
+<font color="#0000FF">integer </font><font color="#330033">age </font>
+<font color="#330033">age = get</font><font color="#880033">(</font><font color="#330033">ages, </font><font color="#330033">"Budi"</font><font color="#330033">, -1</font><font color="#880033">) </font>
+<font color="#0000FF">if </font><font color="#330033">age = -1 </font><font color="#0000FF">then </font>
+<font color="#0000FF">    puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"Age unknown"</font><font color="#880033">) </font>
+<font color="#0000FF">else </font>
+<font color="#0000FF">    printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"The age is %d"</font><font color="#330033">, age</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+</pre>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4435_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_map.html#_4425_has">has</a></p>
+
+<p> 
+<a name="mapnested_get"></a><a name="get"></a> </p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4437_nested_get"></a><a name="nested_get"></a><h4>8.33.3.10 nested_get</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/map.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">map</font>
+<font color="#0000FF">public function </font><font color="#330033">nested_get</font><font color="#880033">(</font><font color="#330033">map the_map_p, </font><font color="#0000FF">sequence </font><font color="#330033">the_keys_p, </font><font color="#0000FF">object </font><font color="#330033">default_value_p = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   devuelve el valor de una clave anidada.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4438_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Devuelve el valor que corresponde al objeto <tt>the_keys_p</tt> en el map anidado the_map_p. <tt>the_keys_p</tt> es una secuencia de claves. Si alguna no est&aacute; en el map, se devuelve el objeto default_value_p.</p>
+
+<p> 
+<a name="mapput"></a> </p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4440_put"></a><a name="put"></a><h4>8.33.3.11 put</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/map.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">map</font>
+<font color="#0000FF">public procedure </font><font color="#330033">put</font><font color="#880033">(</font><font color="#330033">map the_map_p, </font><font color="#0000FF">object </font><font color="#330033">key, </font><font color="#0000FF">object </font><font color="#330033">val, </font><font color="#0000FF">object </font><font color="#330033">op = PUT,</font>
+<font color="#0000FF">        object </font><font color="#330033">deprecated = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   a&ntilde;ade o actualiza una entrada de un map.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4441_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>the_map_p</tt>: el map en el que se a&ntilde;ade o actualiza una entrada
+</li><li><tt>the_key_p</tt>: un objeto, la clave que se busca
+</li><li><tt>the_value_p</tt>: un objeto, el valor que se a&ntilde;ade o con el que se actualiza.
+</li><li><tt>operation</tt>: un entero que indica qu&eacute; se hace con <tt>the_value_p</tt>. PUT por defecto.
+</li><li><tt>trigger_p</tt>: en desuso. Este par&aacute;metro es cero por defecto y no se usa.
+</li></ol>
+<!-- ..\include\std\map.e -->
+
+<a name="_4442_comments"></a><a name="comments"></a><h5>Comentarios:</h5><ul><li>El par&aacute;metro operation permite modificar el valor existente. Las operaciones v&aacute;lidas son:
+</li></ul><ul><li><ul><li><tt>PUT</tt> -- Es el valor por defecto y sustituye el valor que hubiera
+</li><li><tt>ADD</tt> -- Equivale al operador +=
+</li><li><tt>SUBTRACT</tt> -- Equivale al operador -=
+</li><li><tt>MULTIPLY</tt> -- Equivale al operador *=
+</li><li><tt>DIVIDE</tt> -- Equivale al operador /=
+</li><li><tt>APPEND</tt> -- A&ntilde;ade el valor a los datos existentes
+</li><li><tt>CONCAT</tt> -- Equivale al operador &amp;=
+</li><li><tt>LEAVE</tt> -- Si ya existe, el valor actual no cambia; si no, se a&ntilde;ade el nuevo valor al map.
+</li></ul>
+</li></ul>
+<!-- ..\include\std\map.e -->
+
+<a name="_4443_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">map ages</font>
+<font color="#330033">ages = new</font><font color="#880033">() </font>
+<font color="#330033">put</font><font color="#880033">(</font><font color="#330033">ages, </font><font color="#330033">"Andy"</font><font color="#330033">, 12</font><font color="#880033">) </font>
+<font color="#330033">put</font><font color="#880033">(</font><font color="#330033">ages, </font><font color="#330033">"Budi"</font><font color="#330033">, 13</font><font color="#880033">) </font>
+<font color="#330033">put</font><font color="#880033">(</font><font color="#330033">ages, </font><font color="#330033">"Budi"</font><font color="#330033">, 14</font><font color="#880033">) </font>
+
+<font color="#FF0055">-- ages now contains 2 entries: "Andy" =&gt; 12, "Budi" =&gt; 14 </font>
+</pre>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4444_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_map.html#_4452_remove">remove</a>, <a href="std_map.html#_4425_has">has</a>,  <a href="std_map.html#_4446_nested_put">nested_put</a></p>
+
+<p> 
+<a name="mapnested_put"></a><a name="put"></a> </p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4446_nested_put"></a><a name="nested_put"></a><h4>8.33.3.12 nested_put</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/map.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">map</font>
+<font color="#0000FF">public procedure </font><font color="#330033">nested_put</font><font color="#880033">(</font><font color="#330033">map the_map_p, </font><font color="#0000FF">sequence </font><font color="#330033">the_keys_p, </font><font color="#0000FF">object </font><font color="#330033">the_value_p,</font>
+<font color="#0000FF">        integer </font><font color="#330033">operation_p = PUT, </font><font color="#0000FF">object </font><font color="#330033">deprecated_trigger_p = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   a&ntilde;ade o actualiza una entrada de un map.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4447_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>the_map_p</tt>: el map en el que se a&ntilde;ade o actualiza una entrada
+</li><li><tt>the_keys_p</tt>: una secuencia de claves para los maps anidados
+</li><li><tt>the_value_p</tt>: un objeto, el valor que se a&ntilde;ade o con el que se actualiza.
+</li><li><tt>operation_p</tt>: un entero que indica qu&eacute; se hace con <tt>value</tt>. PUT por defecto.
+</li><li><tt>deprecated_trigger_p</tt>: en desuso. Este par&aacute;metro es cero por defecto y no se usa.
+</li></ol>
+<!-- ..\include\std\map.e -->
+
+<a name="_4448_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Las operaciones v&aacute;lidas son:</p>
+<ul><li><tt>PUT</tt> -- Es el valor por defecto y sustituye el valor que hubiera
+</li><li><tt>ADD</tt> -- Equivale al operador +=
+</li><li><tt>SUBTRACT</tt> -- Equivale al operador -=
+</li><li><tt>MULTIPLY</tt> -- Equivale al operador *=
+</li><li><tt>DIVIDE</tt> -- Equivale al operador /=
+</li><li><tt>APPEND</tt> -- A&ntilde;ade el valor a los datos existentes
+</li><li><tt>CONCAT</tt> -- Equivale al operador &amp;=
+</li></ul><ul><li>Si ya hay en el map una entrada con la misma clave, se actualiza su valor.
+</li></ul>
+<!-- ..\include\std\map.e -->
+
+<a name="_4449_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">map city_population</font>
+<font color="#330033">city_population = new</font><font color="#880033">() </font>
+<font color="#330033">nested_put</font><font color="#880033">(</font><font color="#330033">city_population, </font><font color="#993333">{</font><font color="#330033">"United States"</font><font color="#330033">, </font><font color="#330033">"California"</font><font color="#330033">, </font><font color="#330033">"Los Angeles"</font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#330033">    3819951 </font><font color="#880033">) </font>
+<font color="#330033">nested_put</font><font color="#880033">(</font><font color="#330033">city_population, </font><font color="#993333">{</font><font color="#330033">"Canada"</font><font color="#330033">,        </font><font color="#330033">"Ontario"</font><font color="#330033">,    </font><font color="#330033">"Toronto"</font><font color="#993333">}</font><font color="#330033">,      </font>
+<font color="#330033">    2503281 </font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4450_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_map.html#_4367_put">put</a></p>
+
+<p> 
+<a name="mapremove"></a> </p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4452_remove"></a><a name="remove"></a><h4>8.33.3.13 remove</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/map.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">map</font>
+<font color="#0000FF">public procedure remove</font><font color="#880033">(</font><font color="#330033">map the_map_p, </font><font color="#0000FF">object </font><font color="#330033">key</font><font color="#880033">)</font>
+</pre>
+
+<p>   quita de un map la entrada con la clave dada.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4453_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>the_map_p</tt>: el map con el que se trabaja
+</li><li><tt>key</tt>: un objeto, la clave que se quita.
+</li></ol>
+<!-- ..\include\std\map.e -->
+
+<a name="_4454_comments"></a><a name="comments"></a><h5>Comentarios:</h5><ul><li>Si <tt>key</tt> no est&aacute; en <tt>the_map_p</tt>, <tt>the_map_p</tt> se devuelve sin cambios.
+</li><li>Para quitar todas las entradas, v&eacute;ase <a href="std_map.html#_4458_clear">clear</a>
+</li></ul>
+<!-- ..\include\std\map.e -->
+
+<a name="_4455_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">map the_map_p</font>
+<font color="#330033">the_map_p = new</font><font color="#880033">() </font>
+<font color="#330033">put</font><font color="#880033">(</font><font color="#330033">the_map_p, </font><font color="#330033">"Amy"</font><font color="#330033">, 66.9</font><font color="#880033">) </font>
+<font color="#0000FF">remove</font><font color="#880033">(</font><font color="#330033">the_map_p, </font><font color="#330033">"Amy"</font><font color="#880033">) </font>
+<font color="#FF0055">-- the_map_p is now an empty map again </font>
+</pre>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4456_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_map.html#_4458_clear">clear</a>, <a href="std_map.html#_4425_has">has</a></p>
+
+<p> 
+<a name="mapclear"></a> </p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4458_clear"></a><a name="clear"></a><h4>8.33.3.14 clear</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/map.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">map</font>
+<font color="#0000FF">public procedure </font><font color="#330033">clear</font><font color="#880033">(</font><font color="#330033">map the_map_p</font><font color="#880033">)</font>
+</pre>
+
+<p>   quita todas las entradas de un map.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4459_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>the_map_p</tt>: el map con el que se trabaja
+</li></ol>
+<!-- ..\include\std\map.e -->
+
+<a name="_4460_comments"></a><a name="comments"></a><h5>Comentarios:</h5><ul><li>Es mucho m&aacute;s r&aacute;pido que quitar las entradas una a una.
+</li><li>Para quitar una sola entrada, v&eacute;ase <a href="std_map.html#_4452_remove">remove</a>
+</li></ul>
+<!-- ..\include\std\map.e -->
+
+<a name="_4461_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">map the_map_p</font>
+<font color="#330033">the_map_p = new</font><font color="#880033">() </font>
+<font color="#330033">put</font><font color="#880033">(</font><font color="#330033">the_map_p, </font><font color="#330033">"Amy"</font><font color="#330033">, 66.9</font><font color="#880033">) </font>
+<font color="#330033">put</font><font color="#880033">(</font><font color="#330033">the_map_p, </font><font color="#330033">"Betty"</font><font color="#330033">, 67.8</font><font color="#880033">) </font>
+<font color="#330033">put</font><font color="#880033">(</font><font color="#330033">the_map_p, </font><font color="#330033">"Claire"</font><font color="#330033">, 64.1</font><font color="#880033">) </font>
+<font color="#330033">... </font>
+<font color="#330033">clear</font><font color="#880033">(</font><font color="#330033">the_map_p</font><font color="#880033">) </font>
+<font color="#FF0055">-- the_map_p is now an empty map again </font>
+</pre>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4462_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_map.html#_4452_remove">remove</a>, <a href="std_map.html#_4425_has">has</a></p>
+
+<p> 
+<a name="mapsize"></a> </p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4464_size"></a><a name="size"></a><h4>8.33.3.15 size</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/map.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">map</font>
+<font color="#0000FF">public function </font><font color="#330033">size</font><font color="#880033">(</font><font color="#330033">map the_map_p</font><font color="#880033">)</font>
+</pre>
+
+<p>   devuelve el n&uacute;mero de entradas de un map.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4465_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5>
+<p> <tt>the_map_p</tt>: el map consultado</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4466_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>entero</strong>, el n&uacute;mero de entradas que tiene.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4467_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> En un map vac&iacute;o, el tama&ntilde;o es cero</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4468_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">map the_map_p</font>
+<font color="#330033">put</font><font color="#880033">(</font><font color="#330033">the_map_p, 1, </font><font color="#330033">"a"</font><font color="#880033">) </font>
+<font color="#330033">put</font><font color="#880033">(</font><font color="#330033">the_map_p, 2, </font><font color="#330033">"b"</font><font color="#880033">) </font>
+<font color="#330033">? size</font><font color="#880033">(</font><font color="#330033">the_map_p</font><font color="#880033">) </font><font color="#FF0055">-- outputs 2 </font>
+</pre>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4469_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_map.html#_4485_statistics">statistics</a></p>
+
+<p> 
+<a name="mapnum_entries"></a><a name="entries"></a> </p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4471_num_entries"></a><a name="num_entries"></a><h4>8.33.3.16 NUM_ENTRIES</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/map.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">map</font>
+<font color="#0000FF">public enum </font><font color="#330033">NUM_ENTRIES</font>
+</pre>
+
+<p> 
+<a name="mapnum_in_use"></a><a name="in_use"></a> </p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4473_num_in_use"></a><a name="num_in_use"></a><h4>8.33.3.17 NUM_IN_USE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/map.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">map</font>
+<font color="#0000FF">public enum </font><font color="#330033">NUM_IN_USE</font>
+</pre>
+
+<p> 
+<a name="mapnum_buckets"></a><a name="buckets"></a> </p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4475_num_buckets"></a><a name="num_buckets"></a><h4>8.33.3.18 NUM_BUCKETS</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/map.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">map</font>
+<font color="#0000FF">public enum </font><font color="#330033">NUM_BUCKETS</font>
+</pre>
+
+<p> 
+<a name="maplargest_bucket"></a><a name="bucket"></a> </p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4477_largest_bucket"></a><a name="largest_bucket"></a><h4>8.33.3.19 LARGEST_BUCKET</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/map.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">map</font>
+<font color="#0000FF">public enum </font><font color="#330033">LARGEST_BUCKET</font>
+</pre>
+
+<p> 
+<a name="mapsmallest_bucket"></a><a name="bucket"></a> </p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4479_smallest_bucket"></a><a name="smallest_bucket"></a><h4>8.33.3.20 SMALLEST_BUCKET</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/map.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">map</font>
+<font color="#0000FF">public enum </font><font color="#330033">SMALLEST_BUCKET</font>
+</pre>
+
+<p> 
+<a name="mapaverage_bucket"></a><a name="bucket"></a> </p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4481_average_bucket"></a><a name="average_bucket"></a><h4>8.33.3.21 AVERAGE_BUCKET</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/map.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">map</font>
+<font color="#0000FF">public enum </font><font color="#330033">AVERAGE_BUCKET</font>
+</pre>
+
+<p> 
+<a name="mapstdev_bucket"></a><a name="bucket"></a> </p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4483_stdev_bucket"></a><a name="stdev_bucket"></a><h4>8.33.3.22 STDEV_BUCKET</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/map.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">map</font>
+<font color="#0000FF">public enum </font><font color="#330033">STDEV_BUCKET</font>
+</pre>
+
+<p> 
+<a name="mapstatistics"></a> </p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4485_statistics"></a><a name="statistics"></a><h4>8.33.3.23 statistics</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/map.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">map</font>
+<font color="#0000FF">public function </font><font color="#330033">statistics</font><font color="#880033">(</font><font color="#330033">map the_map_p</font><font color="#880033">)</font>
+</pre>
+
+<p>   obtiene las caracter&iacute;sticas de un map.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4486_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>the_map_p</tt>: el map consultado
+</li></ol>
+<!-- ..\include\std\map.e -->
+
+<a name="_4487_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Una <strong>secuencia</strong> de 7 enteros: </p>
+<ul><li><tt>NUM_ENTRIES</tt> -- n&uacute;mero de entradas
+</li><li><tt>NUM_IN_USE</tt> -- n&uacute;mero de cubetas en uso
+</li><li><tt>NUM_BUCKETS</tt> -- n&uacute;mero de cubetas
+</li><li><tt>LARGEST_BUCKET</tt> -- tama&ntilde;o de la cubeta m&aacute;s grande
+</li><li><tt>SMALLEST_BUCKET</tt> -- tama&ntilde;o de la cubeta m&aacute;s peque&ntilde;a
+</li><li><tt>AVERAGE_BUCKET</tt> -- tama&ntilde;o medio de una cubeta
+</li><li><tt>STDEV_BUCKET</tt> -- desviaci&oacute;n t&iacute;pica de las longitudes de las cubetas
+</li></ul>
+<!-- ..\include\std\map.e -->
+
+<a name="_4488_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#0000FF">sequence </font><font color="#330033">s = statistics</font><font color="#880033">(</font><font color="#330033">mymap</font><font color="#880033">)</font>
+<font color="#0000FF">printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"The average size of the buckets is %d"</font><font color="#330033">, s</font><font color="#993333">[</font><font color="#330033">AVERAGE_BUCKET</font><font color="#993333">]</font><font color="#880033">) </font>
+</pre>
+
+<p> 
+<a name="mapkeys"></a> </p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4490_keys"></a><a name="keys"></a><h4>8.33.3.24 keys</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/map.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">map</font>
+<font color="#0000FF">public function </font><font color="#330033">keys</font><font color="#880033">(</font><font color="#330033">map the_map_p, </font><font color="#0000FF">integer </font><font color="#330033">sorted_result = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   devuelve todas las claves de un map.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4491_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>the_map_p</tt>: el map que se consulta
+</li><li><tt>sorted_result</tt>: entero opcional. 0 [por defecto] no ordena la salida; 1 la ordena antes de devolverla.
+</li></ol>
+<!-- ..\include\std\map.e -->
+
+<a name="_4492_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Una <strong>secuencia</strong> con todas las claves del map.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4493_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Si no se usa <tt>sorted_result</tt>, el orden de las claves devueltas es impredecible.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4494_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">map the_map_p</font>
+<font color="#330033">the_map_p = new</font><font color="#880033">() </font>
+<font color="#330033">put</font><font color="#880033">(</font><font color="#330033">the_map_p, 10, </font><font color="#330033">"ten"</font><font color="#880033">) </font>
+<font color="#330033">put</font><font color="#880033">(</font><font color="#330033">the_map_p, 20, </font><font color="#330033">"twenty"</font><font color="#880033">) </font>
+<font color="#330033">put</font><font color="#880033">(</font><font color="#330033">the_map_p, 30, </font><font color="#330033">"thirty"</font><font color="#880033">) </font>
+<font color="#330033">put</font><font color="#880033">(</font><font color="#330033">the_map_p, 40, </font><font color="#330033">"forty"</font><font color="#880033">) </font>
+
+<font color="#0000FF">sequence </font><font color="#330033">keys </font>
+<font color="#330033">keys = keys</font><font color="#880033">(</font><font color="#330033">the_map_p</font><font color="#880033">) </font><font color="#FF0055">-- keys might be {20,40,10,30} or some other order </font>
+<font color="#330033">keys = keys</font><font color="#880033">(</font><font color="#330033">the_map_p, 1</font><font color="#880033">) </font><font color="#FF0055">-- keys will be {10,20,30,40} </font>
+</pre>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4495_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_map.html#_4425_has">has</a>, <a href="std_map.html#_4497_values">values</a>, <a href="std_map.html#_4505_pairs">pairs</a></p>
+
+<p> 
+<a name="mapvalues"></a> </p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4497_values"></a><a name="values"></a><h4>8.33.3.25 values</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/map.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">map</font>
+<font color="#0000FF">public function </font><font color="#330033">values</font><font color="#880033">(</font><font color="#330033">map the_map, </font><font color="#0000FF">object </font><font color="#330033">keys = 0, </font><font color="#0000FF">object </font><font color="#330033">default_values = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   devuelve los valores de un map, sin sus claves.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4498_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>the_map</tt>: el map consultado
+</li><li><tt>keys</tt>: opcional, lista de claves cuyos valores se devuelven.
+</li><li><tt>default_values</tt>: opcional, valores por defecto para la lista de claves
+</li></ol>
+<!-- ..\include\std\map.e -->
+
+<a name="_4499_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Una <strong>secuencia</strong> con todos los valores guardados en <tt>the_map</tt>.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4500_comments"></a><a name="comments"></a><h5>Comentarios:</h5><ul><li>El orden de los valores devueltos puede no ser el orden en que se guardaron.
+</li><li>Los valores duplicados no se quitan.
+</li><li>El par&aacute;metro <tt>keys</tt> permite obtener un conjunto concreto de valores del map, en el mismo orden que <tt>keys</tt>. Si no se indica <tt>default_values</tt> y hace falta uno, se usa 0.
+</li><li>Si <tt>default_values</tt> es un &aacute;tomo, es el valor por defecto de todas las claves de <tt>keys</tt>.
+</li><li>Si <tt>default_values</tt> es una secuencia m&aacute;s corta que <tt>keys</tt>, el &uacute;ltimo elemento de <tt>default_values</tt> se usa para el resto de <tt>keys</tt>.
+</li></ul>
+<!-- ..\include\std\map.e -->
+
+<a name="_4501_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">map the_map_p</font>
+<font color="#330033">the_map_p = new</font><font color="#880033">() </font>
+<font color="#330033">put</font><font color="#880033">(</font><font color="#330033">the_map_p, 10, </font><font color="#330033">"ten"</font><font color="#880033">) </font>
+<font color="#330033">put</font><font color="#880033">(</font><font color="#330033">the_map_p, 20, </font><font color="#330033">"twenty"</font><font color="#880033">) </font>
+<font color="#330033">put</font><font color="#880033">(</font><font color="#330033">the_map_p, 30, </font><font color="#330033">"thirty"</font><font color="#880033">) </font>
+<font color="#330033">put</font><font color="#880033">(</font><font color="#330033">the_map_p, 40, </font><font color="#330033">"forty"</font><font color="#880033">) </font>
+
+<font color="#0000FF">sequence </font><font color="#330033">values </font>
+<font color="#330033">values = values</font><font color="#880033">(</font><font color="#330033">the_map_p</font><font color="#880033">) </font>
+<font color="#FF0055">-- values might be {"twenty","forty","ten","thirty"} </font>
+<font color="#FF0055">-- or some other order </font>
+</pre>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4502_example2"></a><a name="example2"></a><h5>Ejemplo 2:</h5>
+<pre class="examplecode"><font color="#330033">map the_map_p</font>
+<font color="#330033">the_map_p = new</font><font color="#880033">() </font>
+<font color="#330033">put</font><font color="#880033">(</font><font color="#330033">the_map_p, 10, </font><font color="#330033">"ten"</font><font color="#880033">) </font>
+<font color="#330033">put</font><font color="#880033">(</font><font color="#330033">the_map_p, 20, </font><font color="#330033">"twenty"</font><font color="#880033">) </font>
+<font color="#330033">put</font><font color="#880033">(</font><font color="#330033">the_map_p, 30, </font><font color="#330033">"thirty"</font><font color="#880033">) </font>
+<font color="#330033">put</font><font color="#880033">(</font><font color="#330033">the_map_p, 40, </font><font color="#330033">"forty"</font><font color="#880033">) </font>
+
+<font color="#0000FF">sequence </font><font color="#330033">values </font>
+<font color="#330033">values = values</font><font color="#880033">(</font><font color="#330033">the_map_p, </font><font color="#993333">{ </font><font color="#330033">10, 50, 30, 9000 </font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#FF0055">-- values WILL be { "ten", 0, "thirty", 0 } </font>
+<font color="#330033">values = values</font><font color="#880033">(</font><font color="#330033">the_map_p, </font><font color="#993333">{ </font><font color="#330033">10, 50, 30, 9000 </font><font color="#993333">}</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">-1,-2,-3,-4</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#FF0055">-- values WILL be { "ten", -2, "thirty", -4 } </font>
+</pre>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4503_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_map.html#_4431_get">get</a>, <a href="std_map.html#_4490_keys">keys</a>, <a href="std_map.html#_4505_pairs">pairs</a></p>
+
+<p> 
+<a name="mappairs"></a> </p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4505_pairs"></a><a name="pairs"></a><h4>8.33.3.26 pairs</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/map.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">map</font>
+<font color="#0000FF">public function </font><font color="#330033">pairs</font><font color="#880033">(</font><font color="#330033">map the_map, </font><font color="#0000FF">integer </font><font color="#330033">sorted_result = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   devuelve todos los pares clave:valor de un map.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4506_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>the_map_p</tt>: el map del que se obtienen los datos
+</li><li><tt>sorted_result</tt>: entero opcional. 0 [por defecto] no ordena la salida; 1 la ordena antes de devolverla.
+</li></ol>
+<!-- ..\include\std\map.e -->
+
+<a name="_4507_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Una <strong>secuencia</strong> con todos los pares clave:valor guardados en <tt>the_map_p</tt>. Cada par es una subsecuencia de la forma <tt>{key, value}</tt></p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4508_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Si no se usa <tt>sorted_result</tt>, el orden de los valores devueltos es impredecible.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4509_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">map the_map_p</font>
+
+<font color="#330033">the_map_p = new</font><font color="#880033">() </font>
+<font color="#330033">put</font><font color="#880033">(</font><font color="#330033">the_map_p, 10, </font><font color="#330033">"ten"</font><font color="#880033">) </font>
+<font color="#330033">put</font><font color="#880033">(</font><font color="#330033">the_map_p, 20, </font><font color="#330033">"twenty"</font><font color="#880033">) </font>
+<font color="#330033">put</font><font color="#880033">(</font><font color="#330033">the_map_p, 30, </font><font color="#330033">"thirty"</font><font color="#880033">) </font>
+<font color="#330033">put</font><font color="#880033">(</font><font color="#330033">the_map_p, 40, </font><font color="#330033">"forty"</font><font color="#880033">) </font>
+
+<font color="#0000FF">sequence </font><font color="#330033">keyvals </font>
+<font color="#330033">keyvals = pairs</font><font color="#880033">(</font><font color="#330033">the_map_p</font><font color="#880033">)  </font>
+<font color="#FF0055">-- might be {{20,"twenty"},{40,"forty"},{10,"ten"},{30,"thirty"}} </font>
+
+<font color="#330033">keyvals = pairs</font><font color="#880033">(</font><font color="#330033">the_map_p, 1</font><font color="#880033">)  </font>
+<font color="#FF0055">-- will be {{10,"ten"},{20,"twenty"},{30,"thirty"},{40,"forty"}} </font>
+</pre>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4510_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_map.html#_4431_get">get</a>, <a href="std_map.html#_4490_keys">keys</a>, <a href="std_map.html#_4497_values">values</a></p>
+
+<p> 
+<a name="mapoptimize"></a> </p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4512_optimize"></a><a name="optimize"></a><h4>8.33.3.27 optimize</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/map.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">map</font>
+<font color="#0000FF">public procedure </font><font color="#330033">optimize</font><font color="#880033">(</font><font color="#330033">map the_map_p, </font><font color="#0000FF">integer </font><font color="#330033">deprecated_max_p = 0,</font>
+<font color="#0000FF">        atom </font><font color="#330033">deprecated_grow_p = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   reorganiza el hash de un map para mejorar el rendimiento. Este procedimiento est&aacute; en desuso; use <a href="std_map.html#_4403_rehash">rehash</a>.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4513_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>the_map_p</tt>: el map que se optimiza
+</li><li><tt>deprecated_max_p</tt>: sin usar
+</li><li><tt>deprecated_grow_p</tt>: sin usar.
+</li></ol>
+<!-- ..\include\std\map.e -->
+
+<a name="_4514_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> El map se reorganiza hasta que la cubeta m&aacute;s grande es menor que el m&aacute;ximo deseado o menor que el mayor tama&ntilde;o que cabe esperar estad&iacute;sticamente (media + 3 desviaciones t&iacute;picas).</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4515_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_map.html#_4485_statistics">statistics</a>, <a href="std_map.html#_4403_rehash">rehash</a></p>
+
+<p> 
+<a name="mapload_map"></a><a name="map"></a> </p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4517_load_map"></a><a name="load_map"></a><h4>8.33.3.28 load_map</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/map.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">map</font>
+<font color="#0000FF">public function </font><font color="#330033">load_map</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">input_file_name</font><font color="#880033">)</font>
+</pre>
+
+<p>   carga un map de un archivo.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4518_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>file_name_p</tt>: el archivo que se carga. Puede haberse creado con la funci&oacute;n <a href="std_map.html#_4528_save_map">save_map</a>. Puede ser un nombre de archivo o el descriptor de un archivo ya abierto.
+</li></ol>
+<!-- ..\include\std\map.e -->
+
+<a name="_4519_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>map</strong> con todas las entradas de <tt>file_name_p</tt>, <strong>-1</strong> si no se pudo abrir el archivo o <strong>-2</strong> si su formato es incorrecto.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4520_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Si <tt>file_name_p</tt> es el descriptor de un archivo ya abierto, la rutina lee de &eacute;l y no lo cierra. Si no, abre y cierra ella misma el archivo.</p>
+
+<p> El archivo de entrada puede ser uno creado con la funci&oacute;n <a href="std_map.html#_4528_save_map">save_map</a> o un archivo de texto creado o editado a mano. V&eacute;ase en <a href="std_map.html#_4528_save_map">save_map</a> la estructura que debe tener el archivo de texto.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4521_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/error.e</font>
+
+<font color="#0000FF">object </font><font color="#330033">loaded </font>
+<font color="#330033">map AppOptions </font>
+<font color="#0000FF">sequence </font><font color="#330033">SavedMap = </font><font color="#330033">"c:\\myapp\\options.txt" </font>
+
+<font color="#330033">loaded = load_map</font><font color="#880033">(</font><font color="#330033">SavedMap</font><font color="#880033">) </font>
+<font color="#0000FF">if equal</font><font color="#880033">(</font><font color="#330033">loaded, -1</font><font color="#880033">) </font><font color="#0000FF">then </font>
+<font color="#330033">    crash</font><font color="#880033">(</font><font color="#330033">"Map '%s' failed to open"</font><font color="#330033">, SavedMap</font><font color="#880033">) </font>
+<font color="#0000FF">end </font><font color="#330033">iF </font>
+ 
+<font color="#FF0055">-- By now we know that it was loaded and a new map created, </font>
+<font color="#FF0055">-- so we can assign it to a 'map' variable. </font>
+<font color="#330033">AppOptions = loaded </font>
+<font color="#0000FF">if </font><font color="#330033">get</font><font color="#880033">(</font><font color="#330033">AppOptions, </font><font color="#330033">"verbose"</font><font color="#330033">, 1</font><font color="#880033">) </font><font color="#330033">= 3 </font><font color="#0000FF">then </font>
+<font color="#330033">    ShowIntructions</font><font color="#880033">() </font>
+<font color="#0000FF">end if </font>
+</pre>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4522_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_map.html#_4408_new">new</a>, <a href="std_map.html#_4528_save_map">save_map</a></p>
+
+<p> 
+<a name="mapsm_text"></a><a name="text"></a> </p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4524_sm_text"></a><a name="sm_text"></a><h4>8.33.3.29 SM_TEXT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/map.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">map</font>
+<font color="#0000FF">public enum </font><font color="#330033">SM_TEXT</font>
+</pre>
+
+<p> 
+<a name="mapsm_raw"></a><a name="raw"></a> </p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4526_sm_raw"></a><a name="sm_raw"></a><h4>8.33.3.30 SM_RAW</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/map.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">map</font>
+<font color="#0000FF">public enum </font><font color="#330033">SM_RAW</font>
+</pre>
+
+<p> 
+<a name="mapsave_map"></a><a name="map"></a> </p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4528_save_map"></a><a name="save_map"></a><h4>8.33.3.31 save_map</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/map.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">map</font>
+<font color="#0000FF">public function </font><font color="#330033">save_map</font><font color="#880033">(</font><font color="#330033">map the_map_, </font><font color="#0000FF">object </font><font color="#330033">file_name_p, </font><font color="#0000FF">integer </font><font color="#330033">type_ = SM_TEXT</font><font color="#880033">)</font>
+</pre>
+
+<p>   guarda un map en un archivo.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4529_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>m</tt>: un map.
+</li><li><tt>file_name_p</tt>: una secuencia, el nombre del archivo en el que se guarda, o un descriptor de archivo abierto devuelto por <a href="std_io.html#_1556_open">open</a>().
+</li><li><tt>type</tt>: un entero. SM_TEXT para un formato legible (por defecto), SM_RAW para un formato m&aacute;s peque&ntilde;o y r&aacute;pido, pero no legible.
+</li></ol>
+<!-- ..\include\std\map.e -->
+
+<a name="_4530_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>entero</strong>, el n&uacute;mero de claves guardadas, o -1 si fall&oacute;.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4531_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Si <tt>file_name_p</tt> es el descriptor de un archivo ya abierto, la rutina escribe en &eacute;l y no lo cierra. Si no, crea y cierra ella misma el archivo.</p>
+
+<p> El tipo SM_TEXT guarda las claves y los valores en un formato de texto que se puede leer y editar con un editor corriente. Cada entrada se guarda como par CLAVE/VALOR de la forma <br />
+
+<pre>key = value
+</pre>
+Si el valor de la clave es una cadena normal, puede ir entre comillas dobles. Si no lleva comillas, el primer car&aacute;cter de la clave determina su tipo de Euphoria: un guion o un d&iacute;gito indica un &aacute;tomo; una llave de apertura, una secuencia; una letra, una cadena que llega hasta el siguiente signo igual '='; todo lo dem&aacute;s se ignora.</p>
+
+<p> Si una l&iacute;nea contiene un guion doble, se ignora todo el texto desde ah&iacute; hasta el final de la l&iacute;nea. As&iacute; puede a&ntilde;adir comentarios al map guardado. Las l&iacute;neas en blanco tambi&eacute;n se ignoran.</p>
+
+<p> Todo el texto que sigue al s&iacute;mbolo '=' se considera el valor del elemento.</p>
+
+<p> Como algunos datos pueden ser bastante largos, es posible dividir el texto en varias l&iacute;neas, que <a href="std_map.html#_4517_load_map">load_map</a> considera una sola l&iacute;nea <em>l&oacute;gica</em>. Si una l&iacute;nea termina en una coma (,) o un signo de d&oacute;lar ($), se le a&ntilde;ade la siguiente. Una vez unidas todas esas l&iacute;neas, se quitan todas las combinaciones de `",$"` y `,$`.</p>
+
+<p> Por ejemplo: 
+<pre>one = {"first",
+"second",
+"third",
+$
+}
+second = "A long text ",$
+"line that has been",$
+" split into three lines"
+third = {"first",
+"second",
+"third"}
+</pre>
+equivale a 
+<pre>one = {"first","second","third"}
+second = "A long text line that has been split into three lines"
+third = {"first","second","third"}
+</pre>
+
+<p> El tipo SM_RAW guarda el map de forma eficaz. Suele ser m&aacute;s peque&ntilde;o que el formato de texto y m&aacute;s r&aacute;pido de procesar, pero no es legible ni se puede editar con editores de texto corrientes. En este formato, el archivo contiene tres secuencias serializadas: </p>
+<ol><li>Secuencia de cabecera: {entero: versi&oacute;n del formato, cadena: fecha y hora en que se guard&oacute; (YYMMDDhhmmss), secuencia: versi&oacute;n de euphoria {mayor, menor, revisi&oacute;n, parche}}
+</li><li>Claves. Una lista de todas las claves
+</li><li>Valores. Una lista de los valores que corresponden a las claves.
+</li></ol>
+<!-- ..\include\std\map.e -->
+
+<a name="_4532_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/error.e</font>
+
+<font color="#330033">map AppOptions </font>
+<font color="#0000FF">if </font><font color="#330033">save_map</font><font color="#880033">(</font><font color="#330033">AppOptions, </font><font color="#330033">"c:\myapp\options.txt"</font><font color="#880033">) </font><font color="#330033">= -1 </font>
+<font color="#330033">    crash</font><font color="#880033">(</font><font color="#330033">"Failed to save application options"</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+
+<font color="#0000FF">if </font><font color="#330033">save_map</font><font color="#880033">(</font><font color="#330033">AppOptions, </font><font color="#330033">"c:\myapp\options.dat"</font><font color="#330033">, SM_RAW</font><font color="#880033">) </font><font color="#330033">= -1 </font>
+<font color="#330033">    crash</font><font color="#880033">(</font><font color="#330033">"Failed to save application options"</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+</pre>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4533_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_map.html#_4517_load_map">load_map</a></p>
+
+<p> 
+<a name="mapcopy"></a> </p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4535_copy"></a><a name="copy"></a><h4>8.33.3.32 copy</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/map.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">map</font>
+<font color="#0000FF">public function </font><font color="#330033">copy</font><font color="#880033">(</font><font color="#330033">map source_map, </font><font color="#0000FF">object </font><font color="#330033">dest_map = 0, </font><font color="#0000FF">integer </font><font color="#330033">put_operation = PUT</font><font color="#880033">)</font>
+</pre>
+
+<p>   duplica un map.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4536_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>source_map</tt>: map del que se copia
+</li><li><tt>dest_map</tt>: opcional, map en el que se copia
+</li><li><tt>put_operation</tt>: opcional, operaci&oacute;n que se usa con <tt>dest_map</tt>. PUT por defecto.
+</li></ol>
+<!-- ..\include\std\map.e -->
+
+<a name="_4537_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Si no se indic&oacute; <tt>dest_map</tt>, un duplicado exacto de <tt>source_map</tt>; si no, <tt>dest_map</tt>, que no tiene que estar vac&iacute;o, con los nuevos valores copiados de <tt>source_map</tt> seg&uacute;n <tt>put_operation</tt>.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4538_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">map m1 = new</font><font color="#880033">()</font>
+<font color="#330033">put</font><font color="#880033">(</font><font color="#330033">m1, 1, </font><font color="#330033">"one"</font><font color="#880033">) </font>
+<font color="#330033">put</font><font color="#880033">(</font><font color="#330033">m1, 2, </font><font color="#330033">"two"</font><font color="#880033">) </font>
+
+<font color="#330033">map m2 = copy</font><font color="#880033">(</font><font color="#330033">m1</font><font color="#880033">) </font>
+<font color="#0000FF">printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"%s, %s\n"</font><font color="#330033">, </font><font color="#993333">{ </font><font color="#330033">get</font><font color="#0000FF">(</font><font color="#330033">m2, 1</font><font color="#0000FF">)</font><font color="#330033">, get</font><font color="#0000FF">(</font><font color="#330033">m2, 2</font><font color="#0000FF">) </font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#FF0055">-- one, two </font>
+
+<font color="#330033">put</font><font color="#880033">(</font><font color="#330033">m1, 1, </font><font color="#330033">"one hundred"</font><font color="#880033">) </font>
+<font color="#0000FF">printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"%s, %s\n"</font><font color="#330033">, </font><font color="#993333">{ </font><font color="#330033">get</font><font color="#0000FF">(</font><font color="#330033">m1, 1</font><font color="#0000FF">)</font><font color="#330033">, get</font><font color="#0000FF">(</font><font color="#330033">m1, 2</font><font color="#0000FF">) </font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#FF0055">-- one hundred, two </font>
+
+<font color="#0000FF">printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"%s, %s\n"</font><font color="#330033">, </font><font color="#993333">{ </font><font color="#330033">get</font><font color="#0000FF">(</font><font color="#330033">m2, 1</font><font color="#0000FF">)</font><font color="#330033">, get</font><font color="#0000FF">(</font><font color="#330033">m2, 2</font><font color="#0000FF">) </font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#FF0055">-- one, two </font>
+</pre>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4539_example2"></a><a name="example2"></a><h5>Ejemplo 2:</h5>
+<pre class="examplecode"><font color="#330033">map m1 = new</font><font color="#880033">()</font>
+<font color="#330033">map m2 = new</font><font color="#880033">() </font>
+
+<font color="#330033">put</font><font color="#880033">(</font><font color="#330033">m1, 1, </font><font color="#330033">"one"</font><font color="#880033">) </font>
+<font color="#330033">put</font><font color="#880033">(</font><font color="#330033">m1, 2, </font><font color="#330033">"two"</font><font color="#880033">) </font>
+<font color="#330033">put</font><font color="#880033">(</font><font color="#330033">m2, 3, </font><font color="#330033">"three"</font><font color="#880033">) </font>
+
+<font color="#330033">copy</font><font color="#880033">(</font><font color="#330033">m1, m2</font><font color="#880033">) </font>
+
+<font color="#330033">? keys</font><font color="#880033">(</font><font color="#330033">m2</font><font color="#880033">) </font>
+<font color="#FF0055">-- { 1, 2, 3 } </font>
+</pre>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4540_example3"></a><a name="example3"></a><h5>Ejemplo 3:</h5>
+<pre class="examplecode"><font color="#330033">map m1 = new</font><font color="#880033">()</font>
+<font color="#330033">map m2 = new</font><font color="#880033">() </font>
+
+<font color="#330033">put</font><font color="#880033">(</font><font color="#330033">m1, </font><font color="#330033">"XY"</font><font color="#330033">, 1</font><font color="#880033">) </font>
+<font color="#330033">put</font><font color="#880033">(</font><font color="#330033">m1, </font><font color="#330033">"AB"</font><font color="#330033">, 2</font><font color="#880033">) </font>
+<font color="#330033">put</font><font color="#880033">(</font><font color="#330033">m2, </font><font color="#330033">"XY"</font><font color="#330033">, 3</font><font color="#880033">) </font>
+
+<font color="#330033">pairs</font><font color="#880033">(</font><font color="#330033">m1</font><font color="#880033">) </font><font color="#FF0055">--&gt; { {"AB", 2}, {"XY", 1} } </font>
+<font color="#330033">pairs</font><font color="#880033">(</font><font color="#330033">m2</font><font color="#880033">) </font><font color="#FF0055">--&gt; { {"XY", 3} } </font>
+
+<font color="#FF0055">-- Add same keys' values. </font>
+<font color="#330033">copy</font><font color="#880033">(</font><font color="#330033">m1, m2, ADD</font><font color="#880033">) </font>
+
+<font color="#330033">pairs</font><font color="#880033">(</font><font color="#330033">m2</font><font color="#880033">) </font><font color="#FF0055">--&gt; { {"AB", 2}, {"XY", 4} } </font>
+</pre>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4541_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_map.html#_4367_put">put</a></p>
+
+<p> 
+<a name="mapnew_from_kvpairs"></a><a name="from_kvpairs"></a> </p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4543_new_from_kvpairs"></a><a name="new_from_kvpairs"></a><h4>8.33.3.33 new_from_kvpairs</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/map.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">map</font>
+<font color="#0000FF">public function </font><font color="#330033">new_from_kvpairs</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">kv_pairs</font><font color="#880033">)</font>
+</pre>
+
+<p>   convierte un conjunto de pares clave:valor en un map.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4544_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>kv_pairs</tt>: una secuencia con cualquier n&uacute;mero de subsecuencias de la forma {KEY, VALUE}. Se cargan en un map nuevo, que devuelve esta funci&oacute;n.
+</li></ol>
+<!-- ..\include\std\map.e -->
+
+<a name="_4545_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>map</strong> con los datos de <tt>kv_pairs</tt></p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4546_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">map m1 = new_from_kvpairs</font><font color="#880033">( </font><font color="#993333">{</font>
+<font color="#0000FF">    { </font><font color="#330033">"application"</font><font color="#330033">, </font><font color="#330033">"Euphoria" </font><font color="#0000FF">}</font><font color="#330033">, </font>
+<font color="#0000FF">    { </font><font color="#330033">"version"</font><font color="#330033">, </font><font color="#330033">"4.0" </font><font color="#0000FF">}</font><font color="#330033">, </font>
+<font color="#0000FF">    { </font><font color="#330033">"genre"</font><font color="#330033">, </font><font color="#330033">"programming language" </font><font color="#0000FF">}</font><font color="#330033">, </font>
+<font color="#0000FF">    { </font><font color="#330033">"crc"</font><font color="#330033">, 0x4F71AE10 </font><font color="#0000FF">} </font>
+<font color="#993333">}</font><font color="#880033">) </font>
+
+<font color="#330033">v = map:get</font><font color="#880033">(</font><font color="#330033">m1, </font><font color="#330033">"application"</font><font color="#880033">) </font><font color="#FF0055">--&gt; "Euphoria" </font>
+</pre>
+
+<p> 
+<a name="mapnew_from_string"></a><a name="from_string"></a> </p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4548_new_from_string"></a><a name="new_from_string"></a><h4>8.33.3.34 new_from_string</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/map.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">map</font>
+<font color="#0000FF">public function </font><font color="#330033">new_from_string</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">kv_string</font><font color="#880033">)</font>
+</pre>
+
+<p>   convierte en un map un conjunto de pares clave:valor contenido en una cadena.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4549_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>kv_string</tt>: una cadena con cualquier n&uacute;mero de l&iacute;neas de la forma KEY=VALUE. Se cargan en un map nuevo, que devuelve esta funci&oacute;n.
+</li></ol>
+<!-- ..\include\std\map.e -->
+
+<a name="_4550_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>map</strong> con los datos de <tt>kv_string</tt></p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4551_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Esta funci&oacute;n llama en realidad a <tt><a href="std_text.html#_3323_keyvalues">keyvalues</a></tt> para convertir la cadena en pares clave-valor, con los que se crea el map.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4552_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<p> Suponga que un archivo llamado "xyz.config" contiene las l&iacute;neas ... 
+<pre>application = Euphoria,
+version     = 4.0,
+genre       = "programming language",
+crc         = 4F71AE10
+</pre>
+
+<pre class="examplecode"><font color="#330033">map m1 = new_from_string</font><font color="#880033">( </font><font color="#330033">read_file</font><font color="#993333">(</font><font color="#330033">"xyz.config"</font><font color="#330033">, TEXT_MODE</font><font color="#993333">)</font><font color="#880033">)</font>
+ 
+<font color="#0000FF">printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"%s\n"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">map:get</font><font color="#0000FF">(</font><font color="#330033">m1, </font><font color="#330033">"application"</font><font color="#0000FF">)</font><font color="#993333">}</font><font color="#880033">) </font><font color="#FF0055">--&gt; "Euphoria" </font>
+<font color="#0000FF">printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"%s\n"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">map:get</font><font color="#0000FF">(</font><font color="#330033">m1, </font><font color="#330033">"genre"</font><font color="#0000FF">)</font><font color="#993333">}</font><font color="#880033">)       </font><font color="#FF0055">--&gt; "programming language" </font>
+<font color="#0000FF">printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"%s\n"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">map:get</font><font color="#0000FF">(</font><font color="#330033">m1, </font><font color="#330033">"version"</font><font color="#0000FF">)</font><font color="#993333">}</font><font color="#880033">)     </font><font color="#FF0055">--&gt; "4.0" </font>
+<font color="#0000FF">printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"%s\n"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">map:get</font><font color="#0000FF">(</font><font color="#330033">m1, </font><font color="#330033">"crc"</font><font color="#0000FF">)</font><font color="#993333">}</font><font color="#880033">)         </font><font color="#FF0055">--&gt; "4F71AE10"   </font>
+</pre>
+
+<p> 
+<a name="mapfor_each"></a><a name="each"></a> </p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4554_for_each"></a><a name="for_each"></a><h4>8.33.3.35 for_each</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/map.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">map</font>
+<font color="#0000FF">public function </font><font color="#330033">for_each</font><font color="#880033">(</font><font color="#330033">map source_map, </font><font color="#0000FF">integer </font><font color="#330033">user_rid, </font><font color="#0000FF">object </font><font color="#330033">user_data = 0,</font>
+<font color="#0000FF">        integer </font><font color="#330033">in_sorted_order = 0, </font><font color="#0000FF">integer </font><font color="#330033">signal_boundary = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   llama a una rutina del usuario para cada elemento de un map.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4555_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>source_map</tt>: el map con los datos que se procesan
+</li><li><tt>user_rid</tt>: el routine_id de una funci&oacute;n de procesamiento del usuario
+</li><li><tt>user_data</tt>: un objeto opcional que se pasa sin cambios en cada llamada a la rutina del usuario. Cero (0) por defecto.
+</li><li><tt>in_sorted_order</tt>: un entero opcional. Si no es cero, los elementos se procesan en orden ascendente de clave; si no, el orden no est&aacute; definido. Por defecto no se ordenan.
+</li><li><tt>signal_boundary</tt>: un entero. 0 (por defecto) significa que no se llama a la rutina del usuario si el map est&aacute; vac&iacute;o y que, con el &uacute;ltimo elemento, el c&oacute;digo de progreso no es negativo.
+</li></ol>
+<!-- ..\include\std\map.e -->
+
+<a name="_4556_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un entero: 0 significa que se procesaron todos los elementos; cualquier otro valor es el que devolvi&oacute; la rutina del usuario para interrumpir <tt>for_each</tt>.</p>
+
+<!-- ..\include\std\map.e -->
+
+<a name="_4557_comments"></a><a name="comments"></a><h5>Comentarios:</h5><ul><li>La rutina del usuario es una funci&oacute;n que debe aceptar cuatro par&aacute;metros.<ol><li>Objeto: una clave de elemento
+</li><li>Objeto: un valor de elemento
+</li><li>Objeto: el valor <tt>user_data</tt>. <tt>for_each</tt> no lo usa; solo lo pasa a la rutina del usuario.
+</li><li>Entero: c&oacute;digo de progreso.<ul><li>El valor absoluto (<tt>abs</tt>) del c&oacute;digo de progreso es el n&uacute;mero de orden de la llamada: 1 es la primera, 2 la segunda, etc.
+</li><li>Si el c&oacute;digo de progreso es negativo, tambi&eacute;n es la &uacute;ltima llamada a la rutina.
+</li><li>Si el c&oacute;digo de progreso es cero, el map est&aacute; vac&iacute;o y no se pueden usar la clave ni el valor.
+</li><li><strong>Nota</strong>: si <tt>signal_boundary</tt> es cero, el c&oacute;digo de progreso nunca es menor que 1.
+</li></ul>
+</li></ol>
+</li><li>La rutina del usuario debe devolver 0 para obtener el elemento siguiente. Cualquier otro valor detiene <tt>for_each</tt> y se devuelve a quien llam&oacute; a <tt>for_each</tt>.
+</li><li>Los cambios que la rutina del usuario haga en el map no afectan al orden ni al n&uacute;mero de llamadas. <tt>for_each</tt> copia las claves y los datos del map antes de la primera llamada y usa esa copia.
+</li></ul>
+<!-- ..\include\std\map.e -->
+
+<a name="_4558_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/map.e</font>
+<font color="#0000FF">include </font><font color="#330033">std/math.e </font>
+<font color="#0000FF">include </font><font color="#330033">std/io.e </font>
+
+<font color="#0000FF">function </font><font color="#330033">Process_A</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">k, </font><font color="#0000FF">object </font><font color="#330033">v, </font><font color="#0000FF">object </font><font color="#330033">d, </font><font color="#0000FF">integer </font><font color="#330033">pc</font><font color="#880033">) </font>
+<font color="#330033">    writefln</font><font color="#880033">(</font><font color="#330033">"[] = []"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">k, v</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#0000FF">    return </font><font color="#330033">0 </font>
+<font color="#0000FF">end function </font>
+
+<font color="#0000FF">function </font><font color="#330033">Process_B</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">k, </font><font color="#0000FF">object </font><font color="#330033">v, </font><font color="#0000FF">object </font><font color="#330033">d, </font><font color="#0000FF">integer </font><font color="#330033">pc</font><font color="#880033">) </font>
+<font color="#0000FF">    if </font><font color="#330033">pc = 0 </font><font color="#0000FF">then </font>
+<font color="#330033">      writefln</font><font color="#880033">(</font><font color="#330033">"The map is empty"</font><font color="#880033">) </font>
+<font color="#0000FF">    else </font>
+<font color="#0000FF">      integer </font><font color="#330033">c </font>
+<font color="#330033">      c = abs</font><font color="#880033">(</font><font color="#330033">pc</font><font color="#880033">) </font>
+<font color="#0000FF">      if </font><font color="#330033">c = 1 </font><font color="#0000FF">then </font>
+<font color="#330033">          writefln</font><font color="#880033">(</font><font color="#330033">"---[]---"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">d</font><font color="#993333">}</font><font color="#880033">) </font><font color="#FF0055">-- Write the report title. </font>
+<font color="#0000FF">      end if </font>
+<font color="#330033">      writefln</font><font color="#880033">(</font><font color="#330033">"[]: [:15] = []"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">c, k, v</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#0000FF">      if </font><font color="#330033">pc &lt; 0 </font><font color="#0000FF">then </font>
+<font color="#330033">          writefln</font><font color="#880033">(</font><font color="#0000FF">repeat</font><font color="#993333">(</font><font color="#330033">'-'</font><font color="#330033">, </font><font color="#0000FF">length</font><font color="#0000FF">(</font><font color="#330033">d</font><font color="#0000FF">) </font><font color="#330033">+ 6</font><font color="#993333">)</font><font color="#330033">, </font><font color="#993333">{}</font><font color="#880033">) </font><font color="#FF0055">-- Write the report end. </font>
+<font color="#0000FF">      end if </font>
+<font color="#0000FF">    end if </font>
+<font color="#0000FF">    return </font><font color="#330033">0 </font>
+<font color="#0000FF">end function </font>
+
+<font color="#330033">map m1 = new</font><font color="#880033">() </font>
+<font color="#330033">map:put</font><font color="#880033">(</font><font color="#330033">m1, </font><font color="#330033">"application"</font><font color="#330033">, </font><font color="#330033">"Euphoria"</font><font color="#880033">) </font>
+<font color="#330033">map:put</font><font color="#880033">(</font><font color="#330033">m1, </font><font color="#330033">"version"</font><font color="#330033">, </font><font color="#330033">"4.0"</font><font color="#880033">) </font>
+<font color="#330033">map:put</font><font color="#880033">(</font><font color="#330033">m1, </font><font color="#330033">"genre"</font><font color="#330033">, </font><font color="#330033">"programming language"</font><font color="#880033">) </font>
+<font color="#330033">map:put</font><font color="#880033">(</font><font color="#330033">m1, </font><font color="#330033">"crc"</font><font color="#330033">, </font><font color="#330033">"4F71AE10"</font><font color="#880033">) </font>
+
+<font color="#FF0055">-- Unsorted  </font>
+<font color="#330033">map:for_each</font><font color="#880033">(</font><font color="#330033">m1, </font><font color="#0000FF">routine_id</font><font color="#993333">(</font><font color="#330033">"Process_A"</font><font color="#993333">)</font><font color="#880033">) </font>
+<font color="#FF0055">-- Sorted </font>
+<font color="#330033">map:for_each</font><font color="#880033">(</font><font color="#330033">m1, </font><font color="#0000FF">routine_id</font><font color="#993333">(</font><font color="#330033">"Process_B"</font><font color="#993333">)</font><font color="#330033">, </font><font color="#330033">"List of Items"</font><font color="#330033">, 1</font><font color="#880033">)   </font>
+</pre>
+
+<p> La salida de la primera llamada podr&iacute;a ser... 
+<pre>application = Euphoria
+version = 4.0
+genre = programming language
+crc = 4F71AE10
+</pre>
+
+<p> La salida de la segunda llamada deber&iacute;a ser... 
+<pre>---List of Items---
+1: application     = Euphoria
+2: crc             = 4F71AE10
+3: genre           = programming language
+4: version         = 4.0
+-------------------
+</pre>
+
+<p> 
+<!-- ..\include\std\stack.e -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_hash.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Arriba</a></td>
+									<td><a href="std_stack.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Contenido</a></td>
+									<td><a href="key_index.html">&Iacute;ndice</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Herramientas incluidas</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_hash.html">8.32 Algoritmos de hash</a>
+									</td>
+									<td width="20%">
+										Arriba: <a href="apiref.html">8 Referencia de la API</a>
+									</td>
+									<td width="20%">
+										<a href="std_stack.html">8.34 Pila</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notas de la versi&oacute;n</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

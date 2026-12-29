@@ -1,0 +1,646 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="es">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria: el manual</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			b&uacute;squeda por nombre de <b>rutina</b> o de <b>constante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="bind.html"><img src="images/prev.png" /></a></td>
+									<td><a href="miniguide.html">Arriba</a></td>
+									<td><a href="dynamic.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Contenido</a></td>
+									<td><a href="key_index.html">&Iacute;ndice</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="syntax_toc.html">5 Sintaxis formal</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="bind.html">6.3 Ofuscaci&oacute;n (shrouding) y enlace</a>
+									</td>
+									<td width="20%">
+										Arriba: <a href="miniguide.html">6 Minigu&iacute;as</a>
+									</td>
+									<td width="20%">
+										<a href="dynamic.html">6.5 Llamada indirecta a rutinas</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="tools.html">7 Herramientas incluidas</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\docs\e2c.txt -->
+
+<a name="_487_euphoriatoctranslator"></a><a name="euphoriatoctranslator"></a><h2>6.4 Traductor de Euphoria a C</h2>
+<p> <div style="margin-left:2em"><div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="e2c.html#_487_euphoriatoctranslator">6.4 Traductor de Euphoria a C</a></div>
+<div class="toc_3"><a href="e2c.html#_488_introduction">6.4.1 Introducci&oacute;n</a></div>
+<div class="toc_3"><a href="e2c.html#_489_supportedcompilers">6.4.2 Compiladores admitidos</a></div>
+<div class="toc_4"><a href="e2c.html#_490_notes">6.4.2.1 Notas:</a></div>
+<div class="toc_3"><a href="e2c.html#_491_runthetranslator">6.4.3 Ejecutar el traductor</a></div>
+<div class="toc_3"><a href="e2c.html#_492_commandlineoptions">6.4.4 Opciones de l&iacute;nea de comandos</a></div>
+<div class="toc_4"><a href="e2c.html#_493_archsetarchitecture">6.4.4.1 -arch - Establecer la arquitectura</a></div>
+<div class="toc_4"><a href="e2c.html#_494_builddirdir">6.4.4.2 -build-dir dir</a></div>
+<div class="toc_4"><a href="e2c.html#_495_ccprefixcompilerprefix">6.4.4.3 -cc-prefix - Prefijo del compilador</a></div>
+<div class="toc_4"><a href="e2c.html#_496_cflagsflagscompilerflags">6.4.4.4 -cflags FLAGS - Opciones del compilador</a></div>
+<div class="toc_4"><a href="e2c.html#_497_comdircompilerdirectory">6.4.4.5 -com DIR - Directorio del compilador</a></div>
+<div class="toc_4"><a href="e2c.html#_498_conconsolebasedprogram">6.4.4.6 -con - Programa de consola</a></div>
+<div class="toc_4"><a href="e2c.html#_499_debugdebugmode">6.4.4.7 -debug - Modo de depuraci&oacute;n</a></div>
+<div class="toc_4"><a href="e2c.html#_500_dllsosharedlibrary">6.4.4.8 -dll / -so - Biblioteca compartida</a></div>
+<div class="toc_4"><a href="e2c.html#_501_extracflagsextracompilerflags">6.4.4.9 -extra-cflags - Opciones adicionales del compilador</a></div>
+<div class="toc_4"><a href="e2c.html#_502_extralflagsextralinkerflags">6.4.4.10 -extra-lflags - Opciones adicionales del enlazador</a></div>
+<div class="toc_4"><a href="e2c.html#_503_gccwat">6.4.4.11 -gcc, -wat</a></div>
+<div class="toc_4"><a href="e2c.html#_504_keep">6.4.4.12 -keep</a></div>
+<div class="toc_4"><a href="e2c.html#_505_lflagsflagslinkerflags">6.4.4.13 -lflags FLAGS - Opciones del enlazador</a></div>
+<div class="toc_4"><a href="e2c.html#_506_libuserdefinedlibrary">6.4.4.14 -lib - Biblioteca definida por el usuario</a></div>
+<div class="toc_4"><a href="e2c.html#_507_libpicuserdefinedlibraryforpicmode">6.4.4.15 -lib-pic - Biblioteca definida por el usuario para el modo PIC</a></div>
+<div class="toc_4"><a href="e2c.html#_508_makefilemakefilepartialusingmakefiles">6.4.4.16 -makefile / -makefile-partial - Usar makefiles</a></div>
+<div class="toc_4"><a href="e2c.html#_509_maxsizenumber">6.4.4.17 -maxsize NUMBER</a></div>
+<div class="toc_4"><a href="e2c.html#_510_platsetplatform">6.4.4.18 -plat - Establecer la plataforma</a></div>
+<div class="toc_4"><a href="e2c.html#_511_rcfileresourcefile">6.4.4.19 -rc-file - Archivo de recursos</a></div>
+<div class="toc_4"><a href="e2c.html#_512_silent">6.4.4.20 -silent</a></div>
+<div class="toc_4"><a href="e2c.html#_513_stackstacksize">6.4.4.21 -stack - Tama&ntilde;o de la pila</a></div>
+<div class="toc_3"><a href="e2c.html#_514_dynamiclinklibraries">6.4.5 Bibliotecas de enlace din&aacute;mico</a></div>
+<div class="toc_3"><a href="e2c.html#_515_usingresourcefiles">6.4.6 Usar archivos de recursos</a></div>
+<div class="toc_3"><a href="e2c.html#_516_executablesizeandcompression">6.4.7 Tama&ntilde;o y compresi&oacute;n del ejecutable</a></div>
+<div class="toc_3"><a href="e2c.html#_517_interpreterversustranslator">6.4.8 Int&eacute;rprete frente a traductor</a></div>
+<div class="toc_4"><a href="e2c.html#_518_note">6.4.8.1 Nota:</a></div>
+<div class="toc_3"><a href="e2c.html#_519_legalrestrictions">6.4.9 Restricciones legales</a></div>
+<div class="toc_3"><a href="e2c.html#_520_disclaimer">6.4.10 Descargo de responsabilidad:</a></div>
+<div class="toc_3"><a href="e2c.html#_521_frequentlyaskedquestions">6.4.11 Preguntas frecuentes</a></div>
+<div class="toc_4"><a href="e2c.html#_522_howmuchofaspeedupshouldiexpect">6.4.11.1 &iquest;Cu&aacute;nta aceleraci&oacute;n debo esperar?</a></div>
+<div class="toc_4"><a href="e2c.html#_523_whatifiwanttochangethecompileorlinkoptionsinmygeneratedmakefile">6.4.11.2 &iquest;Y si quiero cambiar las opciones de compilaci&oacute;n o enlace del makefile generado?</a></div>
+<div class="toc_4"><a href="e2c.html#_524_howcanimakemyprogramrunevenfaster">6.4.11.3 &iquest;C&oacute;mo puedo hacer que mi programa sea a&uacute;n m&aacute;s r&aacute;pido?</a></div>
+<div class="toc_3"><a href="e2c.html#_525_commonproblems">6.4.12 Problemas habituales</a></div>
+<div class="toc_4"><a href="e2c.html#_526_note">6.4.12.1 Nota:</a></div>
+</div>
+</div>
+</p>
+</div>
+<!-- ..\docs\e2c.txt -->
+
+<a name="_488_introduction"></a><a name="introduction"></a><h3>6.4.1 Introducci&oacute;n</h3>
+<p> El <strong>traductor de Euphoria a C</strong> (traductor) traduce cualquier programa de Euphoria a c&oacute;digo fuente C equivalente.</p>
+
+<p> Hay versiones del traductor para los sistemas operativos <em>Windows</em> y <em>Unix</em>. Despu&eacute;s de traducir un programa de Euphoria a C, puede compilarlo y enlazarlo con uno de los compiladores de C admitidos. Obtiene un archivo ejecutable que normalmente es mucho m&aacute;s r&aacute;pido que con el int&eacute;rprete de Euphoria.</p>
+
+<p> El traductor puede traducirse y compilarse <em>a s&iacute; mismo</em> como archivo ejecutable para cada plataforma. Tambi&eacute;n se usa para traducir y compilar el front-end del int&eacute;rprete. Su c&oacute;digo fuente est&aacute; en <tt>euphoria\source</tt> y est&aacute; escrito al 100% en Euphoria.</p>
+
+<!-- ..\docs\e2c.txt -->
+
+<a name="_489_supportedcompilers"></a><a name="supportedcompilers"></a><h3>6.4.2 Compiladores admitidos</h3>
+<p> El <strong>traductor</strong> funciona actualmente con GNU C en los sistemas <em>Unix</em>, con GNU C en <em>Windows</em> de <a class="external" href="http://www.mingw.org">MinGW</a> o <a class="external" href="http://en.wikipedia.org/wiki/Cygwin">Cygwin</a> usando la opci&oacute;n <tt>-gcc</tt>, y con <a class="external" href="http://www.openwatcom.org">Watcom C</a> (por defecto) en <em>Windows</em>. Todos son compiladores <strong>gratuitos</strong>.</p>
+
+<p> GNU C ya est&aacute; presente en su sistema <em>Unix</em>. Los dem&aacute;s se pueden descargar de sus respectivos sitios web.</p>
+
+<!-- ..\docs\e2c.txt -->
+
+<a name="_490_notes"></a><a name="notes"></a><h4>6.4.2.1 Notas:</h4><ul><li>Las advertencias est&aacute;n desactivadas al compilar directamente o con makefiles. Si las activa, quiz&aacute; vea algunos mensajes inofensivos sobre variables declaradas pero no usadas, etiquetas definidas pero no usadas, prototipos de funciones no declarados, etc.
+</li><li>Para la opci&oacute;n <tt>-gcc</tt> en <em>Windows</em> necesita un <tt>eu.a</tt> compilado con <em>MinGW</em> o <em>Cygwin</em>. La distribuci&oacute;n oficial puede contener solo <tt>eu.lib</tt>, compilado con <em>Watcom</em>. Adem&aacute;s, las opciones <tt>-stack</tt> y <tt>-con</tt> pueden no dar el resultado esperado con <em>GCC C</em>.
+</li><li>Actualmente, en las plataformas de 64 bits solo se admiten compiladores de 32 bits.
+</li></ul>
+<!-- ..\docs\e2c.txt -->
+
+<a name="_491_runthetranslator"></a><a name="runthetranslator"></a><h3>6.4.3 Ejecutar el traductor</h3>
+<p> El <strong>traductor</strong> se ejecuta de forma parecida al <strong>int&eacute;rprete</strong>:</p>
+
+<p> 
+<pre>euc -con allsorts.ex
+</pre>
+
+<p> Nota: en <em>Unix</em>, las demostraciones pueden estar instaladas en <tt>/usr/share/euphoria/demo</tt></p>
+
+<p> En lugar de ejecutar el programa <tt>allsorts.ex</tt>, el <strong>traductor</strong> crea varios archivos fuente de C en un directorio de compilaci&oacute;n temporal, los compila y produce un archivo ejecutable nativo. Para ello debe tener instalado un compilador admitido (mencionado antes). El par&aacute;metro opcional de este ejemplo, <tt>-con</tt>, se explica en detalle m&aacute;s abajo.</p>
+
+<p> Al terminar la compilaci&oacute;n y el enlace tendr&aacute; un archivo llamado <tt>allsorts.exe</tt>, o simplemente <tt>allsorts</tt> en sistemas *nix. Los archivos fuente de C se habr&aacute;n eliminado para no dejar desorden.</p>
+
+<p> El ejecutable <tt>allsorts</tt> deber&iacute;a funcionar igual que si hubiera escrito:</p>
+
+<p> 
+<pre>eui allsorts
+</pre>
+
+<p> para ejecutarlo con el <strong>int&eacute;rprete</strong>, pero m&aacute;s r&aacute;pido, con tiempos menores en los distintos algoritmos de ordenaci&oacute;n de <tt>euphoria\demo\allsorts.ex</tt>.</p>
+
+<p> Despu&eacute;s de crear el archivo ejecutable, el traductor elimina todos los archivos C creados. Si quiere verlos, debe ejecutar de nuevo el traductor con la opci&oacute;n <tt>-keep</tt> o <tt>-makefile</tt>.</p>
+
+<!-- ..\docs\e2c.txt -->
+
+<a name="_492_commandlineoptions"></a><a name="commandlineoptions"></a><h3>6.4.4 Opciones de l&iacute;nea de comandos</h3>
+<!-- ..\docs\e2c.txt -->
+
+<a name="_493_archsetarchitecture"></a><a name="archsetarchitecture"></a><h4>6.4.4.1 -arch - Establecer la arquitectura</h4>
+<p> El traductor genera en general c&oacute;digo multiplataforma. Pero el c&oacute;digo fuente de euphoria puede contener c&oacute;digo distinto seg&uacute;n la arquitectura. Por defecto se usa la arquitectura del binario del traductor que se ejecuta. Para otra arquitectura puede indicar una de las tres admitidas:</p>
+<ul><li>X86
+</li><li>X86_64
+</li><li>ARM
+</li></ul>
+<!-- ..\docs\e2c.txt -->
+
+<a name="_494_builddirdir"></a><a name="builddirdir"></a><h4>6.4.4.2 -build-dir dir</h4>
+<p> Usa el directorio indicado para escribir los archivos C traducidos y los objetos compilados. El ejecutable final se sigue creando por defecto en el directorio actual (o donde indique la opci&oacute;n <tt>-o</tt>). Si no se indica, euphoria crea un directorio de compilaci&oacute;n temporal con un nombre aleatorio.</p>
+
+<p> El directorio indicado no puede contener comodines ('*', '?') ni ser un archivo existente.</p>
+
+<p> 
+<pre>$ euc -build-dir temp_dir myapp.ex
+</pre>
+
+<!-- ..\docs\e2c.txt -->
+
+<a name="_495_ccprefixcompilerprefix"></a><a name="ccprefixcompilerprefix"></a><h4>6.4.4.3 -cc-prefix - Prefijo del compilador</h4>
+<p> Algunos compiladores, en especial MinGW (la versi&oacute;n de gcc para Windows), pueden anteponer a sus nombres normales un prefijo de plataforma. La opci&oacute;n -cc-prefix permite indicarlo. Tambi&eacute;n es &uacute;til en un sistema con las versiones de 32 y 64 bits instaladas. Los compiladores cruzados suelen necesitarla.</p>
+
+<p> Por ejemplo, para compilar en Windows con MinGW instalado como i6856-w64-mingw32:</p>
+
+<p> 
+<pre>euc -gcc -cc-prefix i686-w64-mingw32- pretend.exw
+</pre>
+
+<!-- ..\docs\e2c.txt -->
+
+<a name="_496_cflagsflagscompilerflags"></a><a name="cflagsflagscompilerflags"></a><h4>6.4.4.4 -cflags FLAGS - Opciones del compilador</h4>
+<p> Indica las opciones que se pasan al compilador.</p>
+
+<!-- ..\docs\e2c.txt -->
+
+<a name="_497_comdircompilerdirectory"></a><a name="comdircompilerdirectory"></a><h4>6.4.4.5 -com DIR - Directorio del compilador</h4>
+<p> Indica al traductor d&oacute;nde est&aacute; include/euphoria.h, el archivo de cabecera necesario al traducir c&oacute;digo.</p>
+
+<!-- ..\docs\e2c.txt -->
+
+<a name="_498_conconsolebasedprogram"></a><a name="conconsolebasedprogram"></a><h4>6.4.4.6 -con - Programa de consola</h4>
+<p> Para crear un programa de consola de <em>Windows</em> en lugar de uno con interfaz gr&aacute;fica de <em>Windows</em>, a&ntilde;ada <tt>-con</tt> a la l&iacute;nea de comandos. P. ej.</p>
+
+<p> 
+<pre>euc -con myprog.exw
+</pre>
+
+<p> Si usa la opci&oacute;n <tt>-con</tt> al crear un programa de Windows con interfaz gr&aacute;fica, al ejecutarlo aparece una ventana de consola vac&iacute;a que permanece mientras dure la aplicaci&oacute;n. Por defecto se supone un programa con interfaz gr&aacute;fica.</p>
+
+<!-- ..\docs\e2c.txt -->
+
+<a name="_499_debugdebugmode"></a><a name="debugdebugmode"></a><h4>6.4.4.7 -debug - Modo de depuraci&oacute;n</h4>
+<p> Para compilar su programa con informaci&oacute;n de depuraci&oacute;n, utilizable con un depurador compatible con su compilador, use la opci&oacute;n <tt>-debug</tt>:</p>
+
+<p> 
+<pre>euc -debug myapp.ex
+</pre>
+
+<!-- ..\docs\e2c.txt -->
+
+<a name="_500_dllsosharedlibrary"></a><a name="dllsosharedlibrary"></a><h4>6.4.4.8 -dll / -so - Biblioteca compartida</h4>
+<p> Para crear una biblioteca compartida de carga din&aacute;mica, basta con a&ntilde;adir <tt>-dll</tt> a la l&iacute;nea de comandos. P. ej.</p>
+
+<p> 
+<pre>euc -dll mylib.ew
+</pre>
+
+<p> Nota: en sistemas *nix tambi&eacute;n puede usar <tt>-so</tt>. Ambas producen una biblioteca compartida *nix.</p>
+
+<p> V&eacute;ase <a href="e2c.html#_514_dynamiclinklibraries">Bibliotecas de enlace din&aacute;mico</a></p>
+
+<!-- ..\docs\e2c.txt -->
+
+<a name="_501_extracflagsextracompilerflags"></a><a name="extracflagsextracompilerflags"></a><h4>6.4.4.9 -extra-cflags - Opciones adicionales del compilador</h4>
+<p> A&ntilde;ade opciones del compilador a las que usa autom&aacute;ticamente el traductor o a las indicadas con la opci&oacute;n -cflags.</p>
+
+<!-- ..\docs\e2c.txt -->
+
+<a name="_502_extralflagsextralinkerflags"></a><a name="extralflagsextralinkerflags"></a><h4>6.4.4.10 -extra-lflags - Opciones adicionales del enlazador</h4>
+<p> A&ntilde;ade opciones del enlazador a las que usa autom&aacute;ticamente el traductor o a las indicadas con la opci&oacute;n -lflags.</p>
+
+<!-- ..\docs\e2c.txt -->
+
+<a name="_503_gccwat"></a><a name="gccwat"></a><h4>6.4.4.11 -gcc, -wat</h4>
+<p> Si tiene m&aacute;s de un compilador de C para una plataforma, puede elegir cu&aacute;l usar con una opci&oacute;n de l&iacute;nea de comandos:</p>
+
+<p> 
+<pre>-wat  -- Watcom compiler
+-gcc  -- GCC compiler (MinGW on Windows)
+</pre>
+
+<p> Por ejemplo, para compilar con GCC (o MinGW en Windows):</p>
+
+<p> 
+<pre>euc -gcc pretend.exw
+</pre>
+
+<p> Nota: <em>Watcom</em> es el compilador por defecto en <em>Windows</em>, y se supone -wat.</p>
+
+<!-- ..\docs\e2c.txt -->
+
+<a name="_504_keep"></a><a name="keep"></a><h4>6.4.4.12 -keep</h4>
+<p> Normalmente, despu&eacute;s de crear su archivo <tt>.exe</tt>, el traductor borra todos los archivos C y objeto que ha producido. Si quiere conservarlos, a&ntilde;ada la opci&oacute;n <tt>-keep</tt> a la l&iacute;nea de comandos del traductor. P. ej.</p>
+
+<p> 
+<pre>euc -keep sanity.ex
+</pre>
+
+<!-- ..\docs\e2c.txt -->
+
+<a name="_505_lflagsflagslinkerflags"></a><a name="lflagsflagslinkerflags"></a><h4>6.4.4.13 -lflags FLAGS - Opciones del enlazador</h4>
+<p> Indica las opciones que se pasan al enlazador.</p>
+
+<!-- ..\docs\e2c.txt -->
+
+<a name="_506_libuserdefinedlibrary"></a><a name="libuserdefinedlibrary"></a><h4>6.4.4.14 -lib - Biblioteca definida por el usuario</h4>
+<p> A veces es &uacute;til enlazar el c&oacute;digo traducido con una biblioteca de ejecuci&oacute;n de Euphoria distinta de la que se entrega por defecto. Sirve sobre todo para probar y depurar la propia biblioteca de ejecuci&oacute;n, o para obtener m&aacute;s informaci&oacute;n al depurar c&oacute;digo de Euphoria traducido. Solo se entrega la biblioteca por defecto. Use la opci&oacute;n <tt>-lib {library}</tt>:</p>
+
+<p> 
+<pre>euc -lib decu.a myapp.ex
+</pre>
+
+<!-- ..\docs\e2c.txt -->
+
+<a name="_507_libpicuserdefinedlibraryforpicmode"></a><a name="libpicuserdefinedlibraryforpicmode"></a><h4>6.4.4.15 -lib-pic - Biblioteca definida por el usuario para el modo PIC</h4>
+<p> Algunas plataformas y arquitecturas (p. ej., x86-64) exigen que las bibliotecas compartidas se construyan con c&oacute;digo independiente de la posici&oacute;n (PIC), y por tanto tambi&eacute;n la biblioteca de ejecuci&oacute;n de euphoria. Esta opci&oacute;n se parece a la opci&oacute;n <a href="e2c.html#_506_libuserdefinedlibrary">-lib - Biblioteca definida por el usuario</a>, pero indica la biblioteca que se usa para c&oacute;digo PIC:</p>
+
+<p> 
+<pre>euc -lib-pic euso.a myapp.ex
+</pre>
+
+<!-- ..\docs\e2c.txt -->
+
+<a name="_508_makefilemakefilepartialusingmakefiles"></a><a name="makefilemakefilepartialusingmakefiles"></a><h4>6.4.4.16 -makefile / -makefile-partial - Usar makefiles</h4>
+<p> Si quiere, el traductor puede crear un makefile para compilar su programa en lugar de compilarlo directamente. Es c&oacute;modo si quiere o necesita modificar el c&oacute;digo C traducido o cambiar las opciones de compilaci&oacute;n o enlace antes de compilar. Para ello:</p>
+
+<p> 
+<pre>$ euc -makefile myapp.ex
+Translating code, pass: 1 2 3 4  generating
+
+3.c files were created.
+To build your project, type make -f myapp.mak
+</pre>
+
+<p> Despu&eacute;s, como indica el mensaje, escriba simplemente: 
+<pre>$ make -f myapp.mak
+</pre>
+
+<p> En Windows, si usa Watcom, el mensaje menciona wmake, la versi&oacute;n de make de Watcom. En las plataformas BSD quiz&aacute; deba usar <tt>gmake</tt>, porque los makefiles generados tienen el formato de GNU, no el de BSD.</p>
+
+<p> Tambi&eacute;n puede obtener un makefile parcial con la opci&oacute;n <tt>-makefile-partial</tt>. Genera un makefile que puede incluir en el de un proyecto mayor. Es &uacute;til para integrar en &eacute;l las dependencias de archivos de su c&oacute;digo.</p>
+
+<!-- ..\docs\e2c.txt -->
+
+<a name="_509_maxsizenumber"></a><a name="maxsizenumber"></a><h4>6.4.4.17 -maxsize NUMBER</h4>
+<p> Indica el n&uacute;mero m&aacute;ximo de sentencias de C de un archivo antes de dividir el archivo traducido en varios archivos C.</p>
+
+<!-- ..\docs\e2c.txt -->
+
+<a name="_510_platsetplatform"></a><a name="platsetplatform"></a><h4>6.4.4.18 -plat - Establecer la plataforma</h4>
+<p> El traductor puede traducir c&oacute;digo de Euphoria a c&oacute;digo C para una plataforma distinta de la anfitriona, con la opci&oacute;n <tt>-plat</tt>. Tiene un par&aacute;metro, el c&oacute;digo de la plataforma: </p>
+<ul><li>FREEBSD
+</li><li>LINUX
+</li><li>OSX
+</li><li>WINDOWS
+</li><li>NETBSD
+</li><li>OPENBSD
+</li></ul>
+<p>Use una de estas opciones para traducir c&oacute;digo a C para la plataforma indicada. Por defecto es siempre la plataforma anfitriona del traductor que se ejecuta: <tt>euc.exe</tt> usa por defecto <em>Windows</em>, y <tt>euc</tt>, la plataforma en la que se compil&oacute;.</p>
+
+<p> El resultado se puede compilar con el compilador adecuado de la plataforma indicada o, si tiene uno configurado, con un compilador cruzado.</p>
+
+<!-- ..\docs\e2c.txt -->
+
+<a name="_511_rcfileresourcefile"></a><a name="rcfileresourcefile"></a><h4>6.4.4.19 -rc-file - Archivo de recursos</h4>
+<p> En Windows, <tt>euc</tt> puede compilar y enlazar autom&aacute;ticamente un archivo de recursos propio de la aplicaci&oacute;n, con informaci&oacute;n de producto y versi&oacute;n, un icono o cualquier otro dato de recursos v&aacute;lido.</p>
+
+<p> 
+<pre>euc -rc-file myapp.rc myapp.ex
+</pre>
+
+<p> El ejecutable resultante contiene todos los recursos de <tt>myapp.rc</tt> compilados en &eacute;l. V&eacute;ase <a href="e2c.html#_515_usingresourcefiles">Usar archivos de recursos</a>.</p>
+
+<!-- ..\docs\e2c.txt -->
+
+<a name="_512_silent"></a><a name="silent"></a><h4>6.4.4.20 -silent</h4>
+<p> No muestra mensajes de estado.</p>
+
+<!-- ..\docs\e2c.txt -->
+
+<a name="_513_stackstacksize"></a><a name="stackstacksize"></a><h4>6.4.4.21 -stack - Tama&ntilde;o de la pila</h4>
+<p> Para aumentar o reducir el espacio total de pila reservado para su programa, a&ntilde;ada <tt>-stack nnnn</tt> a la l&iacute;nea de comandos. P. ej.</p>
+
+<p> 
+<pre>euc -stack 100000 myprog.ex
+</pre>
+
+<p> El espacio total de pila que indique (en bytes) se reparte entre todas las tareas en ejecuci&oacute;n (si hay m&aacute;s de una). Cada tarea tiene su propio espacio privado de pila. Si supera su parte, aparece un mensaje de error de ejecuci&oacute;n que identifica la tarea e indica el tama&ntilde;o de su pila. La mayor&iacute;a de las tareas no recursivas funcionan con pilas de solo 2000 bytes, pero para mayor seguridad conviene prever m&aacute;s. Una tarea con recursi&oacute;n profunda podr&iacute;a necesitar mucho espacio. Todo depende del m&aacute;ximo de niveles de llamada que pueda necesitar una tarea. Durante la ejecuci&oacute;n, cuantas m&aacute;s tareas activas simult&aacute;neas crea su programa, menos espacio de pila suele corresponder a cada una.</p>
+
+<!-- ..\docs\e2c.txt -->
+
+<a name="_514_dynamiclinklibraries"></a><a name="dynamiclinklibraries"></a><h3>6.4.5 Bibliotecas de enlace din&aacute;mico</h3>
+<p> Con solo a&ntilde;adir <tt>-dll</tt> (o <tt>-so</tt>) a la l&iacute;nea de comandos, el <strong>traductor</strong> crea una biblioteca compartida de carga din&aacute;mica en lugar de un programa ejecutable.</p>
+
+<p> Puede traducir y compilar un conjunto de rutinas &uacute;tiles de Euphoria y compartirlas con otras personas sin darles el c&oacute;digo fuente. Adem&aacute;s, traducidas y compiladas, sus rutinas ser&aacute;n probablemente mucho m&aacute;s r&aacute;pidas. Pueden usar su biblioteca tanto programas traducidos/compilados como interpretados.</p>
+
+<p> Solo se exportan de la biblioteca compartida los procedimientos y funciones globales de Euphoria, es decir, los declarados con la palabra clave "<tt>global</tt>", "<tt>public</tt>" o "<tt>export</tt>".</p>
+
+<p> Cualquier programa de Euphoria, traducido, compilado o interpretado, puede usar una biblioteca compartida de carga din&aacute;mica de Euphoria con el mismo mecanismo que sirve para las escritas en C. El programa llama primero a <a href="std_dll.html#_5399_open_dll">open_dll</a> para abrir el archivo y despu&eacute;s a <a href="std_dll.html#_5423_define_c_func">define_c_func</a> o <a href="std_dll.html#_5415_define_c_proc">define_c_proc</a> para las rutinas que quiera usar. Las llama con <a href="std_dll.html#_5431_c_func">c_func</a> y <a href="std_dll.html#_5439_c_proc">c_proc</a>.</p>
+
+<p> Los nombres de rutinas exportados por una biblioteca compartida de Euphoria var&iacute;an seg&uacute;n el compilador de C.</p>
+
+<p> GNU C en <em>Unix</em> exporta los nombres exactamente como aparecen en el c&oacute;digo C producido por el <strong>traductor</strong>; p. ej., una rutina de Euphoria</p>
+
+<p> 
+<pre>global procedure foo(integer x, integer y)
+</pre>
+
+<p> se exportar&iacute;a como "<tt>_0foo</tt>" o quiz&aacute; "<tt>_1foo</tt>", etc. El guion bajo y el d&iacute;gito se a&ntilde;aden para evitar conflictos de nombres. El d&iacute;gito indica el archivo de Euphoria donde se define el identificador. El archivo principal tiene el n&uacute;mero 0. Los archivos de inclusi&oacute;n se numeran en el orden en que los encuentra el compilador. Para estar seguro, mire el c&oacute;digo fuente C.</p>
+
+<p> Para Watcom, el <strong>traductor</strong> crea adem&aacute;s una orden EXPORT, a&ntilde;adida a <tt>objfiles.lnk</tt>, para cada identificador exportado; as&iacute;, <tt>foo</tt> se exporta como "<tt>foo</tt>".</p>
+
+<p> Con Watcom, si indica la opci&oacute;n <tt>-makefile</tt>, puede editar el archivo <tt>objfiles.lnk</tt> para cambiar el nombre de los identificadores exportados o quitar los que no quiera exportar. Despu&eacute;s compile con el makefile generado.</p>
+
+<p> Tener nombres exportados bonitos no es esencial, porque el nombre solo tiene que aparecer una vez en cada programa de Euphoria que use la biblioteca, en una sola sentencia <a href="std_dll.html#_5423_define_c_func">define_c_func</a> o <a href="std_dll.html#_5415_define_c_proc">define_c_proc</a>. El autor de una biblioteca compartida deber&iacute;a dar a sus usuarios un archivo de inclusi&oacute;n de Euphoria con las sentencias <a href="std_dll.html#_5423_define_c_func">define_c_func</a> y <a href="std_dll.html#_5415_define_c_proc">define_c_proc</a> necesarias, e incluso un conjunto de rutinas &laquo;wrapper&raquo; de Euphoria que llamen a las de la biblioteca.</p>
+
+<p> Cuando llama a <a href="std_dll.html#_5399_open_dll">open_dll</a>, las sentencias de Euphoria de nivel superior de la biblioteca compartida se ejecutan autom&aacute;ticamente, como en un programa normal. As&iacute; la biblioteca puede inicializar sus estructuras de datos antes de la primera llamada a una de sus rutinas. Muchas bibliotecas no necesitan inicializaci&oacute;n.</p>
+
+<p> Para pasar datos de Euphoria (&aacute;tomos y secuencias) como argumentos, o recibir un objeto de Euphoria como resultado, debe usar las siguientes constantes de <tt>euphoria\include\dll.e</tt>:</p>
+
+<pre class="examplecode"><font color="#FF0055">-- Euphoria types for shared dynamically loading library arguments</font>
+<font color="#FF0055">-- and return values:</font>
+
+<font color="#0000FF">global constant</font>
+<font color="#330033">    E_INTEGER = #06000004,</font>
+<font color="#330033">    E_ATOM    = #07000004,</font>
+<font color="#330033">    E_SEQUENCE= #08000004,</font>
+<font color="#330033">    E_OBJECT  = #09000004</font>
+</pre>
+
+<p> &Uacute;selas en <tt>define_c_proc</tt> y <tt>define_c_func</tt> igual que <tt>C_INT</tt>, <tt>C_UINT</tt>, etc., para llamar a bibliotecas compartidas de C.</p>
+
+<p> Actualmente se pueden pasar y devolver los n&uacute;meros de archivo que da <a href="std_io.html#_1556_open">open</a> y los identificadores de rutina que da <a href="std_machine.html#_5810_routine_id">routine_id</a>, pero la biblioteca y el programa principal tienen cada uno su propia idea de lo que significan. En lugar de pasar el n&uacute;mero de un archivo abierto, puede pasar el nombre del archivo y dejar que la biblioteca lo abra. Por desgracia, no hay una soluci&oacute;n sencilla para pasar identificadores de rutina. Quiz&aacute; se resuelva en el futuro.</p>
+
+<p> Una biblioteca compartida de Euphoria no puede ejecutar actualmente operaciones multitarea. El traductor da un mensaje de error al respecto.</p>
+
+<p> Los programas en C tambi&eacute;n pueden usar bibliotecas compartidas de Euphoria, siempre que solo se intercambien valores enteros de 31 bits. Si hay que pasar un puntero o un entero de 32 bits y tiene el c&oacute;digo fuente del programa en C, puede pasar el valor en dos argumentos enteros separados de 16 bits (los 16 bits superiores y los 16 inferiores) y combinarlos en la rutina de Euphoria para formar el &aacute;tomo de 32 bits deseado.</p>
+
+<!-- ..\docs\e2c.txt -->
+
+<a name="_515_usingresourcefiles"></a><a name="usingresourcefiles"></a><h3>6.4.6 Usar archivos de recursos</h3>
+<p> Al crear un ejecutable para sus usuarios en Windows, conviene enlazar un archivo de recursos que defina al menos el icono de la aplicaci&oacute;n y, mejor a&uacute;n, la informaci&oacute;n de producto y versi&oacute;n.</p>
+
+<p> Cuando <tt>euc</tt> inicia el compilador de recursos, se define una sola macro llamada <tt>SRCDIR</tt>. Puede usarla en sus archivos de recursos para hacer referencia a la ruta del c&oacute;digo fuente de su aplicaci&oacute;n e incluir otros archivos de recursos, iconos, etc.</p>
+
+<p> Un archivo de recursos sencillo para a&ntilde;adir un icono a su ejecutable es tan simple como:</p>
+
+<p> 
+<pre>myapp ICON SRCDIR\myapp.ico
+</pre>
+
+<p> Recuerde que SRCDIR se sustituye por la ruta del c&oacute;digo fuente de su aplicaci&oacute;n.</p>
+
+<p> Un archivo de recursos m&aacute;s complejo, con un icono e informaci&oacute;n de producto y versi&oacute;n, puede ser as&iacute;:</p>
+
+<p> 
+<pre>1 VERSIONINFO
+
+FILEVERSION 4,0,0,9
+PRODUCTVERSION 4,0,0,9
+
+FILEFLAGSMASK 0x3fL
+FILEFLAGS 0x0L
+FILEOS 0x4L
+FILETYPE 0x1L
+FILESUBTYPE 0x0L
+
+BEGIN
+  BLOCK "StringFileInfo"
+    BEGIN
+      BLOCK "040904B0"
+        BEGIN
+          VALUE "Comments",         "http://myapplication.com\0"
+          VALUE "CompanyName",      "John Doe Computing\0"
+          VALUE "FileDescription",  "Cool App\0
+          VALUE "FileVersion",      "4.0.0\0"
+          VALUE "InternalName",     "coolapp.exe\0"
+          VALUE "LegalCopyright",   "Copyright (c) 2022 by John Doe Computing\0"
+          VALUE "LegalTrademarks1", "Trademark Pending\0"
+          VALUE "LegalTrademarks2", "\0"
+          VALUE "OriginalFilename", "coolapp.exe\0"
+          VALUE "ProductName",      "Cool Application\0"
+          VALUE "ProductVersion",   "4.0.0\0"
+        END
+    END
+  BLOCK "VarFileInfo"
+    BEGIN
+      VALUE "Translation", 0x409, 1200
+    END
+END
+
+coolapp ICON SRCDIR\coolapp.ico
+</pre>
+
+<p> Quiz&aacute; quiera incluir tambi&eacute;n un archivo de manifiesto, que indica a Windows que los controles deben usar los nuevos motores de temas disponibles en &gt;= Windows XP. Basta con a&ntilde;adir:</p>
+
+<p> 
+<pre>1 24 "coolapp.manifest"
+</pre>
+
+<p> al final de su archivo de recursos. El archivo <tt>coolapp.manifest</tt> es:</p>
+
+<p> 
+<pre>&lt;?xml version="1.0" encoding="UTF-8" standalone="yes"?&gt;
+&lt;assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0"&gt;
+&lt;assemblyIdentity
+    version="0.64.1.0"
+    processorArchitecture="x86"
+    name="euphoria"
+    type="win32"
+/&gt;
+&lt;dependency&gt;
+    &lt;dependentAssembly&gt;
+        &lt;assemblyIdentity
+            type="win32"
+            name="Microsoft.Windows.Common-Controls"
+            version="6.0.0.0"
+            processorArchitecture="X86"
+            publicKeyToken="6595b64144ccf1df"
+            language="*"
+        /&gt;
+    &lt;/dependentAssembly&gt;
+&lt;/dependency&gt;
+&lt;/assembly&gt;
+</pre>
+
+<p> La informaci&oacute;n de versi&oacute;n, producto y manifiesto puede cambiar con nuevas versiones de Microsoft Windows. Consulte en MSDN la informaci&oacute;n actualizada sobre el uso de archivos de recursos en su aplicaci&oacute;n. <a class="external" href="http://msdn.microsoft.com/en-us/library/aa380599(VS.85).aspx">MSDN: acerca de los archivos de recursos</a>.</p>
+
+<!-- ..\docs\e2c.txt -->
+
+<a name="_516_executablesizeandcompression"></a><a name="executablesizeandcompression"></a><h3>6.4.7 Tama&ntilde;o y compresi&oacute;n del ejecutable</h3>
+<p> El traductor no comprime su archivo ejecutable. Si quiere hacerlo, le sugerimos que pruebe el compresor gratuito <a class="external" href="http://upx.sourceforge.net">UPX</a>.</p>
+
+<p> UPX puede comprimir los .exe grandes basados en Win32Lib producidos por el traductor hasta un 15% de su tama&ntilde;o original, sin que se note diferencia en el tiempo de arranque.</p>
+
+<p> El <strong>traductor</strong> elimina las rutinas que no se usan, incluidas las de los archivos de inclusi&oacute;n est&aacute;ndar de Euphoria. Despu&eacute;s de eliminarlas busca otras que hayan quedado sin usar, y as&iacute; sucesivamente. La diferencia puede ser grande, sobre todo en programas basados en Win32Lib, donde se incluye un archivo grande, pero muchas de sus rutinas no se usan.</p>
+
+<p> Aun as&iacute;, su ejecutable compilado ser&aacute; probablemente mayor que el mismo programa de Euphoria enlazado con el <strong>backend</strong> del int&eacute;rprete. En parte se debe a que el <strong>backend</strong> es un ejecutable comprimido. Adem&aacute;s, las sentencias de Euphoria son extremadamente compactas en un archivo enlazado, y necesitan m&aacute;s espacio una vez traducidas a C y compiladas a c&oacute;digo m&aacute;quina. Las futuras versiones del <strong>traductor</strong> producir&aacute;n ejecutables m&aacute;s r&aacute;pidos y peque&ntilde;os.</p>
+
+<!-- ..\docs\e2c.txt -->
+
+<a name="_517_interpreterversustranslator"></a><a name="interpreterversustranslator"></a><h3>6.4.8 Int&eacute;rprete frente a traductor</h3>
+<p> Todos los programas de Euphoria se pueden traducir a C y, salvo unas pocas excepciones indicadas m&aacute;s abajo, funcionan igual que con el <strong>int&eacute;rprete</strong> (pero, es de esperar, m&aacute;s r&aacute;pido).</p>
+
+<p> El <strong>int&eacute;rprete</strong> y el <strong>traductor</strong> comparten el mismo analizador, as&iacute; que con ambos obtiene los mismos errores de sintaxis, de variable no declarada, etc.</p>
+
+<p> El <strong>int&eacute;rprete</strong> ampl&iacute;a autom&aacute;ticamente la pila de llamadas (hasta agotar la memoria), de modo que puede haber un n&uacute;mero enorme de niveles de llamadas anidadas. La mayor&iacute;a de los compiladores de C, en la mayor&iacute;a de los sistemas, tienen un l&iacute;mite predefinido de tama&ntilde;o de la pila. Consulte el manual de su compilador o enlazador si quiere aumentarlo, por ejemplo si tiene una rutina recursiva que pueda necesitar miles de niveles. Modifique la orden de enlace del makefile o use la opci&oacute;n <tt>-lflags</tt> al llamar al traductor. Para Watcom C, use <tt>OPTION STACK=nnnn</tt>, donde nnnn es el n&uacute;mero de bytes de la pila.</p>
+
+<!-- ..\docs\e2c.txt -->
+
+<a name="_518_note"></a><a name="note"></a><h4>6.4.8.1 Nota:</h4>
+<p> El <strong>traductor</strong> supone que su programa no contiene errores de ejecuci&oacute;n que detectar&iacute;a el <strong>int&eacute;rprete</strong>. El <strong>traductor</strong> no comprueba &iacute;ndices fuera de l&iacute;mites, variables sin inicializar, asignaciones de datos de un tipo incorrecto a una variable, etc.</p>
+
+<p> Debe <strong>depurar</strong> su programa con el <strong>int&eacute;rprete</strong>. El traductor comprueba ciertos errores de ejecuci&oacute;n, pero la mayor&iacute;a no, para ganar velocidad. Cuando falla el c&oacute;digo C traducido, suele aparecer una excepci&oacute;n de m&aacute;quina muy cr&iacute;ptica. En la mayor&iacute;a de los casos, lo primero que debe hacer es ejecutar su programa con el <strong>int&eacute;rprete</strong>, con las mismas entradas y preferiblemente con <tt>type_check</tt> activado. Si el error solo aparece en el c&oacute;digo traducido, puede usar <tt>with trace</tt> y <tt>trace(3)</tt> para obtener un archivo <tt>ctrace.out</tt> con un b&uacute;fer circular de las 500 &uacute;ltimas sentencias de Euphoria ejecutadas. Si se muestra un mensaje de error detectado por el traductor (que tambi&eacute;n se guarda en <tt>ex.err</tt>), ver&aacute; adem&aacute;s la l&iacute;nea de c&oacute;digo fuente de Euphoria que lo caus&oacute; siempre que est&eacute; vigente <tt>with trace</tt>. <tt>with trace</tt> hace m&aacute;s lento el programa, y la ralentizaci&oacute;n puede ser extrema si adem&aacute;s est&aacute; activo <tt>trace(3)</tt>.</p>
+
+<!-- ..\docs\e2c.txt -->
+
+<a name="_519_legalrestrictions"></a><a name="legalrestrictions"></a><h3>6.4.9 Restricciones legales</h3>
+<p> Por lo que respecta a RDS, los programas ejecutables o bibliotecas compartidas que cree con este <strong>traductor</strong> sin modificar un archivo de biblioteca del traductor de RDS se pueden distribuir sin regal&iacute;as. Puede incorporar libremente a su aplicaci&oacute;n cualquier archivo de Euphoria proporcionado por RDS.</p>
+
+<p> En general, si quiere usar c&oacute;digo de Euphoria escrito por terceros, respete las restricciones que tenga. En caso de duda, pida permiso.</p>
+
+<p> En <em>Linux</em> y <em>FreeBSD</em>, la licencia de bibliotecas de GNU normalmente no afecta a los programas creados con este <strong>traductor</strong>. Compilar simplemente con GNU C no da a la Free Software Foundation ninguna autoridad sobre su programa. Si enlaza est&aacute;ticamente sus bibliotecas, queda sujeto a la licencia de estas, pero el procedimiento normal de compilaci&oacute;n y enlace no enlaza est&aacute;ticamente ninguna biblioteca de la FSF, as&iacute; que no deber&iacute;a haber problema.</p>
+
+<!-- ..\docs\e2c.txt -->
+
+<a name="_520_disclaimer"></a><a name="disclaimer"></a><h3>6.4.10 Descargo de responsabilidad:</h3>
+<p> Esto es lo que creemos. No somos abogados. Si es importante para usted, lea <strong>todas</strong> las licencias y sus comentarios legales y f&oacute;rmese su propio juicio. Quiz&aacute; necesite tambi&eacute;n un dictamen jur&iacute;dico profesional.</p>
+
+<!-- ..\docs\e2c.txt -->
+
+<a name="_521_frequentlyaskedquestions"></a><a name="frequentlyaskedquestions"></a><h3>6.4.11 Preguntas frecuentes</h3>
+<!-- ..\docs\e2c.txt -->
+
+<a name="_522_howmuchofaspeedupshouldiexpect"></a><a name="howmuchofaspeedupshouldiexpect"></a><h4>6.4.11.1 &iquest;Cu&aacute;nta aceleraci&oacute;n debo esperar?</h4>
+<p> Todo depende de en qu&eacute; emplee el tiempo su programa. Los que usan sobre todo c&aacute;lculos con enteros, no llaman a menudo a rutinas de ejecuci&oacute;n y hacen poca entrada y salida obtienen la mayor mejora, actualmente hasta unas 5 veces m&aacute;s r&aacute;pidos. Otros quiz&aacute; solo mejoren unos pocos puntos porcentuales.</p>
+
+<p> Los distintos compiladores de C no optimizan igual de bien.</p>
+
+<!-- ..\docs\e2c.txt -->
+
+<a name="_523_whatifiwanttochangethecompileorlinkoptionsinmygeneratedmakefile"></a><a name="whatifiwanttochangethecompileorlinkoptionsinmygeneratedmakefile"></a><h4>6.4.11.2 &iquest;Y si quiero cambiar las opciones de compilaci&oacute;n o enlace del makefile generado?</h4>
+<p> H&aacute;galo sin reparo; es una de las razones para generar un makefile.</p>
+
+<!-- ..\docs\e2c.txt -->
+
+<a name="_524_howcanimakemyprogramrunevenfaster"></a><a name="howcanimakemyprogramrunevenfaster"></a><h4>6.4.11.3 &iquest;C&oacute;mo puedo hacer que mi programa sea a&uacute;n m&aacute;s r&aacute;pido?</h4>
+<p> Es importante declarar las variables como integer cuando sea posible. En general ayuda elegir el tipo m&aacute;s restrictivo posible al declarar una variable.</p>
+
+<p> Los tipos habituales definidos por el usuario no le restar&aacute;n velocidad. Como se supone que su programa no contiene errores de type_check, el traductor ignora los tipos, salvo que usted los llame directamente como funciones normales. La &uacute;nica excepci&oacute;n es una rutina de tipo con efectos secundarios (es decir, que cambia una variable global, escribe en la memoria con poke, hace entrada o salida, etc.). En ese caso, si est&aacute; vigente <tt>with type_check</tt>, el traductor genera c&oacute;digo para llamar a la rutina de tipo e informar de cualquier error de type_check.</p>
+
+<p> En <em>Windows</em> hemos omitido la optimizaci&oacute;n de bucles <tt>/ol</tt> de <tt>wcc386</tt> de Watcom. En un par de casos raros vimos que esta opci&oacute;n hac&iacute;a que el compilador Watcom C generara c&oacute;digo m&aacute;quina incorrecto. Si la vuelve a a&ntilde;adir en su makefile, quiz&aacute; gane algo de velocidad, con un ligero riesgo de c&oacute;digo defectuoso.</p>
+
+<p> En <em>Linux</em> o <em>FreeBSD</em> puede probar la opci&oacute;n <tt>-O3</tt> de gcc en lugar de <tt>-O2</tt>. Integra en l&iacute;nea las rutinas peque&ntilde;as, lo que mejora algo la velocidad, pero crea un ejecutable mayor. Tambi&eacute;n puede probar el <a class="external" href="http://www.intel.com/cd/software/products/asmo-na/eng/compilers/clin/index.htm">compilador Intel C++ para Linux</a>. Es compatible con GNU C, pero quiz&aacute; tenga que ajustar su makefile.</p>
+
+<!-- ..\docs\e2c.txt -->
+
+<a name="_525_commonproblems"></a><a name="commonproblems"></a><h3>6.4.12 Problemas habituales</h3>
+<p> Muchos programas grandes se han traducido y compilado con &eacute;xito con cada uno de los compiladores de C admitidos, y el traductor es ya bastante estable.</p>
+
+<!-- ..\docs\e2c.txt -->
+
+<a name="_526_note"></a><a name="note"></a><h4>6.4.12.1 Nota:</h4>
+<p> En <em>Windows</em>, si llama a una rutina de C con la convenci&oacute;n de llamada cdecl (en lugar de stdcall), debe poner un car&aacute;cter '<tt>+</tt>' al principio del nombre de la rutina en <a href="std_dll.html#_5415_define_c_proc">define_c_proc</a> y <a href="std_dll.html#_5423_define_c_func">define_c_func</a>. Si no, la llamada puede no funcionar con el int&eacute;rprete <tt>eui</tt>.</p>
+
+<p> En algunos casos, una rutina enorme de Euphoria traducida a C resulta demasiado grande para el compilador de C. Si le ocurre, haga la rutina m&aacute;s peque&ntilde;a y sencilla. Tambi&eacute;n puede desactivar en el makefile la optimizaci&oacute;n de C solo para el archivo <tt>.c</tt> que falla. Puede ayudar adem&aacute;s dividir una sola declaraci&oacute;n constant de muchas variables en declaraciones separadas de una variable cada una. Euphoria no limita el tama&ntilde;o de una rutina ni de un archivo, pero la mayor&iacute;a de los compiladores de C s&iacute;. El traductor crea autom&aacute;ticamente varios archivos .c peque&ntilde;os a partir de un archivo grande de Euphoria para no sobrecargar el compilador de C, pero no divide una rutina grande en otras m&aacute;s peque&ntilde;as.</p>
+
+<p> 
+<!-- ..\docs\dynamic.txt -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="bind.html"><img src="images/prev.png" /></a></td>
+									<td><a href="miniguide.html">Arriba</a></td>
+									<td><a href="dynamic.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Contenido</a></td>
+									<td><a href="key_index.html">&Iacute;ndice</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="syntax_toc.html">5 Sintaxis formal</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="bind.html">6.3 Ofuscaci&oacute;n (shrouding) y enlace</a>
+									</td>
+									<td width="20%">
+										Arriba: <a href="miniguide.html">6 Minigu&iacute;as</a>
+									</td>
+									<td width="20%">
+										<a href="dynamic.html">6.5 Llamada indirecta a rutinas</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="tools.html">7 Herramientas incluidas</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

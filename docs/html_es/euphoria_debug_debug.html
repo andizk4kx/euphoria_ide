@@ -1,0 +1,625 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="es">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria: el manual</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			b&uacute;squeda por nombre de <b>rutina</b> o de <b>constante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_unittest.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Arriba</a></td>
+									<td><a href="std_win32_msgbox.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Contenido</a></td>
+									<td><a href="key_index.html">&Iacute;ndice</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Herramientas incluidas</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_unittest.html">8.54 Marco de pruebas unitarias</a>
+									</td>
+									<td width="20%">
+										Arriba: <a href="apiref.html">8 Referencia de la API</a>
+									</td>
+									<td width="20%">
+										<a href="std_win32_msgbox.html">8.56 Cuadro de mensaje de Windows</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notas de la versi&oacute;n</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\include\euphoria\debug\debug.e -->
+
+<a name="_6429_debuggingtools"></a><a name="debuggingtools"></a><h2>8.55 Herramientas de depuraci&oacute;n</h2>
+<p> <div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="euphoria_debug_debug.html#_6429_debuggingtools">8.55 Herramientas de depuraci&oacute;n</a></div>
+<div class="toc_3"><a href="euphoria_debug_debug.html#_6430_callstackconstants">8.55.1 Constantes de la pila de llamadas</a></div>
+<div class="toc_4"><a href="euphoria_debug_debug.html#_6432_cs_routine_name">8.55.1.1 CS_ROUTINE_NAME</a></div>
+<div class="toc_4"><a href="euphoria_debug_debug.html#_6434_cs_file_name">8.55.1.2 CS_FILE_NAME</a></div>
+<div class="toc_4"><a href="euphoria_debug_debug.html#_6436_cs_line_no">8.55.1.3 CS_LINE_NO</a></div>
+<div class="toc_4"><a href="euphoria_debug_debug.html#_6438_cs_routine_sym">8.55.1.4 CS_ROUTINE_SYM</a></div>
+<div class="toc_4"><a href="euphoria_debug_debug.html#_6440_cs_pc">8.55.1.5 CS_PC</a></div>
+<div class="toc_4"><a href="euphoria_debug_debug.html#_6442_cs_gline">8.55.1.6 CS_GLINE</a></div>
+<div class="toc_3"><a href="euphoria_debug_debug.html#_6443_debug_routineenumtype">8.55.2 Tipo enum DEBUG_ROUTINE</a></div>
+<div class="toc_4"><a href="euphoria_debug_debug.html#_6445_show_debug">8.55.2.1 SHOW_DEBUG</a></div>
+<div class="toc_4"><a href="euphoria_debug_debug.html#_6447_display_var">8.55.2.2 DISPLAY_VAR</a></div>
+<div class="toc_4"><a href="euphoria_debug_debug.html#_6449_update_globals">8.55.2.3 UPDATE_GLOBALS</a></div>
+<div class="toc_4"><a href="euphoria_debug_debug.html#_6451_debug_screen">8.55.2.4 DEBUG_SCREEN</a></div>
+<div class="toc_4"><a href="euphoria_debug_debug.html#_6453_erase_privates">8.55.2.5 ERASE_PRIVATES</a></div>
+<div class="toc_4"><a href="euphoria_debug_debug.html#_6455_erase_symbol">8.55.2.6 ERASE_SYMBOL</a></div>
+<div class="toc_3"><a href="euphoria_debug_debug.html#_6456_debuggingroutines">8.55.3 Rutinas de depuraci&oacute;n</a></div>
+<div class="toc_4"><a href="euphoria_debug_debug.html#_6458_call_stack">8.55.3.1 call_stack</a></div>
+<div class="toc_4"><a href="euphoria_debug_debug.html#_6461_m_init_debugger">8.55.3.2 M_INIT_DEBUGGER</a></div>
+<div class="toc_4"><a href="euphoria_debug_debug.html#_6463_initialize_debugger">8.55.3.3 initialize_debugger</a></div>
+<div class="toc_4"><a href="euphoria_debug_debug.html#_6466_set_debug_rid">8.55.3.4 set_debug_rid</a></div>
+<div class="toc_4"><a href="euphoria_debug_debug.html#_6468_read_object">8.55.3.5 read_object</a></div>
+<div class="toc_4"><a href="euphoria_debug_debug.html#_6470_trace_off">8.55.3.6 trace_off</a></div>
+<div class="toc_4"><a href="euphoria_debug_debug.html#_6472_disable_trace">8.55.3.7 disable_trace</a></div>
+<div class="toc_4"><a href="euphoria_debug_debug.html#_6474_step_over">8.55.3.8 step_over</a></div>
+<div class="toc_4"><a href="euphoria_debug_debug.html#_6476_abort_program">8.55.3.9 abort_program</a></div>
+<div class="toc_4"><a href="euphoria_debug_debug.html#_6478_get_current_line">8.55.3.10 get_current_line</a></div>
+<div class="toc_4"><a href="euphoria_debug_debug.html#_6480_symbol_lookup">8.55.3.11 symbol_lookup</a></div>
+<div class="toc_4"><a href="euphoria_debug_debug.html#_6482_get_pc">8.55.3.12 get_pc</a></div>
+<div class="toc_4"><a href="euphoria_debug_debug.html#_6484_is_novalue">8.55.3.13 is_novalue</a></div>
+<div class="toc_4"><a href="euphoria_debug_debug.html#_6486_debugger_call_stack">8.55.3.14 debugger_call_stack</a></div>
+<div class="toc_4"><a href="euphoria_debug_debug.html#_6488_break_routine">8.55.3.15 break_routine</a></div>
+<div class="toc_4"><a href="euphoria_debug_debug.html#_6490_get_name">8.55.3.16 get_name</a></div>
+<div class="toc_4"><a href="euphoria_debug_debug.html#_6492_get_source">8.55.3.17 get_source</a></div>
+<div class="toc_4"><a href="euphoria_debug_debug.html#_6494_get_file_no">8.55.3.18 get_file_no</a></div>
+<div class="toc_4"><a href="euphoria_debug_debug.html#_6496_get_file_name">8.55.3.19 get_file_name</a></div>
+<div class="toc_4"><a href="euphoria_debug_debug.html#_6498_get_file_line">8.55.3.20 get_file_line</a></div>
+<div class="toc_4"><a href="euphoria_debug_debug.html#_6500_get_next">8.55.3.21 get_next</a></div>
+<div class="toc_4"><a href="euphoria_debug_debug.html#_6502_is_variable">8.55.3.22 is_variable</a></div>
+<div class="toc_4"><a href="euphoria_debug_debug.html#_6504_get_parameter_syms">8.55.3.23 get_parameter_syms</a></div>
+<div class="toc_4"><a href="euphoria_debug_debug.html#_6506_get_symbol_table">8.55.3.24 get_symbol_table</a></div>
+</div>
+</div>
+</p>
+
+<!-- ..\include\euphoria\debug\debug.e -->
+
+<a name="_6430_callstackconstants"></a><a name="callstackconstants"></a><h3>8.55.1 Constantes de la pila de llamadas</h3>
+<p> 
+<a name="debugcs_routine_name"></a><a name="routine_name"></a> </p>
+
+<!-- ..\include\euphoria\debug\debug.e -->
+
+<a name="_6432_cs_routine_name"></a><a name="cs_routine_name"></a><h4>8.55.1.1 CS_ROUTINE_NAME</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/debug/debug.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">debug</font>
+<font color="#0000FF">public enum </font><font color="#330033">CS_ROUTINE_NAME</font>
+</pre>
+
+<p>  CS_ROUTINE_NAME: &iacute;ndice del nombre de la rutina en la secuencia devuelta por <a href="euphoria_debug_debug.html#_6458_call_stack">call_stack</a> </p>
+
+<p> 
+<a name="debugcs_file_name"></a><a name="file_name"></a> </p>
+
+<!-- ..\include\euphoria\debug\debug.e -->
+
+<a name="_6434_cs_file_name"></a><a name="cs_file_name"></a><h4>8.55.1.2 CS_FILE_NAME</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/debug/debug.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">debug</font>
+<font color="#0000FF">public enum </font><font color="#330033">CS_FILE_NAME</font>
+</pre>
+
+<p>  CS_FILE_NAME: &iacute;ndice del nombre del archivo en la secuencia devuelta por <a href="euphoria_debug_debug.html#_6458_call_stack">call_stack</a> </p>
+
+<p> 
+<a name="debugcs_line_no"></a><a name="line_no"></a> </p>
+
+<!-- ..\include\euphoria\debug\debug.e -->
+
+<a name="_6436_cs_line_no"></a><a name="cs_line_no"></a><h4>8.55.1.3 CS_LINE_NO</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/debug/debug.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">debug</font>
+<font color="#0000FF">public enum </font><font color="#330033">CS_LINE_NO</font>
+</pre>
+
+<p>  CS_LINE_NO: &iacute;ndice del n&uacute;mero de l&iacute;nea en la secuencia devuelta por <a href="euphoria_debug_debug.html#_6458_call_stack">call_stack</a> </p>
+
+<p> 
+<a name="debugcs_routine_sym"></a><a name="routine_sym"></a> </p>
+
+<!-- ..\include\euphoria\debug\debug.e -->
+
+<a name="_6438_cs_routine_sym"></a><a name="cs_routine_sym"></a><h4>8.55.1.4 CS_ROUTINE_SYM</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/debug/debug.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">debug</font>
+<font color="#0000FF">public enum </font><font color="#330033">CS_ROUTINE_SYM</font>
+</pre>
+
+<p>  CS_ROUTINE_SYM: (solo depurador) puntero al s&iacute;mbolo de la rutina </p>
+
+<p> 
+<a name="debugcs_pc"></a><a name="pc"></a> </p>
+
+<!-- ..\include\euphoria\debug\debug.e -->
+
+<a name="_6440_cs_pc"></a><a name="cs_pc"></a><h4>8.55.1.5 CS_PC</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/debug/debug.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">debug</font>
+<font color="#0000FF">public enum </font><font color="#330033">CS_PC</font>
+</pre>
+
+<p>  CS_PC: (solo depurador) el puntero del contador de programa de esta rutina </p>
+
+<p> 
+<a name="debugcs_gline"></a><a name="gline"></a> </p>
+
+<!-- ..\include\euphoria\debug\debug.e -->
+
+<a name="_6442_cs_gline"></a><a name="cs_gline"></a><h4>8.55.1.6 CS_GLINE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/debug/debug.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">debug</font>
+<font color="#0000FF">public enum </font><font color="#330033">CS_GLINE</font>
+</pre>
+
+<p>  CS_GLINE: (solo depurador) el &iacute;ndice en la matriz global de l&iacute;neas </p>
+
+<!-- ..\include\euphoria\debug\debug.e -->
+
+<a name="_6443_debug_routineenumtype"></a><a name="debug_routineenumtype"></a><h3>8.55.2 Tipo enum DEBUG_ROUTINE</h3>
+<p> Estas constantes sirven para registrar rutinas de euphoria que realizan distintas tareas del depurador, como mostrar informaci&oacute;n o esperar una entrada del usuario.</p>
+
+<p> 
+<a name="debugshow_debug"></a><a name="debug"></a> </p>
+
+<!-- ..\include\euphoria\debug\debug.e -->
+
+<a name="_6445_show_debug"></a><a name="show_debug"></a><h4>8.55.2.1 SHOW_DEBUG</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/debug/debug.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">debug</font>
+<font color="#0000FF">public enum </font><font color="#330033">SHOW_DEBUG</font>
+</pre>
+
+<p>  SHOW_DEBUG un procedimiento que recibe un par&aacute;metro entero, la l&iacute;nea actual en la tabla global de l&iacute;neas</p>
+
+<p> 
+<a name="debugdisplay_var"></a><a name="var"></a> </p>
+
+<!-- ..\include\euphoria\debug\debug.e -->
+
+<a name="_6447_display_var"></a><a name="display_var"></a><h4>8.55.2.2 DISPLAY_VAR</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/debug/debug.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">debug</font>
+<font color="#0000FF">public enum </font><font color="#330033">DISPLAY_VAR</font>
+</pre>
+
+<p>  DISPLAY_VAR Un procedimiento que recibe un puntero a la variable en la tabla de s&iacute;mbolos y un indicador de si el usuario solicit&oacute; esa variable. Euphoria suele llamarlo cuando se asigna un valor a una variable.</p>
+
+<p> 
+<a name="debugupdate_globals"></a><a name="globals"></a> </p>
+
+<!-- ..\include\euphoria\debug\debug.e -->
+
+<a name="_6449_update_globals"></a><a name="update_globals"></a><h4>8.55.2.3 UPDATE_GLOBALS</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/debug/debug.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">debug</font>
+<font color="#0000FF">public enum </font><font color="#330033">UPDATE_GLOBALS</font>
+</pre>
+
+<p>  UPDATE_GLOBALS Un procedimiento que se llama cuando la pantalla de depuraci&oacute;n debe actualizar las variables no privadas</p>
+
+<p> 
+<a name="debugdebug_screen"></a><a name="screen"></a> </p>
+
+<!-- ..\include\euphoria\debug\debug.e -->
+
+<a name="_6451_debug_screen"></a><a name="debug_screen"></a><h4>8.55.2.4 DEBUG_SCREEN</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/debug/debug.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">debug</font>
+<font color="#0000FF">public enum </font><font color="#330033">DEBUG_SCREEN</font>
+</pre>
+
+<p>  DEBUG_SCREEN: se llama cuando el depurador debe terminar de mostrar y esperar una entrada del usuario antes de continuar </p>
+
+<p> 
+<a name="debugerase_privates"></a><a name="privates"></a> </p>
+
+<!-- ..\include\euphoria\debug\debug.e -->
+
+<a name="_6453_erase_privates"></a><a name="erase_privates"></a><h4>8.55.2.5 ERASE_PRIVATES</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/debug/debug.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">debug</font>
+<font color="#0000FF">public enum </font><font color="#330033">ERASE_PRIVATES</font>
+</pre>
+
+<p>  ERASE_PRIVATES: un procedimiento que recibe un puntero a la rutina que ha salido de su &aacute;mbito y cuyos s&iacute;mbolos deben quitarse de la pantalla. </p>
+
+<p> 
+<a name="debugerase_symbol"></a><a name="symbol"></a> </p>
+
+<!-- ..\include\euphoria\debug\debug.e -->
+
+<a name="_6455_erase_symbol"></a><a name="erase_symbol"></a><h4>8.55.2.6 ERASE_SYMBOL</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/debug/debug.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">debug</font>
+<font color="#0000FF">public enum </font><font color="#330033">ERASE_SYMBOL</font>
+</pre>
+
+<p>  ERASE_SYMBOL: un procedimiento que recibe un puntero al s&iacute;mbolo que debe quitarse de la pantalla </p>
+
+<!-- ..\include\euphoria\debug\debug.e -->
+
+<a name="_6456_debuggingroutines"></a><a name="debuggingroutines"></a><h3>8.55.3 Rutinas de depuraci&oacute;n</h3>
+<p> 
+<a name="debugcall_stack"></a><a name="stack"></a> </p>
+
+<!-- ..\include\euphoria\debug\debug.e -->
+
+<a name="_6458_call_stack"></a><a name="call_stack"></a><h4>8.55.3.1 call_stack</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/debug/debug.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">debug</font>
+<font color="#0000FF">public function </font><font color="#330033">call_stack</font><font color="#880033">()</font>
+</pre>
+
+<p> Devuelve informaci&oacute;n sobre la pila de llamadas del c&oacute;digo en ejecuci&oacute;n.</p>
+
+<!-- ..\include\euphoria\debug\debug.e -->
+
+<a name="_6459_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Una secuencia en la que cada elemento representa un nivel de la pila de llamadas. V&eacute;anse las <a href="euphoria_debug_debug.html#_6430_callstackconstants">Constantes de la pila de llamadas</a> para acceder a esa informaci&oacute;n. </p>
+<ol><li>nombre de la rutina
+</li><li>nombre del archivo
+</li><li>n&uacute;mero de l&iacute;nea
+</li></ol>
+<p> 
+<a name="debugm_init_debugger"></a><a name="init_debugger"></a> </p>
+
+<!-- ..\include\euphoria\debug\debug.e -->
+
+<a name="_6461_m_init_debugger"></a><a name="m_init_debugger"></a><h4>8.55.3.2 M_INIT_DEBUGGER</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/debug/debug.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">debug</font>
+<font color="#0000FF">public constant </font><font color="#330033">M_INIT_DEBUGGER</font>
+</pre>
+
+<p> 
+<a name="debuginitialize_debugger"></a><a name="debugger"></a> </p>
+
+<!-- ..\include\euphoria\debug\debug.e -->
+
+<a name="_6463_initialize_debugger"></a><a name="initialize_debugger"></a><h4>8.55.3.3 initialize_debugger</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/debug/debug.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">debug</font>
+<font color="#0000FF">public procedure </font><font color="#330033">initialize_debugger</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">init_ptr</font><font color="#880033">)</font>
+</pre>
+
+<p> Inicializa un depurador externo. Tambi&eacute;n se puede llamar desde un depurador compilado en una DLL / SO.</p>
+
+<!-- ..\include\euphoria\debug\debug.e -->
+
+<a name="_6464_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>init_ptr</tt>: el resultado de <tt><a href="std_machine.html#_5836_machine_func">machine_func</a>( M_INIT_DEBUGGER, {} )</tt>.
+</li></ol>
+<p> 
+<a name="debugset_debug_rid"></a><a name="debug_rid"></a> </p>
+
+<!-- ..\include\euphoria\debug\debug.e -->
+
+<a name="_6466_set_debug_rid"></a><a name="set_debug_rid"></a><h4>8.55.3.4 set_debug_rid</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/debug/debug.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">debug</font>
+<font color="#0000FF">public procedure </font><font color="#330033">set_debug_rid</font><font color="#880033">(</font><font color="#330033">DEBUG_ROUTINE rtn, </font><font color="#0000FF">integer </font><font color="#330033">rid</font><font color="#880033">)</font>
+</pre>
+
+<p> 
+<a name="debugread_object"></a><a name="object"></a> </p>
+
+<!-- ..\include\euphoria\debug\debug.e -->
+
+<a name="_6468_read_object"></a><a name="read_object"></a><h4>8.55.3.5 read_object</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/debug/debug.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">debug</font>
+<font color="#0000FF">public function </font><font color="#330033">read_object</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">sym</font><font color="#880033">)</font>
+</pre>
+
+<p> 
+<a name="debugtrace_off"></a><a name="off"></a> </p>
+
+<!-- ..\include\euphoria\debug\debug.e -->
+
+<a name="_6470_trace_off"></a><a name="trace_off"></a><h4>8.55.3.6 trace_off</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/debug/debug.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">debug</font>
+<font color="#0000FF">public procedure </font><font color="#330033">trace_off</font><font color="#880033">()</font>
+</pre>
+
+<p> 
+<a name="debugdisable_trace"></a><a name="trace"></a> </p>
+
+<!-- ..\include\euphoria\debug\debug.e -->
+
+<a name="_6472_disable_trace"></a><a name="disable_trace"></a><h4>8.55.3.7 disable_trace</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/debug/debug.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">debug</font>
+<font color="#0000FF">public procedure </font><font color="#330033">disable_trace</font><font color="#880033">()</font>
+</pre>
+
+<p> 
+<a name="debugstep_over"></a><a name="over"></a> </p>
+
+<!-- ..\include\euphoria\debug\debug.e -->
+
+<a name="_6474_step_over"></a><a name="step_over"></a><h4>8.55.3.8 step_over</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/debug/debug.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">debug</font>
+<font color="#0000FF">public procedure </font><font color="#330033">step_over</font><font color="#880033">()</font>
+</pre>
+
+<p> 
+<a name="debugabort_program"></a><a name="program"></a> </p>
+
+<!-- ..\include\euphoria\debug\debug.e -->
+
+<a name="_6476_abort_program"></a><a name="abort_program"></a><h4>8.55.3.9 abort_program</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/debug/debug.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">debug</font>
+<font color="#0000FF">public procedure </font><font color="#330033">abort_program</font><font color="#880033">()</font>
+</pre>
+
+<p> 
+<a name="debugget_current_line"></a><a name="current_line"></a> </p>
+
+<!-- ..\include\euphoria\debug\debug.e -->
+
+<a name="_6478_get_current_line"></a><a name="get_current_line"></a><h4>8.55.3.10 get_current_line</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/debug/debug.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">debug</font>
+<font color="#0000FF">public function </font><font color="#330033">get_current_line</font><font color="#880033">()</font>
+</pre>
+
+<p> 
+<a name="debugsymbol_lookup"></a><a name="lookup"></a> </p>
+
+<!-- ..\include\euphoria\debug\debug.e -->
+
+<a name="_6480_symbol_lookup"></a><a name="symbol_lookup"></a><h4>8.55.3.11 symbol_lookup</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/debug/debug.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">debug</font>
+<font color="#0000FF">public function </font><font color="#330033">symbol_lookup</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">name, </font><font color="#0000FF">integer </font><font color="#330033">line = get_current_line</font><font color="#993333">()</font><font color="#330033">,</font>
+<font color="#0000FF">        atom </font><font color="#330033">pc = get_pc</font><font color="#993333">()</font><font color="#880033">)</font>
+</pre>
+
+<p> 
+<a name="debugget_pc"></a><a name="pc"></a> </p>
+
+<!-- ..\include\euphoria\debug\debug.e -->
+
+<a name="_6482_get_pc"></a><a name="get_pc"></a><h4>8.55.3.12 get_pc</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/debug/debug.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">debug</font>
+<font color="#0000FF">public function </font><font color="#330033">get_pc</font><font color="#880033">()</font>
+</pre>
+
+<p> 
+<a name="debugis_novalue"></a><a name="novalue"></a> </p>
+
+<!-- ..\include\euphoria\debug\debug.e -->
+
+<a name="_6484_is_novalue"></a><a name="is_novalue"></a><h4>8.55.3.13 is_novalue</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/debug/debug.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">debug</font>
+<font color="#0000FF">public function </font><font color="#330033">is_novalue</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">sym_ptr</font><font color="#880033">)</font>
+</pre>
+
+<p> 
+<a name="debugdebugger_call_stack"></a><a name="call_stack"></a> </p>
+
+<!-- ..\include\euphoria\debug\debug.e -->
+
+<a name="_6486_debugger_call_stack"></a><a name="debugger_call_stack"></a><h4>8.55.3.14 debugger_call_stack</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/debug/debug.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">debug</font>
+<font color="#0000FF">public function </font><font color="#330033">debugger_call_stack</font><font color="#880033">()</font>
+</pre>
+
+<p> 
+<a name="debugbreak_routine"></a><a name="routine"></a> </p>
+
+<!-- ..\include\euphoria\debug\debug.e -->
+
+<a name="_6488_break_routine"></a><a name="break_routine"></a><h4>8.55.3.15 break_routine</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/debug/debug.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">debug</font>
+<font color="#0000FF">public function </font><font color="#330033">break_routine</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">routine_sym, </font><font color="#0000FF">integer </font><font color="#330033">enable</font><font color="#880033">)</font>
+</pre>
+
+<p> 
+<a name="debugget_name"></a><a name="name"></a> </p>
+
+<!-- ..\include\euphoria\debug\debug.e -->
+
+<a name="_6490_get_name"></a><a name="get_name"></a><h4>8.55.3.16 get_name</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/debug/debug.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">debug</font>
+<font color="#0000FF">public function </font><font color="#330033">get_name</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">sym</font><font color="#880033">)</font>
+</pre>
+
+<p> 
+<a name="debugget_source"></a><a name="source"></a> </p>
+
+<!-- ..\include\euphoria\debug\debug.e -->
+
+<a name="_6492_get_source"></a><a name="get_source"></a><h4>8.55.3.17 get_source</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/debug/debug.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">debug</font>
+<font color="#0000FF">public function </font><font color="#330033">get_source</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">line</font><font color="#880033">)</font>
+</pre>
+
+<p> 
+<a name="debugget_file_no"></a><a name="file_no"></a> </p>
+
+<!-- ..\include\euphoria\debug\debug.e -->
+
+<a name="_6494_get_file_no"></a><a name="get_file_no"></a><h4>8.55.3.18 get_file_no</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/debug/debug.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">debug</font>
+<font color="#0000FF">public function </font><font color="#330033">get_file_no</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">line</font><font color="#880033">)</font>
+</pre>
+
+<p> 
+<a name="debugget_file_name"></a><a name="file_name"></a> </p>
+
+<!-- ..\include\euphoria\debug\debug.e -->
+
+<a name="_6496_get_file_name"></a><a name="get_file_name"></a><h4>8.55.3.19 get_file_name</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/debug/debug.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">debug</font>
+<font color="#0000FF">public function </font><font color="#330033">get_file_name</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">file_no</font><font color="#880033">)</font>
+</pre>
+
+<p> 
+<a name="debugget_file_line"></a><a name="file_line"></a> </p>
+
+<!-- ..\include\euphoria\debug\debug.e -->
+
+<a name="_6498_get_file_line"></a><a name="get_file_line"></a><h4>8.55.3.20 get_file_line</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/debug/debug.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">debug</font>
+<font color="#0000FF">public function </font><font color="#330033">get_file_line</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">line</font><font color="#880033">)</font>
+</pre>
+
+<p> 
+<a name="debugget_next"></a><a name="next"></a> </p>
+
+<!-- ..\include\euphoria\debug\debug.e -->
+
+<a name="_6500_get_next"></a><a name="get_next"></a><h4>8.55.3.21 get_next</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/debug/debug.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">debug</font>
+<font color="#0000FF">public function </font><font color="#330033">get_next</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">sym</font><font color="#880033">)</font>
+</pre>
+
+<p> 
+<a name="debugis_variable"></a><a name="variable"></a> </p>
+
+<!-- ..\include\euphoria\debug\debug.e -->
+
+<a name="_6502_is_variable"></a><a name="is_variable"></a><h4>8.55.3.22 is_variable</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/debug/debug.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">debug</font>
+<font color="#0000FF">public function </font><font color="#330033">is_variable</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">sym_ptr</font><font color="#880033">)</font>
+</pre>
+
+<p> 
+<a name="debugget_parameter_syms"></a><a name="parameter_syms"></a> </p>
+
+<!-- ..\include\euphoria\debug\debug.e -->
+
+<a name="_6504_get_parameter_syms"></a><a name="get_parameter_syms"></a><h4>8.55.3.23 get_parameter_syms</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/debug/debug.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">debug</font>
+<font color="#0000FF">public function </font><font color="#330033">get_parameter_syms</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">rtn_sym</font><font color="#880033">)</font>
+</pre>
+
+<p> 
+<a name="debugget_symbol_table"></a><a name="symbol_table"></a> </p>
+
+<!-- ..\include\euphoria\debug\debug.e -->
+
+<a name="_6506_get_symbol_table"></a><a name="get_symbol_table"></a><h4>8.55.3.24 get_symbol_table</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/debug/debug.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">debug</font>
+<font color="#0000FF">public function </font><font color="#330033">get_symbol_table</font><font color="#880033">()</font>
+</pre>
+
+<p> 
+<!-- ..\include\std\win32\msgbox.e -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_unittest.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Arriba</a></td>
+									<td><a href="std_win32_msgbox.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Contenido</a></td>
+									<td><a href="key_index.html">&Iacute;ndice</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Herramientas incluidas</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_unittest.html">8.54 Marco de pruebas unitarias</a>
+									</td>
+									<td width="20%">
+										Arriba: <a href="apiref.html">8 Referencia de la API</a>
+									</td>
+									<td width="20%">
+										<a href="std_win32_msgbox.html">8.56 Cuadro de mensaje de Windows</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notas de la versi&oacute;n</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

@@ -1,0 +1,1354 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="fr">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria&nbsp;: le manuel</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			recherche par nom de <b>routine</b> ou de <b>constante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_console.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Haut</a></td>
+									<td><a href="std_filesys.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Outils fournis</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_console.html">8.3 Console</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="apiref.html">8 R&eacute;f&eacute;rence de l'API</a>
+									</td>
+									<td width="20%">
+										<a href="std_filesys.html">8.5 Syst&egrave;me de fichiers</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notes de version</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_930_dateandtime"></a><a name="dateandtime"></a><h2>8.4 Date et heure</h2>
+<p> <div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="std_datetime.html#_930_dateandtime">8.4 Date et heure</a></div>
+<div class="toc_3"><a href="std_datetime.html#_931_localizedvariables">8.4.1 Variables localis&eacute;es</a></div>
+<div class="toc_4"><a href="std_datetime.html#_933_month_names">8.4.1.1 month_names</a></div>
+<div class="toc_4"><a href="std_datetime.html#_935_month_abbrs">8.4.1.2 month_abbrs</a></div>
+<div class="toc_4"><a href="std_datetime.html#_937_day_names">8.4.1.3 day_names</a></div>
+<div class="toc_4"><a href="std_datetime.html#_939_day_abbrs">8.4.1.4 day_abbrs</a></div>
+<div class="toc_4"><a href="std_datetime.html#_941_ampm">8.4.1.5 ampm</a></div>
+<div class="toc_3"><a href="std_datetime.html#_942_dateandtimetypeaccessors">8.4.2 Constantes d'acc&egrave;s du type date et heure</a></div>
+<div class="toc_4"><a href="std_datetime.html#_944_year">8.4.2.1 YEAR</a></div>
+<div class="toc_4"><a href="std_datetime.html#_946_month">8.4.2.2 MONTH</a></div>
+<div class="toc_4"><a href="std_datetime.html#_948_day">8.4.2.3 DAY</a></div>
+<div class="toc_4"><a href="std_datetime.html#_950_hour">8.4.2.4 HOUR</a></div>
+<div class="toc_4"><a href="std_datetime.html#_952_minute">8.4.2.5 MINUTE</a></div>
+<div class="toc_4"><a href="std_datetime.html#_954_second">8.4.2.6 SECOND</a></div>
+<div class="toc_3"><a href="std_datetime.html#_955_intervals">8.4.3 Intervalles</a></div>
+<div class="toc_4"><a href="std_datetime.html#_957_years">8.4.3.1 YEARS</a></div>
+<div class="toc_4"><a href="std_datetime.html#_959_months">8.4.3.2 MONTHS</a></div>
+<div class="toc_4"><a href="std_datetime.html#_961_weeks">8.4.3.3 WEEKS</a></div>
+<div class="toc_4"><a href="std_datetime.html#_963_days">8.4.3.4 DAYS</a></div>
+<div class="toc_4"><a href="std_datetime.html#_965_hours">8.4.3.5 HOURS</a></div>
+<div class="toc_4"><a href="std_datetime.html#_967_minutes">8.4.3.6 MINUTES</a></div>
+<div class="toc_4"><a href="std_datetime.html#_969_seconds">8.4.3.7 SECONDS</a></div>
+<div class="toc_4"><a href="std_datetime.html#_971_date">8.4.3.8 DATE</a></div>
+<div class="toc_3"><a href="std_datetime.html#_972_types">8.4.4 Types</a></div>
+<div class="toc_4"><a href="std_datetime.html#_974_datetime">8.4.4.1 datetime</a></div>
+<div class="toc_3"><a href="std_datetime.html#_981_routines">8.4.5 Routines</a></div>
+<div class="toc_4"><a href="std_datetime.html#_983_time">8.4.5.1 time</a></div>
+<div class="toc_4"><a href="std_datetime.html#_989_date">8.4.5.2 date</a></div>
+<div class="toc_4"><a href="std_datetime.html#_995_from_date">8.4.5.3 from_date</a></div>
+<div class="toc_4"><a href="std_datetime.html#_1001_now">8.4.5.4 now</a></div>
+<div class="toc_4"><a href="std_datetime.html#_1006_now_gmt">8.4.5.5 now_gmt</a></div>
+<div class="toc_4"><a href="std_datetime.html#_1011_new">8.4.5.6 new</a></div>
+<div class="toc_4"><a href="std_datetime.html#_1016_new_time">8.4.5.7 new_time</a></div>
+<div class="toc_4"><a href="std_datetime.html#_1021_weeks_day">8.4.5.8 weeks_day</a></div>
+<div class="toc_4"><a href="std_datetime.html#_1026_years_day">8.4.5.9 years_day</a></div>
+<div class="toc_4"><a href="std_datetime.html#_1032_is_leap_year">8.4.5.10 is_leap_year</a></div>
+<div class="toc_4"><a href="std_datetime.html#_1038_days_in_month">8.4.5.11 days_in_month</a></div>
+<div class="toc_4"><a href="std_datetime.html#_1044_days_in_year">8.4.5.12 days_in_year</a></div>
+<div class="toc_4"><a href="std_datetime.html#_1050_to_unix">8.4.5.13 to_unix</a></div>
+<div class="toc_4"><a href="std_datetime.html#_1056_from_unix">8.4.5.14 from_unix</a></div>
+<div class="toc_4"><a href="std_datetime.html#_1062_format">8.4.5.15 format</a></div>
+<div class="toc_4"><a href="std_datetime.html#_1070_parse">8.4.5.16 parse</a></div>
+<div class="toc_4"><a href="std_datetime.html#_1079_add">8.4.5.17 add</a></div>
+<div class="toc_4"><a href="std_datetime.html#_1086_subtract">8.4.5.18 subtract</a></div>
+<div class="toc_4"><a href="std_datetime.html#_1093_diff">8.4.5.19 diff</a></div>
+</div>
+</div>
+</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_931_localizedvariables"></a><a name="localizedvariables"></a><h3>8.4.1 Variables localis&eacute;es</h3>
+<p> 
+<a name="datetimemonth_names"></a><a name="names"></a> </p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_933_month_names"></a><a name="month_names"></a><h4>8.4.1.1 month_names</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/datetime.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">datetime</font>
+<font color="#0000FF">public sequence </font><font color="#330033">month_names</font>
+</pre>
+
+<p>   Noms des mois</p>
+
+<p> 
+<a name="datetimemonth_abbrs"></a><a name="abbrs"></a> </p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_935_month_abbrs"></a><a name="month_abbrs"></a><h4>8.4.1.2 month_abbrs</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/datetime.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">datetime</font>
+<font color="#0000FF">public sequence </font><font color="#330033">month_abbrs</font>
+</pre>
+
+<p>   Abr&eacute;viations des noms de mois</p>
+
+<p> 
+<a name="datetimeday_names"></a><a name="names"></a> </p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_937_day_names"></a><a name="day_names"></a><h4>8.4.1.3 day_names</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/datetime.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">datetime</font>
+<font color="#0000FF">public sequence </font><font color="#330033">day_names</font>
+</pre>
+
+<p>   Noms des jours</p>
+
+<p> 
+<a name="datetimeday_abbrs"></a><a name="abbrs"></a> </p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_939_day_abbrs"></a><a name="day_abbrs"></a><h4>8.4.1.4 day_abbrs</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/datetime.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">datetime</font>
+<font color="#0000FF">public sequence </font><font color="#330033">day_abbrs</font>
+</pre>
+
+<p>   Abr&eacute;viations des noms de jours</p>
+
+<p> 
+<a name="datetimeampm"></a> </p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_941_ampm"></a><a name="ampm"></a><h4>8.4.1.5 ampm</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/datetime.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">datetime</font>
+<font color="#0000FF">public sequence </font><font color="#330033">ampm</font>
+</pre>
+
+<p>   AM et PM</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_942_dateandtimetypeaccessors"></a><a name="dateandtimetypeaccessors"></a><h3>8.4.2 Constantes d'acc&egrave;s du type date et heure</h3>
+<p> Ces constantes d'acc&egrave;s s'utilisent avec le type <a href="std_datetime.html#_974_datetime">datetime</a>.</p>
+
+<p> 
+<a name="datetimeyear"></a> </p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_944_year"></a><a name="year"></a><h4>8.4.2.1 YEAR</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/datetime.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">datetime</font>
+<font color="#0000FF">public enum </font><font color="#330033">YEAR</font>
+</pre>
+
+<p>  Ann&eacute;e (compl&egrave;te, par ex. 2010, 1922, )</p>
+
+<p> 
+<a name="datetimemonth"></a> </p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_946_month"></a><a name="month"></a><h4>8.4.2.2 MONTH</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/datetime.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">datetime</font>
+<font color="#0000FF">public enum </font><font color="#330033">MONTH</font>
+</pre>
+
+<p>  Mois (1-12)</p>
+
+<p> 
+<a name="datetimeday"></a> </p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_948_day"></a><a name="day"></a><h4>8.4.2.3 DAY</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/datetime.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">datetime</font>
+<font color="#0000FF">public enum </font><font color="#330033">DAY</font>
+</pre>
+
+<p>  Jour (1-31)</p>
+
+<p> 
+<a name="datetimehour"></a> </p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_950_hour"></a><a name="hour"></a><h4>8.4.2.4 HOUR</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/datetime.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">datetime</font>
+<font color="#0000FF">public enum </font><font color="#330033">HOUR</font>
+</pre>
+
+<p>  Heure (0-23)</p>
+
+<p> 
+<a name="datetimeminute"></a> </p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_952_minute"></a><a name="minute"></a><h4>8.4.2.5 MINUTE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/datetime.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">datetime</font>
+<font color="#0000FF">public enum </font><font color="#330033">MINUTE</font>
+</pre>
+
+<p>  Minute (0-59)</p>
+
+<p> 
+<a name="datetimesecond"></a> </p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_954_second"></a><a name="second"></a><h4>8.4.2.6 SECOND</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/datetime.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">datetime</font>
+<font color="#0000FF">public enum </font><font color="#330033">SECOND</font>
+</pre>
+
+<p>  Seconde (0-59)</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_955_intervals"></a><a name="intervals"></a><h3>8.4.3 Intervalles</h3>
+<p> Ces constantes enum s'utilisent avec les routines <a href="std_datetime.html#_1079_add">add</a> et <a href="std_datetime.html#_1086_subtract">subtract</a>.</p>
+
+<p> 
+<a name="datetimeyears"></a> </p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_957_years"></a><a name="years"></a><h4>8.4.3.1 YEARS</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/datetime.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">datetime</font>
+<font color="#0000FF">public enum </font><font color="#330033">YEARS</font>
+</pre>
+
+<p>  Ann&eacute;es</p>
+
+<p> 
+<a name="datetimemonths"></a> </p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_959_months"></a><a name="months"></a><h4>8.4.3.2 MONTHS</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/datetime.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">datetime</font>
+<font color="#0000FF">public enum </font><font color="#330033">MONTHS</font>
+</pre>
+
+<p>  Mois</p>
+
+<p> 
+<a name="datetimeweeks"></a> </p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_961_weeks"></a><a name="weeks"></a><h4>8.4.3.3 WEEKS</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/datetime.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">datetime</font>
+<font color="#0000FF">public enum </font><font color="#330033">WEEKS</font>
+</pre>
+
+<p>  Semaines</p>
+
+<p> 
+<a name="datetimedays"></a> </p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_963_days"></a><a name="days"></a><h4>8.4.3.4 DAYS</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/datetime.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">datetime</font>
+<font color="#0000FF">public enum </font><font color="#330033">DAYS</font>
+</pre>
+
+<p>  Jours</p>
+
+<p> 
+<a name="datetimehours"></a> </p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_965_hours"></a><a name="hours"></a><h4>8.4.3.5 HOURS</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/datetime.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">datetime</font>
+<font color="#0000FF">public enum </font><font color="#330033">HOURS</font>
+</pre>
+
+<p>  Heures</p>
+
+<p> 
+<a name="datetimeminutes"></a> </p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_967_minutes"></a><a name="minutes"></a><h4>8.4.3.6 MINUTES</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/datetime.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">datetime</font>
+<font color="#0000FF">public enum </font><font color="#330033">MINUTES</font>
+</pre>
+
+<p>  Minutes</p>
+
+<p> 
+<a name="datetimeseconds"></a> </p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_969_seconds"></a><a name="seconds"></a><h4>8.4.3.7 SECONDS</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/datetime.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">datetime</font>
+<font color="#0000FF">public enum </font><font color="#330033">SECONDS</font>
+</pre>
+
+<p>  Secondes</p>
+
+<p> 
+<a name="datetimedate"></a> </p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_971_date"></a><a name="date"></a><h4>8.4.3.8 DATE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/datetime.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">datetime</font>
+<font color="#0000FF">public enum </font><font color="#330033">DATE</font>
+</pre>
+
+<p>  Date</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_972_types"></a><a name="types"></a><h3>8.4.4 Types</h3>
+<p> 
+<a name="datetimedatetime"></a> </p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_974_datetime"></a><a name="datetime"></a><h4>8.4.4.1 datetime</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/datetime.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">datetime</font>
+<font color="#0000FF">public type </font><font color="#330033">datetime</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">o</font><font color="#880033">)</font>
+</pre>
+
+<p>   type datetime</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_975_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>obj</tt>&nbsp;: un objet quelconque, pour &eacute;viter tout plantage.
+</li></ol>
+<!-- ..\include\std\datetime.e -->
+
+<a name="_976_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Un datetime est une s&eacute;quence de longueur six de la forme <tt>{year, month, day_of_month, hour, minute, second}</tt>. Il est v&eacute;rifi&eacute; que ces valeurs sont dans leurs limites.</p>
+
+<p> datetime sert &agrave; d&eacute;clarer une variable de ce type ou &agrave; v&eacute;rifier si une variable en est un. (Voir les exemples ci-dessous.)</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_977_note"></a><a name="note"></a><h5>Remarque&nbsp;:</h5>
+<p> Tous les &eacute;l&eacute;ments doivent &ecirc;tre des entiers, sauf les secondes, qui peuvent &ecirc;tre un entier ou un atome.</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_978_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/datetime.e</font>
+<font color="#330033">datetime x = now</font><font color="#880033">() </font><font color="#FF0055">-- x is a datetime variable, and now() returns a datetime  </font>
+<font color="#330033">? x   </font>
+<font color="#330033">? datetime</font><font color="#880033">(</font><font color="#330033">x</font><font color="#880033">) </font><font color="#FF0055">-- is it a datetime variable?   </font>
+
+<font color="#330033">Result: </font>
+<font color="#880033">{</font><font color="#330033">2019,9,8,3,23,23</font><font color="#880033">}   </font>
+<font color="#330033">1  </font>
+</pre>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_979_example2"></a><a name="example2"></a><h5>Exemple 2&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/datetime.e</font>
+<font color="#0000FF">object </font><font color="#330033">y = </font><font color="#880033">{</font><font color="#330033">2019,1,10</font><font color="#880033">} </font><font color="#FF0055">-- y is not a datetime variable, just a sequence containing a date {year,month,day} </font>
+<font color="#330033">? y </font>
+<font color="#330033">? datetime</font><font color="#880033">(</font><font color="#330033">y</font><font color="#880033">) </font><font color="#FF0055">-- is it a datetime variable?   </font>
+
+<font color="#330033">Result: </font>
+<font color="#880033">{</font><font color="#330033">2019,1,10</font><font color="#880033">}   </font>
+<font color="#330033">0 </font>
+</pre>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_980_example3"></a><a name="example3"></a><h5>Exemple 3&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/datetime.e</font>
+<font color="#330033">datetime z = </font><font color="#880033">{</font><font color="#330033">2019,1,10</font><font color="#880033">} </font><font color="#FF0055">-- z is declared as a datetime type; it is validated on assignment </font>
+<font color="#FF0055">-- Since what we assigned was not a valid datetime variable, we get an error. </font>
+
+<font color="#330033">Result: </font>
+<font color="#330033">type_check failure, z is </font><font color="#880033">{</font><font color="#330033">2019,1,1</font><font color="#880033">} </font>
+</pre>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_981_routines"></a><a name="routines"></a><h3>8.4.5 Routines</h3>
+<p> 
+<a name="eutime"></a> </p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_983_time"></a><a name="time"></a><h4>8.4.5.1 time</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function time</font><font color="#880033">()</font>
+</pre>
+
+<p> renvoie le nombre de secondes &eacute;coul&eacute;es depuis un point fixe du pass&eacute;.</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_984_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>atome</strong> repr&eacute;sentant un nombre absolu de secondes.</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_985_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> La diff&eacute;rence entre deux lectures de <tt>time()</tt> permet par exemple de mesurer la dur&eacute;e d'ex&eacute;cution d'une section de code.</p>
+
+<p> Sur certaines machines, <tt>time()</tt> peut renvoyer un nombre n&eacute;gatif. La diff&eacute;rence entre deux appels de <tt>time()</tt> reste utilisable pour mesurer une dur&eacute;e.</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_986_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">constant </font><font color="#330033">ITERATIONS = 1000000</font>
+<font color="#0000FF">integer </font><font color="#330033">p </font>
+<font color="#0000FF">atom </font><font color="#330033">t0, loop_overhead </font>
+ 
+<font color="#330033">t0 = </font><font color="#0000FF">time</font><font color="#880033">() </font>
+<font color="#0000FF">for </font><font color="#330033">i = 1 </font><font color="#0000FF">to </font><font color="#330033">ITERATIONS </font><font color="#0000FF">do </font>
+<font color="#FF0055">    -- time an empty loop </font>
+<font color="#0000FF">end for </font>
+<font color="#330033">loop_overhead = </font><font color="#0000FF">time</font><font color="#880033">() </font><font color="#330033">- t0 </font>
+ 
+<font color="#330033">t0 = </font><font color="#0000FF">time</font><font color="#880033">() </font>
+<font color="#0000FF">for </font><font color="#330033">i = 1 </font><font color="#0000FF">to </font><font color="#330033">ITERATIONS </font><font color="#0000FF">do </font>
+<font color="#330033">    p = </font><font color="#0000FF">power</font><font color="#880033">(</font><font color="#330033">2, 20</font><font color="#880033">) </font>
+<font color="#0000FF">end for </font>
+<font color="#330033">? </font><font color="#880033">(</font><font color="#0000FF">time</font><font color="#993333">() </font><font color="#330033">- t0 - loop_overhead</font><font color="#880033">)</font><font color="#330033">/ITERATIONS </font>
+<font color="#FF0055">-- calculates time (in seconds) for one call to power </font>
+</pre>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_987_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_datetime.html#_971_date">date</a>, <a href="std_datetime.html#_1001_now">now</a></p>
+
+<p> 
+<a name="eudate"></a> </p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_989_date"></a><a name="date"></a><h4>8.4.5.2 date</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function date</font><font color="#880033">()</font>
+</pre>
+
+<p> renvoie une s&eacute;quence d'informations sur la date actuelle.</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_990_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Une <strong>s&eacute;quence</strong> de longueur 8, ainsi compos&eacute;e&nbsp;: </p>
+<ol><li>ann&eacute;e -- depuis 1900
+</li><li>mois -- janvier = 1
+</li><li>jour -- jour du mois, &agrave; partir de 1
+</li><li>heure -- 0 &agrave; 23
+</li><li>minute -- 0 &agrave; 59
+</li><li>seconde -- 0 &agrave; 59
+</li><li>jour de la semaine -- dimanche = 1
+</li><li>jour de l'ann&eacute;e -- 1er janvier = 1
+</li></ol>
+<!-- ..\include\std\datetime.e -->
+
+<a name="_991_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> La valeur renvoy&eacute;e pour l'ann&eacute;e est en fait le nombre d'ann&eacute;es depuis 1900 (et non les 2 derniers chiffres). En 2000, elle valait 100, en 2001, 101, et ainsi de suite.</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_992_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/datetime.e</font>
+<font color="#0000FF">sequence </font><font color="#330033">now = </font><font color="#0000FF">date</font><font color="#880033">() </font>
+<font color="#FF0055">-- now has: {95,3,24,23,47,38,6,83} </font>
+<font color="#FF0055">-- i.e. Friday March 24, 1995 at 11:47:38pm, day 83 of the year </font>
+</pre>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_993_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_datetime.html#_983_time">time</a>, <a href="std_datetime.html#_1001_now">now</a></p>
+
+<p> 
+<a name="datetimefrom_date"></a><a name="date"></a> </p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_995_from_date"></a><a name="from_date"></a><h4>8.4.5.3 from_date</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/datetime.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">datetime</font>
+<font color="#0000FF">public function </font><font color="#330033">from_date</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">src</font><font color="#880033">)</font>
+</pre>
+
+<p>   convertit une s&eacute;quence au format de la fonction int&eacute;gr&eacute;e <tt>date</tt> en une s&eacute;quence datetime valide.</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_996_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>src</tt>&nbsp;: une s&eacute;quence que <tt>date</tt> aurait pu renvoyer
+</li></ol>
+<!-- ..\include\std\datetime.e -->
+
+<a name="_997_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Une <strong>s&eacute;quence</strong>, plus pr&eacute;cis&eacute;ment un <a href="std_datetime.html#_974_datetime">datetime</a>, correspondant au m&ecirc;me instant.</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_998_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/datetime.e</font>
+
+<font color="#0000FF">sequence </font><font color="#330033">a_date </font>
+<font color="#330033">datetime today </font>
+
+<font color="#330033">a_date = </font><font color="#0000FF">date</font><font color="#880033">() </font>
+<font color="#330033">today = from_date</font><font color="#880033">(</font><font color="#330033">a_date</font><font color="#880033">) </font>
+
+<font color="#330033">?a_date </font>
+<font color="#FF0055">-- {119,9,20,21,0,57,6,263} </font>
+
+<font color="#330033">?today </font>
+<font color="#FF0055">-- {2019,9,20,21,0,57} </font>
+</pre>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_999_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_datetime.html#_971_date">date</a>, <a href="std_datetime.html#_1056_from_unix">from_unix</a>, <a href="std_datetime.html#_1001_now">now</a>, <a href="std_datetime.html#_1011_new">new</a></p>
+
+<p> 
+<a name="datetimenow"></a> </p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1001_now"></a><a name="now"></a><h4>8.4.5.4 now</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/datetime.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">datetime</font>
+<font color="#0000FF">public function </font><font color="#330033">now</font><font color="#880033">()</font>
+</pre>
+
+<p>   cr&eacute;e une valeur datetime initialis&eacute;e avec la date et l'heure actuelles.</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1002_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Une <strong>s&eacute;quence</strong>, plus pr&eacute;cis&eacute;ment un <a href="std_datetime.html#_974_datetime">datetime</a>, correspondant &agrave; l'instant pr&eacute;sent.</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1003_example"></a><a name="example"></a><h5>Exemple&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/datetime.e</font>
+<font color="#330033">datetime dt = now</font><font color="#880033">() </font>
+<font color="#330033">?dt </font>
+
+<font color="#330033">Result: </font>
+
+<font color="#880033">{</font><font color="#330033">2019,09,19,8,47,13</font><font color="#880033">} </font>
+</pre>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1004_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_datetime.html#_995_from_date">from_date</a>, <a href="std_datetime.html#_1056_from_unix">from_unix</a>, <a href="std_datetime.html#_1011_new">new</a>, <a href="std_datetime.html#_1016_new_time">new_time</a>, <a href="std_datetime.html#_1006_now_gmt">now_gmt</a></p>
+
+<p> 
+<a name="datetimenow_gmt"></a><a name="gmt"></a> </p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1006_now_gmt"></a><a name="now_gmt"></a><h4>8.4.5.5 now_gmt</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/datetime.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">datetime</font>
+<font color="#0000FF">public function </font><font color="#330033">now_gmt</font><font color="#880033">()</font>
+</pre>
+
+<p>   cr&eacute;e une valeur datetime dans le fuseau horaire de Greenwich (GMT).</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1007_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Cette fonction renvoie un datetime en GMT, quel que soit le fuseau horaire du syst&egrave;me.</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1008_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/datetime.e</font>
+<font color="#330033">datetime lt = now</font><font color="#880033">() </font><font color="#FF0055">-- local time </font>
+<font color="#330033">datetime gmt = now_gmt</font><font color="#880033">() </font>
+<font color="#330033">?lt </font>
+<font color="#330033">?gmt </font>
+
+<font color="#330033">Result </font><font color="#880033">(</font><font color="#330033">varies depending on </font><font color="#0000FF">time and date</font><font color="#330033">!</font><font color="#880033">)</font><font color="#330033">: </font>
+
+<font color="#330033">This result is from Central Standard Timezone. </font>
+
+<font color="#880033">{</font><font color="#330033">2019,9,23,11,3,42</font><font color="#880033">} </font>
+<font color="#880033">{</font><font color="#330033">2019,9,23,16,3,42</font><font color="#880033">} </font>
+
+</pre>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1009_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_datetime.html#_1001_now">now</a></p>
+
+<p> 
+<a name="datetimenew"></a> </p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1011_new"></a><a name="new"></a><h4>8.4.5.6 new</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/datetime.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">datetime</font>
+<font color="#0000FF">public function </font><font color="#330033">new</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">year = 0, </font><font color="#0000FF">integer </font><font color="#330033">month = 0, </font><font color="#0000FF">integer </font><font color="#330033">day = 0, </font><font color="#0000FF">integer </font><font color="#330033">hour = 0,</font>
+<font color="#0000FF">        integer </font><font color="#330033">minute = 0, </font><font color="#0000FF">atom </font><font color="#330033">second = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   cr&eacute;e une valeur datetime.</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1012_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>year</tt> -- l'ann&eacute;e compl&egrave;te.
+</li><li><tt>month</tt> -- le mois (1-12).
+</li><li><tt>day</tt> -- le jour du mois (1-31).
+</li><li><tt>hour</tt> -- l'heure (0-23) (0 par d&eacute;faut)
+</li><li><tt>minute</tt> -- la minute (0-59) (0 par d&eacute;faut)
+</li><li><tt>second</tt> -- la seconde (0-59) (0 par d&eacute;faut)
+</li></ol>
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1013_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">dt = new</font><font color="#880033">(</font><font color="#330033">2010, 1, 1, 0, 0, 0</font><font color="#880033">)</font>
+<font color="#FF0055">-- dt is Jan 1st, 2010 </font>
+</pre>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1014_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_datetime.html#_995_from_date">from_date</a>, <a href="std_datetime.html#_1056_from_unix">from_unix</a>, <a href="std_datetime.html#_1001_now">now</a>, <a href="std_datetime.html#_1016_new_time">new_time</a></p>
+
+<p> 
+<a name="datetimenew_time"></a><a name="time"></a> </p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1016_new_time"></a><a name="new_time"></a><h4>8.4.5.7 new_time</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/datetime.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">datetime</font>
+<font color="#0000FF">public function </font><font color="#330033">new_time</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">hour, </font><font color="#0000FF">integer </font><font color="#330033">minute, </font><font color="#0000FF">atom </font><font color="#330033">second</font><font color="#880033">)</font>
+</pre>
+
+<p>   cr&eacute;e une valeur datetime dont la date est compos&eacute;e de z&eacute;ros.</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1017_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>hour</tt>&nbsp;: l'heure (0-23)
+</li><li><tt>minute</tt>&nbsp;: la minute (0-59)
+</li><li><tt>second</tt>&nbsp;: la seconde (0-59)
+</li></ol>
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1018_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">dt = new_time</font><font color="#880033">(</font><font color="#330033">10, 30, 55</font><font color="#880033">)</font>
+<font color="#330033">dt is 10:30:55 AM </font>
+</pre>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1019_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_datetime.html#_995_from_date">from_date</a>, <a href="std_datetime.html#_1056_from_unix">from_unix</a>, <a href="std_datetime.html#_1001_now">now</a>, <a href="std_datetime.html#_1011_new">new</a></p>
+
+<p> 
+<a name="datetimeweeks_day"></a><a name="day"></a> </p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1021_weeks_day"></a><a name="weeks_day"></a><h4>8.4.5.8 weeks_day</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/datetime.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">datetime</font>
+<font color="#0000FF">public function </font><font color="#330033">weeks_day</font><font color="#880033">(</font><font color="#330033">datetime dt</font><font color="#880033">)</font>
+</pre>
+
+<p>   donne le jour de la semaine du datetime <tt>dt</tt>.</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1022_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>dt</tt>&nbsp;: le datetime &agrave; interroger.
+</li></ol>
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1023_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>entier</strong> de 1 (dimanche) &agrave; 7 (samedi).</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1024_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">d = new</font><font color="#880033">(</font><font color="#330033">2008, 5, 2, 0, 0, 0</font><font color="#880033">)</font>
+<font color="#330033">day = weeks_day</font><font color="#880033">(</font><font color="#330033">d</font><font color="#880033">) </font><font color="#FF0055">-- day is 6 because May 2, 2008 is a Friday. </font>
+</pre>
+
+<p> 
+<a name="datetimeyears_day"></a><a name="day"></a> </p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1026_years_day"></a><a name="years_day"></a><h4>8.4.5.9 years_day</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/datetime.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">datetime</font>
+<font color="#0000FF">public function </font><font color="#330033">years_day</font><font color="#880033">(</font><font color="#330033">datetime dt</font><font color="#880033">)</font>
+</pre>
+
+<p>   donne le quanti&egrave;me du jour dans l'ann&eacute;e pour la date fournie.</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1027_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>dt</tt>&nbsp;: le datetime &agrave; interroger.
+</li></ol>
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1028_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>entier</strong> de 1 &agrave; 366.</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1029_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Pour les dates ant&eacute;rieures &agrave; 1800, le r&eacute;sultat peut &ecirc;tre inexact si la date concerne un autre pays que le Royaume-Uni ou l'une de ses anciennes colonies. Le passage du calendrier julien au gr&eacute;gorien a eu lieu bien plus t&ocirc;t dans d'autres pays d'Europe.</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1030_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">d = new</font><font color="#880033">(</font><font color="#330033">2008, 5, 2, 0, 0, 0</font><font color="#880033">)</font>
+<font color="#330033">day = years_day</font><font color="#880033">(</font><font color="#330033">d</font><font color="#880033">) </font><font color="#FF0055">-- day is 123 </font>
+</pre>
+
+<p> 
+<a name="datetimeis_leap_year"></a><a name="leap_year"></a> </p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1032_is_leap_year"></a><a name="is_leap_year"></a><h4>8.4.5.10 is_leap_year</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/datetime.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">datetime</font>
+<font color="#0000FF">public function </font><font color="#330033">is_leap_year</font><font color="#880033">(</font><font color="#330033">datetime dt</font><font color="#880033">)</font>
+</pre>
+
+<p>   d&eacute;termine si <tt>dt</tt> tombe dans une ann&eacute;e bissextile.</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1033_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>dt</tt>&nbsp;: le datetime &agrave; interroger.
+</li></ol>
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1034_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>entier</strong>&nbsp;: 1 si l'ann&eacute;e est bissextile, sinon 0.</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1035_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">d = new</font><font color="#880033">(</font><font color="#330033">2008, 1, 1, 0, 0, 0</font><font color="#880033">)</font>
+<font color="#330033">? is_leap_year</font><font color="#880033">(</font><font color="#330033">d</font><font color="#880033">) </font><font color="#FF0055">-- prints 1 </font>
+<font color="#330033">d = new</font><font color="#880033">(</font><font color="#330033">2005, 1, 1, 0, 0, 0</font><font color="#880033">) </font>
+<font color="#330033">? is_leap_year</font><font color="#880033">(</font><font color="#330033">d</font><font color="#880033">) </font><font color="#FF0055">-- prints 0 </font>
+</pre>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1036_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_datetime.html#_1038_days_in_month">days_in_month</a></p>
+
+<p> 
+<a name="datetimedays_in_month"></a><a name="in_month"></a> </p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1038_days_in_month"></a><a name="days_in_month"></a><h4>8.4.5.11 days_in_month</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/datetime.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">datetime</font>
+<font color="#0000FF">public function </font><font color="#330033">days_in_month</font><font color="#880033">(</font><font color="#330033">datetime dt</font><font color="#880033">)</font>
+</pre>
+
+<p>   renvoie le nombre de jours du mois de <tt>dt</tt>.</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1039_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Les ann&eacute;es bissextiles sont prises en compte.</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1040_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>dt</tt>&nbsp;: le datetime &agrave; interroger.
+</li></ol>
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1041_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">d = new</font><font color="#880033">(</font><font color="#330033">2008, 1, 1, 0, 0, 0</font><font color="#880033">)</font>
+<font color="#330033">? days_in_month</font><font color="#880033">(</font><font color="#330033">d</font><font color="#880033">) </font><font color="#FF0055">-- 31 </font>
+<font color="#330033">d = new</font><font color="#880033">(</font><font color="#330033">2008, 2, 1, 0, 0, 0</font><font color="#880033">) </font><font color="#FF0055">-- Leap year </font>
+<font color="#330033">? days_in_month</font><font color="#880033">(</font><font color="#330033">d</font><font color="#880033">) </font><font color="#FF0055">-- 29 </font>
+</pre>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1042_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_datetime.html#_1032_is_leap_year">is_leap_year</a></p>
+
+<p> 
+<a name="datetimedays_in_year"></a><a name="in_year"></a> </p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1044_days_in_year"></a><a name="days_in_year"></a><h4>8.4.5.12 days_in_year</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/datetime.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">datetime</font>
+<font color="#0000FF">public function </font><font color="#330033">days_in_year</font><font color="#880033">(</font><font color="#330033">datetime dt</font><font color="#880033">)</font>
+</pre>
+
+<p>   renvoie le nombre de jours de l'ann&eacute;e de <tt>dt</tt>.</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1045_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Les ann&eacute;es bissextiles sont prises en compte.</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1046_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>dt</tt>&nbsp;: le datetime &agrave; interroger.
+</li></ol>
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1047_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">d = new</font><font color="#880033">(</font><font color="#330033">2007, 1, 1, 0, 0, 0</font><font color="#880033">)</font>
+<font color="#330033">? days_in_year</font><font color="#880033">(</font><font color="#330033">d</font><font color="#880033">) </font><font color="#FF0055">-- 365 </font>
+<font color="#330033">d = new</font><font color="#880033">(</font><font color="#330033">2008, 1, 1, 0, 0, 0</font><font color="#880033">) </font><font color="#FF0055">-- leap year </font>
+<font color="#330033">? days_in_year</font><font color="#880033">(</font><font color="#330033">d</font><font color="#880033">) </font><font color="#FF0055">-- 366 </font>
+</pre>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1048_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_datetime.html#_1032_is_leap_year">is_leap_year</a>, <a href="std_datetime.html#_1038_days_in_month">days_in_month</a></p>
+
+<p> 
+<a name="datetimeto_unix"></a><a name="unix"></a> </p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1050_to_unix"></a><a name="to_unix"></a><h4>8.4.5.13 to_unix</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/datetime.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">datetime</font>
+<font color="#0000FF">public function </font><font color="#330033">to_unix</font><font color="#880033">(</font><font color="#330033">datetime dt</font><font color="#880033">)</font>
+</pre>
+
+<p>   convertit une valeur datetime au format num&eacute;rique <em>Unix</em> (secondes depuis <tt>EPOCH_1970</tt>).</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1051_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>dt</tt>&nbsp;: le datetime &agrave; interroger.
+</li></ol>
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1052_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>atome</strong>&nbsp;; il n'y aura donc pas de d&eacute;passement &agrave; l'hiver 2038-2039.</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1053_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">secs_since_epoch = to_unix</font><font color="#880033">(</font><font color="#330033">now</font><font color="#993333">()</font><font color="#880033">)</font>
+<font color="#FF0055">-- secs_since_epoch is equal to the current seconds since epoch </font>
+</pre>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1054_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_datetime.html#_1056_from_unix">from_unix</a>, <a href="std_datetime.html#_1062_format">format</a></p>
+
+<p> 
+<a name="datetimefrom_unix"></a><a name="unix"></a> </p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1056_from_unix"></a><a name="from_unix"></a><h4>8.4.5.14 from_unix</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/datetime.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">datetime</font>
+<font color="#0000FF">public function </font><font color="#330033">from_unix</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">unix</font><font color="#880033">)</font>
+</pre>
+
+<p>   cr&eacute;e une valeur datetime &agrave; partir du format num&eacute;rique <em>Unix</em> (secondes depuis EPOCH).</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1057_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>unix</tt>&nbsp;: un atome, le nombre de secondes &eacute;coul&eacute;es depuis EPOCH.
+</li></ol>
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1058_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Une <strong>s&eacute;quence</strong>, plus pr&eacute;cis&eacute;ment un <strong>datetime</strong> repr&eacute;sentant le m&ecirc;me instant.</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1059_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">d = from_unix</font><font color="#880033">(</font><font color="#330033">0</font><font color="#880033">)</font>
+<font color="#FF0055">-- d is 1970-01-01 00:00:00  (zero seconds since EPOCH) </font>
+</pre>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1060_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_datetime.html#_1050_to_unix">to_unix</a>, <a href="std_datetime.html#_995_from_date">from_date</a>, <a href="std_datetime.html#_1001_now">now</a>, <a href="std_datetime.html#_1011_new">new</a></p>
+
+<p> 
+<a name="datetimeformat"></a> </p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1062_format"></a><a name="format"></a><h4>8.4.5.15 format</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/datetime.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">datetime</font>
+<font color="#0000FF">public function </font><font color="#330033">format</font><font color="#880033">(</font><font color="#330033">datetime d, </font><font color="#0000FF">sequence </font><font color="#330033">pattern = </font><font color="#330033">"%Y-%m-%d %H:%M:%S"</font><font color="#880033">)</font>
+</pre>
+
+<p>   met en forme la date selon la cha&icirc;ne de motif.</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1063_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>d</tt>&nbsp;: le datetime &agrave; &eacute;crire
+</li><li><tt>pattern</tt>&nbsp;: une cha&icirc;ne de format, semblable &agrave; celles de <tt>sprintf</tt>, mais avec un certain codage Unicode. <tt>"%Y-%m-%d %H:%M:%S"</tt> par d&eacute;faut.
+</li></ol>
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1064_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Une <strong>cha&icirc;ne</strong>, la date <tt>d</tt> mise en forme selon <tt>pattern</tt>.</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1065_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> La cha&icirc;ne de motif peut contenir&nbsp;:</p>
+<ul><li><tt>%%</tt> -- un&nbsp;% litt&eacute;ral
+</li><li><tt>%a</tt> -- nom abr&eacute;g&eacute; du jour selon la locale (par ex. Sun)
+</li><li><tt>%A</tt> -- nom complet du jour selon la locale (par ex. Sunday)
+</li><li><tt>%b</tt> -- nom abr&eacute;g&eacute; du mois selon la locale (par ex. Jan)
+</li><li><tt>%B</tt> -- nom complet du mois selon la locale (par ex. January)
+</li><li><tt>%C</tt> -- si&egrave;cle&nbsp;; comme %Y, sans les deux derniers chiffres (par ex. 21)
+</li><li><tt>%d</tt> -- jour du mois (par ex. 01)
+</li><li><tt>%H</tt> -- heure (00..23)
+</li><li><tt>%I</tt> -- heure (01..12)
+</li><li><tt>%j</tt> -- jour de l'ann&eacute;e (001..366)
+</li><li><tt>%k</tt> -- heure ( 0..23)
+</li><li><tt>%l</tt> -- heure ( 1..12)
+</li><li><tt>%m</tt> -- mois (01..12)
+</li><li><tt>%M</tt> -- minute (00..59)
+</li><li><tt>%p</tt> -- &eacute;quivalent local d'AM ou PM&nbsp;; vide si inconnu
+</li><li><tt>%P</tt> -- comme %p, mais en minuscules
+</li><li><tt>%s</tt> -- secondes depuis 1970-01-01 00:00:00 UTC
+</li><li><tt>%S</tt> -- seconde (00..60)
+</li><li><tt>%u</tt> -- jour de la semaine (1..7)&nbsp;; 1 est lundi
+</li><li><tt>%w</tt> -- jour de la semaine (0..6)&nbsp;; 0 est dimanche
+</li><li><tt>%y</tt> -- deux derniers chiffres de l'ann&eacute;e (00..99)
+</li><li><tt>%Y</tt> -- ann&eacute;e
+</li></ul>
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1066_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">d = new</font><font color="#880033">(</font><font color="#330033">2008, 5, 2, 12, 58, 32</font><font color="#880033">)</font>
+<font color="#330033">s = format</font><font color="#880033">(</font><font color="#330033">d, </font><font color="#330033">"%Y-%m-%d %H:%M:%S"</font><font color="#880033">) </font>
+<font color="#FF0055">-- s is "2008-05-02 12:58:32" </font>
+</pre>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1067_example2"></a><a name="example2"></a><h5>Exemple 2&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">d = new</font><font color="#880033">(</font><font color="#330033">2008, 5, 2, 12, 58, 32</font><font color="#880033">)</font>
+<font color="#330033">s = format</font><font color="#880033">(</font><font color="#330033">d, </font><font color="#330033">"%A, %B %d '%y %H:%M%p"</font><font color="#880033">) </font>
+<font color="#FF0055">-- s is "Friday, May 2 '08 12:58PM" </font>
+</pre>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1068_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_datetime.html#_1050_to_unix">to_unix</a>, <a href="std_datetime.html#_1070_parse">parse</a></p>
+
+<p> 
+<a name="datetimeparse"></a> </p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1070_parse"></a><a name="parse"></a><h4>8.4.5.16 parse</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/datetime.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">datetime</font>
+<font color="#0000FF">public function </font><font color="#330033">parse</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">val, </font><font color="#0000FF">sequence </font><font color="#330033">fmt = </font><font color="#330033">"%Y-%m-%d %H:%M:%S"</font><font color="#330033">,</font>
+<font color="#0000FF">        integer </font><font color="#330033">yylower = - 80</font><font color="#880033">)</font>
+</pre>
+
+<p>   analyse une cha&icirc;ne datetime selon le format donn&eacute;.</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1071_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>val</tt>&nbsp;: valeur datetime sous forme de cha&icirc;ne
+</li><li><tt>fmt</tt>&nbsp;: format datetime. <tt>"%Y-%m-%d %H:%M:%S"</tt> par d&eacute;faut
+</li><li><tt>yysplit</tt>&nbsp;: &eacute;cart maximal par rapport &agrave; l'ann&eacute;e en cours pour une ann&eacute;e &agrave; deux chiffres. -80/+20 par d&eacute;faut.
+</li></ol>
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1072_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Une valeur <strong>datetime</strong>.</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1073_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Seule une partie des sp&eacute;cifications de format est actuellement prise en charge&nbsp;:</p>
+<ul><li><tt>%d</tt> -- jour du mois (par ex. 01)
+</li><li><tt>%H</tt> -- heure (00..23)
+</li><li><tt>%m</tt> -- mois (01..12)
+</li><li><tt>%M</tt> -- minute (00..59)
+</li><li><tt>%S</tt> -- seconde (00..60)
+</li><li><tt>%y</tt> -- ann&eacute;e &agrave; 2 chiffres (YY)
+</li><li><tt>%Y</tt> -- ann&eacute;e &agrave; 4 chiffres (CCYY)
+</li></ul>
+<p>D'autres codes de format seront ajout&eacute;s dans de futures versions.</p>
+
+<p> Tous les caract&egrave;res de la cha&icirc;ne de format qui ne sont pas des codes sont ignor&eacute;s et ne sont pas compar&eacute;s &agrave; la cha&icirc;ne d'entr&eacute;e.</p>
+
+<p> Tous les caract&egrave;res de l'entr&eacute;e qui ne sont pas des chiffres sont ignor&eacute;s.</p>
+
+<p> Analyse des ann&eacute;es &agrave; deux chiffres&nbsp;:</p>
+
+<p> Pour une ann&eacute;e &agrave; deux chiffres, <tt>parse</tt> doit d&eacute;cider si elle est dans le pass&eacute; ou l'avenir. Par exemple, 10/18/44 est-il le 18 octobre 1944 ou 2044&nbsp;? Une r&egrave;gle courante est celle de -80/+20. Des &eacute;tudes ont montr&eacute; que l'on enregistre plus d'&eacute;v&eacute;nements pass&eacute;s que futurs&nbsp;; elle favorise donc le pass&eacute;. D'autres applications peuvent exiger une autre r&egrave;gle&nbsp;; le param&egrave;tre <tt>yylower</tt> le permet.</p>
+
+<p> En supposant que nous sommes le 22/12/2010, voici un exemple de la r&egrave;gle -80/+20&nbsp;: </p>
+<table><tr><th> YY </th>
+<th> Diff&eacute;rence   </th>
+<th> CCYY </th>
+</tr>
+<tr><td> 18   </td>
+<td> -92/+8  </td>
+<td>  2018 </td>
+</tr>
+<tr><td> 95   </td>
+<td> -15/+85 </td>
+<td>  1995 </td>
+</tr>
+<tr><td> 33   </td>
+<td> -77/+23 </td>
+<td>  1933 </td>
+</tr>
+<tr><td> 29   </td>
+<td> -81/+19 </td>
+<td>  2029 </td>
+</tr>
+</table>
+
+<p> Une autre r&egrave;gle en usage est -50/+50. Si vous donnez -50 &agrave; <tt>yylower</tt> comme limite inf&eacute;rieure, voici quelques exemples (toujours au 22/12/2010)&nbsp;: </p>
+<table><tr><th> YY </th>
+<th> Diff&eacute;rence   </th>
+<th> CCYY </th>
+</tr>
+<tr><td> 18   </td>
+<td> -92/+8  </td>
+<td>  2018 </td>
+</tr>
+<tr><td> 95   </td>
+<td> -15/+85 </td>
+<td>  1995 </td>
+</tr>
+<tr><td> 33   </td>
+<td> -77/+23 </td>
+<td>  2033 </td>
+</tr>
+<tr><td> 29   </td>
+<td> -81/+19 </td>
+<td>  2029 </td>
+</tr>
+</table>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1074_note"></a><a name="note"></a><h5>Remarque&nbsp;:</h5><ul><li>Depuis 4.0.1 -- analyse des ann&eacute;es &agrave; 2 chiffres et param&egrave;tre <tt>yylower</tt>.
+</li></ul>
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1075_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">datetime d = parse</font><font color="#880033">(</font><font color="#330033">"05/01/2009 10:20:30"</font><font color="#330033">, </font><font color="#330033">"%m/%d/%Y %H:%M:%S"</font><font color="#880033">)</font>
+<font color="#FF0055">-- d is { 2009, 5, 1, 10, 20, 30 } </font>
+</pre>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1076_example2"></a><a name="example2"></a><h5>Exemple 2&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">datetime d = parse</font><font color="#880033">(</font><font color="#330033">"05/01/44"</font><font color="#330033">, </font><font color="#330033">"%m/%d/%y"</font><font color="#330033">, -50</font><font color="#880033">) </font><font color="#FF0055">-- -50/+50 rule</font>
+<font color="#FF0055">-- d is { 2044, 5, 14, 0, 0, 0 } </font>
+</pre>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1077_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_datetime.html#_1062_format">format</a></p>
+
+<p> 
+<a name="datetimeadd"></a> </p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1079_add"></a><a name="add"></a><h4>8.4.5.17 add</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/datetime.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">datetime</font>
+<font color="#0000FF">public function </font><font color="#330033">add</font><font color="#880033">(</font><font color="#330033">datetime dt, </font><font color="#0000FF">object </font><font color="#330033">qty, </font><font color="#0000FF">integer </font><font color="#330033">interval</font><font color="#880033">)</font>
+</pre>
+
+<p>   ajoute un certain nombre d'<em>intervalles</em> &agrave; un datetime.</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1080_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>dt</tt>&nbsp;: le datetime de d&eacute;part
+</li><li><tt>qty</tt>&nbsp;: le nombre d'<em>intervalles</em> &agrave; ajouter. Il devrait &ecirc;tre positif.
+</li><li><tt>interval</tt>&nbsp;: le type d'intervalle &agrave; ajouter.
+</li></ol>
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1081_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Une <strong>s&eacute;quence</strong>, plus pr&eacute;cis&eacute;ment un <strong>datetime</strong> repr&eacute;sentant le nouvel instant.</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1082_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Voir les constantes de date et heure pour les intervalles valides.</p>
+
+<p> Ne confondez pas les constantes d'acc&egrave;s aux &eacute;l&eacute;ments (<tt>YEAR</tt>, <tt>MONTH</tt>, <tt>DAY</tt> ) avec les constantes d'intervalle (<tt>YEARS</tt>, <tt>MONTHS</tt>, <tt>DAYS</tt> ).</p>
+
+<p> L'ajout de <tt>MONTHS</tt> se fonde sur le calendrier. Par exemple, le 5/2/2008 (2 mai) plus 5 <tt>MONTHS</tt> devient le 10/2/2008 (2 octobre). <tt>MONTHS</tt> ne calcule ni le nombre de jours de chaque mois ni leur moyenne.</p>
+
+<p> L'ajout de <tt>YEARS</tt> tient compte des ann&eacute;es bissextiles. Ajouter 4 <tt>YEARS</tt> &agrave; une date peut donc donner un autre num&eacute;ro de jour du mois.</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1083_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">d2 = add</font><font color="#880033">(</font><font color="#330033">d1, 35, SECONDS</font><font color="#880033">) </font><font color="#FF0055">-- add 35 seconds to d1</font>
+<font color="#330033">d2 = add</font><font color="#880033">(</font><font color="#330033">d1, 7, WEEKS</font><font color="#880033">)    </font><font color="#FF0055">-- add 7 weeks to d1 </font>
+<font color="#330033">d2 = add</font><font color="#880033">(</font><font color="#330033">d1, 19, YEARS</font><font color="#880033">)   </font><font color="#FF0055">-- add 19 years to d1 </font>
+</pre>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1084_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_datetime.html#_1086_subtract">subtract</a>, <a href="std_datetime.html#_1093_diff">diff</a></p>
+
+<p> 
+<a name="datetimesubtract"></a> </p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1086_subtract"></a><a name="subtract"></a><h4>8.4.5.18 subtract</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/datetime.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">datetime</font>
+<font color="#0000FF">public function </font><font color="#330033">subtract</font><font color="#880033">(</font><font color="#330033">datetime dt, </font><font color="#0000FF">atom </font><font color="#330033">qty, </font><font color="#0000FF">integer </font><font color="#330033">interval</font><font color="#880033">)</font>
+</pre>
+
+<p>   soustrait un certain nombre d'<em>intervalles</em> d'un datetime de d&eacute;part.</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1087_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>dt</tt>&nbsp;: le datetime de d&eacute;part
+</li><li><tt>qty</tt>&nbsp;: le nombre d'<em>intervalles</em> &agrave; soustraire. Il devrait &ecirc;tre positif.
+</li><li><tt>interval</tt>&nbsp;: le type d'intervalle &agrave; soustraire.
+</li></ol>
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1088_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Une <strong>s&eacute;quence</strong>, plus pr&eacute;cis&eacute;ment un <strong>datetime</strong> repr&eacute;sentant le nouvel instant.</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1089_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Voir les constantes de date et heure pour les intervalles valides.</p>
+
+<p> Voir la fonction <tt>add</tt> pour plus d'informations sur l'ajout et la soustraction d'intervalles</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1090_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">dt2 = subtract</font><font color="#880033">(</font><font color="#330033">dt1, 18, MINUTES</font><font color="#880033">) </font><font color="#FF0055">-- subtract 18 minutes from dt1</font>
+<font color="#330033">dt2 = subtract</font><font color="#880033">(</font><font color="#330033">dt1, 7, MONTHS</font><font color="#880033">)   </font><font color="#FF0055">-- subtract 7 months from dt1 </font>
+<font color="#330033">dt2 = subtract</font><font color="#880033">(</font><font color="#330033">dt1, 12, HOURS</font><font color="#880033">)   </font><font color="#FF0055">-- subtract 12 hours from dt1 </font>
+</pre>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1091_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_datetime.html#_1079_add">add</a>, <a href="std_datetime.html#_1093_diff">diff</a></p>
+
+<p> 
+<a name="datetimediff"></a> </p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1093_diff"></a><a name="diff"></a><h4>8.4.5.19 diff</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/datetime.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">datetime</font>
+<font color="#0000FF">public function </font><font color="#330033">diff</font><font color="#880033">(</font><font color="#330033">datetime dt1, datetime dt2</font><font color="#880033">)</font>
+</pre>
+
+<p>   calcule la diff&eacute;rence, en secondes, entre deux dates.</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1094_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>dt1</tt>&nbsp;: le datetime de fin
+</li><li><tt>dt2</tt>&nbsp;: le datetime de d&eacute;but
+</li></ol>
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1095_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>atome</strong>, le nombre de secondes &eacute;coul&eacute;es de <tt>dt2</tt> &agrave; <tt>dt1</tt>.</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1096_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> <tt>dt2</tt> est soustrait de <tt>dt1</tt>&nbsp;; le r&eacute;sultat peut donc &ecirc;tre n&eacute;gatif.</p>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1097_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">d1 = now</font><font color="#880033">()</font>
+<font color="#330033">sleep</font><font color="#880033">(</font><font color="#330033">15</font><font color="#880033">)  </font><font color="#FF0055">-- sleep for 15 seconds </font>
+<font color="#330033">d2 = now</font><font color="#880033">() </font>
+
+<font color="#330033">i = diff</font><font color="#880033">(</font><font color="#330033">d1, d2</font><font color="#880033">) </font><font color="#FF0055">-- i is 15 </font>
+</pre>
+
+<!-- ..\include\std\datetime.e -->
+
+<a name="_1098_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_datetime.html#_1079_add">add</a>, <a href="std_datetime.html#_1086_subtract">subtract</a></p>
+
+<p> 
+<!-- ..\include\std\filesys.e -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_console.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Haut</a></td>
+									<td><a href="std_filesys.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Outils fournis</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_console.html">8.3 Console</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="apiref.html">8 R&eacute;f&eacute;rence de l'API</a>
+									</td>
+									<td width="20%">
+										<a href="std_filesys.html">8.5 Syst&egrave;me de fichiers</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notes de version</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

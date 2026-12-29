@@ -1,0 +1,2365 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="es">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria: el manual</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			b&uacute;squeda por nombre de <b>rutina</b> o de <b>constante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_eumem.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Arriba</a></td>
+									<td><a href="std_memconst.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Contenido</a></td>
+									<td><a href="key_index.html">&Iacute;ndice</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Herramientas incluidas</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_eumem.html">8.43 Pseudomemoria</a>
+									</td>
+									<td width="20%">
+										Arriba: <a href="apiref.html">8 Referencia de la API</a>
+									</td>
+									<td width="20%">
+										<a href="std_memconst.html">8.46 Constantes de memoria</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notas de la versi&oacute;n</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5520_machinelevelaccess"></a><a name="machinelevelaccess"></a><h2>8.44 Acceso a nivel de m&aacute;quina</h2>
+<p> <div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="std_machine.html#_5520_machinelevelaccess">8.44 Acceso a nivel de m&aacute;quina</a></div>
+<div class="toc_4"><a href="std_machine.html#_5521_marchinelevelaccesssummary">8.44.0.1 Resumen del acceso a nivel de m&aacute;quina</a></div>
+<div class="toc_4"><a href="std_machine.html#_5524_peek_longs">8.44.0.2 peek_longs</a></div>
+<div class="toc_4"><a href="std_machine.html#_5526_map_anonymous">8.44.0.3 MAP_ANONYMOUS</a></div>
+<div class="toc_4"><a href="std_machine.html#_5528_map_failed">8.44.0.4 MAP_FAILED</a></div>
+<div class="toc_3"><a href="std_machine.html#_5529_safemode">8.44.1 Modo seguro</a></div>
+<div class="toc_4"><a href="std_machine.html#_5530_safemodesummary">8.44.1.1 Resumen del modo seguro</a></div>
+<div class="toc_4"><a href="std_machine.html#_5531_check_calls">8.44.1.2 check_calls</a></div>
+<div class="toc_4"><a href="std_machine.html#_5533_edges_only">8.44.1.3 edges_only</a></div>
+<div class="toc_4"><a href="std_machine.html#_5535_check_all_blocks">8.44.1.4 check_all_blocks</a></div>
+<div class="toc_4"><a href="std_machine.html#_5538_register_block">8.44.1.5 register_block</a></div>
+<div class="toc_4"><a href="std_machine.html#_5543_unregister_block">8.44.1.6 unregister_block</a></div>
+<div class="toc_3"><a href="std_machine.html#_5547_dataexecutemodeanddataexecuteprotection">8.44.2 Modo de ejecuci&oacute;n de datos y protecci&oacute;n contra la ejecuci&oacute;n de datos</a></div>
+<div class="toc_3"><a href="std_machine.html#_5548_typesortedfunctionlist">8.44.3 Lista de funciones ordenada por tipos</a></div>
+<div class="toc_4"><a href="std_machine.html#_5549_executablememory">8.44.3.1 Memoria ejecutable</a></div>
+<div class="toc_4"><a href="std_machine.html#_5551_usingdatabytes">8.44.3.2 Usar bytes</a></div>
+<div class="toc_4"><a href="std_machine.html#_5552_usingdatawords">8.44.3.3 Usar palabras</a></div>
+<div class="toc_4"><a href="std_machine.html#_5553_usingdatadoublewords">8.44.3.4 Usar palabras dobles</a></div>
+<div class="toc_4"><a href="std_machine.html#_5554_usingdataquadwords">8.44.3.5 Usar palabras cu&aacute;druples</a></div>
+<div class="toc_4"><a href="std_machine.html#_5556_usingpointers">8.44.3.6 Usar punteros</a></div>
+<div class="toc_4"><a href="std_machine.html#_5557_usinglongintegers">8.44.3.7 Usar enteros largos</a></div>
+<div class="toc_4"><a href="std_machine.html#_5558_usingstrings">8.44.3.8 Usar cadenas</a></div>
+<div class="toc_4"><a href="std_machine.html#_5559_usingpointerarrays">8.44.3.9 Usar matrices de punteros</a></div>
+<div class="toc_3"><a href="std_machine.html#_5560_memoryallocation">8.44.4 Asignaci&oacute;n de memoria</a></div>
+<div class="toc_4"><a href="std_machine.html#_5562_allocate">8.44.4.1 allocate</a></div>
+<div class="toc_4"><a href="std_machine.html#_5565_allocate_data">8.44.4.2 allocate_data</a></div>
+<div class="toc_4"><a href="std_machine.html#_5572_allocate_pointer_array">8.44.4.3 allocate_pointer_array</a></div>
+<div class="toc_4"><a href="std_machine.html#_5578_free_pointer_array">8.44.4.4 free_pointer_array</a></div>
+<div class="toc_4"><a href="std_machine.html#_5583_allocate_string_pointer_array">8.44.4.5 allocate_string_pointer_array</a></div>
+<div class="toc_4"><a href="std_machine.html#_5589_allocate_wstring">8.44.4.6 allocate_wstring</a></div>
+<div class="toc_3"><a href="std_machine.html#_5593_readingfrommemory">8.44.5 Leer de la memoria</a></div>
+<div class="toc_4"><a href="std_machine.html#_5595_peek">8.44.5.1 peek</a></div>
+<div class="toc_4"><a href="std_machine.html#_5603_peeks">8.44.5.2 peeks</a></div>
+<div class="toc_4"><a href="std_machine.html#_5611_peek2s">8.44.5.3 peek2s</a></div>
+<div class="toc_4"><a href="std_machine.html#_5619_peek2u">8.44.5.4 peek2u</a></div>
+<div class="toc_4"><a href="std_machine.html#_5627_peek4s">8.44.5.5 peek4s</a></div>
+<div class="toc_4"><a href="std_machine.html#_5635_peek8s">8.44.5.6 peek8s</a></div>
+<div class="toc_4"><a href="std_machine.html#_5643_peek4u">8.44.5.7 peek4u</a></div>
+<div class="toc_4"><a href="std_machine.html#_5651_peek8u">8.44.5.8 peek8u</a></div>
+<div class="toc_4"><a href="std_machine.html#_5659_peek_longu">8.44.5.9 peek_longu</a></div>
+<div class="toc_4"><a href="std_machine.html#_5667_peek_string">8.44.5.10 peek_string</a></div>
+<div class="toc_4"><a href="std_machine.html#_5674_peek_pointer">8.44.5.11 peek_pointer</a></div>
+<div class="toc_4"><a href="std_machine.html#_5676_peek_wstring">8.44.5.12 peek_wstring</a></div>
+<div class="toc_3"><a href="std_machine.html#_5680_writingtomemory">8.44.6 Escribir en la memoria</a></div>
+<div class="toc_4"><a href="std_machine.html#_5682_poke">8.44.6.1 poke</a></div>
+<div class="toc_4"><a href="std_machine.html#_5690_poke2">8.44.6.2 poke2</a></div>
+<div class="toc_4"><a href="std_machine.html#_5697_poke4">8.44.6.3 poke4</a></div>
+<div class="toc_4"><a href="std_machine.html#_5704_poke8">8.44.6.4 poke8</a></div>
+<div class="toc_4"><a href="std_machine.html#_5711_poke_long">8.44.6.5 poke_long</a></div>
+<div class="toc_4"><a href="std_machine.html#_5718_poke_pointer">8.44.6.6 poke_pointer</a></div>
+<div class="toc_4"><a href="std_machine.html#_5725_poke_string">8.44.6.7 poke_string</a></div>
+<div class="toc_4"><a href="std_machine.html#_5732_poke_wstring">8.44.6.8 poke_wstring</a></div>
+<div class="toc_3"><a href="std_machine.html#_5738_memorymanipulation">8.44.7 Manipulaci&oacute;n de la memoria</a></div>
+<div class="toc_4"><a href="std_machine.html#_5740_mem_copy">8.44.7.1 mem_copy</a></div>
+<div class="toc_4"><a href="std_machine.html#_5746_mem_set">8.44.7.2 mem_set</a></div>
+<div class="toc_3"><a href="std_machine.html#_5751_callingintomemory">8.44.8 Llamar a c&oacute;digo en memoria</a></div>
+<div class="toc_4"><a href="std_machine.html#_5753_call">8.44.8.1 call</a></div>
+<div class="toc_3"><a href="std_machine.html#_5758_allocatingandwritingtomemory">8.44.9 Asignar memoria y escribir en ella:</a></div>
+<div class="toc_4"><a href="std_machine.html#_5760_allocate_code">8.44.9.1 allocate_code</a></div>
+<div class="toc_4"><a href="std_machine.html#_5766_allocate_string">8.44.9.2 allocate_string</a></div>
+<div class="toc_4"><a href="std_machine.html#_5773_allocate_protect">8.44.9.3 allocate_protect</a></div>
+<div class="toc_3"><a href="std_machine.html#_5777_memorydisposal">8.44.10 Liberaci&oacute;n de la memoria</a></div>
+<div class="toc_4"><a href="std_machine.html#_5779_free">8.44.10.1 free</a></div>
+<div class="toc_4"><a href="std_machine.html#_5784_free_code">8.44.10.2 free_code</a></div>
+<div class="toc_3"><a href="std_machine.html#_5787_automaticresourcemanagement">8.44.11 Gesti&oacute;n autom&aacute;tica de recursos</a></div>
+<div class="toc_4"><a href="std_machine.html#_5789_delete_routine">8.44.11.1 delete_routine</a></div>
+<div class="toc_4"><a href="std_machine.html#_5792_delete">8.44.11.2 delete</a></div>
+<div class="toc_3"><a href="std_machine.html#_5794_typesandconstants">8.44.12 Tipos y constantes</a></div>
+<div class="toc_4"><a href="std_machine.html#_5796_std_library_address">8.44.12.1 std_library_address</a></div>
+<div class="toc_4"><a href="std_machine.html#_5799_valid_memory_protection_constant">8.44.12.2 valid_memory_protection_constant</a></div>
+<div class="toc_4"><a href="std_machine.html#_5800_machine_addr">8.44.12.3 machine_addr</a></div>
+<div class="toc_4"><a href="std_machine.html#_5801_safe_address">8.44.12.4 safe_address</a></div>
+<div class="toc_4"><a href="std_machine.html#_5804_address_length">8.44.12.5 ADDRESS_LENGTH</a></div>
+<div class="toc_4"><a href="std_machine.html#_5805_page_size">8.44.12.6 PAGE_SIZE</a></div>
+</div>
+</div>
+ </p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5521_marchinelevelaccesssummary"></a><a name="marchinelevelaccesssummary"></a><h4>8.44.0.1 Resumen del acceso a nivel de m&aacute;quina</h4>
+<p> Advertencia: algunas de estas rutinas exigen conocimientos de programaci&oacute;n a nivel de m&aacute;quina. &iexcl;Podr&iacute;a bloquear su sistema!</p>
+
+<p> Estas rutinas, junto con <a href="std_machine.html#_5595_peek">peek</a>, <a href="std_machine.html#_5682_poke">poke</a> y <a href="std_machine.html#_5753_call">call</a>, le dan acceso a todas las posibilidades de su ordenador. Puede leer y escribir en cualquier lugar permitido de la memoria, y crear y ejecutar subrutinas en c&oacute;digo m&aacute;quina.</p>
+
+<p> Si maneja direcciones o valores de 32 bits, recuerde usar variables declaradas como atom. El tipo integer solo llega a 31 bits.</p>
+
+<p> Si llama directamente a <tt>machine_proc</tt> o <tt>machine_func</tt> (para ahorrar un poco de tiempo), *debe* pasar argumentos v&aacute;lidos; de lo contrario Euphoria podr&iacute;a fallar.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5522_someexampleprogramstolookat"></a><a name="someexampleprogramstolookat"></a><h5>Algunos programas de ejemplo:</h5><ul><li><tt>demo/callmach.ex</tt> -- llamada a una rutina en lenguaje m&aacute;quina
+</li></ul>
+<p> 
+<a name="machinepeek_longs"></a><a name="longs"></a> </p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5524_peek_longs"></a><a name="peek_longs"></a><h4>8.44.0.2 peek_longs</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/machine.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">machine</font>
+<font color="#0000FF">public function peek_longs</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">x</font><font color="#880033">)</font>
+</pre>
+
+<p>   @nodoc</p>
+
+<p> 
+<a name="machinemap_anonymous"></a><a name="anonymous"></a> </p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5526_map_anonymous"></a><a name="map_anonymous"></a><h4>8.44.0.3 MAP_ANONYMOUS</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/machine.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">machine</font>
+<font color="#0000FF">export constant </font><font color="#330033">MAP_ANONYMOUS</font>
+</pre>
+
+<p> 
+<a name="machinemap_failed"></a><a name="failed"></a> </p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5528_map_failed"></a><a name="map_failed"></a><h4>8.44.0.4 MAP_FAILED</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/machine.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">machine</font>
+<font color="#0000FF">export constant </font><font color="#330033">MAP_FAILED</font>
+</pre>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5529_safemode"></a><a name="safemode"></a><h3>8.44.1 Modo seguro</h3>
+<!-- ..\include\std\machine.e -->
+
+<a name="_5530_safemodesummary"></a><a name="safemodesummary"></a><h4>8.44.1.1 Resumen del modo seguro</h4>
+<p> Durante el desarrollo de su aplicaci&oacute;n puede definir la palabra <tt>SAFE</tt> para que <tt>machine.e</tt> use otras funciones de memoria. Son m&aacute;s lentas, pero ayudan a depurar. En general, el modo <tt>SAFE</tt> no debe activarse en producci&oacute;n, solo durante el desarrollo.</p>
+
+<p> Para definir la palabra <tt>SAFE</tt>, ejecute su aplicaci&oacute;n con la opci&oacute;n de l&iacute;nea de comandos <tt>-D SAFE</tt> o a&ntilde;ada al principio de su archivo principal:</p>
+
+<pre class="examplecode"><font color="#0000FF">with </font><font color="#330033">define safe</font>
+</pre>
+
+<p> antes de la primera aparici&oacute;n de <tt>include std/machine.e</tt></p>
+
+<p> La palabra definida <tt>SAFE</tt> controla qu&eacute; implementaci&oacute;n de las rutinas de acceso a nivel de m&aacute;quina se usa. Con <tt>SAFE</tt> se usan versiones de depuraci&oacute;n, que permiten detectar toda clase de errores que de otro modo no siempre har&iacute;an fallar el programa en la l&iacute;nea donde est&aacute;n. Puede haber errores invisibles hasta que se adapta el programa a otra plataforma. No se ha medido cu&aacute;nta velocidad se pierde con <tt>SAFE</tt>.</p>
+
+<p> Puede aprovechar la depuraci&oacute;n con <tt>SAFE</tt> as&iacute;:</p>
+<ul><li>Si hace falta, llame a <a href="std_machine.html#_5538_register_block">register_block</a>(address, length, memory_protection) para a&ntilde;adir a safe_address_list m&aacute;s bloques de memoria &laquo;externos&raquo;. Son bloques que se pueden usar con seguridad pero que no obtuvo con <a href="std_machine.html#_5562_allocate">allocate</a>, <a href="std_machine.html#_5565_allocate_data">allocate_data</a>, <a href="std_machine.html#_5760_allocate_code">allocate_code</a> o <a href="std_machine.html#_5773_allocate_protect">allocate_protect</a>, <a href="std_machine.html#_5766_allocate_string">allocate_string</a>, <a href="std_machine.html#_5589_allocate_wstring">allocate_wstring</a> de Euphoria. Llame a <a href="std_machine.html#_5543_unregister_block">unregister_block</a>(address) para impedir m&aacute;s accesos a un bloque externo. Sin <tt>SAFE</tt>, estas funciones no hacen nada y el c&oacute;digo en l&iacute;nea del front-end las elimina.
+</li></ul><ul><li>Se le avisa si se accede a memoria que no ha asignado, si se libera memoria dos veces o si se usa memoria de forma incorrecta. Su aplicaci&oacute;n puede quedar lista para sistemas con D.E.P. aunque el sistema en que la prueba no la tenga.
+</li></ul><ul><li>Si se detecta un error, oir&aacute; unos pitidos. Pulse Entrar para borrar la pantalla y ver el mensaje de error. En ex.err habr&aacute; un mensaje descriptivo y un rastro de llamadas con los que puede encontrar la sentencia que hace el acceso ilegal.
+</li></ul>
+<!-- ..\include\std\machine.e -->
+
+<a name="_5531_check_calls"></a><a name="check_calls"></a><h4>8.44.1.2 check_calls</h4>
+<p> Define la pol&iacute;tica de comprobaci&oacute;n de bloques. </p>
+
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/machine.e</font>
+<font color="#0000FF">public integer </font><font color="#330033">check_calls </font>
+</pre>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5532_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Si este entero es 1 (por defecto), se comprueban los bordes de todos los bloques tras cada <a href="std_machine.html#_5549_executablememory">memoria ejecutable</a>, <a href="std_machine.html#_5753_call">call</a>, <a href="std_dll.html#_5439_c_proc">c_proc</a> o <a href="std_dll.html#_5431_c_func">c_func</a>. Para ahorrar tiempo, su programa puede desactivar esta comprobaci&oacute;n poniendo check_calls a 0.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5533_edges_only"></a><a name="edges_only"></a><h4>8.44.1.3 edges_only</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/machine.e</font>
+<font color="#0000FF">public integer </font><font color="#330033">edges_only </font>
+</pre>
+
+<p> Determina si se se&ntilde;alan los accesos a zonas de memoria lejanas.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5534_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Si este entero es 1 (por defecto en <em>Windows</em>), solo se comprueban las referencias a las zonas inmediatamente anterior y posterior a cada bloque registrado, y no se se&ntilde;alan direcciones muy alejadas (probablemente son un bloque leg&iacute;timo de otro origen)</p>
+
+<p> Para una comprobaci&oacute;n m&aacute;s estricta, p&oacute;ngalo a 0 si su programa nunca lee ni escribe un bloque de memoria sin registrar.</p>
+
+<p> En <em>Windows</em> se usan a menudo bloques sin registrar. Procure no hacerlo.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5535_check_all_blocks"></a><a name="check_all_blocks"></a><h4>8.44.1.4 check_all_blocks</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/machine.e</font>
+<font color="#330033">check_all_blocks</font><font color="#880033">() </font>
+</pre>
+
+<p> Examina la lista de bloques registrados en busca de da&ntilde;os.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5536_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> safe.e mantiene una lista de los bloques de memoria obtenidos. Los obtenidos con <tt>allocate</tt> se incluyen autom&aacute;ticamente. Para depurar, cualquier otro bloque debe registrarse con <a href="std_machine.html#_5538_register_block">register_block</a> y retirarse con <a href="std_machine.html#_5543_unregister_block">unregister_block</a>.</p>
+
+<p> Se examina la lista y, si alg&uacute;n bloque muestra signos de da&ntilde;o, se muestra en pantalla y el programa termina. Si no, no ocurre nada.</p>
+
+<p> Si <tt>SAFE</tt> no est&aacute; definida, esta rutina no hace nada. Facilita el cambio entre la versi&oacute;n de depuraci&oacute;n y la normal de su programa.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5537_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_machine.html#_5538_register_block">register_block</a>, <a href="std_machine.html#_5543_unregister_block">unregister_block</a></p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5538_register_block"></a><a name="register_block"></a><h4>8.44.1.5 register_block</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/machine.e</font>
+<font color="#0000FF">procedure </font><font color="#330033">register_block</font><font color="#880033">(</font><font color="#330033">machine_addr block_addr, positive_int block_len,  </font>
+<font color="#330033">            valid_memory_protection_constant memory_protection = PAGE_READ_WRITE </font><font color="#880033">) </font>
+</pre>
+
+<p> A&ntilde;ade un bloque de memoria a la lista de bloques seguros que mantiene safe.e (la versi&oacute;n de depuraci&oacute;n de memory.e). El bloque empieza en la direcci&oacute;n a. Su longitud es de i bytes.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5539_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>block_addr</tt>: un &aacute;tomo, la direcci&oacute;n inicial del bloque
+</li><li><tt>block_len</tt>: un entero, el tama&ntilde;o del bloque.
+</li><li><tt>protection</tt>: una constante entera, una de las constantes de protecci&oacute;n de memoria de machine.e, que describe qu&eacute; acceso tenemos a la memoria.
+</li></ol>
+<!-- ..\include\std\machine.e -->
+
+<a name="_5540_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> En memory.e, este procedimiento no hace nada. Facilita el cambio entre la versi&oacute;n normal y la de depuraci&oacute;n de la biblioteca.</p>
+
+<p> Esta rutina solo est&aacute; pensada para depurar. safe.e controla los bloques de memoria en los que su programa puede usar <a href="std_machine.html#_5595_peek">peek</a>, <a href="std_machine.html#_5682_poke">poke</a>, <a href="std_machine.html#_5740_mem_copy">mem_copy</a>, etc. Normalmente son solo los que ha asignado con la rutina <a href="std_machine.html#_5562_allocate">allocate</a> de Euphoria y a&uacute;n no ha liberado con <a href="std_machine.html#_5779_free">free</a>. A veces puede obtener otros bloques externos, por ejemplo al llamar a una rutina de C.</p>
+
+<p> Si depura su programa con <tt>safe.e</tt>, debe registrar esos bloques externos o <tt>safe.e</tt> le impedir&aacute; acceder a ellos. Cuando termine de usar un bloque externo, puede retirarlo con <tt>unregister_block</tt>.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5541_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#0000FF">atom </font><font color="#330033">addr</font>
+ 
+<font color="#330033">addr = </font><font color="#0000FF">c_func</font><font color="#880033">(</font><font color="#330033">x, </font><font color="#993333">{}</font><font color="#880033">) </font>
+<font color="#330033">register_block</font><font color="#880033">(</font><font color="#330033">addr, 5</font><font color="#880033">) </font>
+<font color="#0000FF">poke</font><font color="#880033">(</font><font color="#330033">addr, </font><font color="#330033">"ABCDE"</font><font color="#880033">) </font>
+<font color="#330033">unregister_block</font><font color="#880033">(</font><font color="#330033">addr</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5542_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_machine.html#_5543_unregister_block">unregister_block</a>, <a href="std_machine.html#_5529_safemode">Modo seguro</a></p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5543_unregister_block"></a><a name="unregister_block"></a><h4>8.44.1.6 unregister_block</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/machine.e</font>
+<font color="#0000FF">public procedure </font><font color="#330033">unregister_block</font><font color="#880033">(</font><font color="#330033">machine_addr block_addr</font><font color="#880033">) </font>
+</pre>
+
+<p> quita un bloque de memoria de la lista de bloques seguros que mantiene safe.e (la versi&oacute;n de depuraci&oacute;n de memory.e).</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5544_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>block_addr</tt>: un &aacute;tomo, la direcci&oacute;n inicial del bloque
+</li></ol>
+<!-- ..\include\std\machine.e -->
+
+<a name="_5545_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> En memory.e, este procedimiento no hace nada. Facilita el cambio entre la versi&oacute;n normal y la de depuraci&oacute;n de la biblioteca.</p>
+
+<p> Esta rutina solo est&aacute; pensada para depurar. &Uacute;sela para retirar bloques de memoria que registr&oacute; antes con <a href="std_machine.html#_5538_register_block">register_block</a>. Al retirar un bloque, se quita de la lista de bloques seguros de safe.e y su programa ya no puede leer ni escribir en &eacute;l.</p>
+
+<p> V&eacute;anse m&aacute;s comentarios y un ejemplo en <a href="std_machine.html#_5538_register_block">register_block</a>.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5546_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_machine.html#_5538_register_block">register_block</a>, <a href="std_machine.html#_5529_safemode">Modo seguro</a></p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5547_dataexecutemodeanddataexecuteprotection"></a><a name="dataexecutemodeanddataexecuteprotection"></a><h3>8.44.2 Modo de ejecuci&oacute;n de datos y protecci&oacute;n contra la ejecuci&oacute;n de datos</h3>
+<p> El <tt>modo de ejecuci&oacute;n de datos</tt> hace ejecutables los datos devueltos por <a href="std_machine.html#_5562_allocate">allocate</a>. En algunos sistemas no se puede ejecutar c&oacute;digo en la memoria devuelta por <a href="std_machine.html#_5562_allocate">allocate</a> si no se ha activado este modo. Esta restricci&oacute;n se llama protecci&oacute;n contra la ejecuci&oacute;n de datos o D.E.P. Al escribir software use <a href="std_machine.html#_5760_allocate_code">allocate_code</a> o <a href="std_machine.html#_5773_allocate_protect">allocate_protect</a> para obtener memoria ejecutable. Es m&aacute;s eficaz y m&aacute;s seguro que usar el <tt>modo de ejecuci&oacute;n de datos</tt>. Como muchos ataques colocan c&oacute;digo en b&uacute;feres de datos y despu&eacute;s enga&ntilde;an al software para que lo ejecute, la protecci&oacute;n contra la ejecuci&oacute;n de datos frena toda una clase de ataques.</p>
+
+<p> Si al ejecutar un software recibe una excepci&oacute;n de protecci&oacute;n contra la ejecuci&oacute;n de datos, &iexcl;quiz&aacute; la D.E.P. haya frustrado un ataque! Su aplicaci&oacute;n falla, pero su ordenador no se infecta. Aun as&iacute;, mucha gente decide desactivar la D.E.P. porque sabe que llama a memoria devuelta por <a href="std_machine.html#_5562_allocate">allocate</a> o simplemente por descuido.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5548_typesortedfunctionlist"></a><a name="typesortedfunctionlist"></a><h3>8.44.3 Lista de funciones ordenada por tipos</h3>
+<!-- ..\include\std\machine.e -->
+
+<a name="_5549_executablememory"></a><a name="executablememory"></a><h4>8.44.3.1 Memoria ejecutable</h4>
+<p> La memoria ejecutable es la forma totalmente portable de ejecutar c&oacute;digo en la pila.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5550_usethefollowingroutines"></a><a name="usethefollowingroutines"></a><h5>Use las siguientes rutinas:</h5>
+<p> Use <a href="std_machine.html#_5760_allocate_code">allocate_code</a> para asignar c&oacute;digo m&aacute;quina ejecutable, <a href="std_machine.html#_5753_call">call</a> para llamar al c&oacute;digo y <a href="std_machine.html#_5784_free_code">free_code</a> para liberarlo.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5551_usingdatabytes"></a><a name="usingdatabytes"></a><h4>8.44.3.2 Usar bytes</h4>
+<p> En C, los bytes se llaman 'char', 'BOOL' o 'boolean'. A veces se usan para n&uacute;meros muy peque&ntilde;os, pero sobre todo en cadenas de C. V&eacute;ase <a href="std_machine.html#_5558_usingstrings">Usar cadenas</a>.</p>
+
+<p> Use <a href="std_machine.html#_5565_allocate_data">allocate_data</a> para asignar datos y obtener una direcci&oacute;n. Use <a href="std_machine.html#_5682_poke">poke</a> para guardar &aacute;tomos o secuencias en una direcci&oacute;n. Use <a href="std_machine.html#_5603_peeks">peeks</a> o <a href="std_machine.html#_5595_peek">peek</a> para leer de una direcci&oacute;n. Use <a href="std_machine.html#_5746_mem_set">mem_set</a> y <a href="std_machine.html#_5740_mem_copy">mem_copy</a> para rellenar y copiar partes de la memoria. Use <a href="std_machine.html#_5779_free">free</a> para liberar, o <a href="std_machine.html#_5792_delete">delete</a> si activ&oacute; <tt>cleanup</tt> en <a href="std_machine.html#_5565_allocate_data">allocate_data</a>.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5552_usingdatawords"></a><a name="usingdatawords"></a><h4>8.44.3.3 Usar palabras</h4>
+<p> Las palabras son enteros de 16 bits, suficientes para la mayor&iacute;a de los n&uacute;meros enteros de uso corriente. Por eso se usan a menudo para guardar n&uacute;meros. En C se declaran como WORD o short.</p>
+
+<p> Use <a href="std_machine.html#_5565_allocate_data">allocate_data</a> para asignar datos y obtener su direcci&oacute;n. Use <a href="std_machine.html#_5690_poke2">poke2</a> para escribir en una direcci&oacute;n. Use <a href="std_machine.html#_5619_peek2u">peek2</a> o <a href="std_machine.html#_5611_peek2s">peek2s</a> para leer de una direcci&oacute;n. Use <a href="std_machine.html#_5779_free">free</a> para liberar, o <a href="std_machine.html#_5792_delete">delete</a> si activ&oacute; <tt>cleanup</tt> en <a href="std_machine.html#_5565_allocate_data">allocate_data</a>.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5553_usingdatadoublewords"></a><a name="usingdatadoublewords"></a><h4>8.44.3.4 Usar palabras dobles</h4>
+<p> Las palabras dobles son enteros de 32 bits. En C suelen declararse como int, long (en Windows y otras arquitecturas de 32 bits) o DWORD. Pueden contener punteros a otros valores en memoria en arquitecturas de 32 bits.</p>
+
+<p> Use <a href="std_machine.html#_5565_allocate_data">allocate_data</a> para asignar datos y obtener su direcci&oacute;n. Use <a href="std_machine.html#_5697_poke4">poke4</a> para escribir en una direcci&oacute;n. Use <a href="std_machine.html#_5643_peek4u">peek4</a> o <a href="std_machine.html#_5627_peek4s">peek4s</a> para leer de una direcci&oacute;n. Use <a href="std_machine.html#_5779_free">free</a> para liberar, o <a href="std_machine.html#_5792_delete">delete</a> si activ&oacute; <tt>cleanup</tt> en <a href="std_machine.html#_5565_allocate_data">allocate_data</a>.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5554_usingdataquadwords"></a><a name="usingdataquadwords"></a><h4>8.44.3.5 Usar palabras cu&aacute;druples</h4>
+<p> Las palabras cu&aacute;druples son enteros de 64 bits. En C suelen declararse como long long int, o long int (en arquitecturas de 64 bits distintas de Windows). Pueden contener punteros a otros valores en memoria en arquitecturas de 64 bits.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5555_becareful"></a><a name="becareful"></a><h5>Tenga cuidado:</h5>
+<p> Recuerde que los &aacute;tomos de EUPHORIA (32 bits) tienen 15 d&iacute;gitos de precisi&oacute;n. Los enteros cuyo valor absoluto supera 2<sup>53</sup> quiz&aacute; no se puedan representar con exactitud.</p>
+
+<p> Use <a href="std_machine.html#_5565_allocate_data">allocate_data</a> para asignar datos y obtener su direcci&oacute;n. Use <a href="std_machine.html#_5704_poke8">poke8</a> para escribir en una direcci&oacute;n. Use <a href="std_machine.html#_5651_peek8u">peek8u</a> o <a href="std_machine.html#_5635_peek8s">peek8s</a> para leer de una direcci&oacute;n. Use <a href="std_machine.html#_5779_free">free</a> para liberar, o <a href="std_machine.html#_5792_delete">delete</a> si activ&oacute; <tt>cleanup</tt> en <a href="std_machine.html#_5565_allocate_data">allocate_data</a>.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5556_usingpointers"></a><a name="usingpointers"></a><h4>8.44.3.6 Usar punteros</h4>
+<p> Use un &aacute;tomo de Euphoria para guardar punteros. En arquitecturas de 32 bits, los punteros pueden ser mayores que un entero de Euphoria. En arquitecturas de 64 bits, un entero de Euphoria es suficiente, porque actualmente solo usan un espacio de memoria de 48 bits</p>
+
+<p> Para leer y escribir punteros de forma portable, use <a href="std_machine.html#_5674_peek_pointer">peek_pointer</a> y <a href="std_machine.html#_5718_poke_pointer">poke_pointer</a>. Estas rutinas detectan autom&aacute;ticamente la arquitectura y usan el tama&ntilde;o de puntero correcto.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5557_usinglongintegers"></a><a name="usinglongintegers"></a><h4>8.44.3.7 Usar enteros largos</h4>
+<p> Al conectar con c&oacute;digo C, algunos datos se definen como <tt>long</tt> o <tt>long int</tt>. Este tipo es dif&iacute;cil de usar de forma portable, porque las distintas arquitecturas y sistemas lo definen de manera diferente.</p>
+
+<p> En todas las arquitecturas de 32 bits en las que funciona Euphoria, un <tt>long int</tt> tiene 32 bits. En Windows de 64 bits, un <tt>long int</tt> tambi&eacute;n tiene 32 bits. Pero en otros sistemas de 64 bits, un <tt>long int</tt> tiene 64 bits.</p>
+
+<p> Para leer y escribir datos <tt>long int</tt> de forma portable, use <a href="std_machine.html#_5524_peek_longs">peek_longs</a>, <a href="std_machine.html#_5659_peek_longu">peek_longu</a> y <a href="std_machine.html#_5711_poke_long">poke_long</a>. Tambi&eacute;n puede usar <tt>sizeof( C_LONG )</tt> para averiguar el tama&ntilde;o (en bytes) de un <tt>long int</tt> nativo.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5558_usingstrings"></a><a name="usingstrings"></a><h4>8.44.3.8 Usar cadenas</h4>
+<p> Con estas rutinas puede crear cadenas ANSI y UNICODE de 16 bits correctas. En C, las cadenas suelen declararse como puntero a un car&aacute;cter: char * o wchar *.</p>
+
+<p> Microsoft Windows usa en sus rutinas ANSI de 8 bits y UNICODE de 16 bits.</p>
+
+<p> Use <a href="std_machine.html#_5766_allocate_string">allocate_string</a> o <a href="std_machine.html#_5589_allocate_wstring">allocate_wstring</a> para asignar un puntero a cadena. Use <a href="std_machine.html#_5667_peek_string">peek_string</a>, <a href="std_machine.html#_5676_peek_wstring">peek_wstring</a> y <a href="std_machine.html#_5643_peek4u">peek4</a> para leer de la memoria cadenas de bytes, de palabras y de palabras dobles, respectivamente. Use <a href="std_machine.html#_5682_poke">poke</a>, <a href="std_machine.html#_5690_poke2">poke2</a> o <a href="std_machine.html#_5697_poke4">poke4</a> para escribir en memoria cadenas de bytes, de palabras y de palabras dobles. Use <a href="std_machine.html#_5779_free">free</a> para liberar, o <a href="std_machine.html#_5792_delete">delete</a> si activ&oacute; <tt>cleanup</tt> en <a href="std_machine.html#_5565_allocate_data">allocate_data</a>.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5559_usingpointerarrays"></a><a name="usingpointerarrays"></a><h4>8.44.3.9 Usar matrices de punteros</h4>
+<p> Use <a href="std_machine.html#_5583_allocate_string_pointer_array">allocate_string_pointer_array</a> para asignar una matriz de cadenas a partir de una secuencia de cadenas. Use <a href="std_machine.html#_5572_allocate_pointer_array">allocate_pointer_array</a> para asignar y escribir una matriz de punteros . Use <a href="std_machine.html#_5578_free_pointer_array">free_pointer_array</a> para liberarla, o <a href="std_machine.html#_5792_delete">delete</a> si activ&oacute; <tt>cleanup</tt> en <a href="std_machine.html#_5565_allocate_data">allocate_data</a>.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5560_memoryallocation"></a><a name="memoryallocation"></a><h3>8.44.4 Asignaci&oacute;n de memoria</h3>
+<p> 
+<a name="machineallocate"></a> </p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5562_allocate"></a><a name="allocate"></a><h4>8.44.4.1 allocate</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/machine.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">machine</font>
+<font color="#0000FF">public function </font><font color="#330033">allocate</font><font color="#880033">(</font><font color="#330033">memory :positive_int n, types :boolean cleanup = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   Hace lo mismo que <a href="std_machine.html#_5565_allocate_data">allocate_data</a>, pero la palabra definida DATA_EXECUTE permite que devuelva memoria ejecutable.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5563_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_machine.html#_5565_allocate_data">allocate_data</a>, <a href="std_machine.html#_5760_allocate_code">allocate_code</a>, <a href="std_machine.html#_5779_free">free</a></p>
+
+<p> 
+<a name="machineallocate_data"></a><a name="data"></a> </p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5565_allocate_data"></a><a name="allocate_data"></a><h4>8.44.4.2 allocate_data</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/machine.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">machine</font>
+<font color="#0000FF">public function </font><font color="#330033">allocate_data</font><font color="#880033">(</font><font color="#330033">memory :positive_int n, types :boolean cleanup = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   Asigna un bloque contiguo de memoria de datos.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5566_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>n</tt>: un entero positivo, el tama&ntilde;o del bloque solicitado.
+</li><li><tt>cleanup</tt>: un entero; si no es cero, el puntero devuelto se libera autom&aacute;ticamente cuando su n&uacute;mero de referencias llega a cero o cuando se pasa como par&aacute;metro a <a href="std_machine.html#_5792_delete">delete</a>.
+</li></ol>
+<!-- ..\include\std\machine.e -->
+
+<a name="_5567_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>&aacute;tomo</strong>, la direcci&oacute;n de la memoria asignada, o 0 si no se pudo asignar. <strong>NOTA</strong>: reciba el valor en un &aacute;tomo u objeto, porque a veces la direcci&oacute;n es demasiado grande para un entero.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5568_comments"></a><a name="comments"></a><h5>Comentarios:</h5><ul><li>Como <tt>allocate</tt> obtiene memoria del sistema, usted es responsable de devolverla cuando su aplicaci&oacute;n ya no la necesite. Hay dos formas de hacerlo: autom&aacute;tica o manualmente.<ul><li><em>Autom&aacute;ticamente</em> - Si el par&aacute;metro <tt>cleanup</tt> no es cero, la memoria se devuelve cuando la variable que recibe la direcci&oacute;n sale de su &aacute;mbito <strong>y</strong> nada m&aacute;s hace referencia a ella. Tambi&eacute;n puede forzar la liberaci&oacute;n llamando a la funci&oacute;n <a href="std_machine.html#_5792_delete">delete</a>.
+</li><li><em>Manualmente</em> - Si el par&aacute;metro <tt>cleanup</tt> es cero, debe llamar en alg&uacute;n momento de su programa a la funci&oacute;n <a href="std_machine.html#_5779_free">free</a> para devolver la memoria al sistema.
+</li></ul>
+</li><li>Cuando su programa termina, el sistema operativo recupera de todos modos toda la memoria que obtuvo su aplicaci&oacute;n.
+</li><li>La direcci&oacute;n que devuelve esta funci&oacute;n no debe pasarse a <tt><a href="std_machine.html#_5753_call">call</a></tt>. Para eso use <tt><a href="std_machine.html#_5760_allocate_code">allocate_code</a></tt>.
+</li><li>La direcci&oacute;n devuelta est&aacute; alineada como m&iacute;nimo a 8 bytes.
+</li></ul>
+<!-- ..\include\std\machine.e -->
+
+<a name="_5569_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">buffer = allocate</font><font color="#880033">(</font><font color="#330033">100</font><font color="#880033">)</font>
+<font color="#0000FF">for </font><font color="#330033">i = 0 </font><font color="#0000FF">to </font><font color="#330033">99 </font><font color="#0000FF">do </font>
+<font color="#0000FF">    poke</font><font color="#880033">(</font><font color="#330033">buffer+i, 0</font><font color="#880033">) </font>
+<font color="#0000FF">end for </font>
+</pre>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5570_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_machine.html#_5551_usingdatabytes">Usar bytes</a>, <a href="std_machine.html#_5552_usingdatawords">Usar palabras</a>, <a href="std_machine.html#_5553_usingdatadoublewords">Usar palabras dobles</a>, <a href="std_machine.html#_5558_usingstrings">Usar cadenas</a>, <a href="std_machine.html#_5760_allocate_code">allocate_code</a>, <a href="std_machine.html#_5779_free">free</a></p>
+
+<p> 
+<a name="machineallocate_pointer_array"></a><a name="pointer_array"></a> </p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5572_allocate_pointer_array"></a><a name="allocate_pointer_array"></a><h4>8.44.4.3 allocate_pointer_array</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/machine.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">machine</font>
+<font color="#0000FF">public function </font><font color="#330033">allocate_pointer_array</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">pointers, types :boolean cleanup = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   Asigna una matriz de punteros terminada en NULL.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5573_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>pointers</tt>: una secuencia de punteros que se a&ntilde;aden a la matriz.
+</li><li><tt>cleanup</tt>: un entero; si no es cero, el puntero devuelto se libera autom&aacute;ticamente cuando su n&uacute;mero de referencias llega a cero o cuando se pasa como par&aacute;metro a <a href="std_machine.html#_5792_delete">delete</a>
+</li></ol>
+<!-- ..\include\std\machine.e -->
+
+<a name="_5574_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Esta funci&oacute;n a&ntilde;ade el NULL final.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5575_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#0000FF">atom </font><font color="#330033">pa</font>
+<font color="#330033">pa = allocate_pointer_array</font><font color="#880033">(</font><font color="#993333">{ </font><font color="#330033">allocate_string</font><font color="#0000FF">(</font><font color="#330033">"1"</font><font color="#0000FF">)</font><font color="#330033">, allocate_string</font><font color="#0000FF">(</font><font color="#330033">"2"</font><font color="#0000FF">) </font><font color="#993333">}</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5576_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_machine.html#_5559_usingpointerarrays">Usar matrices de punteros</a>, <a href="std_machine.html#_5583_allocate_string_pointer_array">allocate_string_pointer_array</a>, <a href="std_machine.html#_5578_free_pointer_array">free_pointer_array</a></p>
+
+<p> 
+<a name="machinefree_pointer_array"></a><a name="pointer_array"></a> </p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5578_free_pointer_array"></a><a name="free_pointer_array"></a><h4>8.44.4.4 free_pointer_array</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/machine.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">machine</font>
+<font color="#0000FF">public procedure </font><font color="#330033">free_pointer_array</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">pointers_array</font><font color="#880033">)</font>
+</pre>
+
+<p>   Libera una matriz de punteros terminada en NULL.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5579_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>pointers_array</tt>: direcci&oacute;n de memoria donde est&aacute; la matriz terminada en NULL.
+</li></ol>
+<!-- ..\include\std\machine.e -->
+
+<a name="_5580_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Es para listas terminadas en NULL, como las asignadas con <a href="std_machine.html#_5572_allocate_pointer_array">allocate_pointer_array</a>. No llame a <tt>free_pointer_array</tt> con un puntero asignado para liberarse autom&aacute;ticamente. En ese caso use <a href="std_machine.html#_5792_delete">delete</a>.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5581_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_machine.html#_5572_allocate_pointer_array">allocate_pointer_array</a>, <a href="std_machine.html#_5583_allocate_string_pointer_array">allocate_string_pointer_array</a></p>
+
+<p> 
+<a name="machineallocate_string_pointer_array"></a><a name="string_pointer_array"></a> </p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5583_allocate_string_pointer_array"></a><a name="allocate_string_pointer_array"></a><h4>8.44.4.5 allocate_string_pointer_array</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/machine.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">machine</font>
+<font color="#0000FF">public function </font><font color="#330033">allocate_string_pointer_array</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">string_list, types :boolean cleanup = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   Asigna en memoria una matriz de cadenas al estilo de C terminada en null</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5584_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>string_list</tt>: secuencia de cadenas que se guardan en la RAM.
+</li><li><tt>cleanup</tt>: un entero; si no es cero, el puntero devuelto se libera autom&aacute;ticamente cuando su n&uacute;mero de referencias llega a cero o cuando se pasa como par&aacute;metro a <a href="std_machine.html#_5792_delete">delete</a>
+</li></ol>
+<!-- ..\include\std\machine.e -->
+
+<a name="_5585_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>&aacute;tomo</strong>, la direcci&oacute;n del bloque de memoria donde se guard&oacute; la matriz de punteros a cadenas.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5586_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#0000FF">atom </font><font color="#330033">p = allocate_string_pointer_array</font><font color="#880033">(</font><font color="#993333">{ </font><font color="#330033">"One"</font><font color="#330033">, </font><font color="#330033">"Two"</font><font color="#330033">, </font><font color="#330033">"Three" </font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#FF0055">-- Same as C: char *p = { "One", "Two", "Three", NULL }; </font>
+</pre>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5587_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_machine.html#_5559_usingpointerarrays">Usar matrices de punteros</a>, <a href="std_machine.html#_5578_free_pointer_array">free_pointer_array</a></p>
+
+<p> 
+<a name="machineallocate_wstring"></a><a name="wstring"></a> </p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5589_allocate_wstring"></a><a name="allocate_wstring"></a><h4>8.44.4.6 allocate_wstring</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/machine.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">machine</font>
+<font color="#0000FF">public function </font><font color="#330033">allocate_wstring</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">s, types :boolean cleanup = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   Crea en memoria una cadena wchar_t al estilo de C terminada en null</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5590_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>s</tt>: una cadena unicode (utf16)
+</li></ol>
+<!-- ..\include\std\machine.e -->
+
+<a name="_5591_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>&aacute;tomo</strong>, la direcci&oacute;n de la cadena asignada, o 0 si falla.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5592_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_machine.html#_5558_usingstrings">Usar cadenas</a>, <a href="std_machine.html#_5766_allocate_string">allocate_string</a></p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5593_readingfrommemory"></a><a name="readingfrommemory"></a><h3>8.44.5 Leer de la memoria</h3>
+<p> 
+<a name="eupeek"></a> </p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5595_peek"></a><a name="peek"></a><h4>8.44.5.1 peek</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function peek</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">addr_n_length</font><font color="#880033">)</font>
+</pre>
+
+<p> lee uno o varios bytes de una direcci&oacute;n de memoria.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5596_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>addr_n_length</tt>: un objeto, que puede ser<ul><li>un &aacute;tomo <tt>addr</tt> -- para leer un byte en <tt>addr</tt>, o
+</li><li>un par {<tt>addr,len}</tt> -- para leer <tt>len</tt> bytes en <tt>addr</tt>
+</li></ul>
+</li></ol>
+<!-- ..\include\std\machine.e -->
+
+<a name="_5597_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>objeto</strong>: un entero si la entrada era una sola direcci&oacute;n, o una secuencia de enteros si era una secuencia. En ambos casos, los enteros devueltos son bytes del intervalo 0..255.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5598_errors"></a><a name="errors"></a><h5>Errores:</h5>
+<p> El sistema operativo puede impedir <a href="std_machine.html#_5595_peek">leer</a> memoria que no le pertenece y causar una excepci&oacute;n de m&aacute;quina. Si usa la definici&oacute;n safe, estas rutinas detectan esos problemas con un error de EUPHORIA.</p>
+
+<p> Si indica una secuencia {address, count}, el n&uacute;mero no debe ser negativo.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5599_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> En arquitecturas de 32 bits, las direcciones son n&uacute;meros de 32 bits y pueden superar el mayor valor del tipo integer (31 bits). Por eso las variables que guardan una direcci&oacute;n deben declararse como &aacute;tomos.</p>
+
+<p> Leer varios bytes a la vez con la segunda forma de <tt>peek</tt> es m&aacute;s r&aacute;pido que leerlos de uno en uno en un bucle. La secuencia devuelta tiene la longitud solicitada.</p>
+
+<p> Recuerde que <tt>peek</tt> recibe un solo argumento, que en la segunda forma es una secuencia de 2 elementos.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5600_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#FF0055">-- The following are equivalent:</font>
+<font color="#FF0055">-- first way </font>
+<font color="#330033">s = </font><font color="#880033">{</font><font color="#0000FF">peek</font><font color="#993333">(</font><font color="#330033">100</font><font color="#993333">)</font><font color="#330033">, </font><font color="#0000FF">peek</font><font color="#993333">(</font><font color="#330033">101</font><font color="#993333">)</font><font color="#330033">, </font><font color="#0000FF">peek</font><font color="#993333">(</font><font color="#330033">102</font><font color="#993333">)</font><font color="#330033">, </font><font color="#0000FF">peek</font><font color="#993333">(</font><font color="#330033">103</font><font color="#993333">)</font><font color="#880033">} </font>
+ 
+<font color="#FF0055">-- second way </font>
+<font color="#330033">s = </font><font color="#0000FF">peek</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">100, 4</font><font color="#993333">}</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5601_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_machine.html#_5551_usingdatabytes">Usar bytes</a>, <a href="std_machine.html#_5682_poke">poke</a>, <a href="std_machine.html#_5603_peeks">peeks</a>, <a href="std_machine.html#_5643_peek4u">peek4u</a>, <a href="std_machine.html#_5562_allocate">allocate</a>, <a href="std_machine.html#_5779_free">free</a>, <a href="std_machine.html#_5619_peek2u">peek2u</a></p>
+
+<p> 
+<a name="eupeeks"></a> </p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5603_peeks"></a><a name="peeks"></a><h4>8.44.5.2 peeks</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function peeks</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">addr_n_length</font><font color="#880033">)</font>
+</pre>
+
+<p> lee uno o varios bytes de una direcci&oacute;n de memoria.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5604_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>addr_n_length</tt>: un objeto, que puede ser<ul><li>un &aacute;tomo <tt>addr</tt>: para leer un byte en <tt>addr</tt>, o
+</li><li>un par {<tt>addr,len}</tt>: para leer <tt>len</tt> bytes en <tt>addr</tt>
+</li></ul>
+</li></ol>
+<!-- ..\include\std\machine.e -->
+
+<a name="_5605_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>objeto</strong>: un entero si la entrada era una sola direcci&oacute;n, o una secuencia de enteros si era una secuencia. En ambos casos, los enteros devueltos son bytes del intervalo -128..127.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5606_errors"></a><a name="errors"></a><h5>Errores:</h5>
+<p> El sistema operativo puede impedir <a href="std_machine.html#_5595_peek">leer</a> memoria que no le pertenece y causar una excepci&oacute;n de m&aacute;quina. Si usa la definici&oacute;n safe, estas rutinas detectan esos problemas con un error de Euphoria.</p>
+
+<p> Si indica una secuencia {address, count}, el n&uacute;mero no debe ser negativo.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5607_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> En arquitecturas de 32 bits, las direcciones son n&uacute;meros de 32 bits y pueden superar el mayor valor del tipo integer (31 bits). Por eso las variables que guardan una direcci&oacute;n deben declararse como &aacute;tomos.</p>
+
+<p> Leer varios bytes a la vez con la segunda forma de <tt>peek</tt> es m&aacute;s r&aacute;pido que leerlos de uno en uno en un bucle. La secuencia devuelta tiene la longitud solicitada.</p>
+
+<p> Recuerde que <tt>peeks</tt> recibe un solo argumento, que en la segunda forma es una secuencia de 2 elementos.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5608_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#FF0055">-- The following are equivalent:</font>
+<font color="#FF0055">-- first way </font>
+<font color="#330033">s = </font><font color="#880033">{</font><font color="#0000FF">peeks</font><font color="#993333">(</font><font color="#330033">100</font><font color="#993333">)</font><font color="#330033">, </font><font color="#0000FF">peek</font><font color="#993333">(</font><font color="#330033">101</font><font color="#993333">)</font><font color="#330033">, </font><font color="#0000FF">peek</font><font color="#993333">(</font><font color="#330033">102</font><font color="#993333">)</font><font color="#330033">, </font><font color="#0000FF">peek</font><font color="#993333">(</font><font color="#330033">103</font><font color="#993333">)</font><font color="#880033">} </font>
+ 
+<font color="#FF0055">-- second way </font>
+<font color="#330033">s = </font><font color="#0000FF">peeks</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">100, 4</font><font color="#993333">}</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5609_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_machine.html#_5551_usingdatabytes">Usar bytes</a>, <a href="std_machine.html#_5682_poke">poke</a>, <a href="std_machine.html#_5627_peek4s">peek4s</a>, <a href="std_machine.html#_5562_allocate">allocate</a>, <a href="std_machine.html#_5779_free">free</a>, <a href="std_machine.html#_5611_peek2s">peek2s</a>, <a href="std_machine.html#_5595_peek">peek</a></p>
+
+<p> 
+<a name="eupeek2s"></a> </p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5611_peek2s"></a><a name="peek2s"></a><h4>8.44.5.3 peek2s</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function peek2s</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">addr_n_length</font><font color="#880033">)</font>
+</pre>
+
+<p> Lee una palabra <em>con signo</em> o varias palabras <em>con signo</em> de una direcci&oacute;n de memoria.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5612_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>addr_n_length</tt>: un objeto, que puede ser<ul><li>un &aacute;tomo <tt>addr</tt> -- para leer una palabra en <tt>addr</tt>, o
+</li><li>un par <tt>{ addr, len}</tt>, para leer <tt>len</tt> palabras en <tt>addr</tt>
+</li></ul>
+</li></ol>
+<!-- ..\include\std\machine.e -->
+
+<a name="_5613_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>objeto</strong>: un entero si la entrada era una sola direcci&oacute;n, o una secuencia de enteros si era una secuencia. En ambos casos, los enteros devueltos son palabras del intervalo -32768..32767.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5614_errors"></a><a name="errors"></a><h5>Errores:</h5>
+<p> El sistema operativo puede impedir leer memoria que no le pertenece y causar una excepci&oacute;n de m&aacute;quina. Si usa la definici&oacute;n safe, estas rutinas detectan esos problemas con un error de EUPHORIA.</p>
+
+<p> Si indica una secuencia <tt>{address, count}</tt>, el n&uacute;mero no debe ser negativo.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5615_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> En arquitecturas de 32 bits, las direcciones son n&uacute;meros de 32 bits y pueden superar el mayor valor del tipo integer (31 bits). Por eso las variables que guardan una direcci&oacute;n deben declararse como &aacute;tomos.</p>
+
+<p> Leer varias palabras a la vez con la segunda forma de <tt>peek</tt> es m&aacute;s r&aacute;pido que leerlas de una en una en un bucle. La secuencia devuelta tiene la longitud solicitada.</p>
+
+<p> Recuerde que <tt>peek2s</tt> recibe un solo argumento, que en la segunda forma es una secuencia de 2 elementos.</p>
+
+<p> La &uacute;nica diferencia entre <tt>peek2s</tt> y <tt>peek2u</tt> es c&oacute;mo se devuelven las palabras con el bit m&aacute;s alto activado. <tt>peek2s</tt> supone que son negativas, mientras que <tt>peek2u</tt> supone que son grandes y positivas.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5616_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#FF0055">-- The following are equivalent:</font>
+<font color="#FF0055">-- first way </font>
+<font color="#330033">s = </font><font color="#880033">{</font><font color="#0000FF">peek2s</font><font color="#993333">(</font><font color="#330033">100</font><font color="#993333">)</font><font color="#330033">, </font><font color="#0000FF">peek2s</font><font color="#993333">(</font><font color="#330033">102</font><font color="#993333">)</font><font color="#330033">, </font><font color="#0000FF">peek2s</font><font color="#993333">(</font><font color="#330033">104</font><font color="#993333">)</font><font color="#330033">, </font><font color="#0000FF">peek2s</font><font color="#993333">(</font><font color="#330033">106</font><font color="#993333">)</font><font color="#880033">} </font>
+
+<font color="#FF0055">-- second way </font>
+<font color="#330033">s = </font><font color="#0000FF">peek2s</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">100, 4</font><font color="#993333">}</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5617_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_machine.html#_5552_usingdatawords">Usar palabras</a>, <a href="std_machine.html#_5690_poke2">poke2</a>, <a href="std_machine.html#_5603_peeks">peeks</a>, <a href="std_machine.html#_5627_peek4s">peek4s</a>, <a href="std_machine.html#_5562_allocate">allocate</a>, <a href="std_machine.html#_5779_free">free</a> <a href="std_machine.html#_5619_peek2u">peek2u</a></p>
+
+<p> 
+<a name="eupeek2u"></a> </p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5619_peek2u"></a><a name="peek2u"></a><h4>8.44.5.4 peek2u</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function peek2u</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">addr_n_length</font><font color="#880033">)</font>
+</pre>
+
+<p> lee una palabra <em>sin signo</em> o varias palabras <em>sin signo</em> de una direcci&oacute;n de memoria.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5620_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>addr_n_length</tt>: un objeto, que puede ser<ul><li>un &aacute;tomo <tt>addr</tt> -- para leer una palabra doble en <tt>addr</tt>, o
+</li><li>un par {<tt>addr,len}</tt> -- para leer <tt>len</tt> palabras dobles en <tt>addr</tt>
+</li></ul>
+</li></ol>
+<!-- ..\include\std\machine.e -->
+
+<a name="_5621_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>objeto</strong>: un entero si la entrada era una sola direcci&oacute;n, o una secuencia de enteros si era una secuencia. En ambos casos, los enteros devueltos son palabras del intervalo 0..65535.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5622_errors"></a><a name="errors"></a><h5>Errores:</h5>
+<p> El sistema operativo puede impedir leer memoria que no le pertenece y causar una excepci&oacute;n de m&aacute;quina. Si usa la definici&oacute;n safe, estas rutinas detectan esos problemas con un error de Euphoria.</p>
+
+<p> Si indica una secuencia <tt>{address, count}</tt>, el n&uacute;mero no debe ser negativo.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5623_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> En arquitecturas de 32 bits, las direcciones son n&uacute;meros de 32 bits y pueden superar el mayor valor del tipo integer (31 bits). Por eso las variables que guardan una direcci&oacute;n deben declararse como &aacute;tomos.</p>
+
+<p> Leer varias palabras a la vez con la segunda forma de <tt>peek</tt> es m&aacute;s r&aacute;pido que leerlas de una en una en un bucle. La secuencia devuelta tiene la longitud solicitada.</p>
+
+<p> Recuerde que <tt>peek2u</tt> recibe un solo argumento, que en la segunda forma es una secuencia de 2 elementos.</p>
+
+<p> La &uacute;nica diferencia entre <tt>peek2s</tt> y <tt>peek2u</tt> es c&oacute;mo se devuelven las palabras con el bit m&aacute;s alto activado. <tt>peek2s</tt> supone que son negativas, mientras que <tt>peek2u</tt> supone que son grandes y positivas.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5624_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#FF0055">-- The following are equivalent:</font>
+<font color="#FF0055">-- first way </font>
+<font color="#330033">Get 4 2-byte numbers starting address 100. </font>
+<font color="#330033">s = </font><font color="#880033">{</font><font color="#0000FF">peek2u</font><font color="#993333">(</font><font color="#330033">100</font><font color="#993333">)</font><font color="#330033">, </font><font color="#0000FF">peek2u</font><font color="#993333">(</font><font color="#330033">102</font><font color="#993333">)</font><font color="#330033">, </font><font color="#0000FF">peek2u</font><font color="#993333">(</font><font color="#330033">104</font><font color="#993333">)</font><font color="#330033">, </font><font color="#0000FF">peek2u</font><font color="#993333">(</font><font color="#330033">106</font><font color="#993333">)</font><font color="#880033">} </font>
+
+<font color="#FF0055">-- second way </font>
+<font color="#330033">Get 4 2-byte numbers starting address 100. </font>
+<font color="#330033">s = </font><font color="#0000FF">peek2u</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">100, 4</font><font color="#993333">}</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5625_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_machine.html#_5552_usingdatawords">Usar palabras</a>, <a href="std_machine.html#_5690_poke2">poke2</a>, <a href="std_machine.html#_5595_peek">peek</a>, <a href="std_machine.html#_5611_peek2s">peek2s</a>, <a href="std_machine.html#_5562_allocate">allocate</a>, <a href="std_machine.html#_5779_free">free</a> <a href="std_machine.html#_5643_peek4u">peek4u</a></p>
+
+<p> 
+<a name="eupeek4s"></a> </p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5627_peek4s"></a><a name="peek4s"></a><h4>8.44.5.5 peek4s</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function peek4s</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">addr_n_length</font><font color="#880033">)</font>
+</pre>
+
+<p> lee una palabra doble <em>con signo</em> o varias palabras dobles <em>con signo</em> de una direcci&oacute;n de memoria.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5628_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>addr_n_length</tt>: un objeto, que puede ser<ul><li>un &aacute;tomo <tt>addr</tt> -- para leer una palabra doble en <tt>addr</tt>, o
+</li><li>un par <tt>{ addr, len }</tt> -- para leer <tt>len</tt> palabras dobles en <tt>addr</tt>
+</li></ul>
+</li></ol>
+<!-- ..\include\std\machine.e -->
+
+<a name="_5629_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>objeto</strong>: un &aacute;tomo si la entrada era una sola direcci&oacute;n, o una secuencia de &aacute;tomos si era una secuencia. En ambos casos, los &aacute;tomos devueltos son palabras dobles del intervalo -(2<sup>31</sup>)..2<sup>31</sup>-1.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5630_errors"></a><a name="errors"></a><h5>Errores:</h5>
+<p> El sistema operativo puede impedir leer memoria que no le pertenece y causar una excepci&oacute;n de m&aacute;quina. Con la definici&oacute;n safe, estas rutinas detectan esos problemas con un error de Euphoria.</p>
+
+<p> Si indica una secuencia <tt>{address, count}</tt>, el n&uacute;mero no debe ser negativo.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5631_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> En m&aacute;quinas de 32 bits, la informaci&oacute;n de peek8 es aproximada por la forma en que se guardan los n&uacute;meros. Para leer sin p&eacute;rdidas use <a href="std_machine.html#_5643_peek4u">peek4u</a> o <a href="std_machine.html#_5627_peek4s">peek4s</a></p>
+
+<p> En arquitecturas de 32 bits, las direcciones son n&uacute;meros de 32 bits y pueden superar el mayor valor del tipo integer (31 bits). Por eso las variables que guardan una direcci&oacute;n deben declararse como &aacute;tomos.</p>
+
+<p> Leer varias palabras dobles a la vez con la segunda forma de <tt>peek</tt> es m&aacute;s r&aacute;pido que leerlas de una en una en un bucle. La secuencia devuelta tiene la longitud solicitada.</p>
+
+<p> Recuerde que <tt>peek4s</tt> recibe un solo argumento, que en la segunda forma es una secuencia de 2 elementos.</p>
+
+<p> La &uacute;nica diferencia entre <tt>peek4s</tt> y <a href="std_machine.html#_5643_peek4u">peek4u</a> es c&oacute;mo se devuelven las palabras dobles con el bit m&aacute;s alto activado. <tt>peek4s</tt> supone que son negativas, mientras que <a href="std_machine.html#_5643_peek4u">peek4u</a> supone que son grandes y positivas.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5632_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#FF0055">-- The following are equivalent:</font>
+<font color="#FF0055">-- first way </font>
+<font color="#330033">s = </font><font color="#880033">{</font><font color="#0000FF">peek4s</font><font color="#993333">(</font><font color="#330033">100</font><font color="#993333">)</font><font color="#330033">, </font><font color="#0000FF">peek4s</font><font color="#993333">(</font><font color="#330033">104</font><font color="#993333">)</font><font color="#330033">, </font><font color="#0000FF">peek4s</font><font color="#993333">(</font><font color="#330033">108</font><font color="#993333">)</font><font color="#330033">, </font><font color="#0000FF">peek4s</font><font color="#993333">(</font><font color="#330033">112</font><font color="#993333">)</font><font color="#880033">} </font>
+
+<font color="#FF0055">-- second way </font>
+<font color="#330033">s = </font><font color="#0000FF">peek4s</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">100, 4</font><font color="#993333">}</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5633_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_machine.html#_5553_usingdatadoublewords">Usar palabras dobles</a>, <a href="std_machine.html#_5697_poke4">poke4</a>, <a href="std_machine.html#_5603_peeks">peeks</a>, <a href="std_machine.html#_5643_peek4u">peek4u</a>, <a href="std_machine.html#_5562_allocate">allocate</a>, <a href="std_machine.html#_5779_free">free</a>, <a href="std_machine.html#_5611_peek2s">peek2s</a></p>
+
+<p> 
+<a name="eupeek8s"></a> </p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5635_peek8s"></a><a name="peek8s"></a><h4>8.44.5.6 peek8s</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function peek8s</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">addr_n_length</font><font color="#880033">)</font>
+</pre>
+
+<p> lee una palabra cu&aacute;druple <em>con signo</em> o varias palabras cu&aacute;druples <em>con signo</em> de una direcci&oacute;n de memoria.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5636_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>addr_n_length</tt>: un objeto, que puede ser<ul><li>un &aacute;tomo <tt>addr</tt> -- para leer una palabra doble en <tt>addr</tt>, o
+</li><li>un par <tt>{ addr, len }</tt> -- para leer <tt>len</tt> palabras cu&aacute;druples en <tt>addr</tt>
+</li></ul>
+</li></ol>
+<!-- ..\include\std\machine.e -->
+
+<a name="_5637_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>objeto</strong>: un &aacute;tomo si la entrada era una sola direcci&oacute;n, o una secuencia de &aacute;tomos si era una secuencia. En ambos casos, los &aacute;tomos devueltos son palabras cu&aacute;druples del intervalo -power(2,63)..power(2,63)-1.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5638_errors"></a><a name="errors"></a><h5>Errores:</h5>
+<p> El sistema operativo puede impedir leer memoria que no le pertenece y causar una excepci&oacute;n de m&aacute;quina. Con la definici&oacute;n safe, estas rutinas detectan esos problemas con un error de Euphoria.</p>
+
+<p> Si indica una secuencia <tt>{address, count}</tt>, el n&uacute;mero no debe ser negativo.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5639_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> En m&aacute;quinas de 32 bits, la informaci&oacute;n de peek8s es aproximada por las limitaciones de los &aacute;tomos. Para leer sin p&eacute;rdidas use <a href="std_machine.html#_5643_peek4u">peek4u</a> o <a href="std_machine.html#_5627_peek4s">peek4s</a></p>
+
+<p> En arquitecturas de 32 bits, las direcciones son n&uacute;meros de 32 bits y pueden superar el mayor valor del tipo integer (31 bits). Por eso las variables que guardan una direcci&oacute;n deben declararse como &aacute;tomos.</p>
+
+<p> Leer varias palabras cu&aacute;druples a la vez con la segunda forma de <tt>peek</tt> es m&aacute;s r&aacute;pido que leerlas de una en una en un bucle. La secuencia devuelta tiene la longitud solicitada.</p>
+
+<p> Recuerde que <tt>peek8s</tt> recibe un solo argumento, que en la segunda forma es una secuencia de 2 elementos.</p>
+
+<p> La &uacute;nica diferencia entre <tt>peek8s</tt> y <a href="std_machine.html#_5651_peek8u">peek8u</a> es c&oacute;mo se devuelven las palabras cu&aacute;druples con el bit m&aacute;s alto activado. <tt>peek4s</tt> supone que son negativas, mientras que <a href="std_machine.html#_5643_peek4u">peek4u</a> supone que son grandes y positivas.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5640_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#FF0055">-- The following are equivalent:</font>
+<font color="#FF0055">-- first way </font>
+<font color="#330033">s = </font><font color="#880033">{</font><font color="#0000FF">peek8s</font><font color="#993333">(</font><font color="#330033">100</font><font color="#993333">)</font><font color="#330033">, </font><font color="#0000FF">peek8s</font><font color="#993333">(</font><font color="#330033">108</font><font color="#993333">)</font><font color="#330033">, </font><font color="#0000FF">peek8s</font><font color="#993333">(</font><font color="#330033">116</font><font color="#993333">)</font><font color="#330033">, </font><font color="#0000FF">peek8s</font><font color="#993333">(</font><font color="#330033">124</font><font color="#993333">)</font><font color="#880033">} </font>
+
+<font color="#FF0055">-- second way </font>
+<font color="#330033">s = </font><font color="#0000FF">peek8s</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">100, 4</font><font color="#993333">}</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5641_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_machine.html#_5553_usingdatadoublewords">Usar palabras dobles</a>, <a href="std_machine.html#_5697_poke4">poke4</a>, <a href="std_machine.html#_5603_peeks">peeks</a>, <a href="std_machine.html#_5643_peek4u">peek4u</a>, <a href="std_machine.html#_5562_allocate">allocate</a>, <a href="std_machine.html#_5779_free">free</a>, <a href="std_machine.html#_5611_peek2s">peek2s</a></p>
+
+<p> 
+<a name="eupeek4u"></a> </p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5643_peek4u"></a><a name="peek4u"></a><h4>8.44.5.7 peek4u</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function peek4u</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">addr_n_length</font><font color="#880033">)</font>
+</pre>
+
+<p> lee una palabra doble <em>sin signo</em> o varias palabras dobles <em>sin signo</em> de una direcci&oacute;n de memoria.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5644_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>addr_n_length</tt>: un objeto, que puede ser<ul><li>un &aacute;tomo <tt>addr</tt> -- para leer una palabra doble en <tt>addr</tt>, o
+</li><li>un par {<tt>addr,len}</tt> -- para leer <tt>len</tt> palabras dobles en <tt>addr</tt>
+</li></ul>
+</li></ol>
+<!-- ..\include\std\machine.e -->
+
+<a name="_5645_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>objeto</strong>: un &aacute;tomo si la entrada era una sola direcci&oacute;n, o una secuencia de &aacute;tomos si era una secuencia. En ambos casos, los &aacute;tomos devueltos son palabras dobles del intervalo 0..2<sup>32</sup>-1.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5646_errors"></a><a name="errors"></a><h5>Errores:</h5>
+<p> El sistema operativo puede impedir leer memoria que no le pertenece y causar una excepci&oacute;n de m&aacute;quina. Si usa la definici&oacute;n safe, estas rutinas detectan esos problemas con un error de Euphoria.</p>
+
+<p> Si indica una secuencia <tt>{address, count}</tt>, el n&uacute;mero no debe ser negativo.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5647_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> En arquitecturas de 32 bits, las direcciones son n&uacute;meros de 32 bits y pueden superar el mayor valor del tipo integer (31 bits). Por eso las variables que guardan una direcci&oacute;n deben declararse como &aacute;tomos.</p>
+
+<p> Leer varias palabras dobles a la vez con la segunda forma de <tt>peek</tt> es m&aacute;s r&aacute;pido que leerlas de una en una en un bucle. La secuencia devuelta tiene la longitud solicitada.</p>
+
+<p> Recuerde que <tt>peek4u</tt> recibe un solo argumento, que en la segunda forma es una secuencia de 2 elementos.</p>
+
+<p> La &uacute;nica diferencia entre <tt>peek4s</tt> y <tt>peek4u</tt> es c&oacute;mo se devuelven las palabras dobles con el bit m&aacute;s alto activado. <tt>peek4s</tt> supone que son negativas, mientras que <tt>peek4u</tt> supone que son grandes y positivas.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5648_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#FF0055">-- The following are equivalent:</font>
+<font color="#FF0055">-- first way </font>
+<font color="#330033">s = </font><font color="#880033">{</font><font color="#0000FF">peek4u</font><font color="#993333">(</font><font color="#330033">100</font><font color="#993333">)</font><font color="#330033">, </font><font color="#0000FF">peek4u</font><font color="#993333">(</font><font color="#330033">104</font><font color="#993333">)</font><font color="#330033">, </font><font color="#0000FF">peek4u</font><font color="#993333">(</font><font color="#330033">108</font><font color="#993333">)</font><font color="#330033">, </font><font color="#0000FF">peek4u</font><font color="#993333">(</font><font color="#330033">112</font><font color="#993333">)</font><font color="#880033">} </font>
+
+<font color="#FF0055">-- second way </font>
+<font color="#330033">s = </font><font color="#0000FF">peek4u</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">100, 4</font><font color="#993333">}</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5649_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_machine.html#_5553_usingdatadoublewords">Usar palabras dobles</a>, <a href="std_machine.html#_5697_poke4">poke4</a>, <a href="std_machine.html#_5595_peek">peek</a>, <a href="std_machine.html#_5627_peek4s">peek4s</a>, <a href="std_machine.html#_5562_allocate">allocate</a>, <a href="std_machine.html#_5779_free">free</a>, <a href="std_machine.html#_5619_peek2u">peek2u</a></p>
+
+<p> 
+<a name="eupeek8u"></a> </p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5651_peek8u"></a><a name="peek8u"></a><h4>8.44.5.8 peek8u</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function peek8u</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">addr_n_length</font><font color="#880033">)</font>
+</pre>
+
+<p> lee una palabra cu&aacute;druple <em>sin signo</em> o varias palabras cu&aacute;druples <em>sin signo</em> de una direcci&oacute;n de memoria.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5652_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>addr_n_length</tt>: un objeto, que puede ser<ul><li>un &aacute;tomo <tt>addr</tt> -- para leer una palabra doble en <tt>addr</tt>, o
+</li><li>un par {<tt>addr,len}</tt> -- para leer <tt>len</tt> palabras dobles en <tt>addr</tt>
+</li></ul>
+</li></ol>
+<!-- ..\include\std\machine.e -->
+
+<a name="_5653_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>objeto</strong>: un &aacute;tomo si la entrada era una sola direcci&oacute;n, o una secuencia de &aacute;tomos si era una secuencia. En ambos casos, los &aacute;tomos devueltos son palabras cu&aacute;druples del intervalo 0..power(2,64)-1.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5654_errors"></a><a name="errors"></a><h5>Errores:</h5>
+<p> El sistema operativo puede impedir leer memoria que no le pertenece y causar una excepci&oacute;n de m&aacute;quina. Si usa la definici&oacute;n safe, estas rutinas detectan esos problemas con un error de Euphoria.</p>
+
+<p> Si indica una secuencia <tt>{address, count}</tt>, el n&uacute;mero no debe ser negativo.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5655_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> En m&aacute;quinas de 32 bits, la informaci&oacute;n de peek8u es aproximada por las limitaciones de los &aacute;tomos. Para leer sin p&eacute;rdidas use <a href="std_machine.html#_5643_peek4u">peek4u</a> o <a href="std_machine.html#_5627_peek4s">peek4s</a></p>
+
+<p> En arquitecturas de 32 bits, las direcciones son n&uacute;meros de 32 bits y pueden superar el mayor valor del tipo integer (31 bits). Por eso las variables que guardan una direcci&oacute;n deben declararse como &aacute;tomos.</p>
+
+<p> Leer varias palabras cu&aacute;druples a la vez con la segunda forma de <tt>peek</tt> es m&aacute;s r&aacute;pido que leerlas de una en una en un bucle. La secuencia devuelta tiene la longitud solicitada.</p>
+
+<p> Recuerde que <tt>peek8u</tt> recibe un solo argumento, que en la segunda forma es una secuencia de 2 elementos.</p>
+
+<p> La &uacute;nica diferencia entre <tt>peek8s</tt> y <tt>peek8u</tt> es c&oacute;mo se devuelven las palabras cu&aacute;druples con el bit m&aacute;s alto activado. <tt>peek8s</tt> supone que son negativas, mientras que <tt>peek8u</tt> supone que son grandes y positivas.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5656_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#FF0055">-- The following are equivalent:</font>
+<font color="#FF0055">--first way </font>
+<font color="#330033">s = </font><font color="#880033">{</font><font color="#0000FF">peek8u</font><font color="#993333">(</font><font color="#330033">100</font><font color="#993333">)</font><font color="#330033">, </font><font color="#0000FF">peek8u</font><font color="#993333">(</font><font color="#330033">108</font><font color="#993333">)</font><font color="#330033">, </font><font color="#0000FF">peek8u</font><font color="#993333">(</font><font color="#330033">116</font><font color="#993333">)</font><font color="#330033">, </font><font color="#0000FF">peek8u</font><font color="#993333">(</font><font color="#330033">124</font><font color="#993333">)</font><font color="#880033">} </font>
+
+<font color="#FF0055">-- second way </font>
+<font color="#330033">s = </font><font color="#0000FF">peek8u</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">100, 4</font><font color="#993333">}</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5657_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_machine.html#_5553_usingdatadoublewords">Usar palabras dobles</a>, <a href="std_machine.html#_5697_poke4">poke4</a>, <a href="std_machine.html#_5595_peek">peek</a>, <a href="std_machine.html#_5627_peek4s">peek4s</a>, <a href="std_machine.html#_5562_allocate">allocate</a>, <a href="std_machine.html#_5779_free">free</a>, <a href="std_machine.html#_5619_peek2u">peek2u</a></p>
+
+<p> 
+<a name="eupeek_longu"></a><a name="longu"></a> </p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5659_peek_longu"></a><a name="peek_longu"></a><h4>8.44.5.9 peek_longu</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function peek_longu</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">addr_n_length</font><font color="#880033">)</font>
+</pre>
+
+<p> lee un entero <em>sin signo</em> o varios enteros <em>sin signo</em> de una direcci&oacute;n de memoria.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5660_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>addr_n_length</tt>: un objeto, que puede ser<ul><li>un &aacute;tomo <tt>addr</tt> -- para leer una palabra doble en <tt>addr</tt>, o
+</li><li>un par {<tt>addr,len}</tt> -- para leer <tt>len</tt> palabras dobles en <tt>addr</tt>
+</li></ul>
+</li></ol>
+<!-- ..\include\std\machine.e -->
+
+<a name="_5661_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>objeto</strong>: un &aacute;tomo si la entrada era una sola direcci&oacute;n, o una secuencia de &aacute;tomos si era una secuencia. En ambos casos, los &aacute;tomos devueltos dependen del tama&ntilde;o nativo de un "long int." En <em>Windows</em> y en todas las dem&aacute;s arquitecturas de 32 bits, el n&uacute;mero est&aacute; en el intervalo 0..power(2,32)-1. En otras arquitecturas de 64 bits, en el intervalo 0..power(2,64)-1.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5662_errors"></a><a name="errors"></a><h5>Errores:</h5>
+<p> El sistema operativo puede impedir leer memoria que no le pertenece y causar una excepci&oacute;n de m&aacute;quina. Si usa la definici&oacute;n safe, estas rutinas detectan esos problemas con un error de Euphoria.</p>
+
+<p> Si indica una secuencia <tt>{address, count}</tt>, el n&uacute;mero no debe ser negativo.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5663_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> En arquitecturas de 32 bits, las direcciones son n&uacute;meros de 32 bits y pueden superar el mayor valor del tipo integer (31 bits). Por eso las variables que guardan una direcci&oacute;n deben declararse como &aacute;tomos.</p>
+
+<p> Leer varios enteros a la vez con la segunda forma de <tt>peek</tt> es m&aacute;s r&aacute;pido que leerlos de uno en uno en un bucle. La secuencia devuelta tiene la longitud solicitada.</p>
+
+<p> Recuerde que <tt>peek_longu</tt> recibe un solo argumento, que en la segunda forma es una secuencia de 2 elementos.</p>
+
+<p> La &uacute;nica diferencia entre <tt>peek_longs</tt> y <tt>peek_longu</tt> es c&oacute;mo se devuelven las palabras dobles con el bit m&aacute;s alto activado. <tt>peek4s</tt> supone que son negativas, mientras que <tt>peek_longu</tt> supone que son grandes y positivas.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5664_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#FF0055">-- The following are equivalent (on a 32-bit architecture, or Windows):</font>
+<font color="#FF0055">-- first way </font>
+<font color="#330033">s = </font><font color="#880033">{</font><font color="#0000FF">peek_longu</font><font color="#993333">(</font><font color="#330033">100</font><font color="#993333">)</font><font color="#330033">, </font><font color="#0000FF">peek4u</font><font color="#993333">(</font><font color="#330033">104</font><font color="#993333">)</font><font color="#330033">, </font><font color="#0000FF">peek4u</font><font color="#993333">(</font><font color="#330033">108</font><font color="#993333">)</font><font color="#330033">, </font><font color="#0000FF">peek4u</font><font color="#993333">(</font><font color="#330033">112</font><font color="#993333">)</font><font color="#880033">} </font>
+
+<font color="#FF0055">-- second way </font>
+<font color="#330033">s = </font><font color="#0000FF">peek_longu</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">100, 4</font><font color="#993333">}</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5665_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_machine.html#_5553_usingdatadoublewords">Usar palabras dobles</a>, <a href="std_machine.html#_5697_poke4">poke4</a>, <a href="std_machine.html#_5595_peek">peek</a>, <a href="std_machine.html#_5627_peek4s">peek4s</a>, <a href="std_machine.html#_5562_allocate">allocate</a>, <a href="std_machine.html#_5779_free">free</a>, <a href="std_machine.html#_5619_peek2u">peek2u</a>, <a href="std_machine.html#_5611_peek2s">peek2s</a>, <a href="std_machine.html#_5651_peek8u">peek8u</a>, <a href="std_machine.html#_5635_peek8s">peek8s</a>, <a href="std_machine.html#_5524_peek_longs">peek_longs</a>, <a href="std_machine.html#_5711_poke_long">poke_long</a></p>
+
+<p> 
+<a name="eupeek_string"></a><a name="string"></a> </p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5667_peek_string"></a><a name="peek_string"></a><h4>8.44.5.10 peek_string</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function peek_string</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">addr</font><font color="#880033">)</font>
+</pre>
+
+<p> lee una cadena ASCII de la RAM a partir de la direcci&oacute;n indicada.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5668_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>addr</tt>: un &aacute;tomo, la direcci&oacute;n donde empezar a leer.
+</li></ol>
+<!-- ..\include\std\machine.e -->
+
+<a name="_5669_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Una <strong>secuencia</strong> de bytes, la cadena que se pudo leer.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5670_errors"></a><a name="errors"></a><h5>Errores:</h5>
+<p> Adem&aacute;s, el sistema operativo podr&iacute;a impedir leer memoria que no pertenece a su proceso, y el programa fallar&iacute;a con una excepci&oacute;n de nivel de m&aacute;quina.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5671_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Una cadena ASCII es cualquier secuencia de bytes que termina en un byte 0. Si usa <tt>peek_string</tt> en un lugar donde no hay ninguna cadena, obtendr&aacute; una secuencia sin sentido.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5672_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_machine.html#_5558_usingstrings">Usar cadenas</a>, <a href="std_machine.html#_5595_peek">peek</a>, <a href="std_machine.html#_5676_peek_wstring">peek_wstring</a>, <a href="std_machine.html#_5766_allocate_string">allocate_string</a></p>
+
+<p> 
+<a name="eupeek_pointer"></a><a name="pointer"></a> </p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5674_peek_pointer"></a><a name="peek_pointer"></a><h4>8.44.5.11 peek_pointer</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function peek_pointer</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">addr_n_length</font><font color="#880033">)</font>
+</pre>
+
+<p> 
+<a name="machinepeek_wstring"></a><a name="wstring"></a> </p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5676_peek_wstring"></a><a name="peek_wstring"></a><h4>8.44.5.12 peek_wstring</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/machine.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">machine</font>
+<font color="#0000FF">public function </font><font color="#330033">peek_wstring</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">addr</font><font color="#880033">)</font>
+</pre>
+
+<p>   devuelve una cadena unicode (utf16) guardada en la direcci&oacute;n de m&aacute;quina a.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5677_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>addr</tt>: un &aacute;tomo, la direcci&oacute;n de la cadena en memoria
+</li></ol>
+<!-- ..\include\std\machine.e -->
+
+<a name="_5678_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> La <strong>cadena</strong> situada en esa posici&oacute;n de memoria. El terminador es la palabra nula (dos bytes iguales a 0).</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5679_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_machine.html#_5558_usingstrings">Usar cadenas</a>, <a href="std_machine.html#_5667_peek_string">peek_string</a></p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5680_writingtomemory"></a><a name="writingtomemory"></a><h3>8.44.6 Escribir en la memoria</h3>
+<p> 
+<a name="eupoke"></a> </p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5682_poke"></a><a name="poke"></a><h4>8.44.6.1 poke</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">procedure poke</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">addr, </font><font color="#0000FF">object </font><font color="#330033">x</font><font color="#880033">)</font>
+</pre>
+
+<p> guarda uno o m&aacute;s bytes a partir de un lugar de la memoria.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5683_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>addr</tt>: un &aacute;tomo, la direcci&oacute;n donde se guarda
+</li><li><tt>x</tt>: un objeto, un byte o una secuencia no vac&iacute;a de bytes.
+</li></ol>
+<!-- ..\include\std\machine.e -->
+
+<a name="_5684_errors"></a><a name="errors"></a><h5>Errores:</h5>
+<p> El sistema operativo puede impedir escribir en memoria que no le pertenece y causar una excepci&oacute;n de m&aacute;quina. Con la opci&oacute;n <tt>-D SAFE</tt>, <tt>poke</tt> detecta este tipo de problemas.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5685_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> En memoria se guardan realmente los 8 bits inferiores de cada valor de byte (es decir, <tt>remainder(x, 256)</tt>).</p>
+
+<p> Escribir varios bytes a la vez con una secuencia de valores es m&aacute;s r&aacute;pido que escribirlos de uno en uno en un bucle.</p>
+
+<p> Escribir en la memoria de pantalla con <tt>poke</tt> puede ser mucho m&aacute;s r&aacute;pido que con <tt>puts</tt> o <tt>printf</tt>, pero la programaci&oacute;n es m&aacute;s dif&iacute;cil. En la mayor&iacute;a de los casos esa velocidad no hace falta. Por ejemplo, el editor de Euphoria, <tt>ed</tt>, nunca usa <tt>poke</tt>.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5686_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">a = allocate</font><font color="#880033">(</font><font color="#330033">100</font><font color="#880033">)   </font><font color="#FF0055">-- allocate 100 bytes in memory</font>
+ 
+<font color="#FF0055">-- poke one byte at a time: </font>
+<font color="#0000FF">poke</font><font color="#880033">(</font><font color="#330033">a, 97</font><font color="#880033">) </font>
+<font color="#0000FF">poke</font><font color="#880033">(</font><font color="#330033">a+1, 98</font><font color="#880033">) </font>
+<font color="#0000FF">poke</font><font color="#880033">(</font><font color="#330033">a+2, 99</font><font color="#880033">) </font>
+ 
+<font color="#FF0055">-- poke 3 bytes at once: </font>
+<font color="#0000FF">poke</font><font color="#880033">(</font><font color="#330033">a, </font><font color="#993333">{</font><font color="#330033">97, 98, 99</font><font color="#993333">}</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5687_example2"></a><a name="example2"></a><h5>Ejemplo 2:</h5>
+<p> <tt>demo/callmach.ex</tt></p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5688_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_machine.html#_5551_usingdatabytes">Usar bytes</a>, <a href="std_machine.html#_5595_peek">peek</a>, <a href="std_machine.html#_5603_peeks">peeks</a>, <a href="std_machine.html#_5697_poke4">poke4</a>, <a href="std_machine.html#_5562_allocate">allocate</a>, <a href="std_machine.html#_5779_free">free</a>, <a href="std_machine.html#_5690_poke2">poke2</a>, <a href="std_machine.html#_5740_mem_copy">mem_copy</a>, <a href="std_machine.html#_5746_mem_set">mem_set</a></p>
+
+<p> 
+<a name="eupoke2"></a> </p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5690_poke2"></a><a name="poke2"></a><h4>8.44.6.2 poke2</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">procedure poke2</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">addr, </font><font color="#0000FF">object </font><font color="#330033">x</font><font color="#880033">)</font>
+</pre>
+
+<p> guarda una o m&aacute;s palabras a partir de un lugar de la memoria.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5691_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>addr</tt>: un &aacute;tomo, la direcci&oacute;n donde se guarda
+</li><li><tt>x</tt>: un objeto, una palabra o una secuencia no vac&iacute;a de palabras.
+</li></ol>
+<!-- ..\include\std\machine.e -->
+
+<a name="_5692_errors"></a><a name="errors"></a><h5>Errores:</h5>
+<p> El sistema operativo puede impedir escribir en memoria que no le pertenece y causar una excepci&oacute;n de m&aacute;quina. Si usa la definici&oacute;n safe, estas rutinas detectan esos problemas con un error de Euphoria.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5693_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> No tendr&iacute;a sentido disponer de <tt>poke2s</tt> o <tt>poke2u</tt>. Por ejemplo, tanto 32768 como -32768 se guardan como <tt>#F000</tt> en forma de palabra. Interpretarlo corresponde a quien lea el valor.</p>
+
+<p> Escribir varias palabras a la vez con una secuencia de valores es m&aacute;s r&aacute;pido que escribirlas de una en una en un bucle.</p>
+
+<p> Escribir en la memoria de pantalla con <tt>poke2</tt> puede ser mucho m&aacute;s r&aacute;pido que con <tt>puts</tt> o <tt>printf</tt>, pero la programaci&oacute;n es m&aacute;s dif&iacute;cil. En la mayor&iacute;a de los casos esa velocidad no hace falta. Por ejemplo, el editor de Euphoria, ed, nunca usa <tt>poke2</tt>.</p>
+
+<p> Los valores de 2 bytes que se guardan pueden ser negativos o positivos. Puede leerlos despu&eacute;s con <tt>peek2s</tt> o <tt>peek2u</tt>. En realidad solo se guarda <tt>remainder(</tt>x<tt>,65536)</tt>.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5694_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">a = allocate</font><font color="#880033">(</font><font color="#330033">100</font><font color="#880033">)   </font><font color="#FF0055">-- allocate 100 bytes in memory</font>
+ 
+<font color="#FF0055">-- poke one 2-byte value at a time: </font>
+<font color="#0000FF">poke2</font><font color="#880033">(</font><font color="#330033">a, 12345</font><font color="#880033">) </font>
+<font color="#0000FF">poke2</font><font color="#880033">(</font><font color="#330033">a+2, #FF00</font><font color="#880033">) </font>
+<font color="#0000FF">poke2</font><font color="#880033">(</font><font color="#330033">a+4, -12345</font><font color="#880033">) </font>
+
+<font color="#FF0055">-- poke 3 2-byte values at once: </font>
+<font color="#0000FF">poke2</font><font color="#880033">(</font><font color="#330033">a, </font><font color="#993333">{</font><font color="#330033">12345, #FF00, -12345</font><font color="#993333">}</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5695_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_machine.html#_5552_usingdatawords">Usar palabras</a>, <a href="std_machine.html#_5611_peek2s">peek2s</a>, <a href="std_machine.html#_5619_peek2u">peek2u</a>, <a href="std_machine.html#_5682_poke">poke</a>, <a href="std_machine.html#_5697_poke4">poke4</a>, <a href="std_machine.html#_5562_allocate">allocate</a>, <a href="std_machine.html#_5779_free">free</a></p>
+
+<p> 
+<a name="eupoke4"></a> </p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5697_poke4"></a><a name="poke4"></a><h4>8.44.6.3 poke4</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">procedure poke4</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">addr, </font><font color="#0000FF">object </font><font color="#330033">x</font><font color="#880033">)</font>
+</pre>
+
+<p> guarda una o m&aacute;s palabras dobles a partir de un lugar de la memoria.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5698_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>addr</tt>: un &aacute;tomo, la direcci&oacute;n donde se guarda
+</li><li><tt>x</tt>: un objeto, una palabra doble o una secuencia no vac&iacute;a de palabras dobles.
+</li></ol>
+<!-- ..\include\std\machine.e -->
+
+<a name="_5699_errors"></a><a name="errors"></a><h5>Errores:</h5>
+<p> El sistema operativo puede impedir escribir en memoria que no le pertenece y causar una excepci&oacute;n de m&aacute;quina. Si usa la definici&oacute;n safe, estas rutinas detectan esos problemas con un error de Euphoria.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5700_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> No tendr&iacute;a sentido disponer de <tt>poke4s</tt> o <tt>poke4u</tt>. Por ejemplo, tanto +2<sup>31</sup> como -(2<sup>31</sup>) se guardan como <tt>#F0000000</tt>. Interpretarlo corresponde a quien lea el valor.</p>
+
+<p> Escribir varias palabras dobles a la vez con una secuencia de valores es m&aacute;s r&aacute;pido que escribirlas de una en una en un bucle.</p>
+
+<p> Escribir en la memoria de pantalla con <tt>poke4</tt> puede ser mucho m&aacute;s r&aacute;pido que con <tt>puts</tt> o <tt>printf</tt>, pero la programaci&oacute;n es m&aacute;s dif&iacute;cil. En la mayor&iacute;a de los casos esa velocidad no hace falta. Por ejemplo, el editor de Euphoria, ed, nunca usa <tt>poke4</tt>.</p>
+
+<p> Los valores de 4 bytes que se guardan pueden ser negativos o positivos. Puede leerlos despu&eacute;s con <tt>peek4s</tt> o <tt>peek4u</tt>. Pero el resultado es impredecible si guarda valores con parte fraccionaria o de magnitud mayor que 2<sup>32</sup>, aunque Euphoria los represente todos como &aacute;tomos.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5701_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">a = allocate</font><font color="#880033">(</font><font color="#330033">100</font><font color="#880033">)   </font><font color="#FF0055">-- allocate 100 bytes in memory</font>
+ 
+<font color="#FF0055">-- poke one 4-byte value at a time: </font>
+<font color="#0000FF">poke4</font><font color="#880033">(</font><font color="#330033">a, 9712345</font><font color="#880033">) </font>
+<font color="#0000FF">poke4</font><font color="#880033">(</font><font color="#330033">a+4, #FF00FF00</font><font color="#880033">) </font>
+<font color="#0000FF">poke4</font><font color="#880033">(</font><font color="#330033">a+8, -12345</font><font color="#880033">) </font>
+ 
+<font color="#FF0055">-- poke 3 4-byte values at once: </font>
+<font color="#0000FF">poke4</font><font color="#880033">(</font><font color="#330033">a, </font><font color="#993333">{</font><font color="#330033">9712345, #FF00FF00, -12345</font><font color="#993333">}</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5702_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_machine.html#_5553_usingdatadoublewords">Usar palabras dobles</a>, <a href="std_machine.html#_5627_peek4s">peek4s</a>, <a href="std_machine.html#_5643_peek4u">peek4u</a>, <a href="std_machine.html#_5682_poke">poke</a>, <a href="std_machine.html#_5690_poke2">poke2</a>, <a href="std_machine.html#_5562_allocate">allocate</a>, <a href="std_machine.html#_5779_free">free</a>, <a href="std_machine.html#_5753_call">call</a></p>
+
+<p> 
+<a name="eupoke8"></a> </p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5704_poke8"></a><a name="poke8"></a><h4>8.44.6.4 poke8</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">procedure poke8</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">addr, </font><font color="#0000FF">object </font><font color="#330033">x</font><font color="#880033">)</font>
+</pre>
+
+<p> guarda una o m&aacute;s palabras cu&aacute;druples a partir de un lugar de la memoria.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5705_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>addr</tt>: un &aacute;tomo, la direcci&oacute;n donde se guarda
+</li><li><tt>x</tt>: un objeto, una palabra cu&aacute;druple o una secuencia no vac&iacute;a de palabras cu&aacute;druples.
+</li></ol>
+<!-- ..\include\std\machine.e -->
+
+<a name="_5706_errors"></a><a name="errors"></a><h5>Errores:</h5>
+<p> El sistema operativo puede impedir escribir en memoria que no le pertenece y causar una excepci&oacute;n de m&aacute;quina. Si usa la definici&oacute;n safe, estas rutinas detectan esos problemas con un error de Euphoria.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5707_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> En m&aacute;quinas de 32 bits, el n&uacute;mero que se da a poke8 ya es aproximado antes de llegar a la memoria. Para escribir valores exactos use <a href="unresolved.html">poke4u</a> o <a href="unresolved.html">poke4s</a></p>
+
+<p> No tendr&iacute;a sentido disponer de <tt>poke8s</tt> o <tt>poke8u</tt>. Por ejemplo, tanto +power(2,63) como -power(2,63) se guardan como <tt>#F000000000000000</tt>. Interpretarlo corresponde a quien lea el valor.</p>
+
+<p> Escribir varias palabras cu&aacute;druples a la vez con una secuencia de valores es m&aacute;s r&aacute;pido que escribirlas de una en una en un bucle.</p>
+
+<p> Los valores de 8 bytes que se guardan pueden ser negativos o positivos. Puede leerlos despu&eacute;s con <tt>peek8s</tt> o <tt>peek8u</tt>. Pero el resultado es impredecible si guarda valores con parte fraccionaria o de magnitud mayor que 2<sup>64</sup>, aunque Euphoria los represente todos como &aacute;tomos.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5708_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">a = allocate</font><font color="#880033">(</font><font color="#330033">100</font><font color="#880033">)   </font><font color="#FF0055">-- allocate 100 bytes in memory</font>
+
+<font color="#FF0055">-- poke one 8-byte value at a time: </font>
+<font color="#0000FF">poke8</font><font color="#880033">(</font><font color="#330033">a, 9712345</font><font color="#880033">) </font>
+<font color="#0000FF">poke8</font><font color="#880033">(</font><font color="#330033">a+8, #FF00FF00</font><font color="#880033">) </font>
+<font color="#0000FF">poke8</font><font color="#880033">(</font><font color="#330033">a+16, -12345</font><font color="#880033">) </font>
+
+<font color="#FF0055">-- poke 3 8-byte values at once: </font>
+<font color="#0000FF">poke8</font><font color="#880033">(</font><font color="#330033">a, </font><font color="#993333">{</font><font color="#330033">9712345, #FF00FF00, -12345</font><font color="#993333">}</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5709_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_machine.html#_5554_usingdataquadwords">Usar palabras cu&aacute;druples</a>, <a href="std_machine.html#_5627_peek4s">peek4s</a>, <a href="std_machine.html#_5643_peek4u">peek4u</a>, <a href="std_machine.html#_5682_poke">poke</a>, <a href="std_machine.html#_5690_poke2">poke2</a>, <a href="std_machine.html#_5562_allocate">allocate</a>, <a href="std_machine.html#_5779_free">free</a>, <a href="std_machine.html#_5753_call">call</a></p>
+
+<p> 
+<a name="eupoke_long"></a><a name="long"></a> </p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5711_poke_long"></a><a name="poke_long"></a><h4>8.44.6.5 poke_long</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">procedure poke_long</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">addr, </font><font color="#0000FF">object </font><font color="#330033">x</font><font color="#880033">)</font>
+</pre>
+
+<p> guarda uno o m&aacute;s enteros a partir de un lugar de la memoria.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5712_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>addr</tt>: un &aacute;tomo, la direcci&oacute;n donde se guarda
+</li><li><tt>x</tt>: un objeto, un entero o una secuencia no vac&iacute;a de palabras dobles.
+</li></ol>
+<!-- ..\include\std\machine.e -->
+
+<a name="_5713_errors"></a><a name="errors"></a><h5>Errores:</h5>
+<p> El sistema operativo puede impedir escribir en memoria que no le pertenece y causar una excepci&oacute;n de m&aacute;quina. Si usa la definici&oacute;n safe, estas rutinas detectan esos problemas con un error de Euphoria.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5714_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> No tendr&iacute;a sentido disponer de <tt>poke_longs</tt> o <tt>poke_longu</tt>. Por ejemplo, tanto +power(2,31) como -power(2,31) se guardan como <tt>#F0000000</tt> en una arquitectura de 32 bits. Interpretarlo corresponde a quien lea el valor.</p>
+
+<p> En todos los sistemas <em>Windows</em> y dem&aacute;s sistemas de 32 bits, <tt>poke_long</tt> usa enteros de 4 bytes. En arquitecturas de 64 bits con sistemas distintos de <em>Windows</em>, <tt>poke_long</tt> usa enteros de 8 bytes.</p>
+
+<p> Escribir varios enteros a la vez con una secuencia de valores es m&aacute;s r&aacute;pido que escribirlos de uno en uno en un bucle.</p>
+
+<p> Los valores de 4 (u 8) bytes que se guardan pueden ser negativos o positivos. Puede leerlos despu&eacute;s con <tt>peek_longs</tt> o <tt>peek_longu</tt>. Pero el resultado es impredecible si guarda valores con parte fraccionaria o que superan el tama&ntilde;o de un <tt>long int</tt> nativo, aunque Euphoria los represente todos como &aacute;tomos.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5715_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">a = allocate</font><font color="#880033">(</font><font color="#330033">100</font><font color="#880033">)   </font><font color="#FF0055">-- allocate 100 bytes in memory</font>
+
+<font color="#FF0055">-- poke one 4-byte value at a time (on Windows or other 32-bit operating system): </font>
+<font color="#0000FF">poke_long</font><font color="#880033">(</font><font color="#330033">a, 9712345</font><font color="#880033">) </font>
+<font color="#0000FF">poke_long</font><font color="#880033">(</font><font color="#330033">a+4, #FF00FF00</font><font color="#880033">) </font>
+<font color="#0000FF">poke_long</font><font color="#880033">(</font><font color="#330033">a+8, -12345</font><font color="#880033">) </font>
+
+<font color="#FF0055">-- poke 3 long int values at once: </font>
+<font color="#0000FF">poke_long</font><font color="#880033">(</font><font color="#330033">a, </font><font color="#993333">{</font><font color="#330033">9712345, #FF00FF00, -12345</font><font color="#993333">}</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5716_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_machine.html#_5553_usingdatadoublewords">Usar palabras dobles</a>, <a href="std_machine.html#_5627_peek4s">peek4s</a>, <a href="std_machine.html#_5643_peek4u">peek4u</a>, <a href="std_machine.html#_5682_poke">poke</a>, <a href="std_machine.html#_5690_poke2">poke2</a>, <a href="std_machine.html#_5562_allocate">allocate</a>, <a href="std_machine.html#_5779_free">free</a>, <a href="std_machine.html#_5753_call">call</a></p>
+
+<p> 
+<a name="eupoke_pointer"></a><a name="pointer"></a> </p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5718_poke_pointer"></a><a name="poke_pointer"></a><h4>8.44.6.6 poke_pointer</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">procedure poke_pointer</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">addr, </font><font color="#0000FF">object </font><font color="#330033">x</font><font color="#880033">)</font>
+</pre>
+
+<p> guarda uno o m&aacute;s punteros a partir de un lugar de la memoria.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5719_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>addr</tt>: un &aacute;tomo, la direcci&oacute;n donde se guarda
+</li><li><tt>x</tt>: un objeto, un entero o una secuencia no vac&iacute;a de punteros.
+</li></ol>
+<!-- ..\include\std\machine.e -->
+
+<a name="_5720_errors"></a><a name="errors"></a><h5>Errores:</h5>
+<p> El sistema operativo puede impedir escribir en memoria que no le pertenece y causar una excepci&oacute;n de m&aacute;quina. Si usa la definici&oacute;n safe, estas rutinas detectan esos problemas con un error de Euphoria.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5721_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> No tendr&iacute;a sentido disponer de <tt>poke_pointers</tt> o <tt>poke_pointersu</tt>. Por ejemplo, tanto +power(2,31) como -power(2,31) se guardan como <tt>#F0000000</tt> en una arquitectura de 32 bits. Interpretarlo corresponde a quien lea el valor.</p>
+
+<p> En todos los sistemas de 32 bits, <tt>poke_pointer</tt> usa enteros de 4 bytes. En arquitecturas de 64 bits, <tt>poke_pointer</tt> usa enteros de 8 bytes.</p>
+
+<p> Escribir varios punteros a la vez con una secuencia de valores es m&aacute;s r&aacute;pido que escribirlos de uno en uno en un bucle.</p>
+
+<p> Los valores de 4 (u 8) bytes que se guardan pueden ser negativos o positivos. Puede leerlos despu&eacute;s con <tt>peek_pointer</tt> o cualquier otra funci&oacute;n peek del tama&ntilde;o correcto. Pero el resultado es impredecible si guarda valores con parte fraccionaria o que superan el tama&ntilde;o de un <tt>pointer</tt> nativo, aunque Euphoria los represente todos como &aacute;tomos.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5722_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">a = allocate</font><font color="#880033">(</font><font color="#330033">100</font><font color="#880033">)   </font><font color="#FF0055">-- allocate 100 bytes in memory</font>
+
+<font color="#FF0055">-- poke one 4-byte value at a time (on a 32-bit operating system): </font>
+<font color="#0000FF">poke_pointer</font><font color="#880033">(</font><font color="#330033">a, 9712345</font><font color="#880033">) </font>
+<font color="#0000FF">poke_pointer</font><font color="#880033">(</font><font color="#330033">a+4, #FF00FF00</font><font color="#880033">) </font>
+<font color="#0000FF">poke_pointer</font><font color="#880033">(</font><font color="#330033">a+8, -12345</font><font color="#880033">) </font>
+
+<font color="#FF0055">-- poke 3 long int values at once: </font>
+<font color="#0000FF">poke_pointer</font><font color="#880033">(</font><font color="#330033">a, </font><font color="#993333">{</font><font color="#330033">9712345, #FF00FF00, -12345</font><font color="#993333">}</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5723_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_machine.html#_5553_usingdatadoublewords">Usar palabras dobles</a>, <a href="std_machine.html#_5627_peek4s">peek4s</a>, <a href="std_machine.html#_5643_peek4u">peek4u</a>, <a href="std_machine.html#_5651_peek8u">peek8u</a>, <a href="std_machine.html#_5635_peek8s">peek8s</a>, <a href="std_machine.html#_5674_peek_pointer">peek_pointer</a> <a href="std_machine.html#_5682_poke">poke</a>, <a href="std_machine.html#_5690_poke2">poke2</a>, <a href="std_machine.html#_5562_allocate">allocate</a>, <a href="std_machine.html#_5779_free">free</a>, <a href="std_machine.html#_5753_call">call</a></p>
+
+<p> 
+<a name="machinepoke_string"></a><a name="string"></a> </p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5725_poke_string"></a><a name="poke_string"></a><h4>8.44.6.7 poke_string</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/machine.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">machine</font>
+<font color="#0000FF">public function </font><font color="#330033">poke_string</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">buffaddr, </font><font color="#0000FF">integer </font><font color="#330033">buffsize, </font><font color="#0000FF">sequence </font><font color="#330033">s</font><font color="#880033">)</font>
+</pre>
+
+<p>   Guarda en memoria una cadena ANSI al estilo de C terminada en null</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5726_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>buffaddr</tt>: un &aacute;tomo, la direcci&oacute;n de la RAM donde se pone la cadena.
+</li><li><tt>buffsize</tt>: un entero, el n&uacute;mero de bytes disponibles a partir de <tt>buffaddr</tt>.
+</li><li><tt>s</tt>: una secuencia, la cadena que se guarda en la direcci&oacute;n <tt>buffaddr</tt>.
+</li></ol>
+<!-- ..\include\std\machine.e -->
+
+<a name="_5727_comments"></a><a name="comments"></a><h5>Comentarios:</h5><ul><li>No asigna RAM. Debe proporcionar una zona ya asignada.
+</li><li>Solo sirve para cadenas ANSI, no para cadenas de doble byte.
+</li><li>Si <tt>s</tt> no es una cadena, no se guarda nada y se devuelve cero.
+</li></ul>
+<!-- ..\include\std\machine.e -->
+
+<a name="_5728_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un &aacute;tomo. Si es cero, no se guard&oacute; nada; si no, es la direcci&oacute;n del primer byte despu&eacute;s de la cadena guardada.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5729_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#0000FF">atom </font><font color="#330033">title</font>
+
+<font color="#330033">title = allocate</font><font color="#880033">(</font><font color="#330033">1000</font><font color="#880033">) </font>
+<font color="#0000FF">if </font><font color="#330033">poke_string</font><font color="#880033">(</font><font color="#330033">title, 1000, </font><font color="#330033">"The Wizard of Oz"</font><font color="#880033">) </font><font color="#0000FF">then </font>
+<font color="#FF0055">    -- successful </font>
+<font color="#0000FF">else </font>
+<font color="#FF0055">    -- failed </font>
+<font color="#0000FF">end if </font>
+</pre>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5730_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_machine.html#_5558_usingstrings">Usar cadenas</a>, <a href="std_machine.html#_5562_allocate">allocate</a>, <a href="std_machine.html#_5766_allocate_string">allocate_string</a></p>
+
+<p> 
+<a name="machinepoke_wstring"></a><a name="wstring"></a> </p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5732_poke_wstring"></a><a name="poke_wstring"></a><h4>8.44.6.8 poke_wstring</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/machine.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">machine</font>
+<font color="#0000FF">public function </font><font color="#330033">poke_wstring</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">buffaddr, </font><font color="#0000FF">integer </font><font color="#330033">buffsize, </font><font color="#0000FF">sequence </font><font color="#330033">s</font><font color="#880033">)</font>
+</pre>
+
+<p>   guarda en memoria una cadena de doble byte al estilo de C terminada en null.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5733_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>buffaddr</tt>: un &aacute;tomo, la direcci&oacute;n de la RAM donde se pone la cadena.
+</li><li><tt>buffsize</tt>: un entero, el n&uacute;mero de bytes disponibles a partir de <tt>buffaddr</tt>.
+</li><li><tt>s</tt>: una secuencia, la cadena que se guarda en la direcci&oacute;n <tt>buffaddr</tt>.
+</li></ol>
+<!-- ..\include\std\machine.e -->
+
+<a name="_5734_comments"></a><a name="comments"></a><h5>Comentarios:</h5><ul><li>No asigna RAM. Debe proporcionar una zona ya asignada.
+</li><li>Usa dos bytes por car&aacute;cter. <strong>Tenga en cuenta</strong> que <tt>buffsize</tt> es el n&uacute;mero de <em>bytes</em> disponibles en el b&uacute;fer y no el n&uacute;mero de <em>caracteres</em>.
+</li><li>Si <tt>s</tt> no es una cadena de doble byte, no se guarda nada y se devuelve cero.
+</li></ul>
+<!-- ..\include\std\machine.e -->
+
+<a name="_5735_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un &aacute;tomo. Si es cero, no se guard&oacute; nada; si no, es la direcci&oacute;n del primer byte despu&eacute;s de la cadena guardada.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5736_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#0000FF">atom </font><font color="#330033">title</font>
+
+<font color="#330033">title = allocate</font><font color="#880033">(</font><font color="#330033">1000</font><font color="#880033">) </font>
+<font color="#0000FF">if </font><font color="#330033">poke_wstring</font><font color="#880033">(</font><font color="#330033">title, 1000, </font><font color="#330033">"The Wizard of Oz"</font><font color="#880033">) </font><font color="#0000FF">then </font>
+<font color="#FF0055">    -- successful </font>
+<font color="#0000FF">else </font>
+<font color="#FF0055">    -- failed </font>
+<font color="#0000FF">end if </font>
+</pre>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5737_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_machine.html#_5558_usingstrings">Usar cadenas</a>, <a href="std_machine.html#_5562_allocate">allocate</a>, <a href="std_machine.html#_5589_allocate_wstring">allocate_wstring</a></p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5738_memorymanipulation"></a><a name="memorymanipulation"></a><h3>8.44.7 Manipulaci&oacute;n de la memoria</h3>
+<p> 
+<a name="eumem_copy"></a><a name="copy"></a> </p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5740_mem_copy"></a><a name="mem_copy"></a><h4>8.44.7.1 mem_copy</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">procedure mem_copy</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">destination, </font><font color="#0000FF">atom </font><font color="#330033">origin, </font><font color="#0000FF">integer </font><font color="#330033">len</font><font color="#880033">)</font>
+</pre>
+
+<p> copia un bloque de memoria de una direcci&oacute;n a otra.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5741_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>destination</tt>: un &aacute;tomo, la direcci&oacute;n a la que se copian los datos
+</li><li><tt>origin</tt>: un &aacute;tomo, la direcci&oacute;n de la que se copian los datos
+</li><li><tt>len</tt>: un entero, cu&aacute;ntos bytes se copian.
+</li></ol>
+<!-- ..\include\std\machine.e -->
+
+<a name="_5742_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Los bytes se copian correctamente aunque el bloque de <tt>destination</tt> se solape con el de <tt>origin</tt>.</p>
+
+<p> mem_copy(destination, origin, len) equivale a: poke(destination, peek({origin, len})), pero es mucho m&aacute;s r&aacute;pido.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5743_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">dest = allocate</font><font color="#880033">(</font><font color="#330033">50</font><font color="#880033">)</font>
+<font color="#330033">src = allocate</font><font color="#880033">(</font><font color="#330033">100</font><font color="#880033">) </font>
+<font color="#0000FF">poke</font><font color="#880033">(</font><font color="#330033">src, </font><font color="#993333">{</font><font color="#330033">1,2,3,4,5,6,7,8,9</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#0000FF">mem_copy</font><font color="#880033">(</font><font color="#330033">dest, src, 9</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5744_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_machine.html#_5551_usingdatabytes">Usar bytes</a>, <a href="std_machine.html#_5746_mem_set">mem_set</a>, <a href="std_machine.html#_5595_peek">peek</a>, <a href="std_machine.html#_5682_poke">poke</a>, <a href="std_machine.html#_5562_allocate">allocate</a>, <a href="std_machine.html#_5779_free">free</a></p>
+
+<p> 
+<a name="eumem_set"></a><a name="set"></a> </p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5746_mem_set"></a><a name="mem_set"></a><h4>8.44.7.2 mem_set</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">procedure mem_set</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">destination, </font><font color="#0000FF">integer </font><font color="#330033">byte_value, </font><font color="#0000FF">integer </font><font color="#330033">how_many</font><font color="#880033">)</font><font color="#330033">)</font>
+</pre>
+
+<p> da un mismo valor a un intervalo contiguo de memoria.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5747_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>destination</tt>: un &aacute;tomo, la direcci&oacute;n donde empieza el intervalo.
+</li><li><tt>byte_value</tt>: un entero, el valor que se copia en todas las direcciones del intervalo.
+</li><li><tt>how_many</tt>: un entero, cu&aacute;ntos bytes se rellenan.
+</li></ol>
+<!-- ..\include\std\machine.e -->
+
+<a name="_5748_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> En cada byte se guardan realmente los 8 bits inferiores de <tt>byte_value</tt>. mem_set(destination, byte_value, how_many) equivale a: poke(destination, repeat(byte_value, how_many)), pero es mucho m&aacute;s r&aacute;pido.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5749_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">destination = allocate</font><font color="#880033">(</font><font color="#330033">1000</font><font color="#880033">)</font>
+<font color="#0000FF">mem_set</font><font color="#880033">(</font><font color="#330033">destination, </font><font color="#330033">' '</font><font color="#330033">, 1000</font><font color="#880033">) </font>
+<font color="#FF0055">-- 1000 consecutive bytes in memory will be set to 32 </font>
+<font color="#FF0055">-- (the ASCII code for ' ') </font>
+</pre>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5750_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_machine.html#_5551_usingdatabytes">Usar bytes</a>, <a href="std_machine.html#_5595_peek">peek</a>, <a href="std_machine.html#_5682_poke">poke</a>, <a href="std_machine.html#_5562_allocate">allocate</a>, <a href="std_machine.html#_5779_free">free</a>, <a href="std_machine.html#_5740_mem_copy">mem_copy</a></p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5751_callingintomemory"></a><a name="callingintomemory"></a><h3>8.44.8 Llamar a c&oacute;digo en memoria</h3>
+<p> 
+<a name="eucall"></a> </p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5753_call"></a><a name="call"></a><h4>8.44.8.1 call</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">procedure call</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">addr</font><font color="#880033">)</font>
+</pre>
+
+<p> llama a una rutina en lenguaje m&aacute;quina guardada antes en memoria.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5754_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>addr</tt>: un &aacute;tomo, la direcci&oacute;n a la que se transfiere el control de la ejecuci&oacute;n.
+</li></ol>
+<!-- ..\include\std\machine.e -->
+
+<a name="_5755_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> La rutina en c&oacute;digo m&aacute;quina debe ejecutar una instrucci&oacute;n RET, #C3, para devolver el control a Euphoria. Debe guardar y restaurar los registros que use.</p>
+
+<p> Puede asignar un bloque de memoria para la rutina y escribir en &eacute;l los bytes de c&oacute;digo m&aacute;quina con <tt>allocate_code</tt>. Con <tt>allocate</tt> puede asignar otros bloques para los datos y par&aacute;metros que use el c&oacute;digo. Las direcciones de esos bloques pueden formar parte del c&oacute;digo m&aacute;quina.</p>
+
+<p> Si su c&oacute;digo m&aacute;quina usa la pila, use <tt>c_proc</tt> en lugar de <tt>call</tt>.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5756_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<p> <tt>demo/callmach.ex</tt></p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5757_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_machine.html#_5549_executablememory">Memoria ejecutable</a>, <a href="std_machine.html#_5760_allocate_code">allocate_code</a>, <a href="std_machine.html#_5784_free_code">free_code</a>, <a href="std_dll.html#_5439_c_proc">c_proc</a>, <a href="std_dll.html#_5415_define_c_proc">define_c_proc</a></p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5758_allocatingandwritingtomemory"></a><a name="allocatingandwritingtomemory"></a><h3>8.44.9 Asignar memoria y escribir en ella:</h3>
+<p> 
+<a name="machineallocate_code"></a><a name="code"></a> </p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5760_allocate_code"></a><a name="allocate_code"></a><h4>8.44.9.1 allocate_code</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/machine.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">machine</font>
+<font color="#0000FF">public function </font><font color="#330033">allocate_code</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">data, memconst :valid_wordsize wordsize = 1</font><font color="#880033">)</font>
+</pre>
+
+<p>   asigna memoria ejecutable y copia datos en ella.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5761_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>a_sequence_of_machine_code</tt>: el c&oacute;digo m&aacute;quina que se pone en memoria para llamarlo despu&eacute;s con <a href="std_machine.html#_5753_call">call</a>
+</li><li><tt>word length</tt>: la longitud de palabra de ese c&oacute;digo. Puede indicar el c&oacute;digo en bloques de 1, 2 o 4 bytes. Si est&aacute; en bytes, indique 1. 1 por defecto.
+</li></ol>
+<!-- ..\include\std\machine.e -->
+
+<a name="_5762_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Una <strong>direcci&oacute;n</strong> de memoria del c&oacute;digo, que se puede ejecutar con seguridad est&eacute; o no activada la DEP, o 0 si falla. En cambio, si intenta ejecutar c&oacute;digo en una direcci&oacute;n devuelta por <a href="std_machine.html#_5562_allocate">allocate</a> con la DEP activada, el programa recibe una excepci&oacute;n de m&aacute;quina.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5763_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> &Uacute;sela para el c&oacute;digo m&aacute;quina que quiera ejecutar en memoria. La copia se hace por usted y, al volver la rutina, la memoria quiz&aacute; no se pueda leer ni escribir, pero con seguridad se puede ejecutar. Si adem&aacute;s quiere escribir en ella <strong>despu&eacute;s de copiar el c&oacute;digo m&aacute;quina</strong>, use <a href="std_machine.html#_5773_allocate_protect">allocate_protect</a> e inf&oacute;rmese de por qu&eacute; es mala idea tener memoria ejecutable y modificable a la vez. No use <tt>free</tt> con la memoria que devuelve esta funci&oacute;n. Puede usar <tt>free_code</tt>, pero normalmente no hace falta, porque necesitar&aacute; el c&oacute;digo durante toda la vida del proceso. Si solo quiere guardar datos para leerlos y escribirlos, use <a href="std_machine.html#_5562_allocate">allocate</a>.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5764_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_machine.html#_5549_executablememory">Memoria ejecutable</a>, <a href="std_machine.html#_5562_allocate">allocate</a>, <a href="std_machine.html#_5784_free_code">free_code</a>, <a href="std_machine.html#_5773_allocate_protect">allocate_protect</a></p>
+
+<p> 
+<a name="machineallocate_string"></a><a name="string"></a> </p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5766_allocate_string"></a><a name="allocate_string"></a><h4>8.44.9.2 allocate_string</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/machine.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">machine</font>
+<font color="#0000FF">public function </font><font color="#330033">allocate_string</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">s, types :boolean cleanup = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   Asigna en memoria una cadena al estilo de C terminada en null</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5767_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>s</tt>: una secuencia, la cadena que se guarda en la RAM.
+</li><li><tt>cleanup</tt>: un entero; si no es cero, el puntero devuelto se libera autom&aacute;ticamente cuando su n&uacute;mero de referencias llega a cero o cuando se pasa como par&aacute;metro a <a href="std_machine.html#_5792_delete">delete</a>.
+</li></ol>
+<!-- ..\include\std\machine.e -->
+
+<a name="_5768_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>&aacute;tomo</strong>, la direcci&oacute;n del bloque de memoria donde se guard&oacute; la cadena, o 0 si falla.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5769_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Solo se guardan los 8 bits inferiores de cada &aacute;tomo de <tt>s</tt>. Para cadenas de doble byte use <tt>allocate_wstring</tt>.</p>
+
+<p> No existe una funci&oacute;n <tt>allocate_string_low</tt>. Pero podr&iacute;a crear una f&aacute;cilmente adaptando el c&oacute;digo de <tt>allocate_string</tt>.</p>
+
+<p> Como <tt>allocate_string</tt> asigna memoria, usted es responsable de liberar el bloque con <a href="std_machine.html#_5779_free">free</a> si <tt>cleanup</tt> es cero. Si <tt>cleanup</tt> no es cero, la memoria se libera al llamar a <a href="std_machine.html#_5792_delete">delete</a> o cuando el n&uacute;mero de referencias del puntero llega a cero.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5770_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#0000FF">atom </font><font color="#330033">title</font>
+
+<font color="#330033">title = allocate_string</font><font color="#880033">(</font><font color="#330033">"The Wizard of Oz"</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5771_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_machine.html#_5558_usingstrings">Usar cadenas</a>, <a href="std_machine.html#_5562_allocate">allocate</a>, <a href="std_machine.html#_5589_allocate_wstring">allocate_wstring</a></p>
+
+<p> 
+<a name="machineallocate_protect"></a><a name="protect"></a> </p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5773_allocate_protect"></a><a name="allocate_protect"></a><h4>8.44.9.3 allocate_protect</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/machine.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">machine</font>
+<font color="#0000FF">public function </font><font color="#330033">allocate_protect</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">data, memconst :valid_wordsize wordsize = 1,</font>
+<font color="#330033">        valid_memory_protection_constant protection</font><font color="#880033">)</font>
+</pre>
+
+<p>   Asigna memoria, copia datos en ella y le da protecci&oacute;n con las <a href="std_memconst.html#_5864_standardlibrarymemoryprotectionconstants">constantes de protecci&oacute;n de memoria de la biblioteca est&aacute;ndar</a> o las <a href="std_memconst.html#_5846_microsoftwindowsmemoryprotectionconstants">constantes de protecci&oacute;n de memoria de Microsoft Windows</a>. Solo se puede pasar una de esas constantes. Si solo quiere ejecutar una secuencia como c&oacute;digo m&aacute;quina, use <tt>allocate_code</tt>. Si solo quiere leer y escribir datos en memoria, use <tt>allocate</tt>.</p>
+
+<p> V&eacute;ase <a class="external" href="http://msdn.microsoft.com/en-us/library/aa366786(VS.85).aspx">MSDN: constantes de protecci&oacute;n de memoria de Microsoft</a></p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5774_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>data</tt>: el c&oacute;digo m&aacute;quina que se pone en memoria.
+</li><li><tt>wordsize</tt>: el tama&ntilde;o en memoria de cada elemento de data: 1, 2, 4 u 8 bytes. 1 por defecto.
+</li><li><tt>protection</tt>: la protecci&oacute;n de <em>Windows</em> concreta.
+</li></ol>
+<!-- ..\include\std\machine.e -->
+
+<a name="_5775_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Una <strong>direcci&oacute;n</strong> de la memoria solicitada, o 0 si falla. Se garantiza que la memoria est&aacute; alineada a 8 bytes y que tiene al menos la protecci&oacute;n indicada (aunque puede obtener m&aacute;s).</p>
+
+<p> En lugar de <tt>allocate_protect( data, PAGE_READWRITE )</tt> puede usar <a href="std_machine.html#_5562_allocate">allocate</a>. Es m&aacute;s eficaz y sencillo.</p>
+
+<p> En lugar de <tt>allocate_protect( data, PAGE_EXECUTE )</tt> puede usar <a href="std_machine.html#_5760_allocate_code">allocate_code</a>. Es m&aacute;s sencillo.</p>
+
+<p> No use <a href="std_machine.html#_5779_free">free</a> con la memoria que devuelve esta funci&oacute;n; use <a href="std_machine.html#_5784_free_code">free_code</a>.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5776_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_machine.html#_5549_executablememory">Memoria ejecutable</a></p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5777_memorydisposal"></a><a name="memorydisposal"></a><h3>8.44.10 Liberaci&oacute;n de la memoria</h3>
+<p> 
+<a name="machinefree"></a> </p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5779_free"></a><a name="free"></a><h4>8.44.10.1 free</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/machine.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">machine</font>
+<font color="#0000FF">public procedure </font><font color="#330033">free</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">addr</font><font color="#880033">)</font>
+</pre>
+
+<p>   libera un bloque de memoria asignado antes.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5780_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>addr</tt>, un &aacute;tomo o una secuencia de &aacute;tomos; son las direcciones de los bloques que se liberan.
+</li></ol>
+<!-- ..\include\std\machine.e -->
+
+<a name="_5781_comments"></a><a name="comments"></a><h5>Comentarios:</h5><ul><li>Use <tt>free</tt> para devolver bloques de memoria durante la ejecuci&oacute;n. As&iacute; reduce el riesgo de quedarse sin memoria o de un intercambio excesivo de memoria virtual con el disco.
+</li><li>No haga referencia a un bloque de memoria ya liberado.
+</li><li>Cuando su programa termina, toda la memoria asignada se devuelve al sistema.
+</li><li><tt>addr</tt> debe haberse asignado antes con <a href="std_machine.html#_5562_allocate">allocate</a>. No puede usarla para devolver parte de un bloque. En ese caso debe asignar un bloque del nuevo tama&ntilde;o, copiar en &eacute;l el contenido &uacute;til y despu&eacute;s liberar el antiguo con <tt>free</tt>.
+</li><li>Si la memoria se asign&oacute; con liberaci&oacute;n autom&aacute;tica, no llame directamente a <tt>free</tt>. Use <a href="std_machine.html#_5792_delete">delete</a>.
+</li><li>Un <tt>addr</tt> igual a cero simplemente se ignora.
+</li></ul>
+<!-- ..\include\std\machine.e -->
+
+<a name="_5782_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<p> <tt>demo/callmach.ex</tt></p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5783_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_machine.html#_5551_usingdatabytes">Usar bytes</a>, <a href="std_machine.html#_5552_usingdatawords">Usar palabras</a>, <a href="std_machine.html#_5553_usingdatadoublewords">Usar palabras dobles</a>, <a href="std_machine.html#_5558_usingstrings">Usar cadenas</a>, <a href="std_machine.html#_5565_allocate_data">allocate_data</a>, <a href="std_machine.html#_5784_free_code">free_code</a></p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5784_free_code"></a><a name="free_code"></a><h4>8.44.10.2 free_code</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/machine.e</font>
+<font color="#0000FF">public procedure </font><font color="#330033">free_code</font><font color="#880033">( </font><font color="#0000FF">atom </font><font color="#330033">addr, </font><font color="#0000FF">integer </font><font color="#330033">size, valid_wordsize wordsize = 1 </font><font color="#880033">) </font>
+</pre>
+
+<p> libera memoria de c&oacute;digo asignada.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5785_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>addr</tt>: debe ser una direcci&oacute;n devuelta por <a href="std_machine.html#_5760_allocate_code">allocate_code</a> o <a href="std_machine.html#_5773_allocate_protect">allocate_protect</a>. &iexcl;<strong>No</strong> pase aqu&iacute; memoria devuelta por <a href="std_machine.html#_5562_allocate">allocate</a>!
+</li><li><tt>size</tt>: la longitud de la secuencia pasada a <tt>alllocate_code</tt> o el tama&ntilde;o indicado al llamar a <tt>allocate_protect</tt>.
+</li><li><tt>wordsize</tt>: valid_wordsize, 1 por defecto
+</li></ol>
+<!-- ..\include\std\machine.e -->
+
+<a name="_5786_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Probablemente no necesite llamar a esta funci&oacute;n, porque el c&oacute;digo asignado suele ser de &aacute;mbito p&uacute;blico y conviene tenerlo disponible hasta que termine el proceso.</p>
+
+<p> V&eacute;ase tambi&eacute;n: <a href="std_machine.html#_5549_executablememory">Memoria ejecutable</a>, <a href="std_machine.html#_5760_allocate_code">allocate_code</a>, <a href="std_machine.html#_5779_free">free</a></p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5787_automaticresourcemanagement"></a><a name="automaticresourcemanagement"></a><h3>8.44.11 Gesti&oacute;n autom&aacute;tica de recursos</h3>
+<p> El recolector de basura elimina autom&aacute;ticamente los objetos de Euphoria cuando ya nada hace referencia a ellos. Euphoria permite adem&aacute;s gestionar recursos asociados a objetos de euphoria: descriptores de archivos abiertos, memoria asignada u otros objetos. Hay dos rutinas incorporadas para gestionar estos recursos externos.</p>
+
+<p> 
+<a name="eudelete_routine"></a><a name="routine"></a> </p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5789_delete_routine"></a><a name="delete_routine"></a><h4>8.44.11.1 delete_routine</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function delete_routine</font><font color="#880033">( </font><font color="#0000FF">object </font><font color="#330033">x, </font><font color="#0000FF">integer </font><font color="#330033">rid </font><font color="#880033">)</font>
+</pre>
+
+<p> asocia a un objeto de Euphoria una rutina de limpieza.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5790_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> <tt>delete_routine</tt> asocia a un objeto de euphoria un identificador de rutina para liberar los recursos asignados. Devuelve siempre un &aacute;tomo (double) o una secuencia, seg&uacute;n lo que se haya pasado (los enteros se convierten en &aacute;tomos).</p>
+
+<p> La rutina indicada en <tt>delete_routine</tt> debe ser un procedimiento con un solo par&aacute;metro, el objeto que se limpia. La limpieza se produce en dos casos. El primero es cuando el objeto se pasa como par&aacute;metro a <tt>delete</tt>. Despu&eacute;s de la llamada se elimina la asociaci&oacute;n con la rutina.</p>
+
+<p> El segundo es cuando el n&uacute;mero de referencias del objeto llega a 0. Antes de liberar su memoria se llama a la rutina. Si el par&aacute;metro cleanup de una de las rutinas <a href="std_machine.html#_5562_allocate">allocate</a> es verdadero, se usa una rutina por defecto.</p>
+
+<p> Se puede llamar a <tt>delete_routine</tt> varias veces para el mismo objeto. En ese caso, las rutinas se llaman en orden inverso al de su asociaci&oacute;n.</p>
+
+<p> 
+<a name="eudelete"></a> </p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5792_delete"></a><a name="delete"></a><h4>8.44.11.2 delete</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">procedure delete</font><font color="#880033">( </font><font color="#0000FF">object </font><font color="#330033">x </font><font color="#880033">)</font>
+</pre>
+
+<p> llama a las rutinas de limpieza asociadas al objeto y elimina la asociaci&oacute;n con ellas.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5793_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Las rutinas de limpieza asociadas al objeto se llaman en orden inverso al que se a&ntilde;adieron. Si el objeto es un entero o no tiene rutinas de limpieza asociadas, no ocurre nada.</p>
+
+<p> Despu&eacute;s de llamar a las rutinas de limpieza, el valor del objeto no cambia, pero las rutinas ya no est&aacute;n asociadas a &eacute;l.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5794_typesandconstants"></a><a name="typesandconstants"></a><h3>8.44.12 Tipos y constantes</h3>
+<p> 
+<a name="machinestd_library_address"></a><a name="library_address"></a> </p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5796_std_library_address"></a><a name="std_library_address"></a><h4>8.44.12.1 std_library_address</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/machine.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">machine</font>
+<font color="#0000FF">public type </font><font color="#330033">std_library_address</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">addr</font><font color="#880033">)</font>
+</pre>
+
+<p>   una direcci&oacute;n devuelta por <tt>allocate</tt>, <tt>allocate_protect</tt> o <tt>allocate_code</tt>, o el valor 0.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5797_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>entero</strong>: 1 si el par&aacute;metro, una direcci&oacute;n, fue devuelto por una de estas funciones de nivel de m&aacute;quina (y a&uacute;n no se ha liberado)</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5798_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Este tipo equivale a atom salvo que est&eacute; definida SAFE. Solo los valores que cumplen este tipo se pueden pasar a free o free_code.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5799_valid_memory_protection_constant"></a><a name="valid_memory_protection_constant"></a><h4>8.44.12.2 valid_memory_protection_constant</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/machine.e</font>
+<font color="#0000FF">public type </font><font color="#330033">valid_memory_protection_constant</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">a</font><font color="#880033">) </font>
+</pre>
+
+<p> tipo de constantes de protecci&oacute;n</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5800_machine_addr"></a><a name="machine_addr"></a><h4>8.44.12.3 machine_addr</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/machine.e</font>
+<font color="#0000FF">public type </font><font color="#330033">machine_addr</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">a</font><font color="#880033">) </font>
+</pre>
+
+<p> una direcci&oacute;n de m&aacute;quina de 32 bits no nula</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5801_safe_address"></a><a name="safe_address"></a><h4>8.44.12.4 safe_address</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/machine.e</font>
+<font color="#0000FF">public function </font><font color="#330033">safe_address</font><font color="#880033">(</font><font color="#330033">machine_addr start, natural len,  </font>
+<font color="#330033">              positive_int action </font><font color="#880033">) </font>
+</pre>
+
+<p> action es una combinaci&oacute;n con or bit a bit de las constantes A_READ, A_WRITE y A_EXECUTE.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5802_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Con el <a href="std_machine.html#_5529_safemode">modo seguro</a> activado, devuelve verdadero si y solo si se permite la acci&oacute;n en todas las direcciones de start a start+len-1.</p>
+
+<p> Con el <a href="std_machine.html#_5529_safemode">modo seguro</a> desactivado, siempre devuelve verdadero.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5803_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Se usa sobre todo dentro de la propia biblioteca safe para comprobar las llamadas a funciones o procedimientos de acceso a nivel de m&aacute;quina. Solo debe usarse para depurar.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5804_address_length"></a><a name="address_length"></a><h4>8.44.12.5 ADDRESS_LENGTH</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/machine.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">machine </font>
+<font color="#0000FF">public constant </font><font color="#330033">ADDRESS_LENGTH </font>
+</pre>
+
+<p> El n&uacute;mero de bytes necesarios para guardar un puntero.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5805_page_size"></a><a name="page_size"></a><h4>8.44.12.6 PAGE_SIZE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/machine.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">machine </font>
+<font color="#0000FF">public constant </font><font color="#330033">PAGE_SIZE </font>
+</pre>
+
+<p> La longitud en bytes de las p&aacute;ginas de memoria del sistema operativo.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5806_indirectroutinecalling"></a><a name="indirectroutinecalling"></a><h2>8.45 Llamada indirecta a rutinas</h2>
+<p> <div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="std_machine.html#_5806_indirectroutinecalling">8.45 Llamada indirecta a rutinas</a></div>
+<div class="toc_3"><a href="std_machine.html#_5808_accessingeuphoriacodedroutines">8.45.1 Acceder a rutinas escritas en Euphoria</a></div>
+<div class="toc_4"><a href="std_machine.html#_5810_routine_id">8.45.1.1 routine_id</a></div>
+<div class="toc_4"><a href="std_machine.html#_5820_call_func">8.45.1.2 call_func</a></div>
+<div class="toc_4"><a href="std_machine.html#_5828_call_proc">8.45.1.3 call_proc</a></div>
+<div class="toc_3"><a href="std_machine.html#_5834_accessingeuphoriainternals">8.45.2 Acceder al funcionamiento interno de Euphoria</a></div>
+<div class="toc_4"><a href="std_machine.html#_5836_machine_func">8.45.2.1 machine_func</a></div>
+<div class="toc_4"><a href="std_machine.html#_5841_machine_proc">8.45.2.2 machine_proc</a></div>
+</div>
+</div>
+</p>
+
+<p> 
+<a name="dyncall"></a> </p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5808_accessingeuphoriacodedroutines"></a><a name="accessingeuphoriacodedroutines"></a><h3>8.45.1 Acceder a rutinas escritas en Euphoria</h3>
+<p> 
+<a name="euroutine_id"></a><a name="id"></a> </p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5810_routine_id"></a><a name="routine_id"></a><h4>8.45.1.1 routine_id</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function routine_id</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">routine_name</font><font color="#880033">)</font>
+</pre>
+
+<p> devuelve un n&uacute;mero de identificador entero de un procedimiento o funci&oacute;n de Euphoria del usuario.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5811_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>routine_name</tt>: una cadena, el nombre del procedimiento o funci&oacute;n.
+</li></ol>
+<!-- ..\include\std\machine.e -->
+
+<a name="_5812_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>entero</strong>, conocido como identificador de rutina: -1 si no se encuentra la rutina; si no, cero o m&aacute;s.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5813_errors"></a><a name="errors"></a><h5>Errores:</h5>
+<p> <tt>routine_name</tt> no deber&iacute;a superar los 1024 caracteres.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5814_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> El n&uacute;mero de identificador se puede pasar a <a href="std_machine.html#_5828_call_proc">call_proc</a> o <a href="std_machine.html#_5820_call_func">call_func</a> para llamar indirectamente a la rutina designada por <tt>routine_name</tt>. Este identificador depende del proceso interno de an&aacute;lisis de su c&oacute;digo, no de <tt>routine_name</tt>.</p>
+
+<p> La rutina <tt>routine_name</tt> debe ser visible (es decir, se debe poder llamar) en el lugar donde se usa <tt>routine_id</tt> para obtener el identificador. Si no lo es, se devuelve -1.</p>
+
+<p> Las llamadas indirectas a la rutina pueden aparecer en el programa antes de su definici&oacute;n, pero el identificador solo se puede obtener en c&oacute;digo posterior a la definici&oacute;n de la rutina - v&eacute;ase el ejemplo 2 siguiente.</p>
+
+<p> Una vez obtenido, un identificador v&aacute;lido se puede usar en cualquier lugar del programa para llamar indirectamente a la rutina con <a href="std_machine.html#_5828_call_proc">call_proc</a> o <a href="std_machine.html#_5820_call_func">call_func</a>, incluso donde la rutina ya no est&aacute; en su &aacute;mbito.</p>
+
+<p> Algunos usos t&iacute;picos de <tt>routine_id</tt>:</p>
+<ol><li>Crear una subrutina que recibe otra rutina como par&aacute;metro. (V&eacute;ase el ejemplo 2 siguiente)
+</li><li>Usar una secuencia de identificadores de rutina para hacer una sentencia case (switch). Es m&aacute;s eficaz usar la <a href="lang_branch.html#_149_switchstatement">sentencia switch</a>.
+</li><li>Montar un sistema orientado a objetos.
+</li><li>Obtener un identificador de rutina para pasarlo a <a href="std_dll.html#_5446_call_back">call_back</a>. (V&eacute;ase <a href="platform.html#_594_platformspecificissues">Particularidades de las plataformas</a>)
+</li><li>Obtener un identificador de rutina para pasarlo a <a href="std_task.html#_1860_task_create">task_create</a>. (V&eacute;ase <a href="tasking.html#_537_multitaskingineuphoria">Multitarea en Euphoria</a>)
+</li><li>Llamar a una rutina que se define m&aacute;s adelante en el programa. Desde v4.0 ya no hace falta.
+</li></ol>
+<p>Las rutinas de C que se pueden llamar desde Euphoria tambi&eacute;n tienen identificadores, pero no se pueden usar en lugar de los identificadores de rutinas de Euphoria, por la distinta comprobaci&oacute;n de tipos y otras razones t&eacute;cnicas.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5815_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_dll.html#_5415_define_c_proc">define_c_proc</a> y <a href="std_dll.html#_5423_define_c_func">define_c_func</a></p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5816_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#0000FF">procedure </font><font color="#330033">foo</font><font color="#880033">()</font>
+<font color="#0000FF">    puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"Hello World\n"</font><font color="#880033">) </font>
+<font color="#0000FF">end procedure </font>
+ 
+<font color="#0000FF">integer </font><font color="#330033">foo_num </font>
+<font color="#330033">foo_num = </font><font color="#0000FF">routine_id</font><font color="#880033">(</font><font color="#330033">"foo"</font><font color="#880033">) </font>
+ 
+<font color="#0000FF">call_proc</font><font color="#880033">(</font><font color="#330033">foo_num, </font><font color="#993333">{}</font><font color="#880033">)  </font><font color="#FF0055">-- same as calling foo() </font>
+</pre>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5817_example2"></a><a name="example2"></a><h5>Ejemplo 2:</h5>
+<pre class="examplecode"><font color="#0000FF">function </font><font color="#330033">apply_to_all</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">s, </font><font color="#0000FF">integer </font><font color="#330033">f</font><font color="#880033">)</font>
+<font color="#FF0055">    -- apply a function to all elements of a sequence </font>
+<font color="#0000FF">    sequence </font><font color="#330033">result </font>
+<font color="#330033">    result = </font><font color="#880033">{} </font>
+<font color="#0000FF">    for </font><font color="#330033">i = 1 </font><font color="#0000FF">to length</font><font color="#880033">(</font><font color="#330033">s</font><font color="#880033">) </font><font color="#0000FF">do </font>
+<font color="#FF0055">        -- we can call add1() here although it comes later in the program </font>
+<font color="#330033">        result = </font><font color="#0000FF">append</font><font color="#880033">(</font><font color="#330033">result, </font><font color="#0000FF">call_func</font><font color="#993333">(</font><font color="#330033">f, </font><font color="#0000FF">{</font><font color="#330033">s</font><font color="#5500FF">[</font><font color="#330033">i</font><font color="#5500FF">]</font><font color="#0000FF">}</font><font color="#993333">)</font><font color="#880033">) </font>
+<font color="#0000FF">    end for </font>
+<font color="#0000FF">    return </font><font color="#330033">result </font>
+<font color="#0000FF">end function </font>
+ 
+<font color="#0000FF">function </font><font color="#330033">add1</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">x</font><font color="#880033">) </font>
+<font color="#0000FF">    return </font><font color="#330033">x + 1 </font>
+<font color="#0000FF">end function </font>
+ 
+<font color="#FF0055">-- add1() is visible here, so we can ask for its routine id </font>
+<font color="#330033">? apply_to_all</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, 3</font><font color="#993333">}</font><font color="#330033">, </font><font color="#0000FF">routine_id</font><font color="#993333">(</font><font color="#330033">"add1"</font><font color="#993333">)</font><font color="#880033">) </font>
+<font color="#FF0055">-- displays {2,3,4} </font>
+</pre>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5818_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_machine.html#_5828_call_proc">call_proc</a>, <a href="std_machine.html#_5820_call_func">call_func</a>, <a href="std_dll.html#_5446_call_back">call_back</a>, <a href="std_dll.html#_5423_define_c_func">define_c_func</a>, <a href="std_dll.html#_5415_define_c_proc">define_c_proc</a>, <a href="std_task.html#_1860_task_create">task_create</a>, <a href="platform.html#_594_platformspecificissues">Particularidades de las plataformas</a>, <a href="std_machine.html#_5806_indirectroutinecalling">Llamada indirecta a rutinas</a></p>
+
+<p> 
+<a name="eucall_func"></a><a name="func"></a> </p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5820_call_func"></a><a name="call_func"></a><h4>8.45.1.2 call_func</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function call_func</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">id, </font><font color="#0000FF">sequence </font><font color="#330033">args=</font><font color="#993333">{}</font><font color="#880033">)</font>
+</pre>
+
+<p> llama por identificador de rutina a una funci&oacute;n de Euphoria del usuario.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5821_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>id</tt>: un entero, el identificador de la funci&oacute;n que se llama
+</li><li><tt>args</tt>: una secuencia, los par&aacute;metros que se pasan a la funci&oacute;n.
+</li></ol>
+<!-- ..\include\std\machine.e -->
+
+<a name="_5822_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> El <strong>valor</strong> que devuelve la funci&oacute;n llamada.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5823_errors"></a><a name="errors"></a><h5>Errores:</h5>
+<p> Si <tt>id</tt> es negativo o desconocido, se produce un error.</p>
+
+<p> Si la longitud de <tt>args</tt> no es el n&uacute;mero de par&aacute;metros que recibe la funci&oacute;n, se produce un error.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5824_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> <tt>id</tt> debe ser un identificador v&aacute;lido devuelto por <a href="std_machine.html#_5810_routine_id">routine_id</a>.</p>
+
+<p> <tt>args</tt> debe ser una secuencia de n valores, donde n es el n&uacute;mero de argumentos que necesita la funci&oacute;n llamada. Actualmente, los par&aacute;metros por defecto no se pueden completar en una llamada indirecta.</p>
+
+<p> Si la funci&oacute;n con identificador <tt>id</tt> no recibe argumentos, <tt>args</tt> debe ser <tt>{}</tt>.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5825_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<p> Eche un vistazo al programa de ejemplo <tt>demo/csort.ex</tt></p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5826_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_machine.html#_5828_call_proc">call_proc</a>, <a href="std_machine.html#_5810_routine_id">routine_id</a>, <a href="std_dll.html#_5431_c_func">c_func</a></p>
+
+<p> 
+<a name="eucall_proc"></a><a name="proc"></a> </p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5828_call_proc"></a><a name="call_proc"></a><h4>8.45.1.3 call_proc</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">procedure call_proc</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">id, </font><font color="#0000FF">sequence </font><font color="#330033">args=</font><font color="#993333">{}</font><font color="#880033">)</font>
+</pre>
+
+<p> llama por identificador de rutina a un procedimiento de Euphoria del usuario.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5829_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>id</tt>: un entero, el identificador del procedimiento que se llama
+</li><li><tt>args</tt>: una secuencia, los par&aacute;metros que se pasan a la funci&oacute;n.
+</li></ol>
+<!-- ..\include\std\machine.e -->
+
+<a name="_5830_errors"></a><a name="errors"></a><h5>Errores:</h5>
+<p> Si <tt>id</tt> es negativo o desconocido, se produce un error.</p>
+
+<p> Si la longitud de <tt>args</tt> no es el n&uacute;mero de par&aacute;metros que recibe la funci&oacute;n, se produce un error.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5831_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> <tt>id</tt> debe ser un identificador v&aacute;lido devuelto por <a href="std_machine.html#_5810_routine_id">routine_id</a>.</p>
+
+<p> <tt>args</tt> debe ser una secuencia de n valores, donde n es el n&uacute;mero de argumentos que necesita el procedimiento llamado. Actualmente, los par&aacute;metros por defecto no se pueden completar en una llamada indirecta.</p>
+
+<p> Si el procedimiento con identificador <tt>id</tt> no recibe argumentos, <tt>args</tt> debe ser <tt>{}</tt>.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5832_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#0000FF">public integer </font><font color="#330033">foo_id</font>
+
+<font color="#0000FF">procedure </font><font color="#330033">x</font><font color="#880033">() </font>
+<font color="#0000FF">    call_proc</font><font color="#880033">(</font><font color="#330033">foo_id, </font><font color="#993333">{</font><font color="#330033">1, </font><font color="#330033">"Hello World\n"</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#0000FF">end procedure </font>
+ 
+<font color="#0000FF">procedure </font><font color="#330033">foo</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">a, </font><font color="#0000FF">sequence </font><font color="#330033">s</font><font color="#880033">) </font>
+<font color="#0000FF">    puts</font><font color="#880033">(</font><font color="#330033">a, s</font><font color="#880033">) </font>
+<font color="#0000FF">end procedure </font>
+ 
+<font color="#330033">foo_id = </font><font color="#0000FF">routine_id</font><font color="#880033">(</font><font color="#330033">"foo"</font><font color="#880033">) </font>
+ 
+<font color="#330033">x</font><font color="#880033">() </font>
+</pre>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5833_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_machine.html#_5820_call_func">call_func</a>, <a href="std_machine.html#_5810_routine_id">routine_id</a>, <a href="std_dll.html#_5439_c_proc">c_proc</a></p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5834_accessingeuphoriainternals"></a><a name="accessingeuphoriainternals"></a><h3>8.45.2 Acceder al funcionamiento interno de Euphoria</h3>
+<p> 
+<a name="eumachine_func"></a><a name="func"></a> </p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5836_machine_func"></a><a name="machine_func"></a><h4>8.45.2.1 machine_func</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function machine_func</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">machine_id, </font><font color="#0000FF">object </font><font color="#330033">args=</font><font color="#993333">{}</font><font color="#880033">)</font>
+</pre>
+
+<p> realiza una operaci&oacute;n propia de la m&aacute;quina que devuelve un valor.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5837_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Depende de la funci&oacute;n interna llamada.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5838_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Esta funci&oacute;n la usan sobre todo los archivos de la biblioteca est&aacute;ndar para realizar operaciones que dependen de la m&aacute;quina, como gr&aacute;ficos y efectos de sonido. Normalmente debe llamarse de forma indirecta mediante una rutina de biblioteca de un archivo de inclusi&oacute;n de Euphoria. Los programas de usuario no suelen necesitar <tt>machine_func</tt>.</p>
+
+<p> Una llamada directa incorrecta podr&iacute;a causar una excepci&oacute;n de m&aacute;quina.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5839_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_machine.html#_5841_machine_proc">machine_proc</a></p>
+
+<p> 
+<a name="eumachine_proc"></a><a name="proc"></a> </p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5841_machine_proc"></a><a name="machine_proc"></a><h4>8.45.2.2 machine_proc</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">procedure machine_proc</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">machine_id, </font><font color="#0000FF">object </font><font color="#330033">args=</font><font color="#993333">{}</font><font color="#880033">)</font>
+</pre>
+
+<p> realiza una operaci&oacute;n propia de la m&aacute;quina que no devuelve ning&uacute;n valor.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5842_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Este procedimiento lo usan sobre todo los archivos de la biblioteca est&aacute;ndar para realizar operaciones que dependen de la m&aacute;quina, como gr&aacute;ficos y efectos de sonido. Normalmente debe llamarse de forma indirecta mediante una rutina de biblioteca de un archivo de inclusi&oacute;n de Euphoria. Los programas de usuario no suelen necesitar <tt>machine_proc</tt>.</p>
+
+<p> Una llamada directa incorrecta podr&iacute;a causar una excepci&oacute;n de m&aacute;quina.</p>
+
+<!-- ..\include\std\machine.e -->
+
+<a name="_5843_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_machine.html#_5836_machine_func">machine_func</a></p>
+
+<p> 
+<!-- ..\include\std\memconst.e -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_eumem.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Arriba</a></td>
+									<td><a href="std_memconst.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Contenido</a></td>
+									<td><a href="key_index.html">&Iacute;ndice</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Herramientas incluidas</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_eumem.html">8.43 Pseudomemoria</a>
+									</td>
+									<td width="20%">
+										Arriba: <a href="apiref.html">8 Referencia de la API</a>
+									</td>
+									<td width="20%">
+										<a href="std_memconst.html">8.46 Constantes de memoria</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notas de la versi&oacute;n</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

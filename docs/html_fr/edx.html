@@ -1,0 +1,319 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="fr">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria&nbsp;: le manuel</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			recherche par nom de <b>routine</b> ou de <b>constante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="eudoc.html"><img src="images/prev.png" /></a></td>
+									<td><a href="tools.html">Haut</a></td>
+									<td><a href="dis.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="miniguide.html">6 Petits guides</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="eudoc.html">7.2 EuDOC, outil de documentation du code source</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="tools.html">7 Outils fournis</a>
+									</td>
+									<td width="20%">
+										<a href="dis.html">7.4 EuDis, d&eacute;sassembler du code Euphoria</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="apiref.html">8 R&eacute;f&eacute;rence de l'API</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\docs\edx.txt -->
+
+<a name="_651_edxdemonstrationcodeeditor"></a><a name="edxdemonstrationcodeeditor"></a><h2>7.3 Edx, &eacute;diteur de code de d&eacute;monstration</h2>
+<p> <div style="margin-left:2em"><div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="edx.html#_651_edxdemonstrationcodeeditor">7.3 Edx, &eacute;diteur de code de d&eacute;monstration</a></div>
+<div class="toc_3"><a href="edx.html#_652_introduction">7.3.1 Introduction</a></div>
+<div class="toc_3"><a href="edx.html#_653_summary">7.3.2 R&eacute;sum&eacute;</a></div>
+<div class="toc_3"><a href="edx.html#_654_specialkeys">7.3.3 Touches sp&eacute;ciales</a></div>
+<div class="toc_3"><a href="edx.html#_655_escapecommands">7.3.4 Commandes Esc</a></div>
+<div class="toc_3"><a href="edx.html#_656_recallingpreviousstrings">7.3.5 Rappeler des cha&icirc;nes pr&eacute;c&eacute;dentes</a></div>
+<div class="toc_3"><a href="edx.html#_657_cuttingandpasting">7.3.6 Couper et coller</a></div>
+<div class="toc_3"><a href="edx.html#_658_usingtabs">7.3.7 Utiliser les tabulations</a></div>
+<div class="toc_3"><a href="edx.html#_659_longlines">7.3.8 Lignes longues</a></div>
+<div class="toc_3"><a href="edx.html#_660_maximumfilesize">7.3.9 Taille maximale des fichiers</a></div>
+<div class="toc_3"><a href="edx.html#_661_nontextfiles">7.3.10 Fichiers non textuels</a></div>
+<div class="toc_3"><a href="edx.html#_662_lineterminator">7.3.11 Fin de ligne</a></div>
+<div class="toc_3"><a href="edx.html#_663_sourcecode">7.3.12 Code source</a></div>
+</div>
+</div>
+</p>
+</div>
+<!-- ..\docs\edx.txt -->
+
+<a name="_652_introduction"></a><a name="introduction"></a><h3>7.3.1 Introduction</h3>
+<p> Euphoria comprend un &eacute;diteur pratique en mode texte, <strong><tt>edx</tt></strong>, enti&egrave;rement &eacute;crit en Euphoria. </p>
+
+<p> <tt>edx</tt> est con&ccedil;u comme programme de d&eacute;monstration, mais beaucoup le trouvent commode pour modifier et examiner de petits programmes.</p>
+
+<!-- ..\docs\edx.txt -->
+
+<a name="_653_summary"></a><a name="summary"></a><h3>7.3.2 R&eacute;sum&eacute;</h3>
+<p> Usage&nbsp;:</p>
+<ol><li><tt>edx nomfichier</tt>
+</li><li><tt>edx</tt>
+</li></ol>
+<p>Apr&egrave;s une erreur, tapez simplement <tt>edx</tt>&nbsp;: l'&eacute;diteur s'ouvre &agrave; la ligne et &agrave; la colonne o&ugrave; l'erreur a &eacute;t&eacute; d&eacute;tect&eacute;e, avec le message d'erreur en haut de l'&eacute;cran.</p>
+
+<p> Les fichiers li&eacute;s &agrave; Euphoria s'affichent en couleur, les autres fichiers texte en monochrome. Une couleur qui ne change pas comme pr&eacute;vu trahit une faute de frappe. Les mots-cl&eacute;s sont bleus, les routines int&eacute;gr&eacute;es magenta, les cha&icirc;nes vertes, les commentaires rouges et le reste du texte en g&eacute;n&eacute;ral noir. Les crochets appari&eacute;s (sur une m&ecirc;me ligne) ont la m&ecirc;me couleur. Vous pouvez changer ces couleurs et d'autres param&egrave;tres d'<strong>edx</strong>. Voir <em>user-modifiable parameters</em> vers le d&eacute;but de <tt>edx.ex</tt>.</p>
+
+<p> Les fl&egrave;ches d&eacute;placent le curseur &agrave; gauche, &agrave; droite, en haut ou en bas. La plupart des autres caract&egrave;res sont ins&eacute;r&eacute;s aussit&ocirc;t dans le fichier.</p>
+
+<p> Sous Windows, vous pouvez <em>associer</em> divers types de fichiers &agrave; <tt>edx.bat</tt>. Un <em>double-clic</em> sur ces fichiers, comme <tt>.e, .pro, .doc</tt>, etc., ouvre alors <strong>edx</strong>. Les fichiers Euphoria principaux en <tt>.ex</tt>, <tt>.exd</tt> ou <tt>.exw</tt> devraient plut&ocirc;t &ecirc;tre associ&eacute;s &agrave; <tt>eui.exe</tt>, <tt>euid.exe</tt> ou <tt>euiw.exe</tt>, respectivement.</p>
+
+<p> <strong>edx</strong> est un &eacute;diteur de texte multifichier et multifen&ecirc;tre. <em>Esc c</em> divise l'&eacute;cran pour afficher et modifier jusqu'&agrave; dix fichiers &agrave; la fois, avec copier-coller entre eux. Vous pouvez aussi ouvrir plusieurs fen&ecirc;tres sur diff&eacute;rentes parties d'un m&ecirc;me fichier.</p>
+
+<!-- ..\docs\edx.txt -->
+
+<a name="_654_specialkeys"></a><a name="specialkeys"></a><h3>7.3.3 Touches sp&eacute;ciales</h3>
+<p> Certaines touches de PC ne fonctionnent pas dans une console texte Linux, FreeBSD ou Windows, ni via Telnet, et d'autres pas dans un xterm sous X windows. Des touches de remplacement sont pr&eacute;vues. Il faut parfois modifier <tt>edx.ex</tt> pour associer la touche voulue &agrave; la fonction voulue. Par exemple, il peut falloir utiliser <em>C-t</em> et <em>C-b</em> au lieu de <em>C-Home</em> et <em>C-End</em>.</p>
+<table><tr><td> Suppr    </td>
+<td> Supprimer le caract&egrave;re &agrave; la position du curseur </td>
+</tr>
+<tr><td> Retour arri&egrave;re </td>
+<td> D&eacute;placer le curseur &agrave; gauche et supprimer un caract&egrave;re </td>
+</tr>
+<tr><td> Ctrl-Suppr  </td>
+<td> Supprimer la ligne courante (pas disponible sur toutes les plateformes) </td>
+</tr>
+<tr><td> C-d       </td>
+<td> Supprimer la ligne courante (comme C-Delete) </td>
+</tr>
+<tr><td> Inser    </td>
+<td> r&eacute;ins&eacute;rer la derni&egrave;re s&eacute;rie de suppressions avant la ligne ou le caract&egrave;re courant </td>
+</tr>
+<tr><td> Ctrl-Gauche    </td>
+<td> Aller au d&eacute;but du mot pr&eacute;c&eacute;dent. Sous <em>Unix</em>, C-l </td>
+</tr>
+<tr><td> Ctrl-Droite   </td>
+<td> Aller au d&eacute;but du mot suivant. Sous <em>Unix</em>, C-r </td>
+</tr>
+<tr><td> Origine      </td>
+<td> Aller au d&eacute;but de la ligne courante </td>
+</tr>
+<tr><td> Fin       </td>
+<td> Aller &agrave; la fin de la ligne courante </td>
+</tr>
+<tr><td> Ctrl-Origine    </td>
+<td> Aller au d&eacute;but du fichier (euid.exe seulement, sinon C-t </td>
+</tr>
+<tr><td> Ctrl-Fin     </td>
+<td> Aller &agrave; la fin du fichier (euid.exe seulement, sinon C-b </td>
+</tr>
+<tr><td> Page haut      </td>
+<td> Monter d'un &eacute;cran. Sous <em>Unix</em>, C-u </td>
+</tr>
+<tr><td> Page bas      </td>
+<td> Descendre d'un &eacute;cran. Sous <em>Unix</em>, C-p </td>
+</tr>
+<tr><td> F1..F10   </td>
+<td> Choisir une autre fen&ecirc;tre. Les fen&ecirc;tres sont num&eacute;rot&eacute;es de haut en bas, celle du haut &eacute;tant <em>F1</em> </td>
+</tr>
+<tr><td> F12       </td>
+<td> Touche d&eacute;finissable par l'utilisateur (voir <tt>CUSTOM_KEYSTROKES</tt> vers le d&eacute;but de <tt>ed.ex</tt>. Par d&eacute;faut, ins&egrave;re <tt>--</tt> pour un commentaire Euphoria </td>
+</tr>
+</table>
+
+<!-- ..\docs\edx.txt -->
+
+<a name="_655_escapecommands"></a><a name="escapecommands"></a><h3>7.3.4 Commandes Esc</h3>
+<p> Appuyez sur la touche <em>Esc</em> et rel&acirc;chez-la, puis appuyez sur l'une des touches suivantes&nbsp;:</p>
+<table><tr><td> h </td>
+<td> Obtenir l'aide de l'&eacute;diteur ou d'Euphoria. L'&eacute;cran est divis&eacute; pour montrer &agrave; la fois votre programme et l'aide. </td>
+</tr>
+<tr><td> c </td>
+<td> &laquo;&nbsp;Cloner&nbsp;&raquo; la fen&ecirc;tre courante, c'est-&agrave;-dire en cr&eacute;er une nouvelle montrant d'abord le m&ecirc;me fichier &agrave; la m&ecirc;me position. La taille de toutes les fen&ecirc;tres est ajust&eacute;e. <strong>Esc l</strong> peut donner plus de lignes &agrave; l'&eacute;cran. Chaque fen&ecirc;tre d&eacute;file ind&eacute;pendamment et a sa propre barre de menus. Les modifications d'un fichier n'apparaissent d'abord que dans la fen&ecirc;tre courante. Lorsque vous appuyez sur une <strong>touche F</strong> pour changer de fen&ecirc;tre, elles y apparaissent aussi. <strong>Esc n</strong> permet de charger un autre fichier dans n'importe quelle fen&ecirc;tre. </td>
+</tr>
+<tr><td> q </td>
+<td> Quitter (supprimer) la fen&ecirc;tre courante, et l'&eacute;diteur s'il n'en reste plus. Un avertissement s'affiche s'il s'agit de la derni&egrave;re fen&ecirc;tre d'un fichier modifi&eacute;. Les fen&ecirc;tres restantes gagnent de la place. </td>
+</tr>
+<tr><td> s </td>
+<td> Enregistrer le fichier de la fen&ecirc;tre courante, puis quitter celle-ci comme avec <strong>Esc q</strong> ci-dessus. </td>
+</tr>
+<tr><td> w </td>
+<td> Enregistrer le fichier sans quitter la fen&ecirc;tre. </td>
+</tr>
+<tr><td> e </td>
+<td> Enregistrer le fichier, puis l'ex&eacute;cuter avec <tt>euid</tt>, <tt>euiw</tt> ou <tt>eui</tt>. Un bip signale la fin du programme. Appuyez sur <em>Enter</em> pour revenir &agrave; l'&eacute;diteur. Cette op&eacute;ration peut &eacute;chouer si la m&eacute;moire &eacute;tendue est tr&egrave;s r&eacute;duite. Vous ne pouvez pas donner d'arguments de ligne de commande au programme. </td>
+</tr>
+<tr><td> d </td>
+<td> Ex&eacute;cuter une commande du syst&egrave;me d'exploitation. Apr&egrave;s le bip, appuyez sur <em>Enter</em> pour revenir &agrave; l'&eacute;diteur. Cette commande permet aussi de modifier un autre fichier puis de revenir, mais <em>Esc c</em> est sans doute plus commode. </td>
+</tr>
+<tr><td> n </td>
+<td> Commencer &agrave; modifier un autre fichier dans la fen&ecirc;tre courante. Les lignes et caract&egrave;res supprim&eacute;s et les cha&icirc;nes de recherche y restent disponibles. Il faut taper le chemin du nouveau fichier. Vous pouvez aussi faire glisser un nom de fichier depuis une fen&ecirc;tre du gestionnaire de fichiers Windows vers la console d'<tt>edx</tt>&nbsp;; le chemin complet est alors tap&eacute; pour vous. </td>
+</tr>
+<tr><td> f </td>
+<td> Chercher l'occurrence suivante d'une cha&icirc;ne dans la fen&ecirc;tre courante. Pour une nouvelle cha&icirc;ne, vous pouvez choisir de respecter ou non la casse&nbsp;: appuyez sur <em>y</em> pour la respecter. Appuyez encore sur <em>Enter</em> pour les occurrences suivantes. Toute autre touche arr&ecirc;te la recherche. Pour chercher depuis le d&eacute;but, appuyez sur <em>C-Home</em> avant <em>Esc f</em>. La cha&icirc;ne utilis&eacute;e par d&eacute;faut, si vous ne tapez rien, est affich&eacute;e entre guillemets doubles. </td>
+</tr>
+<tr><td> r </td>
+<td> Remplacer partout une cha&icirc;ne par une autre. Fonctionne comme <em>Esc f</em>. Appuyez sur <em>Enter</em> pour poursuivre les remplacements. Attention&nbsp;: <em>il est impossible de sauter un remplacement.</em> </td>
+</tr>
+<tr><td> l </td>
+<td> Changer le nombre de lignes affich&eacute;es. Seules certaines valeurs sont permises selon la carte vid&eacute;o&nbsp;; beaucoup acceptent 25, 28, 43 et 50 lignes. Dans une console texte <em>Unix</em>, vous &ecirc;tes limit&eacute; au nombre de lignes disponible (en g&eacute;n&eacute;ral 25). Dans une fen&ecirc;tre xterm <em>Unix</em>, <tt>edx</tt> utilise le nombre de lignes disponible &agrave; son d&eacute;marrage. Changer ensuite la taille de la fen&ecirc;tre reste sans effet sur <tt>edx</tt>. </td>
+</tr>
+<tr><td> m </td>
+<td> Montrer les modifications faites jusqu'ici. Le tampon courant est enregistr&eacute; sous <tt>editbuff.tmp</tt> et compar&eacute; au fichier sur disque avec la commande Windows <tt>fc</tt> ou la commande Linux/FreeBSD <tt>diff</tt>. <em>Esc m</em> est tr&egrave;s utile lorsque vous voulez quitter l'&eacute;diteur sans vous rappeler ce que vous avez chang&eacute; ni s'il faut l'enregistrer, ou lorsqu'apr&egrave;s une erreur vous voulez revoir le texte d'origine. </td>
+</tr>
+<tr><td> <em>ddd</em> </td>
+<td> Aller &agrave; la ligne num&eacute;ro <em>ddd</em>. Par ex., <em>Esc 1023 Enter</em> va &agrave; la ligne 1023 du fichier.</td>
+</tr>
+<tr><td> CR </td>
+<td> <em>Esc retour chariot</em>, c'est-&agrave;-dire <em>Esc Enter</em>, indique le nom du fichier courant, la ligne et la position du caract&egrave;re, et si le fichier a &eacute;t&eacute; modifi&eacute; depuis le dernier enregistrement. Si vous avez appuy&eacute; sur <em>Esc</em> puis chang&eacute; d'avis, appuyez sans risque sur <em>Enter</em> pour continuer &agrave; &eacute;diter. </td>
+</tr>
+</table>
+
+<!-- ..\docs\edx.txt -->
+
+<a name="_656_recallingpreviousstrings"></a><a name="recallingpreviousstrings"></a><h3>7.3.5 Rappeler des cha&icirc;nes pr&eacute;c&eacute;dentes</h3>
+<p> Les commandes <em>Esc n</em>, <em>Esc d</em>, <em>Esc r</em> et <em>Esc f</em> demandent une cha&icirc;ne. Vous pouvez rappeler et modifier ces cha&icirc;nes comme en ligne de commande. Les fl&egrave;ches haut et bas parcourent les cha&icirc;nes d&eacute;j&agrave; saisies pour une commande&nbsp;; les fl&egrave;ches gauche et droite et la touche Suppr permettent de les modifier. Appuyez sur Entr&eacute;e pour valider.</p>
+
+<!-- ..\docs\edx.txt -->
+
+<a name="_657_cuttingandpasting"></a><a name="cuttingandpasting"></a><h3>7.3.6 Couper et coller</h3>
+<p> Lorsque vous supprimez une s&eacute;rie de lignes cons&eacute;cutives avec <em>C-Delete</em> (ou <em>C-d</em>), ou de caract&egrave;res cons&eacute;cutifs avec <em>Delete</em>, un &laquo;&nbsp;tampon de suppression&nbsp;&raquo; en garde le contenu. Vous pouvez le r&eacute;ins&eacute;rer en d&eacute;pla&ccedil;ant le curseur puis en appuyant sur <em>Insert</em>.</p>
+
+<p> Un nouveau tampon commence, et l'ancien est perdu, d&egrave;s que vous supprimez &agrave; un autre endroit. Par exemple, coupez une s&eacute;rie de <em>lignes</em> avec <em>C-Delete</em>, placez le curseur o&ugrave; vous voulez les coller et appuyez sur <em>Insert</em>. Pour copier des lignes sans perdre l'original, coupez-les avec <em>C-Delete</em>, puis appuyez aussit&ocirc;t sur <em>Insert</em> pour les r&eacute;ins&eacute;rer. Allez ensuite ailleurs et appuyez sur <em>Insert</em> autant de fois que vous voulez. Vous pouvez aussi supprimer avec <em>Delete</em> une s&eacute;rie de <em>caract&egrave;res</em> et les coller ailleurs. Pour copier sans retirer l'original, appuyez sur <em>Insert</em> juste apr&egrave;s la suppression.</p>
+
+<p> Avec un tampon rempli, vous pouvez charger un autre fichier avec <em>Esc n</em> ou choisir une autre fen&ecirc;tre avec une <em>touche F</em>, puis y ins&eacute;rer le tampon.</p>
+
+<!-- ..\docs\edx.txt -->
+
+<a name="_658_usingtabs"></a><a name="usingtabs"></a><h3>7.3.7 Utiliser les tabulations</h3>
+<p> La largeur standard d'une <em>tabulation</em> est de 8 espaces, valeur suppos&eacute;e par l'&eacute;diteur pour la plupart des fichiers. Pour un programme, il est plus commode qu'une tabulation corresponde &agrave; votre retrait habituel. C'est pourquoi les tabulations valent quatre dans les fichiers Euphoria (ou .c, .h, .bas). L'&eacute;diteur convertit de tab=8 &agrave; tab=4 en lisant votre <em>programme</em>, et de nouveau &agrave; tab=8 en l'enregistrant. Votre fichier reste ainsi compatible avec le monde tab=8.</p>
+
+<p> Pour choisir un autre nombre d'espaces de retrait, changez la ligne &laquo;&nbsp;<tt>constant PROG_INDENT = 4</tt>&nbsp;&raquo; en haut de <tt>edx.ex</tt>.</p>
+
+<!-- ..\docs\edx.txt -->
+
+<a name="_659_longlines"></a><a name="longlines"></a><h3>7.3.8 Lignes longues</h3>
+<p> Les lignes qui d&eacute;passent le bord droit de l'&eacute;cran sont marqu&eacute;es par un caract&egrave;re en <em>vid&eacute;o inverse</em> dans la 80e colonne, qui signale du texte invisible. Vous pouvez d&eacute;placer le curseur au-del&agrave; de la 80e colonne&nbsp;: l'&eacute;cran d&eacute;file pour que le curseur reste visible.</p>
+
+<!-- ..\docs\edx.txt -->
+
+<a name="_660_maximumfilesize"></a><a name="maximumfilesize"></a><h3>7.3.9 Taille maximale des fichiers</h3>
+<p> Comme tout programme Euphoria, <tt>edx</tt> a acc&egrave;s &agrave; toute la m&eacute;moire de votre machine. Il peut modifier des fichiers &eacute;normes et, sauf &eacute;change avec le disque, la plupart des op&eacute;rations sont tr&egrave;s rapides.</p>
+
+<!-- ..\docs\edx.txt -->
+
+<a name="_661_nontextfiles"></a><a name="nontextfiles"></a><h3>7.3.10 Fichiers non textuels</h3>
+<p> <tt>edx</tt> est con&ccedil;u pour des fichiers de texte pur, mais permet d'en consulter d'autres. &Agrave; la lecture, il remplace certains caract&egrave;res non affichables (inf&eacute;rieurs &agrave; ASCII 14) par ASCII 254, un petit carr&eacute;. <em>Si vous tentez d'enregistrer un fichier non textuel, un avertissement s'affiche.</em> Comme <tt>edx</tt> ouvre tous les fichiers en mode &laquo;&nbsp;texte&nbsp;&raquo;, un caract&egrave;re <em>control-z</em> (26) dans un fichier est pris par <tt>edx</tt> pour la <em>fin du fichier</em>.</p>
+
+<!-- ..\docs\edx.txt -->
+
+<a name="_662_lineterminator"></a><a name="lineterminator"></a><h3>7.3.11 Fin de ligne</h3>
+<p> Sous <em>Unix</em>, la fin de ligne est simplement <tt>\n</tt>. Les fichiers texte <em>Windows</em> ont des lignes termin&eacute;es par <tt>\r\n</tt>. Si vous copiez un fichier <em>Windows</em> sous <em>Unix</em> et voulez le modifier, <strong>edx</strong> vous laisse le choix entre conserver les <tt>\r\n</tt> et enregistrer avec <tt>\n</tt>.</p>
+
+<!-- ..\docs\edx.txt -->
+
+<a name="_663_sourcecode"></a><a name="sourcecode"></a><h3>7.3.12 Code source</h3>
+<p> Le code source complet de cet &eacute;diteur se trouve dans <tt>bin\edx.ex</tt> et <tt>bin\syncolor.e</tt> . N'h&eacute;sitez pas &agrave; l'am&eacute;liorer. En haut de <tt>edx.ex</tt>, une section contient les param&egrave;tres de configuration <em>modifiables par l'utilisateur</em>. Les couleurs et la taille du curseur peuvent demander un ajustement dans certains environnements.</p>
+
+<p> 
+<!-- ..\docs\dis.txt -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="eudoc.html"><img src="images/prev.png" /></a></td>
+									<td><a href="tools.html">Haut</a></td>
+									<td><a href="dis.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="miniguide.html">6 Petits guides</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="eudoc.html">7.2 EuDOC, outil de documentation du code source</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="tools.html">7 Outils fournis</a>
+									</td>
+									<td width="20%">
+										<a href="dis.html">7.4 EuDis, d&eacute;sassembler du code Euphoria</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="apiref.html">8 R&eacute;f&eacute;rence de l'API</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

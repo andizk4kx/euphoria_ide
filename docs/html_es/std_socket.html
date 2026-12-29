@@ -1,0 +1,2860 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="es">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria: el manual</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			b&uacute;squeda por nombre de <b>rutina</b> o de <b>constante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_scinot.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Arriba</a></td>
+									<td><a href="std_net_common.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Contenido</a></td>
+									<td><a href="key_index.html">&Iacute;ndice</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Herramientas incluidas</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_scinot.html">8.35 An&aacute;lisis de notaci&oacute;n cient&iacute;fica</a>
+									</td>
+									<td width="20%">
+										Arriba: <a href="apiref.html">8 Referencia de la API</a>
+									</td>
+									<td width="20%">
+										<a href="std_net_common.html">8.37 Rutinas comunes de Internet</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notas de la versi&oacute;n</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4702_coresockets"></a><a name="coresockets"></a><h2>8.36 Sockets (rutinas b&aacute;sicas)</h2>
+<p> <div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="std_socket.html#_4702_coresockets">8.36 Sockets (rutinas b&aacute;sicas)</a></div>
+<div class="toc_3"><a href="std_socket.html#_4703_errorinformation">8.36.1 Informaci&oacute;n de errores</a></div>
+<div class="toc_4"><a href="std_socket.html#_4705_error_code">8.36.1.1 error_code</a></div>
+<div class="toc_4"><a href="std_socket.html#_4708_ok">8.36.1.2 OK</a></div>
+<div class="toc_4"><a href="std_socket.html#_4710_err_access">8.36.1.3 ERR_ACCESS</a></div>
+<div class="toc_4"><a href="std_socket.html#_4712_err_addrinuse">8.36.1.4 ERR_ADDRINUSE</a></div>
+<div class="toc_4"><a href="std_socket.html#_4714_err_addrnotavail">8.36.1.5 ERR_ADDRNOTAVAIL</a></div>
+<div class="toc_4"><a href="std_socket.html#_4716_err_afnosupport">8.36.1.6 ERR_AFNOSUPPORT</a></div>
+<div class="toc_4"><a href="std_socket.html#_4718_err_again">8.36.1.7 ERR_AGAIN</a></div>
+<div class="toc_4"><a href="std_socket.html#_4720_err_already">8.36.1.8 ERR_ALREADY</a></div>
+<div class="toc_4"><a href="std_socket.html#_4722_err_connaborted">8.36.1.9 ERR_CONNABORTED</a></div>
+<div class="toc_4"><a href="std_socket.html#_4724_err_connrefused">8.36.1.10 ERR_CONNREFUSED</a></div>
+<div class="toc_4"><a href="std_socket.html#_4726_err_connreset">8.36.1.11 ERR_CONNRESET</a></div>
+<div class="toc_4"><a href="std_socket.html#_4728_err_destaddrreq">8.36.1.12 ERR_DESTADDRREQ</a></div>
+<div class="toc_4"><a href="std_socket.html#_4730_err_fault">8.36.1.13 ERR_FAULT</a></div>
+<div class="toc_4"><a href="std_socket.html#_4732_err_hostunreach">8.36.1.14 ERR_HOSTUNREACH</a></div>
+<div class="toc_4"><a href="std_socket.html#_4734_err_inprogress">8.36.1.15 ERR_INPROGRESS</a></div>
+<div class="toc_4"><a href="std_socket.html#_4736_err_intr">8.36.1.16 ERR_INTR</a></div>
+<div class="toc_4"><a href="std_socket.html#_4738_err_inval">8.36.1.17 ERR_INVAL</a></div>
+<div class="toc_4"><a href="std_socket.html#_4740_err_io">8.36.1.18 ERR_IO</a></div>
+<div class="toc_4"><a href="std_socket.html#_4742_err_isconn">8.36.1.19 ERR_ISCONN</a></div>
+<div class="toc_4"><a href="std_socket.html#_4744_err_isdir">8.36.1.20 ERR_ISDIR</a></div>
+<div class="toc_4"><a href="std_socket.html#_4746_err_loop">8.36.1.21 ERR_LOOP</a></div>
+<div class="toc_4"><a href="std_socket.html#_4748_err_mfile">8.36.1.22 ERR_MFILE</a></div>
+<div class="toc_4"><a href="std_socket.html#_4750_err_msgsize">8.36.1.23 ERR_MSGSIZE</a></div>
+<div class="toc_4"><a href="std_socket.html#_4752_err_nametoolong">8.36.1.24 ERR_NAMETOOLONG</a></div>
+<div class="toc_4"><a href="std_socket.html#_4754_err_netdown">8.36.1.25 ERR_NETDOWN</a></div>
+<div class="toc_4"><a href="std_socket.html#_4756_err_netreset">8.36.1.26 ERR_NETRESET</a></div>
+<div class="toc_4"><a href="std_socket.html#_4758_err_netunreach">8.36.1.27 ERR_NETUNREACH</a></div>
+<div class="toc_4"><a href="std_socket.html#_4760_err_nfile">8.36.1.28 ERR_NFILE</a></div>
+<div class="toc_4"><a href="std_socket.html#_4762_err_nobufs">8.36.1.29 ERR_NOBUFS</a></div>
+<div class="toc_4"><a href="std_socket.html#_4764_err_noent">8.36.1.30 ERR_NOENT</a></div>
+<div class="toc_4"><a href="std_socket.html#_4766_err_notconn">8.36.1.31 ERR_NOTCONN</a></div>
+<div class="toc_4"><a href="std_socket.html#_4768_err_notdir">8.36.1.32 ERR_NOTDIR</a></div>
+<div class="toc_4"><a href="std_socket.html#_4770_err_notinitialised">8.36.1.33 ERR_NOTINITIALISED</a></div>
+<div class="toc_4"><a href="std_socket.html#_4772_err_notsock">8.36.1.34 ERR_NOTSOCK</a></div>
+<div class="toc_4"><a href="std_socket.html#_4774_err_opnotsupp">8.36.1.35 ERR_OPNOTSUPP</a></div>
+<div class="toc_4"><a href="std_socket.html#_4776_err_protonosupport">8.36.1.36 ERR_PROTONOSUPPORT</a></div>
+<div class="toc_4"><a href="std_socket.html#_4778_err_prototype">8.36.1.37 ERR_PROTOTYPE</a></div>
+<div class="toc_4"><a href="std_socket.html#_4780_err_rofs">8.36.1.38 ERR_ROFS</a></div>
+<div class="toc_4"><a href="std_socket.html#_4782_err_shutdown">8.36.1.39 ERR_SHUTDOWN</a></div>
+<div class="toc_4"><a href="std_socket.html#_4784_err_socktnosupport">8.36.1.40 ERR_SOCKTNOSUPPORT</a></div>
+<div class="toc_4"><a href="std_socket.html#_4786_err_timedout">8.36.1.41 ERR_TIMEDOUT</a></div>
+<div class="toc_4"><a href="std_socket.html#_4788_err_wouldblock">8.36.1.42 ERR_WOULDBLOCK</a></div>
+<div class="toc_3"><a href="std_socket.html#_4789_socketbackendconstants">8.36.2 Constantes del backend de sockets</a></div>
+<div class="toc_4"><a href="std_socket.html#_4791_esock_undefined_value">8.36.2.1 ESOCK_UNDEFINED_VALUE</a></div>
+<div class="toc_4"><a href="std_socket.html#_4793_esock_unknown_flag">8.36.2.2 ESOCK_UNKNOWN_FLAG</a></div>
+<div class="toc_4"><a href="std_socket.html#_4795_esock_type_af">8.36.2.3 ESOCK_TYPE_AF</a></div>
+<div class="toc_4"><a href="std_socket.html#_4797_esock_type_type">8.36.2.4 ESOCK_TYPE_TYPE</a></div>
+<div class="toc_4"><a href="std_socket.html#_4799_esock_type_option">8.36.2.5 ESOCK_TYPE_OPTION</a></div>
+<div class="toc_3"><a href="std_socket.html#_4800_sockettypeeuphoriaconstants">8.36.3 Constantes de Euphoria de tipos de socket</a></div>
+<div class="toc_4"><a href="std_socket.html#_4802_eaf_unspec">8.36.3.1 EAF_UNSPEC</a></div>
+<div class="toc_4"><a href="std_socket.html#_4804_eaf_unix">8.36.3.2 EAF_UNIX</a></div>
+<div class="toc_4"><a href="std_socket.html#_4806_eaf_inet">8.36.3.3 EAF_INET</a></div>
+<div class="toc_4"><a href="std_socket.html#_4808_eaf_inet6">8.36.3.4 EAF_INET6</a></div>
+<div class="toc_4"><a href="std_socket.html#_4810_eaf_appletalk">8.36.3.5 EAF_APPLETALK</a></div>
+<div class="toc_4"><a href="std_socket.html#_4812_eaf_bth">8.36.3.6 EAF_BTH</a></div>
+<div class="toc_4"><a href="std_socket.html#_4814_esock_stream">8.36.3.7 ESOCK_STREAM</a></div>
+<div class="toc_4"><a href="std_socket.html#_4816_esock_dgram">8.36.3.8 ESOCK_DGRAM</a></div>
+<div class="toc_4"><a href="std_socket.html#_4818_esock_raw">8.36.3.9 ESOCK_RAW</a></div>
+<div class="toc_4"><a href="std_socket.html#_4820_esock_rdm">8.36.3.10 ESOCK_RDM</a></div>
+<div class="toc_4"><a href="std_socket.html#_4822_esock_seqpacket">8.36.3.11 ESOCK_SEQPACKET</a></div>
+<div class="toc_3"><a href="std_socket.html#_4823_sockettypeconstants">8.36.4 Constantes de tipos de socket</a></div>
+<div class="toc_4"><a href="std_socket.html#_4825_af_unspec">8.36.4.1 AF_UNSPEC</a></div>
+<div class="toc_4"><a href="std_socket.html#_4827_af_unix">8.36.4.2 AF_UNIX</a></div>
+<div class="toc_4"><a href="std_socket.html#_4829_af_inet">8.36.4.3 AF_INET</a></div>
+<div class="toc_4"><a href="std_socket.html#_4831_af_inet6">8.36.4.4 AF_INET6</a></div>
+<div class="toc_4"><a href="std_socket.html#_4833_af_appletalk">8.36.4.5 AF_APPLETALK</a></div>
+<div class="toc_4"><a href="std_socket.html#_4835_af_bth">8.36.4.6 AF_BTH</a></div>
+<div class="toc_4"><a href="std_socket.html#_4837_sock_stream">8.36.4.7 SOCK_STREAM</a></div>
+<div class="toc_4"><a href="std_socket.html#_4839_sock_dgram">8.36.4.8 SOCK_DGRAM</a></div>
+<div class="toc_4"><a href="std_socket.html#_4841_sock_raw">8.36.4.9 SOCK_RAW</a></div>
+<div class="toc_4"><a href="std_socket.html#_4843_sock_rdm">8.36.4.10 SOCK_RDM</a></div>
+<div class="toc_4"><a href="std_socket.html#_4845_sock_seqpacket">8.36.4.11 SOCK_SEQPACKET</a></div>
+<div class="toc_3"><a href="std_socket.html#_4846_selectaccessorconstants">8.36.5 Constantes de acceso de select</a></div>
+<div class="toc_4"><a href="std_socket.html#_4848_select_socket">8.36.5.1 SELECT_SOCKET</a></div>
+<div class="toc_4"><a href="std_socket.html#_4850_select_is_readable">8.36.5.2 SELECT_IS_READABLE</a></div>
+<div class="toc_4"><a href="std_socket.html#_4852_select_is_writable">8.36.5.3 SELECT_IS_WRITABLE</a></div>
+<div class="toc_4"><a href="std_socket.html#_4854_select_is_error">8.36.5.4 SELECT_IS_ERROR</a></div>
+<div class="toc_3"><a href="std_socket.html#_4855_shutdownoptions">8.36.6 Opciones de cierre</a></div>
+<div class="toc_4"><a href="std_socket.html#_4857_sd_send">8.36.6.1 SD_SEND</a></div>
+<div class="toc_4"><a href="std_socket.html#_4859_sd_receive">8.36.6.2 SD_RECEIVE</a></div>
+<div class="toc_4"><a href="std_socket.html#_4861_sd_both">8.36.6.3 SD_BOTH</a></div>
+<div class="toc_3"><a href="std_socket.html#_4862_socketoptions">8.36.7 Opciones de socket</a></div>
+<div class="toc_4"><a href="std_socket.html#_4863_socketoptionsincommon">8.36.7.1 Opciones de socket comunes</a></div>
+<div class="toc_4"><a href="std_socket.html#_4865_sol_socket">8.36.7.2 SOL_SOCKET</a></div>
+<div class="toc_4"><a href="std_socket.html#_4867_so_debug">8.36.7.3 SO_DEBUG</a></div>
+<div class="toc_4"><a href="std_socket.html#_4869_so_acceptconn">8.36.7.4 SO_ACCEPTCONN</a></div>
+<div class="toc_4"><a href="std_socket.html#_4871_so_reuseaddr">8.36.7.5 SO_REUSEADDR</a></div>
+<div class="toc_4"><a href="std_socket.html#_4873_so_keepalive">8.36.7.6 SO_KEEPALIVE</a></div>
+<div class="toc_4"><a href="std_socket.html#_4875_so_dontroute">8.36.7.7 SO_DONTROUTE</a></div>
+<div class="toc_4"><a href="std_socket.html#_4877_so_broadcast">8.36.7.8 SO_BROADCAST</a></div>
+<div class="toc_4"><a href="std_socket.html#_4879_so_linger">8.36.7.9 SO_LINGER</a></div>
+<div class="toc_4"><a href="std_socket.html#_4881_so_sndbuf">8.36.7.10 SO_SNDBUF</a></div>
+<div class="toc_4"><a href="std_socket.html#_4883_so_rcvbuf">8.36.7.11 SO_RCVBUF</a></div>
+<div class="toc_4"><a href="std_socket.html#_4885_so_sndlowat">8.36.7.12 SO_SNDLOWAT</a></div>
+<div class="toc_4"><a href="std_socket.html#_4887_so_rcvlowat">8.36.7.13 SO_RCVLOWAT</a></div>
+<div class="toc_4"><a href="std_socket.html#_4889_so_sndtimeo">8.36.7.14 SO_SNDTIMEO</a></div>
+<div class="toc_4"><a href="std_socket.html#_4891_so_rcvtimeo">8.36.7.15 SO_RCVTIMEO</a></div>
+<div class="toc_4"><a href="std_socket.html#_4893_so_error">8.36.7.16 SO_ERROR</a></div>
+<div class="toc_4"><a href="std_socket.html#_4895_so_type">8.36.7.17 SO_TYPE</a></div>
+<div class="toc_4"><a href="std_socket.html#_4897_so_oobinline">8.36.7.18 SO_OOBINLINE</a></div>
+<div class="toc_4"><a href="std_socket.html#_4898_windowssocketoptions">8.36.7.19 Opciones de socket de Windows</a></div>
+<div class="toc_4"><a href="std_socket.html#_4900_so_useloopback">8.36.7.20 SO_USELOOPBACK</a></div>
+<div class="toc_4"><a href="std_socket.html#_4902_so_dontlinger">8.36.7.21 SO_DONTLINGER</a></div>
+<div class="toc_4"><a href="std_socket.html#_4904_so_reuseport">8.36.7.22 SO_REUSEPORT</a></div>
+<div class="toc_4"><a href="std_socket.html#_4906_so_conndata">8.36.7.23 SO_CONNDATA</a></div>
+<div class="toc_4"><a href="std_socket.html#_4908_so_connopt">8.36.7.24 SO_CONNOPT</a></div>
+<div class="toc_4"><a href="std_socket.html#_4910_so_discdata">8.36.7.25 SO_DISCDATA</a></div>
+<div class="toc_4"><a href="std_socket.html#_4912_so_discopt">8.36.7.26 SO_DISCOPT</a></div>
+<div class="toc_4"><a href="std_socket.html#_4914_so_conndatalen">8.36.7.27 SO_CONNDATALEN</a></div>
+<div class="toc_4"><a href="std_socket.html#_4916_so_connoptlen">8.36.7.28 SO_CONNOPTLEN</a></div>
+<div class="toc_4"><a href="std_socket.html#_4918_so_discdatalen">8.36.7.29 SO_DISCDATALEN</a></div>
+<div class="toc_4"><a href="std_socket.html#_4920_so_discoptlen">8.36.7.30 SO_DISCOPTLEN</a></div>
+<div class="toc_4"><a href="std_socket.html#_4922_so_opentype">8.36.7.31 SO_OPENTYPE</a></div>
+<div class="toc_4"><a href="std_socket.html#_4924_so_maxdg">8.36.7.32 SO_MAXDG</a></div>
+<div class="toc_4"><a href="std_socket.html#_4926_so_maxpathdg">8.36.7.33 SO_MAXPATHDG</a></div>
+<div class="toc_4"><a href="std_socket.html#_4928_so_synchronous_altert">8.36.7.34 SO_SYNCHRONOUS_ALTERT</a></div>
+<div class="toc_4"><a href="std_socket.html#_4930_so_synchronous_nonalert">8.36.7.35 SO_SYNCHRONOUS_NONALERT</a></div>
+<div class="toc_4"><a href="std_socket.html#_4931_linuxsocketoptions">8.36.7.36 Opciones de socket de LINUX</a></div>
+<div class="toc_4"><a href="std_socket.html#_4933_so_sndbufforce">8.36.7.37 SO_SNDBUFFORCE</a></div>
+<div class="toc_4"><a href="std_socket.html#_4935_so_rcvbufforce">8.36.7.38 SO_RCVBUFFORCE</a></div>
+<div class="toc_4"><a href="std_socket.html#_4937_so_no_check">8.36.7.39 SO_NO_CHECK</a></div>
+<div class="toc_4"><a href="std_socket.html#_4939_so_priority">8.36.7.40 SO_PRIORITY</a></div>
+<div class="toc_4"><a href="std_socket.html#_4941_so_bsdcompat">8.36.7.41 SO_BSDCOMPAT</a></div>
+<div class="toc_4"><a href="std_socket.html#_4943_so_passcred">8.36.7.42 SO_PASSCRED</a></div>
+<div class="toc_4"><a href="std_socket.html#_4945_so_peercred">8.36.7.43 SO_PEERCRED</a></div>
+<div class="toc_4"><a href="std_socket.html#_4946_securitylevelsaspernrlipv6donotactuallydoanything">8.36.7.44 - Niveles de seguridad seg&uacute;n NRL IPv6 - en realidad no hacen nada</a></div>
+<div class="toc_4"><a href="std_socket.html#_4948_so_security_authentication">8.36.7.45 SO_SECURITY_AUTHENTICATION</a></div>
+<div class="toc_4"><a href="std_socket.html#_4950_so_security_encryption_transport">8.36.7.46 SO_SECURITY_ENCRYPTION_TRANSPORT</a></div>
+<div class="toc_4"><a href="std_socket.html#_4952_so_security_encryption_network">8.36.7.47 SO_SECURITY_ENCRYPTION_NETWORK</a></div>
+<div class="toc_4"><a href="std_socket.html#_4954_so_bindtodevice">8.36.7.48 SO_BINDTODEVICE</a></div>
+<div class="toc_4"><a href="std_socket.html#_4955_linuxsocketfilteringoptions">8.36.7.49 Opciones de filtrado de sockets de LINUX</a></div>
+<div class="toc_4"><a href="std_socket.html#_4957_so_attach_filter">8.36.7.50 SO_ATTACH_FILTER</a></div>
+<div class="toc_4"><a href="std_socket.html#_4959_so_detach_filter">8.36.7.51 SO_DETACH_FILTER</a></div>
+<div class="toc_4"><a href="std_socket.html#_4961_so_peername">8.36.7.52 SO_PEERNAME</a></div>
+<div class="toc_4"><a href="std_socket.html#_4963_so_timestamp">8.36.7.53 SO_TIMESTAMP</a></div>
+<div class="toc_4"><a href="std_socket.html#_4965_scm_timestamp">8.36.7.54 SCM_TIMESTAMP</a></div>
+<div class="toc_4"><a href="std_socket.html#_4967_so_peersec">8.36.7.55 SO_PEERSEC</a></div>
+<div class="toc_4"><a href="std_socket.html#_4969_so_passsec">8.36.7.56 SO_PASSSEC</a></div>
+<div class="toc_4"><a href="std_socket.html#_4971_so_timestampns">8.36.7.57 SO_TIMESTAMPNS</a></div>
+<div class="toc_4"><a href="std_socket.html#_4973_scm_timestampns">8.36.7.58 SCM_TIMESTAMPNS</a></div>
+<div class="toc_4"><a href="std_socket.html#_4975_so_mark">8.36.7.59 SO_MARK</a></div>
+<div class="toc_4"><a href="std_socket.html#_4977_so_timestamping">8.36.7.60 SO_TIMESTAMPING</a></div>
+<div class="toc_4"><a href="std_socket.html#_4979_scm_timestamping">8.36.7.61 SCM_TIMESTAMPING</a></div>
+<div class="toc_4"><a href="std_socket.html#_4981_so_protocol">8.36.7.62 SO_PROTOCOL</a></div>
+<div class="toc_4"><a href="std_socket.html#_4983_so_domain">8.36.7.63 SO_DOMAIN</a></div>
+<div class="toc_4"><a href="std_socket.html#_4985_so_rxq_ovfl">8.36.7.64 SO_RXQ_OVFL</a></div>
+<div class="toc_3"><a href="std_socket.html#_4986_sendflags">8.36.8 Indicadores de env&iacute;o</a></div>
+<div class="toc_4"><a href="std_socket.html#_4988_msg_oob">8.36.8.1 MSG_OOB</a></div>
+<div class="toc_4"><a href="std_socket.html#_4990_msg_peek">8.36.8.2 MSG_PEEK</a></div>
+<div class="toc_4"><a href="std_socket.html#_4992_msg_dontroute">8.36.8.3 MSG_DONTROUTE</a></div>
+<div class="toc_4"><a href="std_socket.html#_4994_msg_tryhard">8.36.8.4 MSG_TRYHARD</a></div>
+<div class="toc_4"><a href="std_socket.html#_4996_msg_ctrunc">8.36.8.5 MSG_CTRUNC</a></div>
+<div class="toc_4"><a href="std_socket.html#_4998_msg_proxy">8.36.8.6 MSG_PROXY</a></div>
+<div class="toc_4"><a href="std_socket.html#_5000_msg_trunc">8.36.8.7 MSG_TRUNC</a></div>
+<div class="toc_4"><a href="std_socket.html#_5002_msg_dontwait">8.36.8.8 MSG_DONTWAIT</a></div>
+<div class="toc_4"><a href="std_socket.html#_5004_msg_eor">8.36.8.9 MSG_EOR</a></div>
+<div class="toc_4"><a href="std_socket.html#_5006_msg_waitall">8.36.8.10 MSG_WAITALL</a></div>
+<div class="toc_4"><a href="std_socket.html#_5008_msg_fin">8.36.8.11 MSG_FIN</a></div>
+<div class="toc_4"><a href="std_socket.html#_5010_msg_syn">8.36.8.12 MSG_SYN</a></div>
+<div class="toc_4"><a href="std_socket.html#_5012_msg_confirm">8.36.8.13 MSG_CONFIRM</a></div>
+<div class="toc_4"><a href="std_socket.html#_5014_msg_rst">8.36.8.14 MSG_RST</a></div>
+<div class="toc_4"><a href="std_socket.html#_5016_msg_errqueue">8.36.8.15 MSG_ERRQUEUE</a></div>
+<div class="toc_4"><a href="std_socket.html#_5018_msg_nosignal">8.36.8.16 MSG_NOSIGNAL</a></div>
+<div class="toc_4"><a href="std_socket.html#_5020_msg_more">8.36.8.17 MSG_MORE</a></div>
+<div class="toc_3"><a href="std_socket.html#_5021_serverandclientsides">8.36.9 Lados servidor y cliente</a></div>
+<div class="toc_4"><a href="std_socket.html#_5023_socket_socket">8.36.9.1 SOCKET_SOCKET</a></div>
+<div class="toc_4"><a href="std_socket.html#_5025_socket_sockaddr_in">8.36.9.2 SOCKET_SOCKADDR_IN</a></div>
+<div class="toc_4"><a href="std_socket.html#_5027_socket">8.36.9.3 socket</a></div>
+<div class="toc_4"><a href="std_socket.html#_5029_create">8.36.9.4 create</a></div>
+<div class="toc_4"><a href="std_socket.html#_5035_close">8.36.9.5 close</a></div>
+<div class="toc_4"><a href="std_socket.html#_5040_shutdown">8.36.9.6 shutdown</a></div>
+<div class="toc_4"><a href="std_socket.html#_5045_select">8.36.9.7 select</a></div>
+<div class="toc_4"><a href="std_socket.html#_5050_send">8.36.9.8 send</a></div>
+<div class="toc_4"><a href="std_socket.html#_5054_receive">8.36.9.9 receive</a></div>
+<div class="toc_4"><a href="std_socket.html#_5059_get_option">8.36.9.10 get_option</a></div>
+<div class="toc_4"><a href="std_socket.html#_5066_set_option">8.36.9.11 set_option</a></div>
+<div class="toc_3"><a href="std_socket.html#_5071_clientsideonly">8.36.10 Solo lado cliente</a></div>
+<div class="toc_4"><a href="std_socket.html#_5073_connect">8.36.10.1 connect</a></div>
+<div class="toc_3"><a href="std_socket.html#_5078_serversideonly">8.36.11 Solo lado servidor</a></div>
+<div class="toc_4"><a href="std_socket.html#_5080_bind">8.36.11.1 bind</a></div>
+<div class="toc_4"><a href="std_socket.html#_5085_listen">8.36.11.2 listen</a></div>
+<div class="toc_4"><a href="std_socket.html#_5090_accept">8.36.11.3 accept</a></div>
+<div class="toc_3"><a href="std_socket.html#_5094_udponly">8.36.12 Solo UDP</a></div>
+<div class="toc_4"><a href="std_socket.html#_5096_send_to">8.36.12.1 send_to</a></div>
+<div class="toc_4"><a href="std_socket.html#_5101_receive_from">8.36.12.2 receive_from</a></div>
+<div class="toc_3"><a href="std_socket.html#_5105_information">8.36.13 Informaci&oacute;n</a></div>
+<div class="toc_4"><a href="std_socket.html#_5107_service_by_name">8.36.13.1 service_by_name</a></div>
+<div class="toc_4"><a href="std_socket.html#_5113_service_by_port">8.36.13.2 service_by_port</a></div>
+<div class="toc_4"><a href="std_socket.html#_5119_info">8.36.13.3 info</a></div>
+</div>
+</div>
+</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4703_errorinformation"></a><a name="errorinformation"></a><h3>8.36.1 Informaci&oacute;n de errores</h3>
+<p> 
+<a name="socketserror_code"></a><a name="code"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4705_error_code"></a><a name="error_code"></a><h4>8.36.1.1 error_code</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public function </font><font color="#330033">error_code</font><font color="#880033">()</font>
+</pre>
+
+<p>   obtiene el c&oacute;digo de error.</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4706_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Entero <a href="std_socket.html#_4708_ok">OK</a> si no hay error; si no, una de las constantes <tt>ERR_</tt> siguientes.</p>
+
+<p> 
+<a name="socketsok"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4708_ok"></a><a name="ok"></a><h4>8.36.1.2 OK</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">OK</font>
+</pre>
+
+<p>   No se produjo ning&uacute;n error.</p>
+
+<p> 
+<a name="socketserr_access"></a><a name="access"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4710_err_access"></a><a name="err_access"></a><h4>8.36.1.3 ERR_ACCESS</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERR_ACCESS</font>
+</pre>
+
+<p>   Se ha denegado el permiso. Puede ocurrir al usar send_to con una direcci&oacute;n de difusi&oacute;n sin definir la opci&oacute;n de socket SO_BROADCAST. Otra raz&oacute;n, quiz&aacute; m&aacute;s habitual, es que haya intentado enlazar una direcci&oacute;n que otra aplicaci&oacute;n ya tiene enlazada en exclusiva.</p>
+
+<p> Puede ocurrir en un socket de dominio Unix cuando por seguridad no se pudo acceder al directorio o archivo del socket.</p>
+
+<p> 
+<a name="socketserr_addrinuse"></a><a name="addrinuse"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4712_err_addrinuse"></a><a name="err_addrinuse"></a><h4>8.36.1.4 ERR_ADDRINUSE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERR_ADDRINUSE</font>
+</pre>
+
+<p>   La direcci&oacute;n ya est&aacute; en uso.</p>
+
+<p> 
+<a name="socketserr_addrnotavail"></a><a name="addrnotavail"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4714_err_addrnotavail"></a><a name="err_addrnotavail"></a><h4>8.36.1.5 ERR_ADDRNOTAVAIL</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERR_ADDRNOTAVAIL</font>
+</pre>
+
+<p>   La direcci&oacute;n indicada no es una direcci&oacute;n IP local v&aacute;lida de este ordenador.</p>
+
+<p> 
+<a name="socketserr_afnosupport"></a><a name="afnosupport"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4716_err_afnosupport"></a><a name="err_afnosupport"></a><h4>8.36.1.6 ERR_AFNOSUPPORT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERR_AFNOSUPPORT</font>
+</pre>
+
+<p>   La familia de protocolos no admite esa familia de direcciones.</p>
+
+<p> 
+<a name="socketserr_again"></a><a name="again"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4718_err_again"></a><a name="err_again"></a><h4>8.36.1.7 ERR_AGAIN</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERR_AGAIN</font>
+</pre>
+
+<p>   Los recursos del n&uacute;cleo necesarios para la petici&oacute;n no est&aacute;n disponibles temporalmente.</p>
+
+<p> 
+<a name="socketserr_already"></a><a name="already"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4720_err_already"></a><a name="err_already"></a><h4>8.36.1.8 ERR_ALREADY</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERR_ALREADY</font>
+</pre>
+
+<p>   La operaci&oacute;n ya est&aacute; en curso.</p>
+
+<p> 
+<a name="socketserr_connaborted"></a><a name="connaborted"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4722_err_connaborted"></a><a name="err_connaborted"></a><h4>8.36.1.9 ERR_CONNABORTED</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERR_CONNABORTED</font>
+</pre>
+
+<p>   El software ha causado la interrupci&oacute;n de una conexi&oacute;n.</p>
+
+<p> 
+<a name="socketserr_connrefused"></a><a name="connrefused"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4724_err_connrefused"></a><a name="err_connrefused"></a><h4>8.36.1.10 ERR_CONNREFUSED</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERR_CONNREFUSED</font>
+</pre>
+
+<p>   Se rechaz&oacute; la conexi&oacute;n.</p>
+
+<p> 
+<a name="socketserr_connreset"></a><a name="connreset"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4726_err_connreset"></a><a name="err_connreset"></a><h4>8.36.1.11 ERR_CONNRESET</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERR_CONNRESET</font>
+</pre>
+
+<p>   Lleg&oacute; una conexi&oacute;n entrante, pero el extremo remoto la termin&oacute;.</p>
+
+<p> 
+<a name="socketserr_destaddrreq"></a><a name="destaddrreq"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4728_err_destaddrreq"></a><a name="err_destaddrreq"></a><h4>8.36.1.12 ERR_DESTADDRREQ</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERR_DESTADDRREQ</font>
+</pre>
+
+<p>   Se necesita una direcci&oacute;n de destino.</p>
+
+<p> 
+<a name="socketserr_fault"></a><a name="fault"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4730_err_fault"></a><a name="err_fault"></a><h4>8.36.1.13 ERR_FAULT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERR_FAULT</font>
+</pre>
+
+<p>   La creaci&oacute;n de la direcci&oacute;n fall&oacute; internamente.</p>
+
+<p> 
+<a name="socketserr_hostunreach"></a><a name="hostunreach"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4732_err_hostunreach"></a><a name="err_hostunreach"></a><h4>8.36.1.14 ERR_HOSTUNREACH</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERR_HOSTUNREACH</font>
+</pre>
+
+<p>   No se encontr&oacute; ninguna ruta hasta el host indicado.</p>
+
+<p> 
+<a name="socketserr_inprogress"></a><a name="inprogress"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4734_err_inprogress"></a><a name="err_inprogress"></a><h4>8.36.1.15 ERR_INPROGRESS</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERR_INPROGRESS</font>
+</pre>
+
+<p>   Hay una llamada bloqueante en curso.</p>
+
+<p> 
+<a name="socketserr_intr"></a><a name="intr"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4736_err_intr"></a><a name="err_intr"></a><h4>8.36.1.16 ERR_INTR</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERR_INTR</font>
+</pre>
+
+<p>   Se cancel&oacute; o interrumpi&oacute; una llamada bloqueante.</p>
+
+<p> 
+<a name="socketserr_inval"></a><a name="inval"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4738_err_inval"></a><a name="err_inval"></a><h4>8.36.1.17 ERR_INVAL</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERR_INVAL</font>
+</pre>
+
+<p>   Se hizo una secuencia de llamadas no v&aacute;lida, por ejemplo <tt>accept</tt> antes de haber llamado a <tt>listen</tt>.</p>
+
+<p> 
+<a name="socketserr_io"></a><a name="io"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4740_err_io"></a><a name="err_io"></a><h4>8.36.1.18 ERR_IO</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERR_IO</font>
+</pre>
+
+<p>   Se produjo un error de E/S al crear la entrada de directorio o asignar el inodo. (Socket de dominio Unix).</p>
+
+<p> 
+<a name="socketserr_isconn"></a><a name="isconn"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4742_err_isconn"></a><a name="err_isconn"></a><h4>8.36.1.19 ERR_ISCONN</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERR_ISCONN</font>
+</pre>
+
+<p>   El socket ya est&aacute; conectado.</p>
+
+<p> 
+<a name="socketserr_isdir"></a><a name="isdir"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4744_err_isdir"></a><a name="err_isdir"></a><h4>8.36.1.20 ERR_ISDIR</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERR_ISDIR</font>
+</pre>
+
+<p>   Se indic&oacute; una ruta vac&iacute;a. (Socket de dominio Unix).</p>
+
+<p> 
+<a name="socketserr_loop"></a><a name="loop"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4746_err_loop"></a><a name="err_loop"></a><h4>8.36.1.21 ERR_LOOP</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERR_LOOP</font>
+</pre>
+
+<p>   Se encontraron demasiados enlaces simb&oacute;licos. (Socket de dominio Unix).</p>
+
+<p> 
+<a name="socketserr_mfile"></a><a name="mfile"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4748_err_mfile"></a><a name="err_mfile"></a><h4>8.36.1.22 ERR_MFILE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERR_MFILE</font>
+</pre>
+
+<p>   La cola no est&aacute; vac&iacute;a al llamar a la rutina.</p>
+
+<p> 
+<a name="socketserr_msgsize"></a><a name="msgsize"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4750_err_msgsize"></a><a name="err_msgsize"></a><h4>8.36.1.23 ERR_MSGSIZE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERR_MSGSIZE</font>
+</pre>
+
+<p>   El mensaje es demasiado largo para el tama&ntilde;o del b&uacute;fer. Indicar&iacute;a un error interno de Euphoria, que establece un tama&ntilde;o de b&uacute;fer din&aacute;mico.</p>
+
+<p> 
+<a name="socketserr_nametoolong"></a><a name="nametoolong"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4752_err_nametoolong"></a><a name="err_nametoolong"></a><h4>8.36.1.24 ERR_NAMETOOLONG</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERR_NAMETOOLONG</font>
+</pre>
+
+<p>   Un elemento de la ruta supera los 255 caracteres o la ruta completa supera los 1023 caracteres. (Socket de dominio Unix).</p>
+
+<p> 
+<a name="socketserr_netdown"></a><a name="netdown"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4754_err_netdown"></a><a name="err_netdown"></a><h4>8.36.1.25 ERR_NETDOWN</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERR_NETDOWN</font>
+</pre>
+
+<p>   El subsistema de red no funciona o ha fallado</p>
+
+<p> 
+<a name="socketserr_netreset"></a><a name="netreset"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4756_err_netreset"></a><a name="err_netreset"></a><h4>8.36.1.26 ERR_NETRESET</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERR_NETRESET</font>
+</pre>
+
+<p>   La red cort&oacute; la conexi&oacute;n en un reinicio.</p>
+
+<p> 
+<a name="socketserr_netunreach"></a><a name="netunreach"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4758_err_netunreach"></a><a name="err_netunreach"></a><h4>8.36.1.27 ERR_NETUNREACH</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERR_NETUNREACH</font>
+</pre>
+
+<p>   No se puede acceder a la red.</p>
+
+<p> 
+<a name="socketserr_nfile"></a><a name="nfile"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4760_err_nfile"></a><a name="err_nfile"></a><h4>8.36.1.28 ERR_NFILE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERR_NFILE</font>
+</pre>
+
+<p>   No es un archivo. (Sockets de dominio Unix).</p>
+
+<p> 
+<a name="socketserr_nobufs"></a><a name="nobufs"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4762_err_nobufs"></a><a name="err_nobufs"></a><h4>8.36.1.29 ERR_NOBUFS</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERR_NOBUFS</font>
+</pre>
+
+<p>   No hay espacio de b&uacute;fer disponible.</p>
+
+<p> 
+<a name="socketserr_noent"></a><a name="noent"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4764_err_noent"></a><a name="err_noent"></a><h4>8.36.1.30 ERR_NOENT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERR_NOENT</font>
+</pre>
+
+<p>   El socket con nombre no existe. (Socket de dominio Unix).</p>
+
+<p> 
+<a name="socketserr_notconn"></a><a name="notconn"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4766_err_notconn"></a><a name="err_notconn"></a><h4>8.36.1.31 ERR_NOTCONN</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERR_NOTCONN</font>
+</pre>
+
+<p>   El socket no est&aacute; conectado.</p>
+
+<p> 
+<a name="socketserr_notdir"></a><a name="notdir"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4768_err_notdir"></a><a name="err_notdir"></a><h4>8.36.1.32 ERR_NOTDIR</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERR_NOTDIR</font>
+</pre>
+
+<p>   Un elemento del prefijo de la ruta no es un directorio. (Socket de dominio Unix).</p>
+
+<p> 
+<a name="socketserr_notinitialised"></a><a name="notinitialised"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4770_err_notinitialised"></a><a name="err_notinitialised"></a><h4>8.36.1.33 ERR_NOTINITIALISED</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERR_NOTINITIALISED</font>
+</pre>
+
+<p>   El sistema de sockets no est&aacute; inicializado (solo Windows)</p>
+
+<p> 
+<a name="socketserr_notsock"></a><a name="notsock"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4772_err_notsock"></a><a name="err_notsock"></a><h4>8.36.1.34 ERR_NOTSOCK</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERR_NOTSOCK</font>
+</pre>
+
+<p>   El descriptor no es un socket.</p>
+
+<p> 
+<a name="socketserr_opnotsupp"></a><a name="opnotsupp"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4774_err_opnotsupp"></a><a name="err_opnotsupp"></a><h4>8.36.1.35 ERR_OPNOTSUPP</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERR_OPNOTSUPP</font>
+</pre>
+
+<p>   Este tipo de socket no admite la operaci&oacute;n.</p>
+
+<p> 
+<a name="socketserr_protonosupport"></a><a name="protonosupport"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4776_err_protonosupport"></a><a name="err_protonosupport"></a><h4>8.36.1.36 ERR_PROTONOSUPPORT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERR_PROTONOSUPPORT</font>
+</pre>
+
+<p>   Protocolo no admitido.</p>
+
+<p> 
+<a name="socketserr_prototype"></a><a name="prototype"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4778_err_prototype"></a><a name="err_prototype"></a><h4>8.36.1.37 ERR_PROTOTYPE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERR_PROTOTYPE</font>
+</pre>
+
+<p>   El protocolo es de un tipo incorrecto para el socket.</p>
+
+<p> 
+<a name="socketserr_rofs"></a><a name="rofs"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4780_err_rofs"></a><a name="err_rofs"></a><h4>8.36.1.38 ERR_ROFS</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERR_ROFS</font>
+</pre>
+
+<p>   El nombre estar&iacute;a en un sistema de archivos de solo lectura. (Socket de dominio Unix).</p>
+
+<p> 
+<a name="socketserr_shutdown"></a><a name="shutdown"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4782_err_shutdown"></a><a name="err_shutdown"></a><h4>8.36.1.39 ERR_SHUTDOWN</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERR_SHUTDOWN</font>
+</pre>
+
+<p>   El socket se ha cerrado. Quiz&aacute; hubo una llamada send/receive despu&eacute;s del cierre.</p>
+
+<p> 
+<a name="socketserr_socktnosupport"></a><a name="socktnosupport"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4784_err_socktnosupport"></a><a name="err_socktnosupport"></a><h4>8.36.1.40 ERR_SOCKTNOSUPPORT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERR_SOCKTNOSUPPORT</font>
+</pre>
+
+<p>   Tipo de socket no admitido.</p>
+
+<p> 
+<a name="socketserr_timedout"></a><a name="timedout"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4786_err_timedout"></a><a name="err_timedout"></a><h4>8.36.1.41 ERR_TIMEDOUT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERR_TIMEDOUT</font>
+</pre>
+
+<p>   Se agot&oacute; el tiempo de la conexi&oacute;n.</p>
+
+<p> 
+<a name="socketserr_wouldblock"></a><a name="wouldblock"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4788_err_wouldblock"></a><a name="err_wouldblock"></a><h4>8.36.1.42 ERR_WOULDBLOCK</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERR_WOULDBLOCK</font>
+</pre>
+
+<p>   La operaci&oacute;n se bloquear&iacute;a en un socket marcado como no bloqueante.</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4789_socketbackendconstants"></a><a name="socketbackendconstants"></a><h3>8.36.2 Constantes del backend de sockets</h3>
+<p> El backend de Euphoria usa estos valores para pasar informaci&oacute;n a esta biblioteca. Las constantes TYPE indican a la funci&oacute;n <a href="std_socket.html#_5119_info">info</a> qu&eacute; familia de constantes se solicita (protocolos AF, tipos de socket u opciones de socket, respectivamente).</p>
+
+<p> 
+<a name="socketsesock_undefined_value"></a><a name="undefined_value"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4791_esock_undefined_value"></a><a name="esock_undefined_value"></a><h4>8.36.2.1 ESOCK_UNDEFINED_VALUE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ESOCK_UNDEFINED_VALUE</font>
+</pre>
+
+<p>  si C no defini&oacute; una constante concreta, el backend devuelve este valor</p>
+
+<p> 
+<a name="socketsesock_unknown_flag"></a><a name="unknown_flag"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4793_esock_unknown_flag"></a><a name="esock_unknown_flag"></a><h4>8.36.2.2 ESOCK_UNKNOWN_FLAG</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ESOCK_UNKNOWN_FLAG</font>
+</pre>
+
+<p>  si el backend no reconoce el indicador en cuesti&oacute;n </p>
+
+<p> 
+<a name="socketsesock_type_af"></a><a name="type_af"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4795_esock_type_af"></a><a name="esock_type_af"></a><h4>8.36.2.3 ESOCK_TYPE_AF</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ESOCK_TYPE_AF</font>
+</pre>
+
+<p> 
+<a name="socketsesock_type_type"></a><a name="type_type"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4797_esock_type_type"></a><a name="esock_type_type"></a><h4>8.36.2.4 ESOCK_TYPE_TYPE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ESOCK_TYPE_TYPE</font>
+</pre>
+
+<p> 
+<a name="socketsesock_type_option"></a><a name="type_option"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4799_esock_type_option"></a><a name="esock_type_option"></a><h4>8.36.2.5 ESOCK_TYPE_OPTION</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ESOCK_TYPE_OPTION</font>
+</pre>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4800_sockettypeeuphoriaconstants"></a><a name="sockettypeeuphoriaconstants"></a><h3>8.36.3 Constantes de Euphoria de tipos de socket</h3>
+<p> Estos valores sirven para obtener del backend de Euphoria los valores conocidos de los par&aacute;metros <tt>family</tt> y <tt>sock_type</tt> de la funci&oacute;n <a href="std_socket.html#_5029_create">create</a>. (Se hace as&iacute; para obtener los valores definidos en C en lugar de duplicarlos aqu&iacute;.) Se garantiza que estas constantes no cambian nunca y que son iguales en todas las plataformas.</p>
+
+<p> 
+<a name="socketseaf_unspec"></a><a name="unspec"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4802_eaf_unspec"></a><a name="eaf_unspec"></a><h4>8.36.3.1 EAF_UNSPEC</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">EAF_UNSPEC</font>
+</pre>
+
+<p>  La familia de direcciones no est&aacute; especificada</p>
+
+<p> 
+<a name="socketseaf_unix"></a><a name="unix"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4804_eaf_unix"></a><a name="eaf_unix"></a><h4>8.36.3.2 EAF_UNIX</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">EAF_UNIX</font>
+</pre>
+
+<p>  Comunicaciones locales</p>
+
+<p> 
+<a name="socketseaf_inet"></a><a name="inet"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4806_eaf_inet"></a><a name="eaf_inet"></a><h4>8.36.3.3 EAF_INET</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">EAF_INET</font>
+</pre>
+
+<p>  Protocolos de Internet IPv4</p>
+
+<p> 
+<a name="socketseaf_inet6"></a><a name="inet6"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4808_eaf_inet6"></a><a name="eaf_inet6"></a><h4>8.36.3.4 EAF_INET6</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">EAF_INET6</font>
+</pre>
+
+<p>  Protocolos de Internet IPv6</p>
+
+<p> 
+<a name="socketseaf_appletalk"></a><a name="appletalk"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4810_eaf_appletalk"></a><a name="eaf_appletalk"></a><h4>8.36.3.5 EAF_APPLETALK</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">EAF_APPLETALK</font>
+</pre>
+
+<p>  Appletalk</p>
+
+<p> 
+<a name="socketseaf_bth"></a><a name="bth"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4812_eaf_bth"></a><a name="eaf_bth"></a><h4>8.36.3.6 EAF_BTH</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">EAF_BTH</font>
+</pre>
+
+<p>  Bluetooth (actualmente solo Windows)</p>
+
+<p> 
+<a name="socketsesock_stream"></a><a name="stream"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4814_esock_stream"></a><a name="esock_stream"></a><h4>8.36.3.7 ESOCK_STREAM</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ESOCK_STREAM</font>
+</pre>
+
+<p>  Proporciona flujos de bytes ordenados, fiables, bidireccionales y basados en conexi&oacute;n. Puede admitir la transmisi&oacute;n de datos fuera de banda.</p>
+
+<p> 
+<a name="socketsesock_dgram"></a><a name="dgram"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4816_esock_dgram"></a><a name="esock_dgram"></a><h4>8.36.3.8 ESOCK_DGRAM</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ESOCK_DGRAM</font>
+</pre>
+
+<p>  Admite datagramas (mensajes sin conexi&oacute;n, no fiables, de longitud m&aacute;xima fija).</p>
+
+<p> 
+<a name="socketsesock_raw"></a><a name="raw"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4818_esock_raw"></a><a name="esock_raw"></a><h4>8.36.3.9 ESOCK_RAW</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ESOCK_RAW</font>
+</pre>
+
+<p>  Proporciona acceso directo a los protocolos de red.</p>
+
+<p> 
+<a name="socketsesock_rdm"></a><a name="rdm"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4820_esock_rdm"></a><a name="esock_rdm"></a><h4>8.36.3.10 ESOCK_RDM</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ESOCK_RDM</font>
+</pre>
+
+<p>  Proporciona una capa de datagramas fiable que no garantiza el orden.</p>
+
+<p> 
+<a name="socketsesock_seqpacket"></a><a name="seqpacket"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4822_esock_seqpacket"></a><a name="esock_seqpacket"></a><h4>8.36.3.11 ESOCK_SEQPACKET</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">ESOCK_SEQPACKET</font>
+</pre>
+
+<p>  Obsoleto; no debe usarse en programas nuevos</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4823_sockettypeconstants"></a><a name="sockettypeconstants"></a><h3>8.36.4 Constantes de tipos de socket</h3>
+<p> Estos valores se pasan como par&aacute;metros <tt>family</tt> y <tt>sock_type</tt> de la funci&oacute;n <a href="std_socket.html#_5029_create">create</a>. Dependen del sistema operativo.</p>
+
+<p> 
+<a name="socketsaf_unspec"></a><a name="unspec"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4825_af_unspec"></a><a name="af_unspec"></a><h4>8.36.4.1 AF_UNSPEC</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">AF_UNSPEC</font>
+</pre>
+
+<p>  La familia de direcciones no est&aacute; especificada</p>
+
+<p> 
+<a name="socketsaf_unix"></a><a name="unix"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4827_af_unix"></a><a name="af_unix"></a><h4>8.36.4.2 AF_UNIX</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">AF_UNIX</font>
+</pre>
+
+<p>  Comunicaciones locales</p>
+
+<p> 
+<a name="socketsaf_inet"></a><a name="inet"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4829_af_inet"></a><a name="af_inet"></a><h4>8.36.4.3 AF_INET</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">AF_INET</font>
+</pre>
+
+<p>  Protocolos de Internet IPv4</p>
+
+<p> 
+<a name="socketsaf_inet6"></a><a name="inet6"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4831_af_inet6"></a><a name="af_inet6"></a><h4>8.36.4.4 AF_INET6</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">AF_INET6</font>
+</pre>
+
+<p>  Protocolos de Internet IPv6</p>
+
+<p> 
+<a name="socketsaf_appletalk"></a><a name="appletalk"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4833_af_appletalk"></a><a name="af_appletalk"></a><h4>8.36.4.5 AF_APPLETALK</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">AF_APPLETALK</font>
+</pre>
+
+<p>  Appletalk</p>
+
+<p> 
+<a name="socketsaf_bth"></a><a name="bth"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4835_af_bth"></a><a name="af_bth"></a><h4>8.36.4.6 AF_BTH</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">AF_BTH</font>
+</pre>
+
+<p>  Bluetooth (actualmente solo Windows)</p>
+
+<p> 
+<a name="socketssock_stream"></a><a name="stream"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4837_sock_stream"></a><a name="sock_stream"></a><h4>8.36.4.7 SOCK_STREAM</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SOCK_STREAM</font>
+</pre>
+
+<p>  Proporciona flujos de bytes ordenados, fiables, bidireccionales y basados en conexi&oacute;n. Puede admitir la transmisi&oacute;n de datos fuera de banda.</p>
+
+<p> 
+<a name="socketssock_dgram"></a><a name="dgram"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4839_sock_dgram"></a><a name="sock_dgram"></a><h4>8.36.4.8 SOCK_DGRAM</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SOCK_DGRAM</font>
+</pre>
+
+<p>  Admite datagramas (mensajes sin conexi&oacute;n, no fiables, de longitud m&aacute;xima fija).</p>
+
+<p> 
+<a name="socketssock_raw"></a><a name="raw"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4841_sock_raw"></a><a name="sock_raw"></a><h4>8.36.4.9 SOCK_RAW</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SOCK_RAW</font>
+</pre>
+
+<p>  Proporciona acceso directo a los protocolos de red.</p>
+
+<p> 
+<a name="socketssock_rdm"></a><a name="rdm"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4843_sock_rdm"></a><a name="sock_rdm"></a><h4>8.36.4.10 SOCK_RDM</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SOCK_RDM</font>
+</pre>
+
+<p>  Proporciona una capa de datagramas fiable que no garantiza el orden.</p>
+
+<p> 
+<a name="socketssock_seqpacket"></a><a name="seqpacket"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4845_sock_seqpacket"></a><a name="sock_seqpacket"></a><h4>8.36.4.11 SOCK_SEQPACKET</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SOCK_SEQPACKET</font>
+</pre>
+
+<p>  Obsoleto; no debe usarse en programas nuevos</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4846_selectaccessorconstants"></a><a name="selectaccessorconstants"></a><h3>8.36.5 Constantes de acceso de select</h3>
+<p> Para usar con el resultado de <a href="std_socket.html#_5045_select">select</a>.</p>
+
+<p> 
+<a name="socketsselect_socket"></a><a name="socket"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4848_select_socket"></a><a name="select_socket"></a><h4>8.36.5.1 SELECT_SOCKET</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public enum </font><font color="#330033">SELECT_SOCKET</font>
+</pre>
+
+<p>  El socket</p>
+
+<p> 
+<a name="socketsselect_is_readable"></a><a name="is_readable"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4850_select_is_readable"></a><a name="select_is_readable"></a><h4>8.36.5.2 SELECT_IS_READABLE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public enum </font><font color="#330033">SELECT_IS_READABLE</font>
+</pre>
+
+<p>  Valor booleano (1/0) que indica si se puede leer.</p>
+
+<p> 
+<a name="socketsselect_is_writable"></a><a name="is_writable"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4852_select_is_writable"></a><a name="select_is_writable"></a><h4>8.36.5.3 SELECT_IS_WRITABLE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public enum </font><font color="#330033">SELECT_IS_WRITABLE</font>
+</pre>
+
+<p>  Valor booleano (1/0) que indica si se puede escribir.</p>
+
+<p> 
+<a name="socketsselect_is_error"></a><a name="is_error"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4854_select_is_error"></a><a name="select_is_error"></a><h4>8.36.5.4 SELECT_IS_ERROR</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public enum </font><font color="#330033">SELECT_IS_ERROR</font>
+</pre>
+
+<p>  Valor booleano (1/0) que indica el estado de error.</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4855_shutdownoptions"></a><a name="shutdownoptions"></a><h3>8.36.6 Opciones de cierre</h3>
+<p> Pase uno de los siguientes valores al par&aacute;metro <tt>method</tt> de <a href="std_socket.html#_5040_shutdown">shutdown</a>.</p>
+
+<p> 
+<a name="socketssd_send"></a><a name="send"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4857_sd_send"></a><a name="sd_send"></a><h4>8.36.6.1 SD_SEND</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SD_SEND</font>
+</pre>
+
+<p>  Cerrar las operaciones de env&iacute;o.</p>
+
+<p> 
+<a name="socketssd_receive"></a><a name="receive"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4859_sd_receive"></a><a name="sd_receive"></a><h4>8.36.6.2 SD_RECEIVE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SD_RECEIVE</font>
+</pre>
+
+<p>  Cerrar las operaciones de recepci&oacute;n.</p>
+
+<p> 
+<a name="socketssd_both"></a><a name="both"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4861_sd_both"></a><a name="sd_both"></a><h4>8.36.6.3 SD_BOTH</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SD_BOTH</font>
+</pre>
+
+<p>  Cerrar las operaciones de env&iacute;o y de recepci&oacute;n.</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4862_socketoptions"></a><a name="socketoptions"></a><h3>8.36.7 Opciones de socket</h3>
+<p> Se pasan al par&aacute;metro <tt>optname</tt> de las funciones <a href="std_socket.html#_5059_get_option">get_option</a> y <a href="std_socket.html#_5066_set_option">set_option</a>.</p>
+
+<p> Estas opciones dependen mucho del sistema operativo y normalmente no hacen falta para la mayor&iacute;a de las comunicaciones. Se incluyen aqu&iacute; por comodidad. Si necesita definir opciones de socket, consulte la documentaci&oacute;n de su sistema.</p>
+
+<p> Su sistema puede definir otros valores, y algunos de los definidos aqu&iacute; no se admiten en todos los sistemas.</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4863_socketoptionsincommon"></a><a name="socketoptionsincommon"></a><h4>8.36.7.1 Opciones de socket comunes</h4>
+<p> 
+<a name="socketssol_socket"></a><a name="socket"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4865_sol_socket"></a><a name="sol_socket"></a><h4>8.36.7.2 SOL_SOCKET</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SOL_SOCKET</font>
+</pre>
+
+<p> 
+<a name="socketsso_debug"></a><a name="debug"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4867_so_debug"></a><a name="so_debug"></a><h4>8.36.7.3 SO_DEBUG</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_DEBUG</font>
+</pre>
+
+<p> 
+<a name="socketsso_acceptconn"></a><a name="acceptconn"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4869_so_acceptconn"></a><a name="so_acceptconn"></a><h4>8.36.7.4 SO_ACCEPTCONN</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_ACCEPTCONN</font>
+</pre>
+
+<p> 
+<a name="socketsso_reuseaddr"></a><a name="reuseaddr"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4871_so_reuseaddr"></a><a name="so_reuseaddr"></a><h4>8.36.7.5 SO_REUSEADDR</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_REUSEADDR</font>
+</pre>
+
+<p> 
+<a name="socketsso_keepalive"></a><a name="keepalive"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4873_so_keepalive"></a><a name="so_keepalive"></a><h4>8.36.7.6 SO_KEEPALIVE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_KEEPALIVE</font>
+</pre>
+
+<p> 
+<a name="socketsso_dontroute"></a><a name="dontroute"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4875_so_dontroute"></a><a name="so_dontroute"></a><h4>8.36.7.7 SO_DONTROUTE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_DONTROUTE</font>
+</pre>
+
+<p> 
+<a name="socketsso_broadcast"></a><a name="broadcast"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4877_so_broadcast"></a><a name="so_broadcast"></a><h4>8.36.7.8 SO_BROADCAST</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_BROADCAST</font>
+</pre>
+
+<p> 
+<a name="socketsso_linger"></a><a name="linger"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4879_so_linger"></a><a name="so_linger"></a><h4>8.36.7.9 SO_LINGER</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_LINGER</font>
+</pre>
+
+<p> 
+<a name="socketsso_sndbuf"></a><a name="sndbuf"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4881_so_sndbuf"></a><a name="so_sndbuf"></a><h4>8.36.7.10 SO_SNDBUF</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_SNDBUF</font>
+</pre>
+
+<p> 
+<a name="socketsso_rcvbuf"></a><a name="rcvbuf"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4883_so_rcvbuf"></a><a name="so_rcvbuf"></a><h4>8.36.7.11 SO_RCVBUF</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_RCVBUF</font>
+</pre>
+
+<p> 
+<a name="socketsso_sndlowat"></a><a name="sndlowat"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4885_so_sndlowat"></a><a name="so_sndlowat"></a><h4>8.36.7.12 SO_SNDLOWAT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_SNDLOWAT</font>
+</pre>
+
+<p> 
+<a name="socketsso_rcvlowat"></a><a name="rcvlowat"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4887_so_rcvlowat"></a><a name="so_rcvlowat"></a><h4>8.36.7.13 SO_RCVLOWAT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_RCVLOWAT</font>
+</pre>
+
+<p> 
+<a name="socketsso_sndtimeo"></a><a name="sndtimeo"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4889_so_sndtimeo"></a><a name="so_sndtimeo"></a><h4>8.36.7.14 SO_SNDTIMEO</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_SNDTIMEO</font>
+</pre>
+
+<p> 
+<a name="socketsso_rcvtimeo"></a><a name="rcvtimeo"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4891_so_rcvtimeo"></a><a name="so_rcvtimeo"></a><h4>8.36.7.15 SO_RCVTIMEO</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_RCVTIMEO</font>
+</pre>
+
+<p> 
+<a name="socketsso_error"></a><a name="error"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4893_so_error"></a><a name="so_error"></a><h4>8.36.7.16 SO_ERROR</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_ERROR</font>
+</pre>
+
+<p> 
+<a name="socketsso_type"></a><a name="type"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4895_so_type"></a><a name="so_type"></a><h4>8.36.7.17 SO_TYPE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_TYPE</font>
+</pre>
+
+<p> 
+<a name="socketsso_oobinline"></a><a name="oobinline"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4897_so_oobinline"></a><a name="so_oobinline"></a><h4>8.36.7.18 SO_OOBINLINE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_OOBINLINE</font>
+</pre>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4898_windowssocketoptions"></a><a name="windowssocketoptions"></a><h4>8.36.7.19 Opciones de socket de Windows</h4>
+<p> 
+<a name="socketsso_useloopback"></a><a name="useloopback"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4900_so_useloopback"></a><a name="so_useloopback"></a><h4>8.36.7.20 SO_USELOOPBACK</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_USELOOPBACK</font>
+</pre>
+
+<p> 
+<a name="socketsso_dontlinger"></a><a name="dontlinger"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4902_so_dontlinger"></a><a name="so_dontlinger"></a><h4>8.36.7.21 SO_DONTLINGER</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_DONTLINGER</font>
+</pre>
+
+<p> 
+<a name="socketsso_reuseport"></a><a name="reuseport"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4904_so_reuseport"></a><a name="so_reuseport"></a><h4>8.36.7.22 SO_REUSEPORT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_REUSEPORT</font>
+</pre>
+
+<p> 
+<a name="socketsso_conndata"></a><a name="conndata"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4906_so_conndata"></a><a name="so_conndata"></a><h4>8.36.7.23 SO_CONNDATA</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_CONNDATA</font>
+</pre>
+
+<p> 
+<a name="socketsso_connopt"></a><a name="connopt"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4908_so_connopt"></a><a name="so_connopt"></a><h4>8.36.7.24 SO_CONNOPT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_CONNOPT</font>
+</pre>
+
+<p> 
+<a name="socketsso_discdata"></a><a name="discdata"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4910_so_discdata"></a><a name="so_discdata"></a><h4>8.36.7.25 SO_DISCDATA</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_DISCDATA</font>
+</pre>
+
+<p> 
+<a name="socketsso_discopt"></a><a name="discopt"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4912_so_discopt"></a><a name="so_discopt"></a><h4>8.36.7.26 SO_DISCOPT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_DISCOPT</font>
+</pre>
+
+<p> 
+<a name="socketsso_conndatalen"></a><a name="conndatalen"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4914_so_conndatalen"></a><a name="so_conndatalen"></a><h4>8.36.7.27 SO_CONNDATALEN</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_CONNDATALEN</font>
+</pre>
+
+<p> 
+<a name="socketsso_connoptlen"></a><a name="connoptlen"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4916_so_connoptlen"></a><a name="so_connoptlen"></a><h4>8.36.7.28 SO_CONNOPTLEN</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_CONNOPTLEN</font>
+</pre>
+
+<p> 
+<a name="socketsso_discdatalen"></a><a name="discdatalen"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4918_so_discdatalen"></a><a name="so_discdatalen"></a><h4>8.36.7.29 SO_DISCDATALEN</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_DISCDATALEN</font>
+</pre>
+
+<p> 
+<a name="socketsso_discoptlen"></a><a name="discoptlen"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4920_so_discoptlen"></a><a name="so_discoptlen"></a><h4>8.36.7.30 SO_DISCOPTLEN</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_DISCOPTLEN</font>
+</pre>
+
+<p> 
+<a name="socketsso_opentype"></a><a name="opentype"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4922_so_opentype"></a><a name="so_opentype"></a><h4>8.36.7.31 SO_OPENTYPE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_OPENTYPE</font>
+</pre>
+
+<p> 
+<a name="socketsso_maxdg"></a><a name="maxdg"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4924_so_maxdg"></a><a name="so_maxdg"></a><h4>8.36.7.32 SO_MAXDG</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_MAXDG</font>
+</pre>
+
+<p> 
+<a name="socketsso_maxpathdg"></a><a name="maxpathdg"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4926_so_maxpathdg"></a><a name="so_maxpathdg"></a><h4>8.36.7.33 SO_MAXPATHDG</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_MAXPATHDG</font>
+</pre>
+
+<p> 
+<a name="socketsso_synchronous_altert"></a><a name="synchronous_altert"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4928_so_synchronous_altert"></a><a name="so_synchronous_altert"></a><h4>8.36.7.34 SO_SYNCHRONOUS_ALTERT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_SYNCHRONOUS_ALTERT</font>
+</pre>
+
+<p> 
+<a name="socketsso_synchronous_nonalert"></a><a name="synchronous_nonalert"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4930_so_synchronous_nonalert"></a><a name="so_synchronous_nonalert"></a><h4>8.36.7.35 SO_SYNCHRONOUS_NONALERT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_SYNCHRONOUS_NONALERT</font>
+</pre>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4931_linuxsocketoptions"></a><a name="linuxsocketoptions"></a><h4>8.36.7.36 Opciones de socket de LINUX</h4>
+<p> 
+<a name="socketsso_sndbufforce"></a><a name="sndbufforce"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4933_so_sndbufforce"></a><a name="so_sndbufforce"></a><h4>8.36.7.37 SO_SNDBUFFORCE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_SNDBUFFORCE</font>
+</pre>
+
+<p> 
+<a name="socketsso_rcvbufforce"></a><a name="rcvbufforce"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4935_so_rcvbufforce"></a><a name="so_rcvbufforce"></a><h4>8.36.7.38 SO_RCVBUFFORCE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_RCVBUFFORCE</font>
+</pre>
+
+<p> 
+<a name="socketsso_no_check"></a><a name="no_check"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4937_so_no_check"></a><a name="so_no_check"></a><h4>8.36.7.39 SO_NO_CHECK</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_NO_CHECK</font>
+</pre>
+
+<p> 
+<a name="socketsso_priority"></a><a name="priority"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4939_so_priority"></a><a name="so_priority"></a><h4>8.36.7.40 SO_PRIORITY</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_PRIORITY</font>
+</pre>
+
+<p> 
+<a name="socketsso_bsdcompat"></a><a name="bsdcompat"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4941_so_bsdcompat"></a><a name="so_bsdcompat"></a><h4>8.36.7.41 SO_BSDCOMPAT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_BSDCOMPAT</font>
+</pre>
+
+<p> 
+<a name="socketsso_passcred"></a><a name="passcred"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4943_so_passcred"></a><a name="so_passcred"></a><h4>8.36.7.42 SO_PASSCRED</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_PASSCRED</font>
+</pre>
+
+<p> 
+<a name="socketsso_peercred"></a><a name="peercred"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4945_so_peercred"></a><a name="so_peercred"></a><h4>8.36.7.43 SO_PEERCRED</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_PEERCRED</font>
+</pre>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4946_securitylevelsaspernrlipv6donotactuallydoanything"></a><a name="securitylevelsaspernrlipv6donotactuallydoanything"></a><h4>8.36.7.44 - Niveles de seguridad seg&uacute;n NRL IPv6 - en realidad no hacen nada</h4>
+<p> 
+<a name="socketsso_security_authentication"></a><a name="security_authentication"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4948_so_security_authentication"></a><a name="so_security_authentication"></a><h4>8.36.7.45 SO_SECURITY_AUTHENTICATION</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_SECURITY_AUTHENTICATION</font>
+</pre>
+
+<p> 
+<a name="socketsso_security_encryption_transport"></a><a name="security_encryption_transport"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4950_so_security_encryption_transport"></a><a name="so_security_encryption_transport"></a><h4>8.36.7.46 SO_SECURITY_ENCRYPTION_TRANSPORT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_SECURITY_ENCRYPTION_TRANSPORT</font>
+</pre>
+
+<p> 
+<a name="socketsso_security_encryption_network"></a><a name="security_encryption_network"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4952_so_security_encryption_network"></a><a name="so_security_encryption_network"></a><h4>8.36.7.47 SO_SECURITY_ENCRYPTION_NETWORK</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_SECURITY_ENCRYPTION_NETWORK</font>
+</pre>
+
+<p> 
+<a name="socketsso_bindtodevice"></a><a name="bindtodevice"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4954_so_bindtodevice"></a><a name="so_bindtodevice"></a><h4>8.36.7.48 SO_BINDTODEVICE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_BINDTODEVICE</font>
+</pre>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4955_linuxsocketfilteringoptions"></a><a name="linuxsocketfilteringoptions"></a><h4>8.36.7.49 Opciones de filtrado de sockets de LINUX</h4>
+<p> 
+<a name="socketsso_attach_filter"></a><a name="attach_filter"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4957_so_attach_filter"></a><a name="so_attach_filter"></a><h4>8.36.7.50 SO_ATTACH_FILTER</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_ATTACH_FILTER</font>
+</pre>
+
+<p> 
+<a name="socketsso_detach_filter"></a><a name="detach_filter"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4959_so_detach_filter"></a><a name="so_detach_filter"></a><h4>8.36.7.51 SO_DETACH_FILTER</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_DETACH_FILTER</font>
+</pre>
+
+<p> 
+<a name="socketsso_peername"></a><a name="peername"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4961_so_peername"></a><a name="so_peername"></a><h4>8.36.7.52 SO_PEERNAME</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_PEERNAME</font>
+</pre>
+
+<p> 
+<a name="socketsso_timestamp"></a><a name="timestamp"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4963_so_timestamp"></a><a name="so_timestamp"></a><h4>8.36.7.53 SO_TIMESTAMP</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_TIMESTAMP</font>
+</pre>
+
+<p> 
+<a name="socketsscm_timestamp"></a><a name="timestamp"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4965_scm_timestamp"></a><a name="scm_timestamp"></a><h4>8.36.7.54 SCM_TIMESTAMP</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SCM_TIMESTAMP</font>
+</pre>
+
+<p> 
+<a name="socketsso_peersec"></a><a name="peersec"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4967_so_peersec"></a><a name="so_peersec"></a><h4>8.36.7.55 SO_PEERSEC</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_PEERSEC</font>
+</pre>
+
+<p> 
+<a name="socketsso_passsec"></a><a name="passsec"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4969_so_passsec"></a><a name="so_passsec"></a><h4>8.36.7.56 SO_PASSSEC</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_PASSSEC</font>
+</pre>
+
+<p> 
+<a name="socketsso_timestampns"></a><a name="timestampns"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4971_so_timestampns"></a><a name="so_timestampns"></a><h4>8.36.7.57 SO_TIMESTAMPNS</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_TIMESTAMPNS</font>
+</pre>
+
+<p> 
+<a name="socketsscm_timestampns"></a><a name="timestampns"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4973_scm_timestampns"></a><a name="scm_timestampns"></a><h4>8.36.7.58 SCM_TIMESTAMPNS</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SCM_TIMESTAMPNS</font>
+</pre>
+
+<p> 
+<a name="socketsso_mark"></a><a name="mark"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4975_so_mark"></a><a name="so_mark"></a><h4>8.36.7.59 SO_MARK</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_MARK</font>
+</pre>
+
+<p> 
+<a name="socketsso_timestamping"></a><a name="timestamping"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4977_so_timestamping"></a><a name="so_timestamping"></a><h4>8.36.7.60 SO_TIMESTAMPING</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_TIMESTAMPING</font>
+</pre>
+
+<p> 
+<a name="socketsscm_timestamping"></a><a name="timestamping"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4979_scm_timestamping"></a><a name="scm_timestamping"></a><h4>8.36.7.61 SCM_TIMESTAMPING</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SCM_TIMESTAMPING</font>
+</pre>
+
+<p> 
+<a name="socketsso_protocol"></a><a name="protocol"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4981_so_protocol"></a><a name="so_protocol"></a><h4>8.36.7.62 SO_PROTOCOL</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_PROTOCOL</font>
+</pre>
+
+<p> 
+<a name="socketsso_domain"></a><a name="domain"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4983_so_domain"></a><a name="so_domain"></a><h4>8.36.7.63 SO_DOMAIN</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_DOMAIN</font>
+</pre>
+
+<p> 
+<a name="socketsso_rxq_ovfl"></a><a name="rxq_ovfl"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4985_so_rxq_ovfl"></a><a name="so_rxq_ovfl"></a><h4>8.36.7.64 SO_RXQ_OVFL</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">SO_RXQ_OVFL</font>
+</pre>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4986_sendflags"></a><a name="sendflags"></a><h3>8.36.8 Indicadores de env&iacute;o</h3>
+<p> Se pasan al par&aacute;metro <tt>flags</tt> de <a href="std_socket.html#_5050_send">send</a> y <a href="std_socket.html#_5054_receive">receive</a></p>
+
+<p> 
+<a name="socketsmsg_oob"></a><a name="oob"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4988_msg_oob"></a><a name="msg_oob"></a><h4>8.36.8.1 MSG_OOB</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">MSG_OOB</font>
+</pre>
+
+<p>  Env&iacute;a datos fuera de banda en los sockets que lo permiten (p. ej., de tipo <a href="std_socket.html#_4837_sock_stream">SOCK_STREAM</a>); el protocolo subyacente tambi&eacute;n debe admitirlos.</p>
+
+<p> 
+<a name="socketsmsg_peek"></a><a name="peek"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4990_msg_peek"></a><a name="msg_peek"></a><h4>8.36.8.2 MSG_PEEK</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">MSG_PEEK</font>
+</pre>
+
+<p>  La recepci&oacute;n devuelve datos del principio de la cola sin quitarlos de ella. Una llamada posterior devuelve por tanto los mismos datos.</p>
+
+<p> 
+<a name="socketsmsg_dontroute"></a><a name="dontroute"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4992_msg_dontroute"></a><a name="msg_dontroute"></a><h4>8.36.8.3 MSG_DONTROUTE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">MSG_DONTROUTE</font>
+</pre>
+
+<p>  No usar una puerta de enlace para enviar el paquete, solo enviar a hosts de redes conectadas directamente. Normalmente solo lo usan programas de diagn&oacute;stico o de encaminamiento. Solo est&aacute; definido para familias de protocolos que encaminan; los sockets de paquetes no lo hacen.</p>
+
+<p> 
+<a name="socketsmsg_tryhard"></a><a name="tryhard"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4994_msg_tryhard"></a><a name="msg_tryhard"></a><h4>8.36.8.4 MSG_TRYHARD</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">MSG_TRYHARD</font>
+</pre>
+
+<p> 
+<a name="socketsmsg_ctrunc"></a><a name="ctrunc"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4996_msg_ctrunc"></a><a name="msg_ctrunc"></a><h4>8.36.8.5 MSG_CTRUNC</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">MSG_CTRUNC</font>
+</pre>
+
+<p>  Indica que se descartaron datos de control por falta de espacio en el b&uacute;fer de datos auxiliares.</p>
+
+<p> 
+<a name="socketsmsg_proxy"></a><a name="proxy"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_4998_msg_proxy"></a><a name="msg_proxy"></a><h4>8.36.8.6 MSG_PROXY</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">MSG_PROXY</font>
+</pre>
+
+<p> 
+<a name="socketsmsg_trunc"></a><a name="trunc"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5000_msg_trunc"></a><a name="msg_trunc"></a><h4>8.36.8.7 MSG_TRUNC</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">MSG_TRUNC</font>
+</pre>
+
+<p>  Indica que se descart&oacute; la parte final de un datagrama porque era mayor que el b&uacute;fer proporcionado.</p>
+
+<p> 
+<a name="socketsmsg_dontwait"></a><a name="dontwait"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5002_msg_dontwait"></a><a name="msg_dontwait"></a><h4>8.36.8.8 MSG_DONTWAIT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">MSG_DONTWAIT</font>
+</pre>
+
+<p>  Activa el modo no bloqueante; si la operaci&oacute;n fuera a bloquearse, se devuelve EAGAIN o EWOULDBLOCK.</p>
+
+<p> 
+<a name="socketsmsg_eor"></a><a name="eor"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5004_msg_eor"></a><a name="msg_eor"></a><h4>8.36.8.9 MSG_EOR</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">MSG_EOR</font>
+</pre>
+
+<p>  Termina un registro (cuando se admite esta noci&oacute;n, como en los sockets de tipo <a href="std_socket.html#_4845_sock_seqpacket">SOCK_SEQPACKET</a>).</p>
+
+<p> 
+<a name="socketsmsg_waitall"></a><a name="waitall"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5006_msg_waitall"></a><a name="msg_waitall"></a><h4>8.36.8.10 MSG_WAITALL</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">MSG_WAITALL</font>
+</pre>
+
+<p>  Pide que la operaci&oacute;n se bloquee hasta satisfacer toda la petici&oacute;n. Aun as&iacute;, la llamada puede devolver menos datos de los pedidos si se recibe una se&ntilde;al, hay un error o una desconexi&oacute;n, o los datos siguientes son de otro tipo.</p>
+
+<p> 
+<a name="socketsmsg_fin"></a><a name="fin"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5008_msg_fin"></a><a name="msg_fin"></a><h4>8.36.8.11 MSG_FIN</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">MSG_FIN</font>
+</pre>
+
+<p> 
+<a name="socketsmsg_syn"></a><a name="syn"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5010_msg_syn"></a><a name="msg_syn"></a><h4>8.36.8.12 MSG_SYN</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">MSG_SYN</font>
+</pre>
+
+<p> 
+<a name="socketsmsg_confirm"></a><a name="confirm"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5012_msg_confirm"></a><a name="msg_confirm"></a><h4>8.36.8.13 MSG_CONFIRM</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">MSG_CONFIRM</font>
+</pre>
+
+<p>  Indica a la capa de enlace que ha habido progreso: recibi&oacute; una respuesta correcta del otro lado. Si no lo recibe, vuelve a sondear regularmente al vecino (p. ej., con un ARP unicast). Solo es v&aacute;lido en sockets <a href="std_socket.html#_4839_sock_dgram">SOCK_DGRAM</a> y <a href="std_socket.html#_4841_sock_raw">SOCK_RAW</a>, y actualmente solo est&aacute; implementado para IPv4 e IPv6.</p>
+
+<p> 
+<a name="socketsmsg_rst"></a><a name="rst"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5014_msg_rst"></a><a name="msg_rst"></a><h4>8.36.8.14 MSG_RST</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">MSG_RST</font>
+</pre>
+
+<p> 
+<a name="socketsmsg_errqueue"></a><a name="errqueue"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5016_msg_errqueue"></a><a name="msg_errqueue"></a><h4>8.36.8.15 MSG_ERRQUEUE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">MSG_ERRQUEUE</font>
+</pre>
+
+<p>  Indica que no se recibieron datos, sino un error ampliado de la cola de errores del socket.</p>
+
+<p> 
+<a name="socketsmsg_nosignal"></a><a name="nosignal"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5018_msg_nosignal"></a><a name="msg_nosignal"></a><h4>8.36.8.16 MSG_NOSIGNAL</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">MSG_NOSIGNAL</font>
+</pre>
+
+<p>  Pide que no se env&iacute;e SIGPIPE si hay errores en sockets orientados a flujo cuando el otro extremo corta la conexi&oacute;n. El error EPIPE se devuelve de todos modos.</p>
+
+<p> 
+<a name="socketsmsg_more"></a><a name="more"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5020_msg_more"></a><a name="msg_more"></a><h4>8.36.8.17 MSG_MORE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public constant </font><font color="#330033">MSG_MORE</font>
+</pre>
+
+<p>  Quien llama tiene m&aacute;s datos que enviar. Este indicador se usa con sockets TCP para lograr el mismo efecto que la opci&oacute;n de socket TCP_CORK, con la diferencia de que se puede definir en cada llamada.</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5021_serverandclientsides"></a><a name="serverandclientsides"></a><h3>8.36.9 Lados servidor y cliente</h3>
+<p> 
+<a name="socketssocket_socket"></a><a name="socket"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5023_socket_socket"></a><a name="socket_socket"></a><h4>8.36.9.1 SOCKET_SOCKET</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">export enum </font><font color="#330033">SOCKET_SOCKET</font>
+</pre>
+
+<p>  &Iacute;ndice de acceso al descriptor de socket de un tipo socket</p>
+
+<p> 
+<a name="socketssocket_sockaddr_in"></a><a name="sockaddr_in"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5025_socket_sockaddr_in"></a><a name="socket_sockaddr_in"></a><h4>8.36.9.2 SOCKET_SOCKADDR_IN</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">export enum </font><font color="#330033">SOCKET_SOCKADDR_IN</font>
+</pre>
+
+<p>  &Iacute;ndice de acceso al puntero sockaddr_in de un tipo socket</p>
+
+<p> 
+<a name="socketssocket"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5027_socket"></a><a name="socket"></a><h4>8.36.9.3 socket</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public type </font><font color="#330033">socket</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">o</font><font color="#880033">)</font>
+</pre>
+
+<p>   Tipo de socket</p>
+
+<p> 
+<a name="socketscreate"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5029_create"></a><a name="create"></a><h4>8.36.9.4 create</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public function </font><font color="#330033">create</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">family, </font><font color="#0000FF">integer </font><font color="#330033">sock_type, </font><font color="#0000FF">integer </font><font color="#330033">protocol</font><font color="#880033">)</font>
+</pre>
+
+<p>   crea un socket nuevo.</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5030_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>family</tt>: un entero
+</li><li><tt>sock_type</tt>: un entero, el tipo de socket que se crea
+</li><li><tt>protocol</tt>: un entero, el protocolo de comunicaci&oacute;n usado
+</li></ol>
+<p>Opciones de <tt>family</tt>: </p>
+<ul><li><a href="std_socket.html#_4827_af_unix">AF_UNIX</a>
+</li><li><a href="std_socket.html#_4829_af_inet">AF_INET</a>
+</li><li><a href="std_socket.html#_4831_af_inet6">AF_INET6</a>
+</li><li><a href="std_socket.html#_4833_af_appletalk">AF_APPLETALK</a>
+</li><li><a href="std_socket.html#_4835_af_bth">AF_BTH</a>
+</li></ul>
+<p>Opciones de <tt>sock_type</tt>: </p>
+<ul><li><a href="std_socket.html#_4837_sock_stream">SOCK_STREAM</a>
+</li><li><a href="std_socket.html#_4839_sock_dgram">SOCK_DGRAM</a>
+</li><li><a href="std_socket.html#_4841_sock_raw">SOCK_RAW</a>
+</li><li><a href="std_socket.html#_4843_sock_rdm">SOCK_RDM</a>
+</li><li><a href="std_socket.html#_4845_sock_seqpacket">SOCK_SEQPACKET</a>
+</li></ul>
+<!-- ..\include\std\socket.e -->
+
+<a name="_5031_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>objeto</strong>: un &aacute;tomo, un c&oacute;digo entero, si falla; si no, una secuencia que representa un identificador de socket v&aacute;lido.</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5032_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> En <em>Windows</em> debe estar instalado Windows Sockets versi&oacute;n 2.2 o superior, es decir, como m&iacute;nimo Windows 2000 Professional o Windows 2000 Server.</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5033_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">socket = create</font><font color="#880033">(</font><font color="#330033">AF_INET, SOCK_STREAM, 0</font><font color="#880033">)</font>
+</pre>
+
+<p> 
+<a name="socketsclose"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5035_close"></a><a name="close"></a><h4>8.36.9.5 close</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public function close</font><font color="#880033">(</font><font color="#330033">socket sock</font><font color="#880033">)</font>
+</pre>
+
+<p>   cierra un socket.</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5036_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>sock</tt>: el socket que se cierra
+</li></ol>
+<!-- ..\include\std\socket.e -->
+
+<a name="_5037_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>entero</strong>: 0 si tiene &eacute;xito, -1 si hay un error.</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5038_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> El sistema puede tardar varios minutos en declarar cerrado el socket.</p>
+
+<p> 
+<a name="socketsshutdown"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5040_shutdown"></a><a name="shutdown"></a><h4>8.36.9.6 shutdown</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public function </font><font color="#330033">shutdown</font><font color="#880033">(</font><font color="#330033">socket sock, </font><font color="#0000FF">atom </font><font color="#330033">method = SD_BOTH</font><font color="#880033">)</font>
+</pre>
+
+<p>   cierra un socket total o parcialmente.</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5041_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>sock</tt>: el socket que se cierra (shutdown)
+</li><li><tt>method</tt>: la forma de cerrar el socket
+</li></ol>
+<!-- ..\include\std\socket.e -->
+
+<a name="_5042_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>entero</strong>: 0 si tiene &eacute;xito, -1 si hay un error.</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5043_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Hay tres constantes definidas para <tt>method</tt>: </p>
+<ul><li><a href="std_socket.html#_4857_sd_send">SD_SEND</a> -- cerrar las operaciones de env&iacute;o.
+</li><li><a href="std_socket.html#_4859_sd_receive">SD_RECEIVE</a> -- cerrar las operaciones de recepci&oacute;n.
+</li><li><a href="std_socket.html#_4861_sd_both">SD_BOTH</a> -- cerrar las operaciones de env&iacute;o y de recepci&oacute;n.
+</li></ul>
+<p>El sistema puede tardar varios minutos en declarar cerrado el socket.</p>
+
+<p> 
+<a name="socketsselect"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5045_select"></a><a name="select"></a><h4>8.36.9.7 select</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public function </font><font color="#330033">select</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">sockets_read, </font><font color="#0000FF">object </font><font color="#330033">sockets_write, </font><font color="#0000FF">object </font><font color="#330033">sockets_err,</font>
+<font color="#0000FF">        integer </font><font color="#330033">timeout = 0, </font><font color="#0000FF">integer </font><font color="#330033">timeout_micro = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   determina el estado de lectura, escritura y error de uno o varios sockets.</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5046_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>sockets_read</tt>: un socket o una secuencia de sockets cuya lectura se comprueba.
+</li><li><tt>sockets_write</tt>: un socket o una secuencia de sockets cuya escritura se comprueba.
+</li><li><tt>sockets_err</tt>: un socket o una secuencia de sockets cuyos errores se comprueban.
+</li><li><tt>timeout</tt>: tiempo m&aacute;ximo de espera para determinar el estado de un socket, parte en segundos
+</li><li><tt>timeout_micro</tt>: tiempo m&aacute;ximo de espera para determinar el estado de un socket, parte en microsegundos
+</li></ol>
+<!-- ..\include\std\socket.e -->
+
+<a name="_5047_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Una <strong>secuencia</strong> del tama&ntilde;o del n&uacute;mero de sockets distintos, que contiene <tt>{ socket, read_status, write_status, error_status }</tt> para cada socket pasado a la funci&oacute;n. No se garantiza ning&uacute;n orden concreto de los sockets devueltos.</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5048_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Con select puede comprobar si un socket tiene datos listos para leer, si se puede escribir en &eacute;l y si est&aacute; en estado de error.</p>
+
+<p> <tt>select</tt> permite un control preciso de sus sockets; puede indicar que un socket dado se compruebe solo para lectura, o solo para lectura y escritura, etc.</p>
+
+<p> 
+<a name="socketssend"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5050_send"></a><a name="send"></a><h4>8.36.9.8 send</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public function </font><font color="#330033">send</font><font color="#880033">(</font><font color="#330033">socket sock, </font><font color="#0000FF">sequence </font><font color="#330033">data, </font><font color="#0000FF">atom </font><font color="#330033">flags = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   env&iacute;a datos TCP a un socket conectado remotamente.</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5051_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>sock</tt>: el socket al que se env&iacute;an los datos
+</li><li><tt>data</tt>: una secuencia de &aacute;tomos, lo que se env&iacute;a
+</li><li><tt>flags</tt>: indicadores (v&eacute;ase <a href="std_socket.html#_4986_sendflags">Indicadores de env&iacute;o</a>)
+</li></ol>
+<!-- ..\include\std\socket.e -->
+
+<a name="_5052_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>entero</strong>, el n&uacute;mero de caracteres enviados, o -1 si hay un error.</p>
+
+<p> 
+<a name="socketsreceive"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5054_receive"></a><a name="receive"></a><h4>8.36.9.9 receive</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public function </font><font color="#330033">receive</font><font color="#880033">(</font><font color="#330033">socket sock, </font><font color="#0000FF">atom </font><font color="#330033">flags = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   recibe datos de un socket enlazado.</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5055_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>sock</tt>: el socket del que se reciben los datos
+</li><li><tt>flags</tt>: indicadores (v&eacute;ase <a href="std_socket.html#_4986_sendflags">Indicadores de env&iacute;o</a>)
+</li></ol>
+<!-- ..\include\std\socket.e -->
+
+<a name="_5056_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Una <strong>secuencia</strong>, la cadena completa de datos, si tiene &eacute;xito, o un &aacute;tomo con el c&oacute;digo de error.</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5057_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Esta funci&oacute;n no vuelve hasta que se reciben realmente datos en el socket, salvo que el par&aacute;metro flags contenga <a href="std_socket.html#_5002_msg_dontwait">MSG_DONTWAIT</a>.</p>
+
+<p> <a href="std_socket.html#_5002_msg_dontwait">MSG_DONTWAIT</a> solo funciona en n&uacute;cleos Linux 2.4 y posteriores. Para ser multiplataforma, use <a href="std_socket.html#_5045_select">select</a> para saber si se puede leer de un socket, es decir, si hay datos en espera.</p>
+
+<p> 
+<a name="socketsget_option"></a><a name="option"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5059_get_option"></a><a name="get_option"></a><h4>8.36.9.10 get_option</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public function </font><font color="#330033">get_option</font><font color="#880033">(</font><font color="#330033">socket sock, </font><font color="#0000FF">integer </font><font color="#330033">level, </font><font color="#0000FF">integer </font><font color="#330033">optname</font><font color="#880033">)</font>
+</pre>
+
+<p>   obtiene opciones de un socket.</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5060_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>sock</tt>: el socket
+</li><li><tt>level</tt>: un entero, el nivel de la opci&oacute;n
+</li><li><tt>optname</tt>: la opci&oacute;n solicitada (v&eacute;ase <a href="std_socket.html#_4862_socketoptions">Opciones de socket</a>)
+</li></ol>
+<!-- ..\include\std\socket.e -->
+
+<a name="_5061_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>objeto</strong>, que puede ser: </p>
+<ul><li>Si hay un error, {"ERROR",error_code}.
+</li><li>Si tiene &eacute;xito, un &aacute;tomo o una secuencia con el valor de la opci&oacute;n, seg&uacute;n cu&aacute;l sea.
+</li></ul>
+<!-- ..\include\std\socket.e -->
+
+<a name="_5062_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Sobre todo para aplicaciones de multidifusi&oacute;n o m&aacute;s avanzadas. <tt>Level</tt> es el nivel de la opci&oacute;n y <tt>option_name</tt>, la opci&oacute;n cuyos valores se buscan. <tt>Level</tt> suele ser <a href="std_socket.html#_4865_sol_socket">SOL_SOCKET</a>.</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5063_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>&aacute;tomo</strong>: si hay un error, un &aacute;tomo con el c&oacute;digo de error.<br />
+Una <strong>secuencia</strong> o un <strong>&aacute;tomo</strong>: si tiene &eacute;xito, el valor de la opci&oacute;n.</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5064_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_socket.html#_5059_get_option">get_option</a></p>
+
+<p> 
+<a name="socketsset_option"></a><a name="option"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5066_set_option"></a><a name="set_option"></a><h4>8.36.9.11 set_option</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public function </font><font color="#330033">set_option</font><font color="#880033">(</font><font color="#330033">socket sock, </font><font color="#0000FF">integer </font><font color="#330033">level, </font><font color="#0000FF">integer </font><font color="#330033">optname, </font><font color="#0000FF">object </font><font color="#330033">val</font><font color="#880033">)</font>
+</pre>
+
+<p>   establece opciones de un socket.</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5067_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>sock</tt>: un &aacute;tomo, el identificador del socket
+</li><li><tt>level</tt>: un entero, el nivel de la opci&oacute;n
+</li><li><tt>optname</tt>: la opci&oacute;n solicitada (v&eacute;ase <a href="std_socket.html#_4862_socketoptions">Opciones de socket</a>)
+</li><li><tt>val</tt>: un objeto, el nuevo valor de la opci&oacute;n
+</li></ol>
+<!-- ..\include\std\socket.e -->
+
+<a name="_5068_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>entero</strong>: 0 si tiene &eacute;xito, -1 si hay error.</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5069_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Sobre todo para aplicaciones de multidifusi&oacute;n o m&aacute;s avanzadas. <tt>Level</tt> es el nivel de la opci&oacute;n y <tt>option_name</tt>, la opci&oacute;n cuyos valores se establecen. <tt>Level</tt> suele ser <a href="std_socket.html#_4865_sol_socket">SOL_SOCKET</a>.</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5070_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_socket.html#_5059_get_option">get_option</a></p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5071_clientsideonly"></a><a name="clientsideonly"></a><h3>8.36.10 Solo lado cliente</h3>
+<p> 
+<a name="socketsconnect"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5073_connect"></a><a name="connect"></a><h4>8.36.10.1 connect</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public function </font><font color="#330033">connect</font><font color="#880033">(</font><font color="#330033">socket sock, </font><font color="#0000FF">sequence </font><font color="#330033">address, </font><font color="#0000FF">integer </font><font color="#330033">port = - 1</font><font color="#880033">)</font>
+</pre>
+
+<p>   establece una conexi&oacute;n saliente con un ordenador remoto. Solo funciona con sockets TCP.</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5074_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>sock</tt>: el socket
+</li><li><tt>address</tt>: direcci&oacute;n ip a la que se conecta, opcionalmente con :PORT al final
+</li><li><tt>port</tt>: n&uacute;mero de puerto
+</li></ol>
+<!-- ..\include\std\socket.e -->
+
+<a name="_5075_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>entero</strong>: 0 si tiene &eacute;xito, distinto de cero si falla. V&eacute;anse los valores posibles en las constantes <tt>ERR_*</tt>.</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5076_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> <tt>address</tt> puede contener un n&uacute;mero de puerto. Si no lo contiene, hay que indicarlo en el par&aacute;metro <tt>port</tt>.</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5077_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">success = connect</font><font color="#880033">(</font><font color="#330033">sock, </font><font color="#330033">"11.1.1.1"</font><font color="#880033">) </font><font color="#FF0055">-- uses default port 80</font>
+<font color="#330033">success = connect</font><font color="#880033">(</font><font color="#330033">sock, </font><font color="#330033">"11.1.1.1:110"</font><font color="#880033">) </font><font color="#FF0055">-- uses port 110 </font>
+<font color="#330033">success = connect</font><font color="#880033">(</font><font color="#330033">sock, </font><font color="#330033">"11.1.1.1"</font><font color="#330033">, 345</font><font color="#880033">) </font><font color="#FF0055">-- uses port 345 </font>
+</pre>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5078_serversideonly"></a><a name="serversideonly"></a><h3>8.36.11 Solo lado servidor</h3>
+<p> 
+<a name="socketsbind"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5080_bind"></a><a name="bind"></a><h4>8.36.11.1 bind</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public function </font><font color="#330033">bind</font><font color="#880033">(</font><font color="#330033">socket sock, </font><font color="#0000FF">sequence </font><font color="#330033">address, </font><font color="#0000FF">integer </font><font color="#330033">port = - 1</font><font color="#880033">)</font>
+</pre>
+
+<p>   une un socket a una direcci&oacute;n de internet local y un puerto concretos, de modo que las llamadas posteriores solo necesitan el socket.</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5081_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>sock</tt>: el socket
+</li><li><tt>address</tt>: la direcci&oacute;n a la que se enlaza el socket
+</li><li><tt>port</tt>: opcional; si no se indica, debe incluir :PORT en el par&aacute;metro address.
+</li></ol>
+<!-- ..\include\std\socket.e -->
+
+<a name="_5082_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>entero</strong>: 0 si tiene &eacute;xito, -1 si falla.</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5083_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#FF0055">-- Bind to all interfaces on the default port 80.</font>
+<font color="#330033">success = bind</font><font color="#880033">(</font><font color="#330033">socket, </font><font color="#330033">"0.0.0.0"</font><font color="#880033">) </font>
+<font color="#FF0055">-- Bind to all interfaces on port 8080. </font>
+<font color="#330033">success = bind</font><font color="#880033">(</font><font color="#330033">socket, </font><font color="#330033">"0.0.0.0:8080"</font><font color="#880033">) </font>
+<font color="#FF0055">-- Bind only to the 243.17.33.19 interface on port 345. </font>
+<font color="#330033">success = bind</font><font color="#880033">(</font><font color="#330033">socket, </font><font color="#330033">"243.17.33.19"</font><font color="#330033">, 345</font><font color="#880033">) </font>
+</pre>
+
+<p> 
+<a name="socketslisten"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5085_listen"></a><a name="listen"></a><h4>8.36.11.2 listen</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public function </font><font color="#330033">listen</font><font color="#880033">(</font><font color="#330033">socket sock, </font><font color="#0000FF">integer </font><font color="#330033">backlog</font><font color="#880033">)</font>
+</pre>
+
+<p>   empieza a vigilar una conexi&oacute;n. Solo funciona con sockets TCP.</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5086_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>sock</tt>: el socket
+</li><li><tt>backlog</tt>: el n&uacute;mero de peticiones de conexi&oacute;n que pueden quedar en espera antes de que el sistema rechace las siguientes.
+</li></ol>
+<!-- ..\include\std\socket.e -->
+
+<a name="_5087_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>entero</strong>: 0 si tiene &eacute;xito, un c&oacute;digo de error si falla.</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5088_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Una vez creado y enlazado el socket, indica al sistema operativo que est&aacute; listo para escuchar conexiones.</p>
+
+<p> El valor de <tt>backlog</tt> depende mucho del hardware y del tiempo que tarda el programa en procesar cada petici&oacute;n de conexi&oacute;n.</p>
+
+<p> Esta funci&oacute;n debe ejecutarse despu&eacute;s de <a href="std_socket.html#_5080_bind">bind</a>.</p>
+
+<p> 
+<a name="socketsaccept"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5090_accept"></a><a name="accept"></a><h4>8.36.11.3 accept</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public function </font><font color="#330033">accept</font><font color="#880033">(</font><font color="#330033">socket sock</font><font color="#880033">)</font>
+</pre>
+
+<p>   crea un socket nuevo para una conexi&oacute;n entrante.</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5091_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>sock</tt>: el socket del servidor
+</li></ol>
+<!-- ..\include\std\socket.e -->
+
+<a name="_5092_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>&aacute;tomo</strong> si hay un error<br />
+Una <strong>secuencia</strong>, <tt>{socket client, sequence client_ip_address}</tt>, si tiene &eacute;xito.</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5093_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Esta funci&oacute;n permite comunicarse por un &laquo;canal lateral&raquo; mientras el socket principal del servidor sigue disponible para nuevas conexiones.</p>
+
+<p> Se debe llamar a <tt>accept</tt> despu&eacute;s de <tt>bind</tt> y <tt>listen</tt>.</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5094_udponly"></a><a name="udponly"></a><h3>8.36.12 Solo UDP</h3>
+<p> 
+<a name="socketssend_to"></a><a name="to"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5096_send_to"></a><a name="send_to"></a><h4>8.36.12.1 send_to</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public function </font><font color="#330033">send_to</font><font color="#880033">(</font><font color="#330033">socket sock, </font><font color="#0000FF">sequence </font><font color="#330033">data, </font><font color="#0000FF">sequence </font><font color="#330033">address, </font><font color="#0000FF">integer </font><font color="#330033">port = - 1,</font>
+<font color="#0000FF">        atom </font><font color="#330033">flags = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   env&iacute;a un paquete UDP a un socket dado.</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5097_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>sock</tt>: el socket del servidor
+</li><li><tt>data</tt>: los datos que se env&iacute;an
+</li><li><tt>ip</tt>: la ip a la que se env&iacute;an los datos (se admite ip:port)
+</li><li><tt>port</tt>: el puerto por el que se env&iacute;an los datos (si no se indic&oacute; con la ip)
+</li><li><tt>flags</tt>: indicadores (v&eacute;ase <a href="std_socket.html#_4986_sendflags">Indicadores de env&iacute;o</a>)
+</li></ol>
+<!-- ..\include\std\socket.e -->
+
+<a name="_5098_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <tt>integer</tt>, c&oacute;digo de estado.</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5099_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_socket.html#_5101_receive_from">receive_from</a></p>
+
+<p> 
+<a name="socketsreceive_from"></a><a name="from"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5101_receive_from"></a><a name="receive_from"></a><h4>8.36.12.2 receive_from</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public function </font><font color="#330033">receive_from</font><font color="#880033">(</font><font color="#330033">socket sock, </font><font color="#0000FF">atom </font><font color="#330033">flags = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   recibe un paquete UDP de un socket dado.</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5102_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>sock</tt>: el socket del servidor
+</li><li><tt>flags</tt>: indicadores (v&eacute;ase <a href="std_socket.html#_4986_sendflags">Indicadores de env&iacute;o</a>)
+</li></ol>
+<!-- ..\include\std\socket.e -->
+
+<a name="_5103_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Una <tt>sequence</tt> que contiene { client_ip, client_port, data } o un c&oacute;digo de error <tt>atom</tt>.</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5104_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_socket.html#_5096_send_to">send_to</a></p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5105_information"></a><a name="information"></a><h3>8.36.13 Informaci&oacute;n</h3>
+<p> 
+<a name="socketsservice_by_name"></a><a name="by_name"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5107_service_by_name"></a><a name="service_by_name"></a><h4>8.36.13.1 service_by_name</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public function </font><font color="#330033">service_by_name</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">name, </font><font color="#0000FF">object </font><font color="#330033">protocol = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   obtiene informaci&oacute;n de un servicio por su nombre.</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5108_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>name</tt>: nombre del servicio.
+</li><li><tt>protocol</tt>: protocolo. Por defecto no se busca por protocolo.
+</li></ol>
+<!-- ..\include\std\socket.e -->
+
+<a name="_5109_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Una <strong>secuencia</strong> que contiene <tt>{ official protocol name, protocol, port number }</tt> o un &aacute;tomo con el c&oacute;digo de error.</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5110_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#0000FF">object </font><font color="#330033">result = getservbyname</font><font color="#880033">(</font><font color="#330033">"http"</font><font color="#880033">)</font>
+<font color="#FF0055">-- result = { "http", "tcp", 80 } </font>
+</pre>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5111_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_socket.html#_5113_service_by_port">service_by_port</a></p>
+
+<p> 
+<a name="socketsservice_by_port"></a><a name="by_port"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5113_service_by_port"></a><a name="service_by_port"></a><h4>8.36.13.2 service_by_port</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public function </font><font color="#330033">service_by_port</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">port, </font><font color="#0000FF">object </font><font color="#330033">protocol = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   obtiene informaci&oacute;n de un servicio por su n&uacute;mero de puerto.</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5114_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>port</tt>: n&uacute;mero de puerto.
+</li><li><tt>protocol</tt>: protocolo. Por defecto no se busca por protocolo.
+</li></ol>
+<!-- ..\include\std\socket.e -->
+
+<a name="_5115_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Una <strong>secuencia</strong> que contiene <tt>{ official protocol name, protocol, port number }</tt> o un &aacute;tomo con el c&oacute;digo de error.</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5116_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#0000FF">object </font><font color="#330033">result = getservbyport</font><font color="#880033">(</font><font color="#330033">80</font><font color="#880033">)</font>
+<font color="#FF0055">-- result = { "http", "tcp", 80 } </font>
+</pre>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5117_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_socket.html#_5107_service_by_name">service_by_name</a></p>
+
+<p> 
+<a name="socketsinfo"></a> </p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5119_info"></a><a name="info"></a><h4>8.36.13.3 info</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/socket.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">sockets</font>
+<font color="#0000FF">public function </font><font color="#330033">info</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">Type</font><font color="#880033">)</font>
+</pre>
+
+<p>   obtiene definiciones de constantes del backend.</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5120_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>type</tt>: el tipo de informaci&oacute;n solicitada.
+</li></ol>
+<!-- ..\include\std\socket.e -->
+
+<a name="_5121_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Una <strong>secuencia</strong> con la lista de definiciones del backend, que se puede indexar con las constantes de Euphoria, o un &aacute;tomo que indica un error.</p>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5122_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#0000FF">object </font><font color="#330033">result = info</font><font color="#880033">(</font><font color="#330033">ESOCK_TYPE_AF</font><font color="#880033">)</font>
+<font color="#FF0055">-- result = { AF_UNIX, AF_INET, AF_INET6, AF_APPLETALK, AF_BTH, AF_UNSPEC } </font>
+</pre>
+
+<!-- ..\include\std\socket.e -->
+
+<a name="_5123_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_socket.html#_4862_socketoptions">Opciones de socket</a>, <a href="std_socket.html#_4789_socketbackendconstants">Constantes del backend de sockets</a>, <a href="std_socket.html#_4800_sockettypeeuphoriaconstants">Constantes de Euphoria de tipos de socket</a></p>
+
+<p> 
+<!-- ..\include\std\net\common.e -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_scinot.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Arriba</a></td>
+									<td><a href="std_net_common.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Contenido</a></td>
+									<td><a href="key_index.html">&Iacute;ndice</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Herramientas incluidas</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_scinot.html">8.35 An&aacute;lisis de notaci&oacute;n cient&iacute;fica</a>
+									</td>
+									<td width="20%">
+										Arriba: <a href="apiref.html">8 Referencia de la API</a>
+									</td>
+									<td width="20%">
+										<a href="std_net_common.html">8.37 Rutinas comunes de Internet</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notas de la versi&oacute;n</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

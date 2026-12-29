@@ -1,0 +1,272 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="de">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria-Handbuch</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			Suche nach dem Namen einer <b>Routine</b> oder <b>Konstante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="e2c.html"><img src="images/prev.png" /></a></td>
+									<td><a href="miniguide.html">Nach oben</a></td>
+									<td><a href="tasking.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="syntax_toc.html">5 Formale Syntax</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="e2c.html">6.4 Euphoria-nach-C-Translator</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="miniguide.html">6 Kurzanleitungen</a>
+									</td>
+									<td width="20%">
+										<a href="tasking.html">6.6 Multitasking in Euphoria</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="tools.html">7 Mitgelieferte Werkzeuge</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\docs\dynamic.txt -->
+
+<a name="_528_indirectroutinecalling"></a><a name="indirectroutinecalling"></a><h2>6.5 Indirekter Aufruf von Routinen</h2>
+<p> <div style="margin-left:2em"><div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="dynamic.html#_528_indirectroutinecalling">6.5 Indirekter Aufruf von Routinen</a></div>
+<div class="toc_3"><a href="dynamic.html#_529_indirectcallingaroutinecodedineuphoria">6.5.1 Eine in Euphoria geschriebene Routine indirekt aufrufen</a></div>
+<div class="toc_4"><a href="dynamic.html#_530_gettingaroutineidentifier">6.5.1.1 Einen Routinenbezeichner ermitteln</a></div>
+<div class="toc_4"><a href="dynamic.html#_531_callingeuphoriaroutinesbyid">6.5.1.2 Euphoria-Routinen &uuml;ber die ID aufrufen</a></div>
+<div class="toc_4"><a href="dynamic.html#_534_whycallindirectly">6.5.1.3 Warum indirekt aufrufen?</a></div>
+<div class="toc_3"><a href="dynamic.html#_535_callingeuphoriainternals">6.5.2 Euphoria-Interna aufrufen</a></div>
+</div>
+</div>
+</p>
+</div>
+<p> Euphoria kennt keine Funktionszeiger. Sie k&ouml;nnen jedoch jede Routine, auch einige interne des Interpreters, indirekt aufrufen, und zwar mit zwei verschiedenen Arten von Bezeichnern.</p>
+
+<!-- ..\docs\dynamic.txt -->
+
+<a name="_529_indirectcallingaroutinecodedineuphoria"></a><a name="indirectcallingaroutinecodedineuphoria"></a><h3>6.5.1 Eine in Euphoria geschriebene Routine indirekt aufrufen</h3>
+<p> Das Folgende gilt f&uuml;r jede in Euphoria geschriebene Routine, die Ihr Programm verwendet, ob aus der Standardbibliothek, einer Bibliothek von Drittanbietern oder Ihrem eigenen Code. Es gilt nicht f&uuml;r im Backend umgesetzte Routinen.</p>
+
+<!-- ..\docs\dynamic.txt -->
+
+<a name="_530_gettingaroutineidentifier"></a><a name="gettingaroutineidentifier"></a><h4>6.5.1.1 Einen Routinenbezeichner ermitteln</h4>
+<p> Solange eine Routine g&uuml;ltig (sichtbar) ist, k&ouml;nnen Sie ihren Namen an die eingebaute Funktion <tt>routine_id</tt> &uuml;bergeben, die eine kleine Ganzzahl zur&uuml;ckgibt:</p>
+
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">get.e</font>
+<font color="#0000FF">constant </font><font color="#330033">value_id = </font><font color="#0000FF">routine_id</font><font color="#880033">(</font><font color="#330033">"value"</font><font color="#880033">)</font>
+</pre>
+
+<p> Da <tt>value</tt> als <tt>public</tt> definiert ist, ist die Routine sichtbar. Das gew&auml;hrleistet, dass der Aufruf gelingt. Ein fehlgeschlagener Aufruf gibt <tt>-1</tt> zur&uuml;ck, sonst eine kleine nicht negative Ganzzahl.</p>
+
+<p> Diese Ganzzahl &uuml;bergeben Sie dann je nach Fall an <tt>call_func</tt> oder <tt>call_proc</tt>. Ob die Routine zum Zeitpunkt des Aufrufs noch sichtbar ist, spielt keine Rolle. Ist die ID einmal ermittelt, bleibt sie g&uuml;ltig.</p>
+
+<!-- ..\docs\dynamic.txt -->
+
+<a name="_531_callingeuphoriaroutinesbyid"></a><a name="callingeuphoriaroutinesbyid"></a><h4>6.5.1.2 Euphoria-Routinen &uuml;ber die ID aufrufen</h4>
+<p> Das ist sehr &auml;hnlich wie die Verwendung von <a href="std_dll.html#_5431_c_func">c_func</a> oder <a href="std_dll.html#_5439_c_proc">c_proc</a> als Schnittstelle zu externem Code.</p>
+
+<!-- ..\docs\dynamic.txt -->
+
+<a name="_532_functioncalling"></a><a name="functioncalling"></a><h5>Funktionen aufrufen</h5>
+<p> Das geht so:</p>
+
+<pre class="examplecode"><font color="#330033">result = </font><font color="#0000FF">call_func</font><font color="#880033">(</font><font color="#330033">id_of_the_routine,argument_sequence</font><font color="#880033">)</font>
+</pre>
+
+<p> where </p>
+<ul><li><tt>id_of_the_routine</tt> ist eine ID, die Sie von <a href="std_machine.html#_5810_routine_id">routine_id</a> erhalten haben.
+</li><li><tt>argument_sequence</tt> ist die Liste der zu &uuml;bergebenden Parameter in geschweiften Klammern
+</li></ul>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">get.e</font>
+
+<font color="#0000FF">constant </font><font color="#330033">value_id = </font><font color="#0000FF">routine_id</font><font color="#880033">(</font><font color="#330033">"value"</font><font color="#880033">)</font>
+<font color="#330033">result = </font><font color="#0000FF">call_func</font><font color="#880033">(</font><font color="#330033">value_id, </font><font color="#993333">{</font><font color="#330033">"Model 36A"</font><font color="#330033">, 6, GET_LONG_ANSWER</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#FF0055">-- result is {GET_SUCCESS, 36, 4, 1}</font>
+</pre>
+
+<p> Das ist gleichwertig mit</p>
+
+<pre class="examplecode"><font color="#330033">result = value</font><font color="#880033">(</font><font color="#330033">"Model 36A"</font><font color="#330033">, 6, GET_LONG_ANSWER</font><font color="#880033">)</font>
+</pre>
+
+<!-- ..\docs\dynamic.txt -->
+
+<a name="_533_procedurecalling"></a><a name="procedurecalling"></a><h5>Prozeduren aufrufen</h5>
+<p> Es gilt dieselbe Schreibweise, jedoch mit <tt>call_proc</tt>. Die Unterschiede sind nahezu dieselben wie zwischen <a href="std_dll.html#_5431_c_func">c_func</a> und <a href="std_dll.html#_5439_c_proc">c_proc</a>.</p>
+
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/pretty.e</font>
+
+<font color="#0000FF">constant </font><font color="#330033">pretty_id = </font><font color="#0000FF">routine_id</font><font color="#880033">(</font><font color="#330033">"pretty_print"</font><font color="#880033">)</font>
+
+<font color="#0000FF">call_proc</font><font color="#880033">(</font><font color="#330033">pretty_id,</font><font color="#993333">{</font><font color="#330033">1, some_object, some_options</font><font color="#993333">}</font><font color="#880033">)</font>
+</pre>
+
+<p> Das bewirkt dasselbe wie einfach </p>
+
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/pretty.e</font>
+
+<font color="#330033">pretty_print</font><font color="#880033">(</font><font color="#330033">1, some_object, some_options</font><font color="#880033">)</font>
+</pre>
+
+<p> Der Unterschied zu <a href="std_dll.html#_5439_c_proc">c_proc</a>: Mit <a href="std_dll.html#_5439_c_proc">c_proc</a> k&ouml;nnen Sie eine externe Funktion aufrufen und ihren R&uuml;ckgabewert wie in C ignorieren. Mit <tt>call_proc</tt> k&ouml;nnen Sie dagegen keine Euphoria-Funktion aufrufen; das Ignorieren geht nur bei C-Funktionen.</p>
+
+<!-- ..\docs\dynamic.txt -->
+
+<a name="_534_whycallindirectly"></a><a name="whycallindirectly"></a><h4>6.5.1.3 Warum indirekt aufrufen?</h4>
+<p> Der indirekte Aufruf von Funktionen und Prozeduren mag komplizierter und langsamer erscheinen als der direkte, ist aber n&uuml;tzlich, wenn der Name der aufzurufenden Routine erst zur Laufzeit bekannt ist.</p>
+
+<pre class="examplecode"><font color="#0000FF">integer </font><font color="#330033">foo_id</font>
+
+<font color="#0000FF">function </font><font color="#330033">bar</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">x</font><font color="#880033">)</font>
+<font color="#0000FF">    return call_func</font><font color="#880033">(</font><font color="#330033">foo_id,</font><font color="#993333">{</font><font color="#330033">x</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#0000FF">end function</font>
+
+<font color="#0000FF">function </font><font color="#330033">foo_dev1</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">y</font><font color="#880033">)</font>
+<font color="#0000FF">	return </font><font color="#330033">y + 1</font>
+<font color="#0000FF">end function</font>
+
+<font color="#0000FF">function </font><font color="#330033">foo_dev2</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">y</font><font color="#880033">)</font>
+<font color="#0000FF">	return </font><font color="#330033">y - 1</font>
+<font color="#0000FF">end function</font>
+
+<font color="#0000FF">function </font><font color="#330033">foo_dev3</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">y</font><font color="#880033">)</font>
+<font color="#0000FF">	return </font><font color="#330033">y * y - 3</font>
+<font color="#0000FF">end function</font>
+
+<font color="#0000FF">function </font><font color="#330033">user_opt</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">x</font><font color="#880033">)</font>
+<font color="#330033">	 ... </font>
+<font color="#0000FF">end function</font>
+
+<font color="#FF0055">-- Initialize foo ID</font>
+<font color="#0000FF">switch </font><font color="#330033">user_opt</font><font color="#880033">(</font><font color="#330033">"dev"</font><font color="#880033">) </font><font color="#0000FF">do</font>
+<font color="#0000FF">	case </font><font color="#330033">1 </font><font color="#0000FF">then</font>
+<font color="#330033">		foo_id = </font><font color="#0000FF">routine_id</font><font color="#880033">(</font><font color="#330033">"foo_dev1"</font><font color="#880033">)</font>
+<font color="#0000FF">	case </font><font color="#330033">2 </font><font color="#0000FF">then</font>
+<font color="#330033">		foo_id = </font><font color="#0000FF">routine_id</font><font color="#880033">(</font><font color="#330033">"foo_dev2"</font><font color="#880033">)</font>
+<font color="#0000FF">	case else</font>
+<font color="#330033">		foo_id = </font><font color="#0000FF">routine_id</font><font color="#880033">(</font><font color="#330033">"foo_dev3"</font><font color="#880033">)</font>
+<font color="#0000FF">end switch</font>
+</pre>
+
+<p> Ein letzter Hinweis: Beim indirekten Aufruf einer Routine muss ihre <strong>vollst&auml;ndige</strong> Parameterliste &uuml;bergeben werden, auch wenn einige Parameter Vorgabewerte haben. Diese Einschr&auml;nkung wird m&ouml;glicherweise in k&uuml;nftigen Versionen behoben.</p>
+
+<!-- ..\docs\dynamic.txt -->
+
+<a name="_535_callingeuphoriainternals"></a><a name="callingeuphoriainternals"></a><h3>6.5.2 Euphoria-Interna aufrufen</h3>
+<p> Eine Reihe von Euphoria-Routinen ist je nach Plattform unterschiedlich definiert. Solchen Code in Include-Dateien unterzubringen oder die Routine vollst&auml;ndig einzubauen, w&auml;re umst&auml;ndlich und manchmal schlicht unm&ouml;glich.</p>
+
+<p> Eine L&ouml;sung bieten <tt>machine_func</tt> und <tt>machine_proc</tt>. Anwendercode braucht sie normalerweise nie. In der Standardbibliothek finden sich verschiedene Beispiele.</p>
+
+<p> Diese Grundroutinen werden so aufgerufen: </p>
+
+<pre class="examplecode"><font color="#0000FF">machine_proc</font><font color="#880033">(</font><font color="#330033">id, argument</font><font color="#880033">)</font>
+<font color="#330033">result = </font><font color="#0000FF">machine_func</font><font color="#880033">(</font><font color="#330033">id, argument</font><font color="#880033">)</font>
+</pre>
+
+<p> <tt>argument</tt> ist entweder ein Atom oder eine Sequenz, die f&uuml;r einen oder mehrere Parameter steht. Da der erste Parameter keine Konstante sein muss, ist eine Art dynamischer Aufruf m&ouml;glich. F&auml;lle, in denen das n&uuml;tzlich ist, sind selten.</p>
+
+<p> Die vollst&auml;ndige Liste der bekannten Werte f&uuml;r <tt>id</tt> steht in der Datei <tt>source/execute.h</tt>.</p>
+
+<p> Neue Bezeichner zu definieren und <tt>machine_func</tt> oder <tt>machine_proc</tt> zu ihrer Verarbeitung zu ersetzen, ist ein einfacher Weg, die F&auml;higkeiten des Interpreters zu erweitern.</p>
+
+<p> 
+<!-- ..\docs\tasking.txt -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="e2c.html"><img src="images/prev.png" /></a></td>
+									<td><a href="miniguide.html">Nach oben</a></td>
+									<td><a href="tasking.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="syntax_toc.html">5 Formale Syntax</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="e2c.html">6.4 Euphoria-nach-C-Translator</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="miniguide.html">6 Kurzanleitungen</a>
+									</td>
+									<td width="20%">
+										<a href="tasking.html">6.6 Multitasking in Euphoria</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="tools.html">7 Mitgelieferte Werkzeuge</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

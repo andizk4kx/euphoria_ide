@@ -1,0 +1,293 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="fr">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria&nbsp;: le manuel</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			recherche par nom de <b>routine</b> ou de <b>constante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_primes.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Haut</a></td>
+									<td><a href="std_hash.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Outils fournis</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_primes.html">8.30 Nombres premiers</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="apiref.html">8 R&eacute;f&eacute;rence de l'API</a>
+									</td>
+									<td width="20%">
+										<a href="std_hash.html">8.32 Algorithmes de hachage</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notes de version</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\include\std\flags.e -->
+
+<a name="_4328_flags"></a><a name="flags"></a><h2>8.31 Indicateurs</h2>
+<p> <div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="std_flags.html#_4328_flags">8.31 Indicateurs</a></div>
+<div class="toc_3"><a href="std_flags.html#_4329_routines">8.31.1 Routines</a></div>
+<div class="toc_4"><a href="std_flags.html#_4331_which_bit">8.31.1.1 which_bit</a></div>
+<div class="toc_4"><a href="std_flags.html#_4336_flags_to_string">8.31.1.2 flags_to_string</a></div>
+</div>
+</div>
+</p>
+
+<!-- ..\include\std\flags.e -->
+
+<a name="_4329_routines"></a><a name="routines"></a><h3>8.31.1 Routines</h3>
+<p> 
+<a name="flagswhich_bit"></a><a name="bit"></a> </p>
+
+<!-- ..\include\std\flags.e -->
+
+<a name="_4331_which_bit"></a><a name="which_bit"></a><h4>8.31.1.1 which_bit</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/flags.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">flags</font>
+<font color="#0000FF">public function </font><font color="#330033">which_bit</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">theValue</font><font color="#880033">)</font>
+</pre>
+
+<p>   teste si la valeur fournie n'a qu'un seul bit &agrave; 1 dans sa repr&eacute;sentation. </p>
+
+<!-- ..\include\std\flags.e -->
+
+<a name="_4332_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>theValue</tt>&nbsp;: un objet &agrave; tester.
+</li></ol>
+<!-- ..\include\std\flags.e -->
+
+<a name="_4333_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>entier</strong>&nbsp;: 0 si plusieurs bits ou aucun ne sont &agrave; 1 ou si la valeur est invalide, sinon le num&eacute;ro du bit &agrave; 1. Le bit le plus &agrave; droite est en position 1, le plus &agrave; gauche en position 32.</p>
+
+<!-- ..\include\std\flags.e -->
+
+<a name="_4334_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">? which_bit</font><font color="#880033">(</font><font color="#330033">2</font><font color="#880033">) </font><font color="#FF0055">--&gt; 2</font>
+<font color="#330033">? which_bit</font><font color="#880033">(</font><font color="#330033">0</font><font color="#880033">) </font><font color="#FF0055">--&gt; 0 </font>
+<font color="#330033">? which_bit</font><font color="#880033">(</font><font color="#330033">3</font><font color="#880033">) </font><font color="#FF0055">--&gt; 0 </font>
+<font color="#330033">? which_bit</font><font color="#880033">(</font><font color="#330033">4</font><font color="#880033">)          </font><font color="#FF0055">--&gt; 3 </font>
+<font color="#330033">? which_bit</font><font color="#880033">(</font><font color="#330033">17</font><font color="#880033">)         </font><font color="#FF0055">--&gt; 0 </font>
+<font color="#330033">? which_bit</font><font color="#880033">(</font><font color="#330033">1.7</font><font color="#880033">)        </font><font color="#FF0055">--&gt; 0 </font>
+<font color="#330033">? which_bit</font><font color="#880033">(</font><font color="#330033">-2</font><font color="#880033">)         </font><font color="#FF0055">--&gt; 0 </font>
+<font color="#330033">? which_bit</font><font color="#880033">(</font><font color="#330033">"one"</font><font color="#880033">)      </font><font color="#FF0055">--&gt; 0 </font>
+<font color="#330033">? which_bit</font><font color="#880033">(</font><font color="#330033">0x80000000</font><font color="#880033">) </font><font color="#FF0055">--&gt; 32 </font>
+</pre>
+
+<p> 
+<a name="flagsflags_to_string"></a><a name="to_string"></a> </p>
+
+<!-- ..\include\std\flags.e -->
+
+<a name="_4336_flags_to_string"></a><a name="flags_to_string"></a><h4>8.31.1.2 flags_to_string</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/flags.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">flags</font>
+<font color="#0000FF">public function </font><font color="#330033">flags_to_string</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">flag_bits, </font><font color="#0000FF">sequence </font><font color="#330033">flag_names,</font>
+<font color="#0000FF">        integer </font><font color="#330033">expand_flags = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   renvoie une liste de cha&icirc;nes, les noms lisibles du ou des indicateurs fournis.</p>
+
+<!-- ..\include\std\flags.e -->
+
+<a name="_4337_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>flag_bits</tt>&nbsp;: un ensemble d'indicateurs de 32 bits (une valeur d'indicateur) ou une liste de telles valeurs. La fonction en renvoie les noms.
+</li><li><tt>flag_names</tt>&nbsp;: une s&eacute;quence de sous-s&eacute;quences de deux &eacute;l&eacute;ments, chacune de la forme <tt>{FlagValue, FlagName}</tt>, o&ugrave; <em>FlagName</em> est une cha&icirc;ne et <em>FlagValue</em> l'ensemble des bits qui activent l'indicateur.
+</li><li><tt>expand_flags</tt>&nbsp;: un entier. 0 (par d&eacute;faut)&nbsp;: les valeurs de <tt>flag_bits</tt> ne sont pas d&eacute;compos&eacute;es en bits. Par exemple, <tt>#0c</tt> donne le nom de <tt>#0c</tt> et non ceux de <tt>#08</tt> et <tt>#04</tt>. Si <tt>expand_flags</tt> est non nul, un nom est cherch&eacute; pour chaque bit de <tt>flag_bits</tt>.
+</li></ol>
+<!-- ..\include\std\flags.e -->
+
+<a name="_4338_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Une s&eacute;quence contenant le ou les noms de chaque valeur d'indicateur fournie.</p>
+
+<!-- ..\include\std\flags.e -->
+
+<a name="_4339_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5><ul><li>Le nombre de cha&icirc;nes renvoy&eacute;es d&eacute;pend de <tt>expand_flags</tt> et du fait que <tt>flags_bits</tt> est un atome ou une s&eacute;quence.
+</li><li>Si <tt>flag_bits</tt> est un atome, vous obtenez une s&eacute;quence de cha&icirc;nes, une par nom correspondant (selon l'option <tt>expand_flags</tt>).
+</li><li>Si <tt>flag_bits</tt> est une s&eacute;quence, elle est cens&eacute;e &ecirc;tre une liste d'indicateurs atomiques. <tt>{#1, #4}</tt> est donc un ensemble de deux indicateurs dont vous voulez les noms. Vous obtenez alors une s&eacute;quence contenant, pour chaque &eacute;l&eacute;ment de <tt>flag_bits</tt>, une s&eacute;quence du ou des noms correspondants.
+</li><li>Si le nom d'un indicateur est introuvable dans <tt>flag_names</tt>, la fonction renvoie le <em>nom</em> &laquo;&nbsp;<tt>?</tt>&nbsp;&raquo;.
+</li></ul>
+<!-- ..\include\std\flags.e -->
+
+<a name="_4340_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/console.e</font>
+<font color="#0000FF">sequence </font><font color="#330033">s </font>
+<font color="#330033">s = </font><font color="#880033">{ </font>
+<font color="#993333">	{</font><font color="#330033">#00000000, </font><font color="#330033">"WS_OVERLAPPED"</font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#993333">	{</font><font color="#330033">#80000000, </font><font color="#330033">"WS_POPUP"</font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#993333">	{</font><font color="#330033">#40000000, </font><font color="#330033">"WS_CHILD"</font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#993333">	{</font><font color="#330033">#20000000, </font><font color="#330033">"WS_MINIMIZE"</font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#993333">	{</font><font color="#330033">#10000000, </font><font color="#330033">"WS_VISIBLE"</font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#993333">	{</font><font color="#330033">#08000000, </font><font color="#330033">"WS_DISABLED"</font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#993333">	{</font><font color="#330033">#44000000, </font><font color="#330033">"WS_CLIPPINGCHILD"</font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#993333">	{</font><font color="#330033">#04000000, </font><font color="#330033">"WS_CLIPSIBLINGS"</font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#993333">	{</font><font color="#330033">#02000000, </font><font color="#330033">"WS_CLIPCHILDREN"</font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#993333">	{</font><font color="#330033">#01000000, </font><font color="#330033">"WS_MAXIMIZE"</font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#993333">	{</font><font color="#330033">#00C00000, </font><font color="#330033">"WS_CAPTION"</font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#993333">	{</font><font color="#330033">#00800000, </font><font color="#330033">"WS_BORDER"</font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#993333">	{</font><font color="#330033">#00400000, </font><font color="#330033">"WS_DLGFRAME"</font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#993333">	{</font><font color="#330033">#00100000, </font><font color="#330033">"WS_HSCROLL"</font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#993333">	{</font><font color="#330033">#00200000, </font><font color="#330033">"WS_VSCROLL"</font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#993333">	{</font><font color="#330033">#00080000, </font><font color="#330033">"WS_SYSMENU"</font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#993333">	{</font><font color="#330033">#00040000, </font><font color="#330033">"WS_THICKFRAME"</font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#993333">	{</font><font color="#330033">#00020000, </font><font color="#330033">"WS_MINIMIZEBOX"</font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#993333">	{</font><font color="#330033">#00010000, </font><font color="#330033">"WS_MAXIMIZEBOX"</font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#993333">	{</font><font color="#330033">#00300000, </font><font color="#330033">"WS_SCROLLBARS"</font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#993333">	{</font><font color="#330033">#00CF0000, </font><font color="#330033">"WS_OVERLAPPEDWINDOW"</font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#330033">	$ </font>
+<font color="#880033">} </font>
+<font color="#330033">display</font><font color="#880033">( </font><font color="#330033">flags_to_string</font><font color="#993333">( </font><font color="#0000FF">{</font><font color="#330033">#0C20000,2,9,0</font><font color="#0000FF">}</font><font color="#330033">, s,1</font><font color="#993333">)</font><font color="#880033">) </font>
+<font color="#FF0055">--&gt; { </font>
+<font color="#FF0055">--&gt;     "WS_BORDER", </font>
+<font color="#FF0055">--&gt;     "WS_DLGFRAME", </font>
+<font color="#FF0055">--&gt;     "WS_MINIMIZEBOX" </font>
+<font color="#FF0055">--&gt;   }, </font>
+<font color="#FF0055">--&gt;   { </font>
+<font color="#FF0055">--&gt;     "?" </font>
+<font color="#FF0055">--&gt;   }, </font>
+<font color="#FF0055">--&gt;   { </font>
+<font color="#FF0055">--&gt;     "?" </font>
+<font color="#FF0055">--&gt;   }, </font>
+<font color="#FF0055">--&gt;   { </font>
+<font color="#FF0055">--&gt;     "WS_OVERLAPPED" </font>
+<font color="#FF0055">--&gt;   } </font>
+<font color="#FF0055">--&gt; } </font>
+<font color="#330033">display</font><font color="#880033">( </font><font color="#330033">flags_to_string</font><font color="#993333">( </font><font color="#330033">#80000000, s</font><font color="#993333">)</font><font color="#880033">) </font>
+<font color="#FF0055">--&gt; { </font>
+<font color="#FF0055">--&gt;   "WS_POPUP" </font>
+<font color="#FF0055">--&gt; } </font>
+<font color="#330033">display</font><font color="#880033">( </font><font color="#330033">flags_to_string</font><font color="#993333">( </font><font color="#330033">#00C00000, s</font><font color="#993333">)</font><font color="#880033">) </font>
+<font color="#FF0055">--&gt; { </font>
+<font color="#FF0055">--&gt;   "WS_CAPTION" </font>
+<font color="#FF0055">--&gt; } </font>
+<font color="#330033">display</font><font color="#880033">( </font><font color="#330033">flags_to_string</font><font color="#993333">( </font><font color="#330033">#44000000, s</font><font color="#993333">)</font><font color="#880033">) </font>
+<font color="#FF0055">--&gt; { </font>
+<font color="#FF0055">--&gt;   "WS_CLIPPINGCHILD" </font>
+<font color="#FF0055">--&gt; } </font>
+<font color="#330033">display</font><font color="#880033">( </font><font color="#330033">flags_to_string</font><font color="#993333">( </font><font color="#330033">#44000000, s, 1</font><font color="#993333">)</font><font color="#880033">) </font>
+<font color="#FF0055">--&gt; { </font>
+<font color="#FF0055">--&gt;   "WS_CHILD", </font>
+<font color="#FF0055">--&gt;   "WS_CLIPSIBLINGS" </font>
+<font color="#FF0055">--&gt; } </font>
+<font color="#330033">display</font><font color="#880033">( </font><font color="#330033">flags_to_string</font><font color="#993333">( </font><font color="#330033">#00000000, s</font><font color="#993333">)</font><font color="#880033">) </font>
+<font color="#FF0055">--&gt; { </font>
+<font color="#FF0055">--&gt;   "WS_OVERLAPPED" </font>
+<font color="#FF0055">--&gt; } </font>
+<font color="#330033">display</font><font color="#880033">( </font><font color="#330033">flags_to_string</font><font color="#993333">( </font><font color="#330033">#00CF0000, s</font><font color="#993333">)</font><font color="#880033">) </font>
+<font color="#FF0055">--&gt; { </font>
+<font color="#FF0055">--&gt;   "WS_OVERLAPPEDWINDOW" </font>
+<font color="#FF0055">--&gt; } </font>
+<font color="#330033">display</font><font color="#880033">( </font><font color="#330033">flags_to_string</font><font color="#993333">( </font><font color="#330033">#00CF0000, s, 1</font><font color="#993333">)</font><font color="#880033">) </font>
+<font color="#FF0055">--&gt; { </font>
+<font color="#FF0055">--&gt;   "WS_BORDER", </font>
+<font color="#FF0055">--&gt;   "WS_DLGFRAME", </font>
+<font color="#FF0055">--&gt;   "WS_SYSMENU", </font>
+<font color="#FF0055">--&gt;   "WS_THICKFRAME", </font>
+<font color="#FF0055">--&gt;   "WS_MINIMIZEBOX", </font>
+<font color="#FF0055">--&gt;   "WS_MAXIMIZEBOX" </font>
+<font color="#FF0055">--&gt; } </font>
+</pre>
+
+<p> 
+<!-- ..\include\std\hash.e -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_primes.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Haut</a></td>
+									<td><a href="std_hash.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Outils fournis</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_primes.html">8.30 Nombres premiers</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="apiref.html">8 R&eacute;f&eacute;rence de l'API</a>
+									</td>
+									<td width="20%">
+										<a href="std_hash.html">8.32 Algorithmes de hachage</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notes de version</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="de">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria-Handbuch</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			Suche nach dem Namen einer <b>Routine</b> oder <b>Konstante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_text.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Nach oben</a></td>
+									<td><a href="std_base64.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Mitgelieferte Werkzeuge</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_text.html">8.22 Textbearbeitung</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="apiref.html">8 API-Referenz</a>
+									</td>
+									<td width="20%">
+										<a href="std_base64.html">8.24 Base-64-Kodierung und -Dekodierung</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Versionshinweise</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\include\std\wildcard.e -->
+
+<a name="_3374_wildcardmatching"></a><a name="wildcardmatching"></a><h2>8.23 Platzhaltervergleich</h2>
+<p> <div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="std_wildcard.html#_3374_wildcardmatching">8.23 Platzhaltervergleich</a></div>
+<div class="toc_3"><a href="std_wildcard.html#_3375_routines">8.23.1 Routinen</a></div>
+<div class="toc_4"><a href="std_wildcard.html#_3377_is_match">8.23.1.1 is_match</a></div>
+</div>
+</div>
+</p>
+
+<!-- ..\include\std\wildcard.e -->
+
+<a name="_3375_routines"></a><a name="routines"></a><h3>8.23.1 Routinen</h3>
+<p> 
+<a name="wildcardis_match"></a><a name="match"></a> </p>
+
+<!-- ..\include\std\wildcard.e -->
+
+<a name="_3377_is_match"></a><a name="is_match"></a><h4>8.23.1.1 is_match</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/wildcard.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">wildcard</font>
+<font color="#0000FF">public function </font><font color="#330033">is_match</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">pattern, </font><font color="#0000FF">sequence </font><font color="#330033">string</font><font color="#880033">)</font>
+</pre>
+
+<p>   stellt fest, ob eine Zeichenkette zu einem Muster passt. Das Muster kann die Platzhalter <tt>*</tt> und <tt>?</tt> enthalten.</p>
+
+<!-- ..\include\std\wildcard.e -->
+
+<a name="_3378_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>pattern</tt> : eine Zeichenkette, das Muster
+</li><li><tt>string</tt> : die zu vergleichende Zeichenkette
+</li></ol>
+<!-- ..\include\std\wildcard.e -->
+
+<a name="_3379_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>integer</strong>: TRUE, wenn <tt>string</tt> zu <tt>pattern</tt> passt, sonst FALSE.</p>
+
+<!-- ..\include\std\wildcard.e -->
+
+<a name="_3380_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Beim Vergleich wird Gro&szlig;-/Kleinschreibung beachtet. Soll sie nicht beachtet werden, wandeln Sie <tt>pattern</tt> und <tt>string</tt> vor dem Aufruf von <tt>is_match</tt> beide mit <a href="std_text.html#_3309_upper">upper</a> oder beide mit <a href="std_text.html#_3302_lower">lower</a> um.</p>
+
+<p> Um ein Muster an beliebiger Stelle einer Zeichenkette zu finden, f&uuml;gen Sie an beiden Enden des Musters <tt>*</tt> hinzu:</p>
+
+<pre class="examplecode"><font color="#330033">i = is_match</font><font color="#880033">(</font><font color="#330033">'*' </font><font color="#330033">&amp; pattern &amp; </font><font color="#330033">'*'</font><font color="#330033">, string</font><font color="#880033">)</font>
+</pre>
+
+<p> Derzeit gibt es keine M&ouml;glichkeit, <tt>*</tt> oder <tt>?</tt> in einem Muster w&ouml;rtlich zu verwenden.</p>
+
+<!-- ..\include\std\wildcard.e -->
+
+<a name="_3381_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">i = is_match</font><font color="#880033">(</font><font color="#330033">"A?B*"</font><font color="#330033">, </font><font color="#330033">"AQBXXYY"</font><font color="#880033">)</font>
+<font color="#FF0055">-- i is 1 (TRUE) </font>
+</pre>
+
+<!-- ..\include\std\wildcard.e -->
+
+<a name="_3382_example2"></a><a name="example2"></a><h5>Beispiel 2:</h5>
+<pre class="examplecode"><font color="#330033">i = is_match</font><font color="#880033">(</font><font color="#330033">"*xyz*"</font><font color="#330033">, </font><font color="#330033">"AAAbbbxyz"</font><font color="#880033">)</font>
+<font color="#FF0055">-- i is 1 (TRUE) </font>
+</pre>
+
+<!-- ..\include\std\wildcard.e -->
+
+<a name="_3383_example3"></a><a name="example3"></a><h5>Beispiel 3:</h5>
+<pre class="examplecode"><font color="#330033">i = is_match</font><font color="#880033">(</font><font color="#330033">"A*B*C"</font><font color="#330033">, </font><font color="#330033">"a111b222c"</font><font color="#880033">)</font>
+<font color="#FF0055">-- i is 0 (FALSE) because upper/lower case doesn't match </font>
+</pre>
+
+<!-- ..\include\std\wildcard.e -->
+
+<a name="_3384_example4"></a><a name="example4"></a><h5>Beispiel 4:</h5>
+<p> <tt>.../euphoria/demo/search.ex</tt></p>
+
+<!-- ..\include\std\wildcard.e -->
+
+<a name="_3385_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_text.html#_3309_upper">upper</a>, <a href="std_text.html#_3302_lower">lower</a>, <a href="std_regex.html#_3036_regularexpressions">Regul&auml;re Ausdr&uuml;cke</a></p>
+
+<p> 
+<!-- ..\include\std\base64.e -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_text.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Nach oben</a></td>
+									<td><a href="std_base64.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Mitgelieferte Werkzeuge</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_text.html">8.22 Textbearbeitung</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="apiref.html">8 API-Referenz</a>
+									</td>
+									<td width="20%">
+										<a href="std_base64.html">8.24 Base-64-Kodierung und -Dekodierung</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Versionshinweise</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

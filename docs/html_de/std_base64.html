@@ -1,0 +1,203 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="de">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria-Handbuch</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			Suche nach dem Namen einer <b>Routine</b> oder <b>Konstante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_wildcard.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Nach oben</a></td>
+									<td><a href="std_math.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Mitgelieferte Werkzeuge</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_wildcard.html">8.23 Platzhaltervergleich</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="apiref.html">8 API-Referenz</a>
+									</td>
+									<td width="20%">
+										<a href="std_math.html">8.25 Mathematik</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Versionshinweise</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\include\std\base64.e -->
+
+<a name="_3387_base64encodinganddecoding"></a><a name="base64encodinganddecoding"></a><h2>8.24 Base-64-Kodierung und -Dekodierung</h2>
+<p> <div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="std_base64.html#_3387_base64encodinganddecoding">8.24 Base-64-Kodierung und -Dekodierung</a></div>
+<div class="toc_3"><a href="std_base64.html#_3388_routines">8.24.1 Routinen</a></div>
+<div class="toc_4"><a href="std_base64.html#_3390_encode">8.24.1.1 encode</a></div>
+<div class="toc_4"><a href="std_base64.html#_3395_decode">8.24.1.2 decode</a></div>
+</div>
+</div>
+</p>
+
+<p> Base64 kodiert Bin&auml;rdaten als ASCII-Zeichenkette, sodass sie &uuml;ber Medien &uuml;bertragen werden k&ouml;nnen, die nur f&uuml;r Text ausgelegt sind. Weitere Informationen finden Sie unter <a href="en.wikipedia.org/wiki/Base64"><a class="external" href="http://en.wikipedia.org">en.wikipedia.org</a>/wiki/Base64</a> und im Standard RFC 2045.</p>
+
+<!-- ..\include\std\base64.e -->
+
+<a name="_3388_routines"></a><a name="routines"></a><h3>8.24.1 Routinen</h3>
+<p> 
+<a name="base64encode"></a> </p>
+
+<!-- ..\include\std\base64.e -->
+
+<a name="_3390_encode"></a><a name="encode"></a><h4>8.24.1.1 encode</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/base64.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">base64</font>
+<font color="#0000FF">public function </font><font color="#330033">encode</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">in, </font><font color="#0000FF">integer </font><font color="#330033">wrap_column = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   kodiert in base64.</p>
+
+<!-- ..\include\std\base64.e -->
+
+<a name="_3391_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>in</tt> -- muss eine einfache Sequenz sein
+</li><li><tt>wrap_column</tt> -- Spalte, an der die base64-kodierte Nachricht umgebrochen wird; Vorgabe <tt>0</tt> bedeutet keinen Umbruch
+</li></ol>
+<!-- ..\include\std\base64.e -->
+
+<a name="_3392_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong>, die base64-Kodierung von <tt>in</tt>.</p>
+
+<!-- ..\include\std\base64.e -->
+
+<a name="_3393_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">puts</font><font color="#880033">(</font><font color="#330033">1, encode</font><font color="#993333">( </font><font color="#330033">"Hello Euphoria!"</font><font color="#993333">) </font><font color="#880033">)</font>
+<font color="#FF0055">--&gt; SGVsbG8gRXVwaG9yaWEh </font>
+</pre>
+
+<p> 
+<a name="base64decode"></a> </p>
+
+<!-- ..\include\std\base64.e -->
+
+<a name="_3395_decode"></a><a name="decode"></a><h4>8.24.1.2 decode</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/base64.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">base64</font>
+<font color="#0000FF">public function </font><font color="#330033">decode</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">in</font><font color="#880033">)</font>
+</pre>
+
+<p>   dekodiert aus base64.</p>
+
+<!-- ..\include\std\base64.e -->
+
+<a name="_3396_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>in</tt> -- muss eine einfache Sequenz der L&auml;nge <tt>4</tt> bis <tt>76</tt> sein.
+</li></ol>
+<!-- ..\include\std\base64.e -->
+
+<a name="_3397_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong>, die base256-Dekodierung der &uuml;bergebenen Sequenz. Die L&auml;nge der zu dekodierenden Daten muss ein Vielfaches von <tt>4</tt> sein.</p>
+
+<!-- ..\include\std\base64.e -->
+
+<a name="_3398_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Das aufrufende Programm muss Zeilenvorsch&uuml;be usw. vor dem Aufruf entfernen.</p>
+
+<p> 
+<!-- ..\include\std\math.e -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_wildcard.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Nach oben</a></td>
+									<td><a href="std_math.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Mitgelieferte Werkzeuge</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_wildcard.html">8.23 Platzhaltervergleich</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="apiref.html">8 API-Referenz</a>
+									</td>
+									<td width="20%">
+										<a href="std_math.html">8.25 Mathematik</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Versionshinweise</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

@@ -1,0 +1,589 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="de">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria-Handbuch</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			Suche nach dem Namen einer <b>Routine</b> oder <b>Konstante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_pretty.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Nach oben</a></td>
+									<td><a href="std_types.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Mitgelieferte Werkzeuge</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_pretty.html">8.9 Formatierte Ausgabe (Pretty Printing)</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="apiref.html">8 API-Referenz</a>
+									</td>
+									<td width="20%">
+										<a href="std_types.html">8.11 Typen - erweitert</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Versionshinweise</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\include\std\task.e -->
+
+<a name="_1841_multitasking"></a><a name="multitasking"></a><h2>8.10 Multitasking</h2>
+<p> <div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="std_task.html#_1841_multitasking">8.10 Multitasking</a></div>
+<div class="toc_3"><a href="std_task.html#_1842_generalnotes">8.10.1 Allgemeine Hinweise</a></div>
+<div class="toc_3"><a href="std_task.html#_1843_warning">8.10.2 Warnung</a></div>
+<div class="toc_3"><a href="std_task.html#_1844_routines">8.10.3 Routinen</a></div>
+<div class="toc_4"><a href="std_task.html#_1846_task_delay">8.10.3.1 task_delay</a></div>
+<div class="toc_4"><a href="std_task.html#_1851_task_clock_start">8.10.3.2 task_clock_start</a></div>
+<div class="toc_4"><a href="std_task.html#_1856_task_clock_stop">8.10.3.3 task_clock_stop</a></div>
+<div class="toc_4"><a href="std_task.html#_1860_task_create">8.10.3.4 task_create</a></div>
+<div class="toc_4"><a href="std_task.html#_1868_task_list">8.10.3.5 task_list</a></div>
+<div class="toc_4"><a href="std_task.html#_1874_task_schedule">8.10.3.6 task_schedule</a></div>
+<div class="toc_4"><a href="std_task.html#_1880_task_self">8.10.3.7 task_self</a></div>
+<div class="toc_4"><a href="std_task.html#_1885_task_status">8.10.3.8 task_status</a></div>
+<div class="toc_4"><a href="std_task.html#_1892_task_suspend">8.10.3.9 task_suspend</a></div>
+<div class="toc_4"><a href="std_task.html#_1898_task_yield">8.10.3.10 task_yield</a></div>
+</div>
+</div>
+</p>
+
+<!-- ..\include\std\task.e -->
+
+<a name="_1842_generalnotes"></a><a name="generalnotes"></a><h3>8.10.1 Allgemeine Hinweise</h3>
+<p> Einen vollst&auml;ndigen &Uuml;berblick &uuml;ber das Task-System gibt die Kurzanleitung <a href="tasking.html#_537_multitaskingineuphoria">Multitasking in Euphoria</a>.</p>
+
+<!-- ..\include\std\task.e -->
+
+<a name="_1843_warning"></a><a name="warning"></a><h3>8.10.2 Warnung</h3>
+<p> Das Task-System funktioniert noch nicht in gemeinsam genutzten Bibliotheken. Aufrufe von Task-Routinen, die in eine solche Bibliothek kompiliert werden, werden als NOP (keine Operation) ausgegeben und haben daher keine Wirkung.</p>
+
+<p> In k&uuml;nftigen Versionen von OpenEuphoria soll das Task-System auch in gemeinsam genutzten Bibliotheken funktionieren.</p>
+
+<!-- ..\include\std\task.e -->
+
+<a name="_1844_routines"></a><a name="routines"></a><h3>8.10.3 Routinen</h3>
+<p> 
+<a name="tasktask_delay"></a><a name="delay"></a> </p>
+
+<!-- ..\include\std\task.e -->
+
+<a name="_1846_task_delay"></a><a name="task_delay"></a><h4>8.10.3.1 task_delay</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/task.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">task</font>
+<font color="#0000FF">public procedure </font><font color="#330033">task_delay</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">delaytime</font><font color="#880033">)</font>
+</pre>
+
+<p>   h&auml;lt einen Task f&uuml;r kurze Zeit an, sodass andere Tasks inzwischen laufen k&ouml;nnen.</p>
+
+<!-- ..\include\std\task.e -->
+
+<a name="_1847_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>delaytime</tt> : ein Atom, die Dauer der Verz&ouml;gerung in Sekunden.
+</li></ol>
+<!-- ..\include\std\task.e -->
+
+<a name="_1848_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Diese Prozedur &auml;hnelt <a href="std_os.html#_1747_sleep">sleep</a>, l&auml;sst aber andere Tasks laufen, indem sie regelm&auml;&szlig;ig die Kontrolle abgibt. Wie bei <a href="std_os.html#_1747_sleep">sleep</a> muss das Argument keine Ganzzahl sein.</p>
+
+<!-- ..\include\std\task.e -->
+
+<a name="_1849_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_os.html#_1747_sleep">sleep</a></p>
+
+<p> 
+<a name="eutask_clock_start"></a><a name="clock_start"></a> </p>
+
+<!-- ..\include\std\task.e -->
+
+<a name="_1851_task_clock_start"></a><a name="task_clock_start"></a><h4>8.10.3.2 task_clock_start</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">procedure task_clock_start</font><font color="#880033">()</font>
+</pre>
+
+<p> startet die Uhr zur Einplanung von Echtzeit-Tasks erneut.</p>
+
+<!-- ..\include\std\task.e -->
+
+<a name="_1852_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Rufen Sie diese Routine einige Zeit nach <tt>task_clock_stop</tt> auf, wenn die Einplanung von Echtzeit-Tasks weitergehen soll.</p>
+
+<p> Mit <a href="std_task.html#_1856_task_clock_stop">task_clock_stop</a> und <tt>task_clock_start</tt> l&auml;sst sich die Einplanung von Echtzeit-Tasks einfrieren.</p>
+
+<p> <tt>task_clock_start</tt> verschiebt die geplanten Zeiten aller Echtzeit-Tasks um die seit dem Aufruf von <a href="std_task.html#_1856_task_clock_stop">task_clock_stop</a> vergangene Zeit. So kann ein Spiel, eine Simulation oder ein anderes Programm nahtlos weiterlaufen.</p>
+
+<p> Time-Share-Tasks sind nicht betroffen.</p>
+
+<!-- ..\include\std\task.e -->
+
+<a name="_1853_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#FF0055">-- freeze the game while the player answers the phone</font>
+<font color="#0000FF">task_clock_stop</font><font color="#880033">() </font>
+<font color="#0000FF">while get_key</font><font color="#880033">() </font><font color="#330033">= -1 </font><font color="#0000FF">do </font>
+<font color="#0000FF">end while </font>
+<font color="#0000FF">task_clock_start</font><font color="#880033">() </font>
+</pre>
+
+<!-- ..\include\std\task.e -->
+
+<a name="_1854_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_task.html#_1856_task_clock_stop">task_clock_stop</a>, <a href="std_task.html#_1874_task_schedule">task_schedule</a>, <a href="std_task.html#_1898_task_yield">task_yield</a>, <a href="std_task.html#_1892_task_suspend">task_suspend</a>, <a href="std_task.html#_1846_task_delay">task_delay</a></p>
+
+<p> 
+<a name="eutask_clock_stop"></a><a name="clock_stop"></a> </p>
+
+<!-- ..\include\std\task.e -->
+
+<a name="_1856_task_clock_stop"></a><a name="task_clock_stop"></a><h4>8.10.3.3 task_clock_stop</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">procedure task_clock_stop</font><font color="#880033">()</font>
+</pre>
+
+<p> h&auml;lt die Einplanung von Echtzeit-Tasks an.</p>
+
+<!-- ..\include\std\task.e -->
+
+<a name="_1857_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Rufen Sie <tt>task_clock_stop</tt> auf, wenn Sie die Einplanung von Echtzeit-Tasks unterbrechen m&ouml;chten, etwa um ein Spiel oder eine Simulation eine Zeit lang anzuhalten.</p>
+
+<p> Die Einplanung geht mit dem Aufruf von <a href="std_task.html#_1851_task_clock_start">task_clock_start</a> weiter.</p>
+
+<p> Time-Share-Tasks k&ouml;nnen weiterlaufen, ebenso der aktuelle Task, sofern er kein Echtzeit-Task ist und die Kontrolle abgibt.</p>
+
+<p> Die Funktion <a href="std_datetime.html#_983_time">time</a> ist davon nicht betroffen.</p>
+
+<!-- ..\include\std\task.e -->
+
+<a name="_1858_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_task.html#_1851_task_clock_start">task_clock_start</a>, <a href="std_task.html#_1874_task_schedule">task_schedule</a>, <a href="std_task.html#_1898_task_yield">task_yield</a>, <a href="std_task.html#_1892_task_suspend">task_suspend</a>, <a href="std_task.html#_1846_task_delay">task_delay</a></p>
+
+<p> 
+<a name="eutask_create"></a><a name="create"></a> </p>
+
+<!-- ..\include\std\task.e -->
+
+<a name="_1860_task_create"></a><a name="task_create"></a><h4>8.10.3.4 task_create</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function task_create</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">rid, </font><font color="#0000FF">sequence </font><font color="#330033">args</font><font color="#880033">)</font>
+</pre>
+
+<p> erzeugt einen neuen Task aus einer Prozedur und den ihr &uuml;bergebenen Argumenten.</p>
+
+<!-- ..\include\std\task.e -->
+
+<a name="_1861_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>rid</tt> : ein integer, die routine_id einer benutzerdefinierten Euphoria-Prozedur.
+</li><li><tt>args</tt> : eine Sequenz, die Liste der Argumente, die der Prozedur beim Start des Tasks &uuml;bergeben werden.
+</li></ol>
+<!-- ..\include\std\task.e -->
+
+<a name="_1862_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>Atom</strong>, eine vom System erzeugte Task-Kennung. Mit ihr wird dieser Task gegen&uuml;ber den anderen Multitasking-Routinen von Euphoria bezeichnet.</p>
+
+<!-- ..\include\std\task.e -->
+
+<a name="_1863_errors"></a><a name="errors"></a><h5>Fehler:</h5>
+<p> <tt>args</tt> darf h&ouml;chstens 12 Parameter enthalten.</p>
+
+<!-- ..\include\std\task.e -->
+
+<a name="_1864_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> <tt>task_create</tt> erzeugt einen neuen Task, startet ihn aber nicht. Daf&uuml;r m&uuml;ssen Sie <a href="std_task.html#_1874_task_schedule">task_schedule</a> aufrufen.</p>
+
+<p> Jeder Task hat seine eigenen privaten Variablen und seinen eigenen Aufrufstapel. Globale und lokale Variablen werden von allen Tasks gemeinsam verwendet.</p>
+
+<p> Bei einem Laufzeitfehler enth&auml;lt die R&uuml;ckverfolgung Informationen zu allen Tasks; der verursachende Task steht an erster Stelle.</p>
+
+<p> Es k&ouml;nnen viele Tasks erzeugt werden, die alle dieselbe Prozedur ausf&uuml;hren, eventuell mit verschiedenen Parametern.</p>
+
+<p> Ein Task kann nicht auf einer Funktion beruhen, da sich das Funktionsergebnis nicht verwenden lie&szlig;e.</p>
+
+<p> Jede Task-ID ist eindeutig. <tt>task_create</tt> gibt nie eine bereits vergebene Task-ID zur&uuml;ck. Task-IDs sind ganzzahlige Atome und k&ouml;nnen so gro&szlig; wie das gr&ouml;&szlig;te ganzzahlige Atom (15 Stellen) werden.</p>
+
+<!-- ..\include\std\task.e -->
+
+<a name="_1865_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">mytask = </font><font color="#0000FF">task_create</font><font color="#880033">(</font><font color="#0000FF">routine_id</font><font color="#993333">(</font><font color="#330033">"myproc"</font><font color="#993333">)</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">5, 9, </font><font color="#330033">"ABC"</font><font color="#993333">}</font><font color="#880033">)</font>
+</pre>
+
+<!-- ..\include\std\task.e -->
+
+<a name="_1866_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_task.html#_1874_task_schedule">task_schedule</a>, <a href="std_task.html#_1898_task_yield">task_yield</a>, <a href="std_task.html#_1892_task_suspend">task_suspend</a>, <a href="std_task.html#_1880_task_self">task_self</a></p>
+
+<p> 
+<a name="eutask_list"></a><a name="list"></a> </p>
+
+<!-- ..\include\std\task.e -->
+
+<a name="_1868_task_list"></a><a name="task_list"></a><h4>8.10.3.5 task_list</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function task_list</font><font color="#880033">()</font>
+</pre>
+
+<p> liefert eine Sequenz mit den Task-IDs aller aktiven oder angehaltenen Tasks.</p>
+
+<!-- ..\include\std\task.e -->
+
+<a name="_1869_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong> von Atomen, die Liste aller Tasks, die eingeplant sind oder werden k&ouml;nnen.</p>
+
+<!-- ..\include\std\task.e -->
+
+<a name="_1870_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Mit dieser Funktion erfahren Sie, welche Tasks derzeit existieren. Beendete Tasks sind nicht enthalten. Mit <a href="std_task.html#_1885_task_status">task_status</a> und einer Task-ID erfahren Sie mehr &uuml;ber einen bestimmten Task.</p>
+
+<!-- ..\include\std\task.e -->
+
+<a name="_1871_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">sequence </font><font color="#330033">tasks</font>
+
+<font color="#330033">tasks = </font><font color="#0000FF">task_list</font><font color="#880033">() </font>
+<font color="#0000FF">for </font><font color="#330033">i = 1 </font><font color="#0000FF">to length</font><font color="#880033">(</font><font color="#330033">tasks</font><font color="#880033">) </font><font color="#0000FF">do </font>
+<font color="#0000FF">    if task_status</font><font color="#880033">(</font><font color="#330033">tasks</font><font color="#993333">[</font><font color="#330033">i</font><font color="#993333">]</font><font color="#880033">) </font><font color="#330033">&gt; 0 </font><font color="#0000FF">then </font>
+<font color="#0000FF">        printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"task %d is active\n"</font><font color="#330033">, tasks</font><font color="#993333">[</font><font color="#330033">i</font><font color="#993333">]</font><font color="#880033">) </font>
+<font color="#0000FF">    end if </font>
+<font color="#0000FF">end for </font>
+</pre>
+
+<!-- ..\include\std\task.e -->
+
+<a name="_1872_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_task.html#_1885_task_status">task_status</a>, <a href="std_task.html#_1860_task_create">task_create</a>, <a href="std_task.html#_1874_task_schedule">task_schedule</a>, <a href="std_task.html#_1898_task_yield">task_yield</a>, <a href="std_task.html#_1892_task_suspend">task_suspend</a></p>
+
+<p> 
+<a name="eutask_schedule"></a><a name="schedule"></a> </p>
+
+<!-- ..\include\std\task.e -->
+
+<a name="_1874_task_schedule"></a><a name="task_schedule"></a><h4>8.10.3.6 task_schedule</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">procedure task_schedule</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">task_id, </font><font color="#0000FF">object </font><font color="#330033">schedule</font><font color="#880033">)</font>
+</pre>
+
+<p> plant einen Task anhand eines Einplanungsparameters ein.</p>
+
+<!-- ..\include\std\task.e -->
+
+<a name="_1875_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>task_id</tt> : ein Atom, die Kennung eines noch nicht beendeten Tasks.
+</li><li><tt>schedule</tt> : ein Objekt, das beschreibt, wann und wie oft der Task laufen soll.
+</li></ol>
+<!-- ..\include\std\task.e -->
+
+<a name="_1876_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> <tt>task_id</tt> muss von <a href="std_task.html#_1860_task_create">task_create</a> zur&uuml;ckgegeben worden sein.</p>
+
+<p> Der in das Euphoria-Laufzeitsystem eingebaute Task-Scheduler verwendet <tt>schedule</tt> als Richtschnur. Die gew&uuml;nschte Anzahl aufeinanderfolgender L&auml;ufe oder das gew&uuml;nschte Zeitfenster l&auml;sst sich nicht immer einhalten. So kann ein Task so lange die Kontrolle behalten, dass ein anderer sein Zeitfenster verpasst.</p>
+
+<p> <tt>schedule</tt> wird wie folgt ausgewertet:</p>
+
+<p> <tt>schedule</tt> ist ein integer:</p>
+
+<p> Damit wird <tt>task_id</tt> zum Time-Share-Task, und der Scheduler erf&auml;hrt, wie oft er den Task am St&uuml;ck ausf&uuml;hren soll, bevor andere Tasks in Betracht kommen. <tt>schedule</tt> muss dann gr&ouml;&szlig;er als null sein.</p>
+
+<p> Eine h&ouml;here Zahl erh&ouml;ht den CPU-Anteil des Tasks und verringert den der anderen Time-Share-Tasks. Finden Sie den besten Kompromiss durch Ausprobieren. Eine h&ouml;here Zahl macht das Programm au&szlig;erdem effizienter, da jeder tats&auml;chliche Task-Wechsel etwas Zeit kostet.</p>
+
+<p> <tt>schedule</tt> ist eine Sequenz:</p>
+
+<p> In diesem Fall muss es ein Paar positiver Atome sein. Damit wird <tt>task_id</tt> zum Echtzeit-Task. Das Paar gibt die minimale und maximale Wartezeit in Sekunden an, bevor der Task ausgef&uuml;hrt wird; der erste Wert ist das Minimum, der zweite das Maximum. Es legt auch den Zeitabstand f&uuml;r alle weiteren L&auml;ufe fest, bis <tt>task_schedule</tt> oder <a href="std_task.html#_1892_task_suspend">task_suspend</a> erneut aufgerufen wird.</p>
+
+<p> Echtzeit-Tasks haben h&ouml;here Priorit&auml;t. Time-Share-Tasks laufen, wenn kein Echtzeit-Task zur Ausf&uuml;hrung bereit ist.</p>
+
+<hr />
+Ein Task kann zwischen Echtzeit und Time-Share wechseln. Ma&szlig;geblich ist der letzte Aufruf von <tt>task_schedule</tt> f&uuml;r diesen Task. Der Scheduler f&uuml;hrt einen Echtzeit-Task nie vor Beginn seines Zeitfensters aus (Minimum im Paar <tt>{min, max}</tt>) und versucht, die Frist (Maximum) nicht zu vers&auml;umen.</p>
+
+<p> F&uuml;r genaues Timing k&ouml;nnen Sie f&uuml;r min und max denselben Wert angeben. Mit einem Zeitbereich geben Sie dem Scheduler jedoch Spielraum. Er kann Tasks dann effizienter einplanen und unproduktive Wartezeiten vermeiden. Muss der Scheduler warten, ruft er <a href="std_os.html#_1747_sleep">sleep</a> auf, sofern die Wartezeit nicht sehr kurz ist. Bei <a href="std_os.html#_1747_sleep">sleep</a> kann das Betriebssystem andere Programme ausf&uuml;hren.</p>
+
+<p> Minimum und Maximum k&ouml;nnen Bruchzahlen sein. Ist das Minimum kleiner als die Aufl&ouml;sung der Scheduler-Uhr (derzeit <tt>0.01</tt> Sekunden unter <em>Windows</em> oder <em>Unix</em>), ist eine genaue Einplanung nicht m&ouml;glich. Der Scheduler versucht dann, den Task mehrmals hintereinander auszuf&uuml;hren, um dem Wunsch nahezukommen.</p>
+
+<p> Verlangen Sie zum Beispiel ein Minimum von <tt>0.002</tt> Sekunden, versucht der Scheduler, Ihren Task <tt>0.01/0.002 = 5</tt>-mal hintereinander auszuf&uuml;hren, bevor er wartet, bis die Uhr um <tt>0.01</tt> weiterspringt. In den n&auml;chsten <tt>0.01</tt> Sekunden wird der Task (bis zu) weitere 5-mal ausgef&uuml;hrt usw., sofern er in einem Uhrtakt 5-mal abgeschlossen werden kann.</p>
+
+<p> Beim Programmstart l&auml;uft ein einziger Task. Er hat die Task-ID 0 und ist anfangs ein Time-Share-Task mit 1 Lauf je <a href="std_task.html#_1898_task_yield">task_yield</a>. Kein anderer Task kann laufen, bevor Task 0 <a href="std_task.html#_1898_task_yield">task_yield</a> ausf&uuml;hrt.</p>
+
+<p> Erreicht Task 0 (oberste Ebene) das Ende der Hauptdatei, endet das gesamte Programm, unabh&auml;ngig davon, welche anderen Tasks noch aktiv sind.</p>
+
+<p> Stellt der Scheduler fest, dass kein Task aktiv ist, also keiner je wieder laufen wird (auch nicht Task 0), beendet er das Programm mit dem Beendigungscode 0, &auml;hnlich wie <tt>abort(0)</tt>.</p>
+
+<!-- ..\include\std\task.e -->
+
+<a name="_1877_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#FF0055">-- Task t1 will be executed up to 10 times in a row before</font>
+<font color="#FF0055">-- other time-shared tasks are given control. If a real-time </font>
+<font color="#FF0055">-- task needs control, t1 will lose control to the real-time task. </font>
+<font color="#0000FF">task_schedule</font><font color="#880033">(</font><font color="#330033">t1, 10</font><font color="#880033">) </font>
+
+<font color="#FF0055">-- Task t2 will be scheduled to run some time between 4 and 5 seconds </font>
+<font color="#FF0055">-- from now. Barring any rescheduling of t2, it will continue to </font>
+<font color="#FF0055">-- execute every 4 to 5 seconds thereafter. </font>
+<font color="#0000FF">task_schedule</font><font color="#880033">(</font><font color="#330033">t2, </font><font color="#993333">{</font><font color="#330033">4, 5</font><font color="#993333">}</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\task.e -->
+
+<a name="_1878_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_task.html#_1860_task_create">task_create</a>, <a href="std_task.html#_1898_task_yield">task_yield</a>, <a href="std_task.html#_1892_task_suspend">task_suspend</a></p>
+
+<p> 
+<a name="eutask_self"></a><a name="self"></a> </p>
+
+<!-- ..\include\std\task.e -->
+
+<a name="_1880_task_self"></a><a name="task_self"></a><h4>8.10.3.7 task_self</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function task_self</font><font color="#880033">()</font>
+</pre>
+
+<p> gibt die Task-ID des aktuellen Tasks zur&uuml;ck.</p>
+
+<!-- ..\include\std\task.e -->
+
+<a name="_1881_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Dieser Wert wird ben&ouml;tigt, wenn ein Task sich selbst einplanen oder anhalten m&ouml;chte.</p>
+
+<!-- ..\include\std\task.e -->
+
+<a name="_1882_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#FF0055">-- schedule self</font>
+<font color="#0000FF">task_schedule</font><font color="#880033">(</font><font color="#0000FF">task_self</font><font color="#993333">()</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">5.9, 6.0</font><font color="#993333">}</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\task.e -->
+
+<a name="_1883_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_task.html#_1860_task_create">task_create</a>, <a href="std_task.html#_1874_task_schedule">task_schedule</a>, <a href="std_task.html#_1898_task_yield">task_yield</a>, <a href="std_task.html#_1892_task_suspend">task_suspend</a></p>
+
+<p> 
+<a name="eutask_status"></a><a name="status"></a> </p>
+
+<!-- ..\include\std\task.e -->
+
+<a name="_1885_task_status"></a><a name="task_status"></a><h4>8.10.3.8 task_status</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function task_status</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">task_id</font><font color="#880033">)</font>
+</pre>
+
+<p> gibt den Status eines Tasks zur&uuml;ck.</p>
+
+<!-- ..\include\std\task.e -->
+
+<a name="_1886_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>task_id</tt> : ein Atom, die ID des abgefragten Tasks.
+</li></ol>
+<!-- ..\include\std\task.e -->
+
+<a name="_1887_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>integer</strong>: </p>
+<ul><li>-1 -- Der Task existiert nicht oder ist beendet
+</li><li>0 -- Der Task ist angehalten
+</li><li>1 -- Der Task ist aktiv
+</li></ul>
+<!-- ..\include\std\task.e -->
+
+<a name="_1888_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Ein Task m&ouml;chte eventuell den Status anderer Tasks kennen, wenn er entscheidet, ob er mit einer Verarbeitung fortf&auml;hrt.</p>
+
+<!-- ..\include\std\task.e -->
+
+<a name="_1889_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">integer </font><font color="#330033">s</font>
+
+<font color="#330033">s = </font><font color="#0000FF">task_status</font><font color="#880033">(</font><font color="#330033">tid</font><font color="#880033">) </font>
+<font color="#0000FF">if </font><font color="#330033">s = 1 </font><font color="#0000FF">then </font>
+<font color="#0000FF">    puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"ACTIVE\n"</font><font color="#880033">) </font>
+<font color="#0000FF">elsif </font><font color="#330033">s = 0 </font><font color="#0000FF">then </font>
+<font color="#0000FF">    puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"SUSPENDED\n"</font><font color="#880033">) </font>
+<font color="#0000FF">else </font>
+<font color="#0000FF">    puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"DOESN'T EXIST\n"</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+</pre>
+
+<!-- ..\include\std\task.e -->
+
+<a name="_1890_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_task.html#_1868_task_list">task_list</a>, <a href="std_task.html#_1860_task_create">task_create</a>, <a href="std_task.html#_1874_task_schedule">task_schedule</a>, <a href="std_task.html#_1892_task_suspend">task_suspend</a></p>
+
+<p> 
+<a name="eutask_suspend"></a><a name="suspend"></a> </p>
+
+<!-- ..\include\std\task.e -->
+
+<a name="_1892_task_suspend"></a><a name="task_suspend"></a><h4>8.10.3.9 task_suspend</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">procedure task_suspend</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">task_id</font><font color="#880033">)</font>
+</pre>
+
+<p> h&auml;lt die Ausf&uuml;hrung eines Tasks an.</p>
+
+<!-- ..\include\std\task.e -->
+
+<a name="_1893_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>task_id</tt> : ein Atom, die ID des anzuhaltenden Tasks.
+</li></ol>
+<!-- ..\include\std\task.e -->
+
+<a name="_1894_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Ein angehaltener Task wird erst wieder ausgef&uuml;hrt, wenn f&uuml;r ihn <a href="std_task.html#_1874_task_schedule">task_schedule</a> aufgerufen wird.</p>
+
+<p> <tt>task_id</tt> ist eine von <a href="std_task.html#_1860_task_create">task_create</a> zur&uuml;ckgegebene Task-ID. - Jeder Task kann jeden anderen anhalten. H&auml;lt ein Task sich selbst an, wird dies wirksam, sobald er <a href="std_task.html#_1898_task_yield">task_yield</a> aufruft.</p>
+
+<p> Um einen Task zu beenden, halten Sie ihn an und planen ihn nie wieder ein. Eine Grundroutine <tt>task_kill</tt> gibt es nicht, weil untote Tasks zu viele Probleme und zu viel Verwirrung verursachten. Allgemein gilt: Nichts, was einen laufenden Task betrifft, kann wirksam werden, solange dieser die Kontrolle nicht abgegeben hat.</p>
+
+<!-- ..\include\std\task.e -->
+
+<a name="_1895_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#FF0055">-- suspend task 15</font>
+<font color="#0000FF">task_suspend</font><font color="#880033">(</font><font color="#330033">15</font><font color="#880033">) </font>
+
+<font color="#FF0055">-- suspend current task </font>
+<font color="#0000FF">task_suspend</font><font color="#880033">(</font><font color="#0000FF">task_self</font><font color="#993333">()</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\task.e -->
+
+<a name="_1896_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_task.html#_1860_task_create">task_create</a>, <a href="std_task.html#_1874_task_schedule">task_schedule</a>, <a href="std_task.html#_1880_task_self">task_self</a>, <a href="std_task.html#_1898_task_yield">task_yield</a></p>
+
+<p> 
+<a name="eutask_yield"></a><a name="yield"></a> </p>
+
+<!-- ..\include\std\task.e -->
+
+<a name="_1898_task_yield"></a><a name="task_yield"></a><h4>8.10.3.10 task_yield</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">procedure task_yield</font><font color="#880033">()</font>
+</pre>
+
+<p> gibt die Kontrolle an den Scheduler ab. Dieser kann dann einen anderen Task ausw&auml;hlen oder den aktuellen weiterlaufen lassen.</p>
+
+<!-- ..\include\std\task.e -->
+
+<a name="_1899_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Tasks sollten <tt>task_yield</tt> regelm&auml;&szlig;ig aufrufen, damit andere Tasks laufen k&ouml;nnen. Nur beim Aufruf von <tt>task_yield</tt> kann der Scheduler einem Task die Kontrolle entziehen. Das nennt man kooperatives Multitasking.</p>
+
+<p> Ein Task kann <tt>task_yield</tt> an vielen verschiedenen Stellen und in beliebiger Aufruftiefe aufrufen.</p>
+
+<p> Der Scheduler richtet sich nach dem aktuellen Einplanungsparameter (siehe <a href="std_task.html#_1874_task_schedule">task_schedule</a>), um zu bestimmen, wann er zum aktuellen Task zur&uuml;ckkehrt.</p>
+
+<p> Kehrt die Kontrolle zur&uuml;ck, geht es mit der Anweisung nach <tt>task_yield</tt> weiter. Aufrufstapel und private Variablen sind so wie beim Aufruf von <tt>task_yield</tt>. Globale und lokale Variablen k&ouml;nnen sich durch andere Tasks ge&auml;ndert haben.</p>
+
+<p> Tasks sollten <tt>task_yield</tt> oft genug aufrufen, damit Echtzeit-Tasks ihr Zeitfenster nicht verpassen und Time-Share-Tasks nicht &uuml;berm&auml;&szlig;ig lange blockiert werden. Andererseits kostet der Aufruf von <tt>task_yield</tt> etwas Aufwand, und etwas mehr, wenn tats&auml;chlich zu einem anderen Task gewechselt wird. L&auml;uft derselbe Task weiter, braucht <tt>task_yield</tt> weniger Zeit.</p>
+
+<p> Ein Task sollte <tt>task_yield</tt> nicht mitten in einer heiklen Operation aufrufen, die exklusiven Zugriff auf Daten erfordert. Sonst kann eine Race Condition entstehen, bei der ein Task die Operation eines anderen st&ouml;rt. In manchen F&auml;llen muss ein Task Daten als &bdquo;gesperrt&ldquo; oder &bdquo;freigegeben&ldquo; kennzeichnen, um das zu verhindern. Beim kooperativen Multitasking sind solche Probleme viel seltener als beim pr&auml;emptiven Multitasking anderer Sprachen.</p>
+
+<!-- ..\include\std\task.e -->
+
+<a name="_1900_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#FF0055">-- From Language war game.</font>
+<font color="#FF0055">-- This small task deducts life support energy from either the </font>
+<font color="#FF0055">-- large Euphoria ship or the small shuttle. </font>
+<font color="#FF0055">-- It seems to run "forever" in an infinite loop,  </font>
+<font color="#FF0055">-- but it's actually a real-time task that is called </font>
+<font color="#FF0055">-- every 1.7 to 1.8 seconds throughout the game. </font>
+<font color="#FF0055">-- It deducts either 3 units or 13 units of life support energy each time. </font>
+ 
+<font color="#0000FF">procedure </font><font color="#330033">task_life</font><font color="#880033">() </font>
+<font color="#FF0055">-- independent task: subtract life support energy  </font>
+<font color="#0000FF">    while </font><font color="#330033">TRUE </font><font color="#0000FF">do </font>
+<font color="#0000FF">        if </font><font color="#330033">shuttle </font><font color="#0000FF">then </font>
+<font color="#330033">            p_energy</font><font color="#880033">(</font><font color="#330033">-3</font><font color="#880033">) </font>
+<font color="#0000FF">        else </font>
+<font color="#330033">            p_energy</font><font color="#880033">(</font><font color="#330033">-13</font><font color="#880033">) </font>
+<font color="#0000FF">        end if </font>
+<font color="#0000FF">        task_yield</font><font color="#880033">() </font>
+<font color="#0000FF">    end while </font>
+<font color="#0000FF">end procedure </font>
+</pre>
+
+<!-- ..\include\std\task.e -->
+
+<a name="_1901_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_task.html#_1860_task_create">task_create</a>, <a href="std_task.html#_1874_task_schedule">task_schedule</a>, <a href="std_task.html#_1892_task_suspend">task_suspend</a></p>
+
+<p> 
+<!-- ..\include\std\types.e -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_pretty.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Nach oben</a></td>
+									<td><a href="std_types.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Mitgelieferte Werkzeuge</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_pretty.html">8.9 Formatierte Ausgabe (Pretty Printing)</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="apiref.html">8 API-Referenz</a>
+									</td>
+									<td width="20%">
+										<a href="std_types.html">8.11 Typen - erweitert</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Versionshinweise</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

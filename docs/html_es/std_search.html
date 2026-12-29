@@ -1,0 +1,1287 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="es">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria: el manual</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			b&uacute;squeda por nombre de <b>rutina</b> o de <b>constante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_get.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Arriba</a></td>
+									<td><a href="std_sequence.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Contenido</a></td>
+									<td><a href="key_index.html">&Iacute;ndice</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Herramientas incluidas</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_get.html">8.14 Rutinas de entrada</a>
+									</td>
+									<td width="20%">
+										Arriba: <a href="apiref.html">8 Referencia de la API</a>
+									</td>
+									<td width="20%">
+										<a href="std_sequence.html">8.16 Manipulaci&oacute;n de secuencias</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notas de la versi&oacute;n</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2271_searching"></a><a name="searching"></a><h2>8.15 B&uacute;squeda</h2>
+<p> <div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="std_search.html#_2271_searching">8.15 B&uacute;squeda</a></div>
+<div class="toc_3"><a href="std_search.html#_2272_equality">8.15.1 Igualdad</a></div>
+<div class="toc_4"><a href="std_search.html#_2274_compare">8.15.1.1 compare</a></div>
+<div class="toc_4"><a href="std_search.html#_2283_equal">8.15.1.2 equal</a></div>
+<div class="toc_3"><a href="std_search.html#_2290_finding">8.15.2 B&uacute;squeda</a></div>
+<div class="toc_4"><a href="std_search.html#_2292_find">8.15.2.1 find</a></div>
+<div class="toc_4"><a href="std_search.html#_2299_find_from">8.15.2.2 find_from</a></div>
+<div class="toc_4"><a href="std_search.html#_2302_find_any">8.15.2.3 find_any</a></div>
+<div class="toc_4"><a href="std_search.html#_2310_match_any">8.15.2.4 match_any</a></div>
+<div class="toc_4"><a href="std_search.html#_2317_find_each">8.15.2.5 find_each</a></div>
+<div class="toc_4"><a href="std_search.html#_2325_find_all">8.15.2.6 find_all</a></div>
+<div class="toc_4"><a href="std_search.html#_2331_find_all_but">8.15.2.7 find_all_but</a></div>
+<div class="toc_4"><a href="std_search.html#_2337_nested_any">8.15.2.8 NESTED_ANY</a></div>
+<div class="toc_4"><a href="std_search.html#_2339_nested_all">8.15.2.9 NESTED_ALL</a></div>
+<div class="toc_4"><a href="std_search.html#_2341_nested_index">8.15.2.10 NESTED_INDEX</a></div>
+<div class="toc_4"><a href="std_search.html#_2343_nested_backward">8.15.2.11 NESTED_BACKWARD</a></div>
+<div class="toc_4"><a href="std_search.html#_2345_find_nested">8.15.2.12 find_nested</a></div>
+<div class="toc_4"><a href="std_search.html#_2354_rfind">8.15.2.13 rfind</a></div>
+<div class="toc_4"><a href="std_search.html#_2362_find_replace">8.15.2.14 find_replace</a></div>
+<div class="toc_4"><a href="std_search.html#_2371_match_replace">8.15.2.15 match_replace</a></div>
+<div class="toc_4"><a href="std_search.html#_2381_binary_search">8.15.2.16 binary_search</a></div>
+<div class="toc_3"><a href="std_search.html#_2386_matching">8.15.3 Coincidencia</a></div>
+<div class="toc_4"><a href="std_search.html#_2388_match">8.15.3.1 match</a></div>
+<div class="toc_4"><a href="std_search.html#_2395_match_from">8.15.3.2 match_from</a></div>
+<div class="toc_4"><a href="std_search.html#_2399_match_all">8.15.3.3 match_all</a></div>
+<div class="toc_4"><a href="std_search.html#_2406_rmatch">8.15.3.4 rmatch</a></div>
+<div class="toc_4"><a href="std_search.html#_2413_begins">8.15.3.5 begins</a></div>
+<div class="toc_4"><a href="std_search.html#_2420_ends">8.15.3.6 ends</a></div>
+<div class="toc_4"><a href="std_search.html#_2427_is_in_range">8.15.3.7 is_in_range</a></div>
+<div class="toc_4"><a href="std_search.html#_2433_is_in_list">8.15.3.8 is_in_list</a></div>
+<div class="toc_4"><a href="std_search.html#_2438_lookup">8.15.3.9 lookup</a></div>
+<div class="toc_4"><a href="std_search.html#_2443_vlookup">8.15.3.10 vlookup</a></div>
+</div>
+</div>
+</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2272_equality"></a><a name="equality"></a><h3>8.15.1 Igualdad</h3>
+<p> 
+<a name="eucompare"></a> </p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2274_compare"></a><a name="compare"></a><h4>8.15.1.1 compare</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function compare</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">compared, </font><font color="#0000FF">object </font><font color="#330033">reference</font><font color="#880033">)</font>
+</pre>
+
+<p> compara dos elementos e indica si es menor, igual o mayor.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2275_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>compared</tt>: el objeto comparado
+</li><li><tt>reference</tt>: el objeto de referencia
+</li></ol>
+<!-- ..\include\std\search.e -->
+
+<a name="_2276_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>entero</strong>: </p>
+<ul><li>0 -- si los objetos son id&eacute;nticos
+</li><li>1 -- si <tt>compared</tt> es mayor que <tt>reference</tt>
+</li><li>-1 -- si <tt>compared</tt> es menor que <tt>reference</tt>
+</li></ul>
+<!-- ..\include\std\search.e -->
+
+<a name="_2277_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Los &aacute;tomos se consideran menores que las secuencias. Las secuencias se comparan alfab&eacute;ticamente desde el primer elemento, hasta encontrar una diferencia o agotar una de ellas. Los &aacute;tomos se comparan como n&uacute;meros reales corrientes.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2278_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">x = </font><font color="#0000FF">compare</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1,2,</font><font color="#0000FF">{</font><font color="#330033">3,</font><font color="#5500FF">{</font><font color="#330033">4</font><font color="#5500FF">}</font><font color="#0000FF">}</font><font color="#330033">,5</font><font color="#993333">}</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">2-1,1+1,</font><font color="#0000FF">{</font><font color="#330033">3,</font><font color="#5500FF">{</font><font color="#330033">4</font><font color="#5500FF">}</font><font color="#0000FF">}</font><font color="#330033">,6-1</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#FF0055">-- identical, x is 0 </font>
+</pre>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2279_example2"></a><a name="example2"></a><h5>Ejemplo 2:</h5>
+<pre class="examplecode"><font color="#0000FF">if compare</font><font color="#880033">(</font><font color="#330033">"ABC"</font><font color="#330033">, </font><font color="#330033">"ABCD"</font><font color="#880033">) </font><font color="#330033">&lt; 0 </font><font color="#0000FF">then   </font><font color="#FF0055">-- -1</font>
+<font color="#FF0055">    -- will be true: ABC is "less" because it is shorter </font>
+<font color="#0000FF">end if </font>
+</pre>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2280_example3"></a><a name="example3"></a><h5>Ejemplo 3:</h5>
+<pre class="examplecode"><font color="#330033">x = </font><font color="#0000FF">compare</font><font color="#880033">(</font><font color="#330033">'a'</font><font color="#330033">, </font><font color="#330033">"a"</font><font color="#880033">)</font>
+<font color="#FF0055">-- x will be -1 because 'a' is an atom </font>
+<font color="#FF0055">-- while "a" is a sequence </font>
+</pre>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2281_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_search.html#_2283_equal">equal</a>, <a href="lang_def.html#_91_relationaloperators">operadores relacionales</a>, <a href="lang_def.html#_94_operationsonsequences">operaciones con secuencias</a>, <a href="std_sort.html#_2896_sort">sort</a></p>
+
+<p> 
+<a name="euequal"></a> </p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2283_equal"></a><a name="equal"></a><h4>8.15.1.2 equal</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function equal</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">left, </font><font color="#0000FF">object </font><font color="#330033">right</font><font color="#880033">)</font>
+</pre>
+
+<p> compara dos objetos de Euphoria para ver si son iguales.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2284_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>left</tt>: uno de los objetos que se comparan
+</li><li><tt>right</tt>: el otro objeto
+</li></ol>
+<!-- ..\include\std\search.e -->
+
+<a name="_2285_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>entero</strong>: 1 si los dos objetos son id&eacute;nticos; si no, 0.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2286_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Equivale a la expresi&oacute;n: <tt>compare(left, right) = 0</tt>.</p>
+
+<p> Como la mayor&iacute;a de las rutinas incorporadas, es muy r&aacute;pida. No tiene el coste de una llamada a subrutina.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2287_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#0000FF">if equal</font><font color="#880033">(</font><font color="#330033">PI, 3.14</font><font color="#880033">) </font><font color="#0000FF">then</font>
+<font color="#0000FF">    puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"give me a better value for PI!\n"</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+</pre>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2288_example2"></a><a name="example2"></a><h5>Ejemplo 2:</h5>
+<pre class="examplecode"><font color="#0000FF">if equal</font><font color="#880033">(</font><font color="#330033">name, </font><font color="#330033">"George"</font><font color="#880033">) </font><font color="#0000FF">or equal</font><font color="#880033">(</font><font color="#330033">name, </font><font color="#330033">"GEORGE"</font><font color="#880033">) </font><font color="#0000FF">then</font>
+<font color="#0000FF">   puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"name is George\n"</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+</pre>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2289_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_search.html#_2274_compare">compare</a></p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2290_finding"></a><a name="finding"></a><h3>8.15.2 B&uacute;squeda</h3>
+<p> 
+<a name="eufind"></a> </p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2292_find"></a><a name="find"></a><h4>8.15.2.1 find</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function find</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">needle, </font><font color="#0000FF">sequence </font><font color="#330033">haystack, </font><font color="#0000FF">integer </font><font color="#330033">start</font><font color="#880033">)</font>
+</pre>
+
+<p> busca la primera aparici&oacute;n de una &laquo;aguja&raquo; como elemento de un &laquo;pajar&raquo;, desde la posici&oacute;n &laquo;start&raquo;.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2293_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>needle</tt>: un objeto cuya presencia se consulta
+</li><li><tt>haystack</tt>: una secuencia en la que se busca <tt>needle</tt>
+</li><li><tt>start</tt>: un entero, la posici&oacute;n donde empezar a buscar. 1 por defecto.
+</li></ol>
+<!-- ..\include\std\search.e -->
+
+<a name="_2294_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>entero</strong>: 0 si <tt>needle</tt> no est&aacute; en <tt>haystack</tt>; si no, el menor &iacute;ndice de un elemento de <tt>haystack</tt> igual a <tt>needle</tt>.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2295_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">location = </font><font color="#0000FF">find</font><font color="#880033">(</font><font color="#330033">11, </font><font color="#993333">{</font><font color="#330033">5, 8, 11, 2, 3</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#FF0055">-- location is set to 3 </font>
+</pre>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2296_example2"></a><a name="example2"></a><h5>Ejemplo 2:</h5>
+<pre class="examplecode"><font color="#330033">names = </font><font color="#880033">{</font><font color="#330033">"fred"</font><font color="#330033">, </font><font color="#330033">"rob"</font><font color="#330033">, </font><font color="#330033">"george"</font><font color="#330033">, </font><font color="#330033">"mary"</font><font color="#330033">, </font><font color="#330033">""</font><font color="#880033">}</font>
+<font color="#330033">location = </font><font color="#0000FF">find</font><font color="#880033">(</font><font color="#330033">"mary"</font><font color="#330033">, names</font><font color="#880033">) </font>
+<font color="#FF0055">-- location is set to 4 </font>
+</pre>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2297_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_search.html#_2292_find">find</a>, <a href="std_search.html#_2388_match">match</a>, <a href="std_search.html#_2274_compare">compare</a></p>
+
+<p> 
+<a name="eufind_from"></a><a name="from"></a> </p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2299_find_from"></a><a name="find_from"></a><h4>8.15.2.2 find_from</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function </font><font color="#330033">find_from</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">needle, </font><font color="#0000FF">object </font><font color="#330033">haystack, </font><font color="#0000FF">integer </font><font color="#330033">start</font><font color="#880033">)</font>
+</pre>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2300_deprecated"></a><a name="deprecated"></a><h5>En desuso:</h5>
+<p> En desuso desde la versi&oacute;n 4.0.0</p>
+
+<p> Desde Euphoria 4.0.0, los par&aacute;metros de procedimientos y funciones pueden tener valores por defecto. Por eso la funci&oacute;n incorporada <a href="std_search.html#_2292_find">find</a> tiene ahora un par&aacute;metro <tt>start</tt>, que por defecto es el principio de la secuencia. As&iacute; <a href="std_search.html#_2292_find">find</a> hace exactamente lo mismo que <tt>find_from</tt>. En una versi&oacute;n futura de Euphoria a&uacute;n sin determinar, <tt>find_from</tt> se eliminar&aacute;.</p>
+
+<p> 
+<a name="searchfind_any"></a><a name="any"></a> </p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2302_find_any"></a><a name="find_any"></a><h4>8.15.2.3 find_any</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/search.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">search</font>
+<font color="#0000FF">public function </font><font color="#330033">find_any</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">needles, </font><font color="#0000FF">sequence </font><font color="#330033">haystack, </font><font color="#0000FF">integer </font><font color="#330033">start = 1</font><font color="#880033">)</font>
+</pre>
+
+<p>   busca en una secuencia cualquier elemento de una lista. Devuelve la posici&oacute;n de la primera coincidencia.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2303_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>needles</tt>: una secuencia, la lista de elementos que se buscan
+</li><li><tt>haystack</tt>: una secuencia en la que se buscan las &laquo;agujas&raquo;
+</li><li><tt>start</tt>: un entero, el punto de partida de la b&uacute;squeda. 1 por defecto.
+</li></ol>
+<!-- ..\include\std\search.e -->
+
+<a name="_2304_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>entero</strong>, el menor &iacute;ndice en <tt>haystack</tt> de un elemento de <tt>needles</tt>, o 0 si no se encuentra ninguno.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2305_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Esta funci&oacute;n se puede aplicar a una cadena o a una secuencia compleja.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2306_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">location = find_any</font><font color="#880033">(</font><font color="#330033">"aeiou"</font><font color="#330033">, </font><font color="#330033">"John Smith"</font><font color="#330033">, 3</font><font color="#880033">)</font>
+<font color="#FF0055">-- location is 8 </font>
+</pre>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2307_example2"></a><a name="example2"></a><h5>Ejemplo 2:</h5>
+<pre class="examplecode"><font color="#330033">location = find_any</font><font color="#880033">(</font><font color="#330033">"aeiou"</font><font color="#330033">, </font><font color="#330033">"John Doe"</font><font color="#880033">)</font>
+<font color="#FF0055">-- location is 2 </font>
+</pre>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2308_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_search.html#_2292_find">find</a></p>
+
+<p> 
+<a name="searchmatch_any"></a><a name="any"></a> </p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2310_match_any"></a><a name="match_any"></a><h4>8.15.2.4 match_any</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/search.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">search</font>
+<font color="#0000FF">public function </font><font color="#330033">match_any</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">needles, </font><font color="#0000FF">sequence </font><font color="#330033">haystack, </font><font color="#0000FF">integer </font><font color="#330033">start = 1</font><font color="#880033">)</font>
+</pre>
+
+<p>   determina si alg&uacute;n elemento de <tt>needles</tt> est&aacute; en <tt>haystack</tt>.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2311_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>needles</tt>: una secuencia, la lista de elementos que se buscan
+</li><li><tt>haystack</tt>: una secuencia en la que se buscan las &laquo;agujas&raquo;
+</li><li><tt>start</tt>: un entero, el punto de partida de la b&uacute;squeda. 1 por defecto.
+</li></ol>
+<!-- ..\include\std\search.e -->
+
+<a name="_2312_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>entero</strong>: 0 si no hay coincidencias, 1 si hay alguna.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2313_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Esta funci&oacute;n se puede aplicar a una cadena o a una secuencia compleja. Una secuencia needles vac&iacute;a da siempre 0.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2314_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">ok = match_any</font><font color="#880033">(</font><font color="#330033">"aeiou"</font><font color="#330033">, </font><font color="#330033">"John Smith"</font><font color="#880033">)</font>
+<font color="#FF0055">-- okay is 1 </font>
+<font color="#330033">ok = match_any</font><font color="#880033">(</font><font color="#330033">"xyz"</font><font color="#330033">, </font><font color="#330033">"John Smith" </font><font color="#880033">) </font>
+<font color="#FF0055">-- okay is 0 </font>
+</pre>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2315_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_search.html#_2302_find_any">find_any</a></p>
+
+<p> 
+<a name="searchfind_each"></a><a name="each"></a> </p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2317_find_each"></a><a name="find_each"></a><h4>8.15.2.5 find_each</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/search.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">search</font>
+<font color="#0000FF">public function </font><font color="#330033">find_each</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">needles, </font><font color="#0000FF">sequence </font><font color="#330033">haystack, </font><font color="#0000FF">integer </font><font color="#330033">start = 1</font><font color="#880033">)</font>
+</pre>
+
+<p>   busca en haystack todas las apariciones de cualquier elemento de needles. Devuelve una lista de &iacute;ndices.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2318_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>needles</tt>: una secuencia, la lista de elementos que se buscan
+</li><li><tt>haystack</tt>: una secuencia en la que se buscan las &laquo;agujas&raquo;
+</li><li><tt>start</tt>: un entero, el punto de partida de la b&uacute;squeda. 1 por defecto.
+</li></ol>
+<!-- ..\include\std\search.e -->
+
+<a name="_2319_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Una <strong>secuencia</strong>, la lista de &iacute;ndices de <tt>haystack</tt> que designan un elemento que tambi&eacute;n est&aacute; en <tt>needles</tt>.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2320_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Esta funci&oacute;n se puede aplicar a una cadena o a una secuencia compleja.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2321_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">location = find_each</font><font color="#880033">(</font><font color="#330033">"aeiou"</font><font color="#330033">, </font><font color="#330033">"John Smith"</font><font color="#330033">, 3</font><font color="#880033">)</font>
+<font color="#FF0055">-- location is {8} </font>
+</pre>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2322_example2"></a><a name="example2"></a><h5>Ejemplo 2:</h5>
+<pre class="examplecode"><font color="#330033">location = find_each</font><font color="#880033">(</font><font color="#330033">"aeiou"</font><font color="#330033">, </font><font color="#330033">"John Doe"</font><font color="#880033">)</font>
+<font color="#FF0055">-- location is {2,7,8} </font>
+</pre>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2323_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_search.html#_2292_find">find</a>, <a href="std_search.html#_2302_find_any">find_any</a></p>
+
+<p> 
+<a name="searchfind_all"></a><a name="all"></a> </p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2325_find_all"></a><a name="find_all"></a><h4>8.15.2.6 find_all</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/search.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">search</font>
+<font color="#0000FF">public function </font><font color="#330033">find_all</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">needle, </font><font color="#0000FF">sequence </font><font color="#330033">haystack, </font><font color="#0000FF">integer </font><font color="#330033">start = 1</font><font color="#880033">)</font>
+</pre>
+
+<p>   busca todas las apariciones de un objeto en una secuencia, desde un punto indicado.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2326_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>needle</tt>: un objeto, lo que se busca
+</li><li><tt>haystack</tt>: la secuencia en la que se busca
+</li><li><tt>start</tt>: un entero, el &iacute;ndice de partida (1 por defecto)
+</li></ol>
+<!-- ..\include\std\search.e -->
+
+<a name="_2327_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Una <strong>secuencia</strong>, la lista de todos los &iacute;ndices no menores que <tt>start</tt> de elementos de <tt>haystack</tt> iguales a <tt>needle</tt>. Est&aacute; vac&iacute;a si no hay coincidencias.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2328_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">s = find_all</font><font color="#880033">(</font><font color="#330033">'A'</font><font color="#330033">, </font><font color="#330033">"ABCABAB"</font><font color="#880033">)</font>
+<font color="#FF0055">-- s is {1,4,6} </font>
+</pre>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2329_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_search.html#_2292_find">find</a>, <a href="std_search.html#_2388_match">match</a>, <a href="std_search.html#_2399_match_all">match_all</a></p>
+
+<p> 
+<a name="searchfind_all_but"></a><a name="all_but"></a> </p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2331_find_all_but"></a><a name="find_all_but"></a><h4>8.15.2.7 find_all_but</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/search.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">search</font>
+<font color="#0000FF">public function </font><font color="#330033">find_all_but</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">needle, </font><font color="#0000FF">sequence </font><font color="#330033">haystack, </font><font color="#0000FF">integer </font><font color="#330033">start = 1</font><font color="#880033">)</font>
+</pre>
+
+<p>   busca en una secuencia, desde un punto indicado, todo lo que no es un objeto dado.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2332_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>needle</tt>: un objeto, lo que se busca
+</li><li><tt>haystack</tt>: la secuencia en la que se busca
+</li><li><tt>start</tt>: un entero, el &iacute;ndice de partida (1 por defecto)
+</li></ol>
+<!-- ..\include\std\search.e -->
+
+<a name="_2333_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Una <strong>secuencia</strong>, la lista de todos los &iacute;ndices no menores que <tt>start</tt> de elementos de <tt>haystack</tt> distintos de <tt>needle</tt>. Est&aacute; vac&iacute;a si <tt>haystack</tt> solo se compone de <tt>needle</tt>.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2334_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">s = find_all_but</font><font color="#880033">(</font><font color="#330033">'A'</font><font color="#330033">, </font><font color="#330033">"ABCABAB"</font><font color="#880033">)</font>
+<font color="#FF0055">-- s is {2,3,5,7} </font>
+</pre>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2335_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_search.html#_2325_find_all">find_all</a>, <a href="std_search.html#_2388_match">match</a>, <a href="std_search.html#_2399_match_all">match_all</a></p>
+
+<p> 
+<a name="searchnested_any"></a><a name="any"></a> </p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2337_nested_any"></a><a name="nested_any"></a><h4>8.15.2.8 NESTED_ANY</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/search.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">search</font>
+<font color="#0000FF">public constant </font><font color="#330033">NESTED_ANY</font>
+</pre>
+
+<p> 
+<a name="searchnested_all"></a><a name="all"></a> </p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2339_nested_all"></a><a name="nested_all"></a><h4>8.15.2.9 NESTED_ALL</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/search.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">search</font>
+<font color="#0000FF">public constant </font><font color="#330033">NESTED_ALL</font>
+</pre>
+
+<p> 
+<a name="searchnested_index"></a><a name="index"></a> </p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2341_nested_index"></a><a name="nested_index"></a><h4>8.15.2.10 NESTED_INDEX</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/search.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">search</font>
+<font color="#0000FF">public constant </font><font color="#330033">NESTED_INDEX</font>
+</pre>
+
+<p> 
+<a name="searchnested_backward"></a><a name="backward"></a> </p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2343_nested_backward"></a><a name="nested_backward"></a><h4>8.15.2.11 NESTED_BACKWARD</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/search.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">search</font>
+<font color="#0000FF">public constant </font><font color="#330033">NESTED_BACKWARD</font>
+</pre>
+
+<p> 
+<a name="searchfind_nested"></a><a name="nested"></a> </p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2345_find_nested"></a><a name="find_nested"></a><h4>8.15.2.12 find_nested</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/search.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">search</font>
+<font color="#0000FF">public function </font><font color="#330033">find_nested</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">needle, </font><font color="#0000FF">sequence </font><font color="#330033">haystack, </font><font color="#0000FF">integer </font><font color="#330033">flags = 0,</font>
+<font color="#0000FF">        integer </font><font color="#330033">rtn_id = types :NO_ROUTINE_ID</font><font color="#880033">)</font>
+</pre>
+
+<p>   busca cualquier objeto (de una lista) en una secuencia de forma y anidamiento cualesquiera.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2346_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>needle</tt>: un objeto, lo que se busca o una lista de elementos que se buscan
+</li><li><tt>haystack</tt>: una secuencia, donde se busca
+</li><li><tt>flags</tt>: opciones de la funci&oacute;n; v&eacute;ase la secci&oacute;n Comentarios. 0 por defecto.
+</li><li><tt>routine</tt>: un entero, el routine_id de una funci&oacute;n equal/find del usuario. <a href="std_types.html#typesno_routine_id">types:NO_ROUTINE_ID</a> por defecto.
+</li></ol>
+<!-- ..\include\std\search.e -->
+
+<a name="_2347_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Una <strong>secuencia</strong>, quiz&aacute; vac&iacute;a, de resultados, uno por coincidencia.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2348_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Cada elemento de la secuencia devuelta es una secuencia de &iacute;ndices o un par {secuencia de &iacute;ndices, &iacute;ndice en <tt>needle</tt>}.</p>
+
+<p> Los siguientes indicadores permiten afinar la b&uacute;squeda: </p>
+<ul><li><tt>NESTED_BACKWARD</tt> -- si est&aacute; en <tt>flags</tt>, se busca hacia atr&aacute;s. Por defecto, hacia delante.
+</li><li><tt>NESTED_ALL</tt> -- si est&aacute; en <tt>flags</tt>, se buscan todas las apariciones. Por defecto, solo una.
+</li><li><tt>NESTED_ANY</tt> -- si est&aacute; en <tt>flags</tt>, <tt>needle</tt> es una lista de elementos que se buscan. No es el valor por defecto.
+</li><li><tt>NESTED_INDEXES</tt> -- si est&aacute; en <tt>flags</tt>, cada resultado es un par {posici&oacute;n, &iacute;ndice en <tt>needle</tt>}. Por defecto solo se devuelve la posici&oacute;n.
+</li></ul>
+<p>Si <tt>s</tt> es una lista de &iacute;ndices, o posici&oacute;n, de la secuencia devuelta, entonces <tt>fetch(haystack, s) = needle</tt>.</p>
+
+<p> Si se indica un identificador de rutina, esta debe comportarse como <a href="std_search.html#_2283_equal">equal</a> sin el indicador <tt>NESTED_ANY</tt>, y como <a href="std_search.html#_2292_find">find</a> con &eacute;l. Recibe el elemento actual de <tt>haystack</tt> y <tt>needle</tt>. El entero devuelto se interpreta como si procediera de <a href="std_search.html#_2283_equal">equal</a> o <a href="std_search.html#_2292_find">find</a>.</p>
+
+<p> Si se indica <tt>NESTED_ANY</tt> y <tt>needle</tt> es un &aacute;tomo, el indicador se quita.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2349_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#0000FF">sequence </font><font color="#330033">s = find_nested</font><font color="#880033">(</font><font color="#330033">3, </font><font color="#993333">{</font><font color="#330033">5, </font><font color="#0000FF">{</font><font color="#330033">4, </font><font color="#5500FF">{</font><font color="#330033">3, </font><font color="#00FF00">{</font><font color="#330033">2</font><font color="#00FF00">}</font><font color="#5500FF">}</font><font color="#0000FF">}</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#FF0055">-- s is {2 ,2 ,1} </font>
+</pre>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2350_example2"></a><a name="example2"></a><h5>Ejemplo 2:</h5>
+<pre class="examplecode"><font color="#0000FF">sequence </font><font color="#330033">s = find_nested</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">3, 2</font><font color="#993333">}</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">1, 3, </font><font color="#0000FF">{</font><font color="#330033">2,3</font><font color="#0000FF">}</font><font color="#993333">}</font><font color="#330033">,</font>
+<font color="#330033">                                   NESTED_ANY + NESTED_BACKWARD + NESTED_ALL</font><font color="#880033">) </font>
+<font color="#FF0055">-- s is {{3,2}, {3,1}, {2}} </font>
+</pre>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2351_example3"></a><a name="example3"></a><h5>Ejemplo 3:</h5>
+<pre class="examplecode"><font color="#0000FF">sequence </font><font color="#330033">s = find_nested</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">3, 2</font><font color="#993333">}</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">1, 3, </font><font color="#0000FF">{</font><font color="#330033">2,3</font><font color="#0000FF">}</font><font color="#993333">}</font><font color="#330033">,</font>
+<font color="#330033">                                    NESTED_ANY + NESTED_INDEXES + NESTED_ALL</font><font color="#880033">) </font>
+<font color="#FF0055">-- s is {{{2}, 1}, {{3, 1}, 2}, {{3, 2}, 1}} </font>
+</pre>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2352_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_search.html#_2292_find">find</a>, <a href="std_search.html#_2354_rfind">rfind</a>, <a href="std_search.html#_2302_find_any">find_any</a>, <a href="std_sequence.html#_2471_fetch">fetch</a></p>
+
+<p> 
+<a name="searchrfind"></a> </p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2354_rfind"></a><a name="rfind"></a><h4>8.15.2.13 rfind</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/search.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">search</font>
+<font color="#0000FF">public function </font><font color="#330033">rfind</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">needle, </font><font color="#0000FF">sequence </font><font color="#330033">haystack, </font><font color="#0000FF">integer </font><font color="#330033">start = </font><font color="#0000FF">length</font><font color="#993333">(</font><font color="#330033">haystack</font><font color="#993333">)</font><font color="#880033">)</font>
+</pre>
+
+<p>   busca una aguja en un pajar en orden inverso.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2355_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>needle</tt>: un objeto que se busca
+</li><li><tt>haystack</tt>: la secuencia en la que se busca
+</li><li><tt>start</tt>: un entero, el &iacute;ndice de partida (length(<tt>haystack</tt>) por defecto)
+</li></ol>
+<!-- ..\include\std\search.e -->
+
+<a name="_2356_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>entero</strong>: 0 si <tt>needle</tt> no aparece en <tt>haystack</tt> antes del &iacute;ndice <tt>start</tt>; si no, el mayor de esos &iacute;ndices.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2357_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Si <tt>start</tt> es menor que 1, se suma una vez a length(<tt>haystack</tt>) para designar una posici&oacute;n contada desde el final. As&iacute;, si <tt>start</tt> es -1, el primer elemento que se examina de <tt>haystack</tt> es <tt>haystack[$-1]</tt>, luego <tt>haystack[$-2]</tt>, etc.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2358_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">location = rfind</font><font color="#880033">(</font><font color="#330033">11, </font><font color="#993333">{</font><font color="#330033">5, 8, 11, 2, 11, 3</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#FF0055">-- location is set to 5 </font>
+</pre>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2359_example2"></a><a name="example2"></a><h5>Ejemplo 2:</h5>
+<pre class="examplecode"><font color="#330033">names = </font><font color="#880033">{</font><font color="#330033">"fred"</font><font color="#330033">, </font><font color="#330033">"rob"</font><font color="#330033">, </font><font color="#330033">"rob"</font><font color="#330033">, </font><font color="#330033">"george"</font><font color="#330033">, </font><font color="#330033">"mary"</font><font color="#880033">}</font>
+<font color="#330033">location = rfind</font><font color="#880033">(</font><font color="#330033">"rob"</font><font color="#330033">, names</font><font color="#880033">) </font>
+<font color="#FF0055">-- location is set to 3 </font>
+<font color="#330033">location = rfind</font><font color="#880033">(</font><font color="#330033">"rob"</font><font color="#330033">, names, -4</font><font color="#880033">) </font>
+<font color="#FF0055">-- location is set to 2 </font>
+</pre>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2360_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_search.html#_2292_find">find</a>, <a href="std_search.html#_2406_rmatch">rmatch</a></p>
+
+<p> 
+<a name="searchfind_replace"></a><a name="replace"></a> </p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2362_find_replace"></a><a name="find_replace"></a><h4>8.15.2.14 find_replace</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/search.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">search</font>
+<font color="#0000FF">public function </font><font color="#330033">find_replace</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">needle, </font><font color="#0000FF">sequence </font><font color="#330033">haystack, </font><font color="#0000FF">object </font><font color="#330033">replacement,</font>
+<font color="#0000FF">        integer </font><font color="#330033">max = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   busca <tt>needle</tt> en <tt>haystack</tt> y sustituye todas las apariciones, o hasta <tt>max</tt>, por <tt>replacement</tt>.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2363_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>needle</tt>: un objeto que se busca y quiz&aacute; se sustituye
+</li><li><tt>haystack</tt>: la secuencia que se examina
+</li><li><tt>replacement</tt>: un objeto que sustituye a cualquier (primera) aparici&oacute;n de <tt>needle</tt>
+</li><li><tt>max</tt>: un entero, 0 para sustituir todas las apariciones
+</li></ol>
+<!-- ..\include\std\search.e -->
+
+<a name="_2364_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Una <strong>secuencia</strong>, el <tt>haystack</tt> modificado.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2365_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Las sustituciones no se aplican recursivamente a la parte de <tt>haystack</tt> ya modificada.</p>
+
+<p> Si <tt>max</tt> es 0 o menos, cada aparici&oacute;n de <tt>needle</tt> en <tt>haystack</tt> se sustituye por <tt>replacement</tt>. Si no, solo las <tt>max</tt> primeras.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2366_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">s = find_replace</font><font color="#880033">(</font><font color="#330033">'b'</font><font color="#330033">, </font><font color="#330033">"The batty book was all but in Canada."</font><font color="#330033">, </font><font color="#330033">'c'</font><font color="#330033">, 0</font><font color="#880033">)</font>
+<font color="#FF0055">-- s is "The catty cook was all cut in Canada." </font>
+</pre>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2367_example2"></a><a name="example2"></a><h5>Ejemplo 2:</h5>
+<pre class="examplecode"><font color="#330033">s = find_replace</font><font color="#880033">(</font><font color="#330033">'/'</font><font color="#330033">, </font><font color="#330033">"/euphoria/demo/unix"</font><font color="#330033">, </font><font color="#330033">'\\'</font><font color="#330033">, 2</font><font color="#880033">)</font>
+<font color="#FF0055">-- s is "\\euphoria\\demo/unix" </font>
+</pre>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2368_example3"></a><a name="example3"></a><h5>Ejemplo 3:</h5>
+<pre class="examplecode"><font color="#330033">s = find_replace</font><font color="#880033">(</font><font color="#330033">"theater"</font><font color="#330033">, </font><font color="#993333">{ </font><font color="#330033">"the"</font><font color="#330033">, </font><font color="#330033">"theater"</font><font color="#330033">, </font><font color="#330033">"theif" </font><font color="#993333">}</font><font color="#330033">, </font><font color="#330033">"theatre"</font><font color="#880033">)</font>
+<font color="#FF0055">-- s is { "the", "theatre", "theif" } </font>
+</pre>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2369_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_search.html#_2292_find">find</a>, <a href="std_sequence.html#_2718_replace">replace</a>, <a href="std_search.html#_2371_match_replace">match_replace</a></p>
+
+<p> 
+<a name="searchmatch_replace"></a><a name="replace"></a> </p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2371_match_replace"></a><a name="match_replace"></a><h4>8.15.2.15 match_replace</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/search.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">search</font>
+<font color="#0000FF">public function </font><font color="#330033">match_replace</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">needle, </font><font color="#0000FF">sequence </font><font color="#330033">haystack, </font><font color="#0000FF">object </font><font color="#330033">replacement,</font>
+<font color="#0000FF">        integer </font><font color="#330033">max = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   busca una &laquo;aguja&raquo; en un &laquo;pajar&raquo; y sustituye todas las apariciones, o solo las primeras.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2372_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>needle</tt>: una secuencia no vac&iacute;a o un &aacute;tomo que se busca y quiz&aacute; se sustituye
+</li><li><tt>haystack</tt>: la secuencia que se examina
+</li><li><tt>replacement</tt>: un objeto que sustituye a cualquier (primera) aparici&oacute;n de <tt>needle</tt>
+</li><li><tt>max</tt>: un entero, 0 para sustituir todas las apariciones
+</li></ol>
+<!-- ..\include\std\search.e -->
+
+<a name="_2373_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Una <strong>secuencia</strong>, el <tt>haystack</tt> modificado.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2374_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Las sustituciones no se aplican recursivamente a la parte de <tt>haystack</tt> ya modificada.</p>
+
+<p> Si <tt>max</tt> es 0 o menos, cada aparici&oacute;n de <tt>needle</tt> en <tt>haystack</tt> se sustituye por <tt>replacement</tt>. Si no, solo las <tt>max</tt> primeras.</p>
+
+<p> Si <tt>needle</tt> o <tt>replacement</tt> son &aacute;tomos, se tratan como una secuencia de longitud 1 que contiene ese &aacute;tomo.</p>
+
+<p> Si <tt>needle</tt> es una secuencia vac&iacute;a, se produce un error y su programa termina.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2375_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">s = match_replace</font><font color="#880033">(</font><font color="#330033">"the"</font><font color="#330033">, </font><font color="#330033">"the cat ate the food under the table"</font><font color="#330033">, </font><font color="#330033">"THE"</font><font color="#330033">, 0</font><font color="#880033">)</font>
+<font color="#FF0055">-- s is "THE cat ate THE food under THE table" </font>
+</pre>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2376_example2"></a><a name="example2"></a><h5>Ejemplo 2:</h5>
+<pre class="examplecode"><font color="#330033">s = match_replace</font><font color="#880033">(</font><font color="#330033">"the"</font><font color="#330033">, </font><font color="#330033">"the cat ate the food under the table"</font><font color="#330033">, </font><font color="#330033">"THE"</font><font color="#330033">, 2</font><font color="#880033">)</font>
+<font color="#FF0055">-- s is "THE cat ate THE food under the table" </font>
+</pre>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2377_example3"></a><a name="example3"></a><h5>Ejemplo 3:</h5>
+<pre class="examplecode"><font color="#330033">s = match_replace</font><font color="#880033">(</font><font color="#330033">'/'</font><font color="#330033">, </font><font color="#330033">"/euphoria/demo/unix"</font><font color="#330033">, </font><font color="#330033">'\\'</font><font color="#330033">, 2</font><font color="#880033">)</font>
+<font color="#FF0055">-- s is "\\euphoria\\demo/unix" </font>
+</pre>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2378_example4"></a><a name="example4"></a><h5>Ejemplo 4:</h5>
+<pre class="examplecode"><font color="#330033">s = match_replace</font><font color="#880033">(</font><font color="#330033">'a'</font><font color="#330033">, </font><font color="#330033">"abracadabra"</font><font color="#330033">, </font><font color="#330033">'X'</font><font color="#880033">)</font>
+<font color="#FF0055">-- s is now "XbrXcXdXbrX" </font>
+<font color="#330033">s = match_replace</font><font color="#880033">(</font><font color="#330033">"ra"</font><font color="#330033">, </font><font color="#330033">"abracadabra"</font><font color="#330033">, </font><font color="#330033">'X'</font><font color="#880033">) </font>
+<font color="#FF0055">-- s is now "abXcadabX" </font>
+<font color="#330033">s = match_replace</font><font color="#880033">(</font><font color="#330033">"a"</font><font color="#330033">, </font><font color="#330033">"abracadabra"</font><font color="#330033">, </font><font color="#330033">"aa"</font><font color="#880033">) </font>
+<font color="#FF0055">-- s is now "aabraacaadaabraa" </font>
+<font color="#330033">s = match_replace</font><font color="#880033">(</font><font color="#330033">"a"</font><font color="#330033">, </font><font color="#330033">"abracadabra"</font><font color="#330033">, </font><font color="#330033">""</font><font color="#880033">) </font>
+<font color="#FF0055">-- s is now "brcdbr" </font>
+</pre>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2379_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_search.html#_2292_find">find</a>, <a href="std_sequence.html#_2718_replace">replace</a>, <a href="std_regex.html#regexfind_replace">regex:find_replace</a>, <a href="std_search.html#_2362_find_replace">find_replace</a></p>
+
+<p> 
+<a name="searchbinary_search"></a><a name="search"></a> </p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2381_binary_search"></a><a name="binary_search"></a><h4>8.15.2.16 binary_search</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/search.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">search</font>
+<font color="#0000FF">public function </font><font color="#330033">binary_search</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">needle, </font><font color="#0000FF">sequence </font><font color="#330033">haystack, </font><font color="#0000FF">integer </font><font color="#330033">start_point = 1,</font>
+<font color="#0000FF">        integer </font><font color="#330033">end_point = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   busca una &laquo;aguja&raquo; en un &laquo;pajar&raquo; ordenado. Se pueden indicar el principio y el final de la b&uacute;squeda.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2382_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>needle</tt>: un objeto que se busca
+</li><li><tt>haystack</tt>: la secuencia en la que se busca
+</li><li><tt>start_point</tt>: un entero, el &iacute;ndice donde empezar a buscar. 1 por defecto.
+</li><li><tt>end_point</tt>: un entero, el final de la b&uacute;squeda. 0 por defecto: buscar hasta el final.
+</li></ol>
+<!-- ..\include\std\search.e -->
+
+<a name="_2383_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>entero</strong>, que puede ser: </p>
+<ol><li>un entero positivo <tt>i</tt>: <tt>haystack[i]</tt> es igual a <tt>needle</tt>.
+</li><li>un entero negativo, <tt>-i</tt>, con <tt>i</tt> entre el principio y el final ajustados: <tt>needle</tt> no est&aacute; en el segmento examinado de <tt>haystack</tt>, pero estar&iacute;a en el &iacute;ndice <tt>i</tt> si existiera.
+</li><li>un entero negativo <tt>-i</tt> con <tt>i</tt> fuera del intervalo examinado: <tt>needle</tt> podr&iacute;a estar antes del principio si <tt>i</tt> lo est&aacute;, o despu&eacute;s del final si <tt>i</tt> lo est&aacute;.
+</li></ol>
+<!-- ..\include\std\search.e -->
+
+<a name="_2384_comments"></a><a name="comments"></a><h5>Comentarios:</h5><ul><li>Si <tt>end_point</tt> no es mayor que cero, se suma una sola vez a <tt>length(haystack)</tt>. Despu&eacute;s, el final de la b&uacute;squeda se ajusta a <tt>length(haystack)</tt> si est&aacute; fuera de los l&iacute;mites.
+</li><li>El principio se ajusta a 1 si es menor.
+</li><li>El valor devuelto es muy parecido al de <a href="std_eds.html#_4202_db_find_key">db_find_key</a>. Usan variantes del mismo algoritmo, tanto m&aacute;s eficaz cuanto m&aacute;s largo es <tt>haystack</tt>.
+</li><li>Se supone que <tt>haystack</tt> est&aacute; en orden ascendente. Si no, los resultados son indefinidos.
+</li><li>Si hay varias copias de <tt>needle</tt> en el intervalo examinado de <tt>haystack</tt>, se puede devolver cualquiera de los &iacute;ndices contiguos posibles.
+</li></ul>
+<!-- ..\include\std\search.e -->
+
+<a name="_2385_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_search.html#_2292_find">find</a>, <a href="std_eds.html#_4202_db_find_key">db_find_key</a></p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2386_matching"></a><a name="matching"></a><h3>8.15.3 Coincidencia</h3>
+<p> 
+<a name="eumatch"></a> </p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2388_match"></a><a name="match"></a><h4>8.15.3.1 match</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function match</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">needle, </font><font color="#0000FF">sequence </font><font color="#330033">haystack, </font><font color="#0000FF">integer </font><font color="#330033">start</font><font color="#880033">)</font>
+</pre>
+
+<p> intenta hacer coincidir una &laquo;aguja&raquo; con alg&uacute;n segmento de un &laquo;pajar&raquo;, desde la posici&oacute;n &laquo;start&raquo;.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2389_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>needle</tt>: una secuencia cuya presencia como &laquo;subcadena&raquo; se consulta
+</li><li><tt>haystack</tt>: una secuencia en la que se busca <tt>needle</tt> como subsecuencia
+</li><li><tt>start</tt>: un entero, el punto de partida. 1 por defecto.
+</li></ol>
+<!-- ..\include\std\search.e -->
+
+<a name="_2390_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>entero</strong>: 0 si ning&uacute;n segmento de <tt>haystack</tt> es <tt>needle</tt>; si no, el menor &iacute;ndice donde empieza un segmento as&iacute;.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2391_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Si <tt>needle</tt> es una secuencia vac&iacute;a, se produce un error y su programa termina.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2392_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">location = </font><font color="#0000FF">match</font><font color="#880033">(</font><font color="#330033">"pho"</font><font color="#330033">, </font><font color="#330033">"Euphoria"</font><font color="#880033">)</font>
+<font color="#FF0055">-- location is set to 3 </font>
+</pre>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2393_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_search.html#_2292_find">find</a>, <a href="std_search.html#_2274_compare">compare</a>, <a href="std_wildcard.html#wildcardis_match">wildcard:is_match</a></p>
+
+<p> 
+<a name="eumatch_from"></a><a name="from"></a> </p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2395_match_from"></a><a name="match_from"></a><h4>8.15.3.2 match_from</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function </font><font color="#330033">match_from</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">needle, </font><font color="#0000FF">sequence </font><font color="#330033">haystack, </font><font color="#0000FF">integer </font><font color="#330033">start</font><font color="#880033">)</font>
+</pre>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2396_deprecated"></a><a name="deprecated"></a><h5>En desuso:</h5>
+<p> En desuso desde la versi&oacute;n 4.0.0</p>
+
+<p> Desde Euphoria 4.0.0, los par&aacute;metros de procedimientos y funciones pueden tener valores por defecto. Por eso la funci&oacute;n incorporada <a href="std_search.html#_2388_match">match</a> tiene ahora un par&aacute;metro <tt>start</tt>, que por defecto es el principio de la secuencia. As&iacute; <a href="std_search.html#_2388_match">match</a> hace exactamente lo mismo que <tt>match_from</tt>. En una versi&oacute;n futura de Euphoria a&uacute;n sin determinar, <tt>match_from</tt> se eliminar&aacute;.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2397_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Si <tt>needle</tt> es una secuencia vac&iacute;a, se produce un error y su programa termina.</p>
+
+<p> 
+<a name="searchmatch_all"></a><a name="all"></a> </p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2399_match_all"></a><a name="match_all"></a><h4>8.15.3.3 match_all</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/search.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">search</font>
+<font color="#0000FF">public function </font><font color="#330033">match_all</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">needle, </font><font color="#0000FF">sequence </font><font color="#330033">haystack, </font><font color="#0000FF">integer </font><font color="#330033">start = 1</font><font color="#880033">)</font>
+</pre>
+
+<p>   busca todos los segmentos de haystack que coinciden con needle.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2400_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>needle</tt>: una secuencia no vac&iacute;a, lo que se busca
+</li><li><tt>haystack</tt>: la secuencia en la que se busca
+</li><li><tt>start</tt>: un entero, el &iacute;ndice de partida (1 por defecto)
+</li></ol>
+<!-- ..\include\std\search.e -->
+
+<a name="_2401_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Una <strong>secuencia</strong> de enteros, la lista de todos los &iacute;ndices inferiores, no menores que <tt>start</tt>, de todos los segmentos de <tt>haystack</tt> iguales a <tt>needle</tt>. Puede estar vac&iacute;a.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2402_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Si <tt>needle</tt> es una secuencia vac&iacute;a, se produce un error y su programa termina.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2403_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">s = match_all</font><font color="#880033">(</font><font color="#330033">"the"</font><font color="#330033">, </font><font color="#330033">"the dog chased the cat under the table."</font><font color="#880033">)</font>
+<font color="#FF0055">-- s is {1,16,30} </font>
+</pre>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2404_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_search.html#_2388_match">match</a>, <a href="std_regex.html#regexfind_all">regex:find_all</a> <a href="std_search.html#_2292_find">find</a>, <a href="std_search.html#_2325_find_all">find_all</a></p>
+
+<p> 
+<a name="searchrmatch"></a> </p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2406_rmatch"></a><a name="rmatch"></a><h4>8.15.3.4 rmatch</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/search.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">search</font>
+<font color="#0000FF">public function </font><font color="#330033">rmatch</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">needle, </font><font color="#0000FF">sequence </font><font color="#330033">haystack, </font><font color="#0000FF">integer </font><font color="#330033">start = </font><font color="#0000FF">length</font><font color="#993333">(</font><font color="#330033">haystack</font><font color="#993333">)</font><font color="#880033">)</font>
+</pre>
+
+<p>   intenta hacer coincidir una aguja con alg&uacute;n segmento de un pajar en orden inverso.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2407_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>needle</tt>: una secuencia que se busca
+</li><li><tt>haystack</tt>: la secuencia en la que se busca
+</li><li><tt>start</tt>: un entero, el &iacute;ndice de partida (length(<tt>haystack</tt>) por defecto)
+</li></ol>
+<!-- ..\include\std\search.e -->
+
+<a name="_2408_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>entero</strong>: 0 si ning&uacute;n segmento de <tt>haystack</tt> que empiece antes de <tt>start</tt> es igual a <tt>needle</tt>; si no, el mayor &iacute;ndice inferior de un segmento as&iacute;.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2409_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Si <tt>start</tt> es menor que 1, se suma una vez a <tt>length(haystack)</tt> para designar una posici&oacute;n contada desde el final. As&iacute;, si <tt>start</tt> es -1, el primer elemento que se examina de <tt>haystack</tt> es <tt>haystack[$-1]</tt>, luego <tt>haystack[$-2]</tt>, etc.</p>
+
+<p> Si <tt>needle</tt> es una secuencia vac&iacute;a, se devuelve 0.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2410_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">location = rmatch</font><font color="#880033">(</font><font color="#330033">"the"</font><font color="#330033">, </font><font color="#330033">"the dog ate the steak from the table."</font><font color="#880033">)</font>
+<font color="#FF0055">-- location is set to 28 (3rd 'the') </font>
+<font color="#330033">location = rmatch</font><font color="#880033">(</font><font color="#330033">"the"</font><font color="#330033">, </font><font color="#330033">"the dog ate the steak from the table."</font><font color="#330033">, -11</font><font color="#880033">) </font>
+<font color="#FF0055">-- location is set to 13 (2nd 'the') </font>
+</pre>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2411_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_search.html#_2354_rfind">rfind</a>, <a href="std_search.html#_2388_match">match</a></p>
+
+<p> 
+<a name="searchbegins"></a> </p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2413_begins"></a><a name="begins"></a><h4>8.15.3.5 begins</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/search.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">search</font>
+<font color="#0000FF">public function </font><font color="#330033">begins</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">sub_text, </font><font color="#0000FF">sequence </font><font color="#330033">full_text</font><font color="#880033">)</font>
+</pre>
+
+<p>   comprueba si una secuencia es el principio de otra.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2414_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>sub_text</tt>: un objeto que se busca
+</li><li><tt>full_text</tt>: una secuencia cuyo principio se examina.
+</li></ol>
+<!-- ..\include\std\search.e -->
+
+<a name="_2415_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>entero</strong>: 1 si <tt>full_text</tt> empieza por <tt>sub_text</tt>; si no, 0.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2416_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Si <tt>sub_text</tt> es una secuencia vac&iacute;a, se devuelve 1, salvo que <tt>full_text</tt> tambi&eacute;n est&eacute; vac&iacute;a. Si ambas est&aacute;n vac&iacute;as, se devuelve 0.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2417_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">s = begins</font><font color="#880033">(</font><font color="#330033">"abc"</font><font color="#330033">, </font><font color="#330033">"abcdef"</font><font color="#880033">)</font>
+<font color="#FF0055">-- s is 1 </font>
+<font color="#330033">s = begins</font><font color="#880033">(</font><font color="#330033">"bcd"</font><font color="#330033">, </font><font color="#330033">"abcdef"</font><font color="#880033">) </font>
+<font color="#FF0055">-- s is 0 </font>
+</pre>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2418_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_search.html#_2420_ends">ends</a>, <a href="std_sequence.html#_2630_head">head</a></p>
+
+<p> 
+<a name="searchends"></a> </p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2420_ends"></a><a name="ends"></a><h4>8.15.3.6 ends</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/search.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">search</font>
+<font color="#0000FF">public function </font><font color="#330033">ends</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">sub_text, </font><font color="#0000FF">sequence </font><font color="#330033">full_text</font><font color="#880033">)</font>
+</pre>
+
+<p>   comprueba si una secuencia es el final de otra.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2421_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>sub_text</tt>: un objeto que se busca
+</li><li><tt>full_text</tt>: una secuencia cuyo final se examina.
+</li></ol>
+<!-- ..\include\std\search.e -->
+
+<a name="_2422_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>entero</strong>: 1 si <tt>full_text</tt> termina en <tt>sub_text</tt>; si no, 0.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2423_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Si <tt>sub_text</tt> es una secuencia vac&iacute;a, se devuelve 1, salvo que <tt>full_text</tt> tambi&eacute;n est&eacute; vac&iacute;a. Si ambas est&aacute;n vac&iacute;as, se devuelve 0.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2424_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">s = ends</font><font color="#880033">(</font><font color="#330033">"def"</font><font color="#330033">, </font><font color="#330033">"abcdef"</font><font color="#880033">)</font>
+<font color="#FF0055">-- s is 1 </font>
+<font color="#330033">s = begins</font><font color="#880033">(</font><font color="#330033">"bcd"</font><font color="#330033">, </font><font color="#330033">"abcdef"</font><font color="#880033">) </font>
+<font color="#FF0055">-- s is 0 </font>
+</pre>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2425_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_search.html#_2413_begins">begins</a>, <a href="std_sequence.html#_2638_tail">tail</a></p>
+
+<p> 
+<a name="searchis_in_range"></a><a name="in_range"></a> </p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2427_is_in_range"></a><a name="is_in_range"></a><h4>8.15.3.7 is_in_range</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/search.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">search</font>
+<font color="#0000FF">public function </font><font color="#330033">is_in_range</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">item, </font><font color="#0000FF">sequence </font><font color="#330033">range_limits, </font><font color="#0000FF">sequence </font><font color="#330033">boundries = </font><font color="#330033">"[]"</font><font color="#880033">)</font>
+</pre>
+
+<p>   comprueba si <tt>item</tt> est&aacute; en el intervalo de valores dado por <tt>range_limits</tt>.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2428_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>item</tt>: el objeto que se comprueba.
+</li><li><tt>range_limits</tt>: una secuencia de dos o m&aacute;s elementos. Se supone que el primero es el valor menor y el &uacute;ltimo, el mayor.
+</li><li><tt>boundries</tt>: una secuencia que indica si los l&iacute;mites se incluyen. Debe ser <tt>"[]"</tt> (por defecto), <tt>"[)"</tt>, <tt>"(]"</tt> o <tt>"()"</tt>.
+</li></ol>
+<!-- ..\include\std\search.e -->
+
+<a name="_2429_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>entero</strong>: 0 si <tt>item</tt> no est&aacute; en <tt>range_limits</tt>; si no, 1.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2430_comments"></a><a name="comments"></a><h5>Comentarios:</h5><ul><li>En <tt>boundries</tt>, los corchetes significan <em>incluido</em> y los par&eacute;ntesis, <em>excluido</em>. As&iacute;, <tt>"[]"</tt> incluye ambos l&iacute;mites y <tt>"()"</tt> los excluye. <tt>"[)"</tt> incluye el inferior y excluye el superior, y <tt>"(]"</tt> hace lo contrario.
+</li></ul>
+<!-- ..\include\std\search.e -->
+
+<a name="_2431_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#0000FF">if </font><font color="#330033">is_in_range</font><font color="#880033">(</font><font color="#330033">2, </font><font color="#993333">{</font><font color="#330033">2, 75</font><font color="#993333">}</font><font color="#880033">) </font><font color="#0000FF">then</font>
+<font color="#330033">    procA</font><font color="#880033">(</font><font color="#330033">user_data</font><font color="#880033">) </font><font color="#FF0055">-- Gets run (both limits included) </font>
+<font color="#0000FF">end if </font>
+<font color="#0000FF">if </font><font color="#330033">is_in_range</font><font color="#880033">(</font><font color="#330033">2, </font><font color="#993333">{</font><font color="#330033">2, 75</font><font color="#993333">}</font><font color="#330033">, </font><font color="#330033">"(]"</font><font color="#880033">) </font><font color="#0000FF">then </font>
+<font color="#330033">    procA</font><font color="#880033">(</font><font color="#330033">user_data</font><font color="#880033">) </font><font color="#FF0055">-- Does not get run </font>
+<font color="#0000FF">end if </font>
+</pre>
+
+<p> 
+<a name="searchis_in_list"></a><a name="in_list"></a> </p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2433_is_in_list"></a><a name="is_in_list"></a><h4>8.15.3.8 is_in_list</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/search.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">search</font>
+<font color="#0000FF">public function </font><font color="#330033">is_in_list</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">item, </font><font color="#0000FF">sequence </font><font color="#330033">list</font><font color="#880033">)</font>
+</pre>
+
+<p>   comprueba si <tt>item</tt> est&aacute; en la lista de valores dada por <tt>list</tt>.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2434_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>item</tt>: el objeto que se comprueba.
+</li><li><tt>list</tt>: una secuencia de elementos a la que podr&iacute;a pertenecer <tt>item</tt>.
+</li></ol>
+<!-- ..\include\std\search.e -->
+
+<a name="_2435_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>entero</strong>: 0 si <tt>item</tt> no est&aacute; en <tt>list</tt>; si no, 1.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2436_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#0000FF">if </font><font color="#330033">is_in_list</font><font color="#880033">(</font><font color="#330033">user_data, </font><font color="#993333">{</font><font color="#330033">100, 45, 2, 75, 121</font><font color="#993333">}</font><font color="#880033">) </font><font color="#0000FF">then</font>
+<font color="#330033">    procA</font><font color="#880033">(</font><font color="#330033">user_data</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+</pre>
+
+<p> 
+<a name="searchlookup"></a> </p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2438_lookup"></a><a name="lookup"></a><h4>8.15.3.9 lookup</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/search.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">search</font>
+<font color="#0000FF">public function </font><font color="#330033">lookup</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">find_item, </font><font color="#0000FF">sequence </font><font color="#330033">source_list, </font><font color="#0000FF">sequence </font><font color="#330033">target_list,</font>
+<font color="#0000FF">        object </font><font color="#330033">def_value = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   devuelve el elemento correspondiente de la lista de destino si el elemento indicado est&aacute; en la lista de origen.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2439_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>find_item</tt>: un objeto que puede existir en <tt>source_list</tt>.
+</li><li><tt>source_list</tt>: una secuencia que puede contener <tt>pITem</tt>.
+</li><li><tt>target_list</tt>: una secuencia de la que se devuelve el elemento correspondiente.
+</li><li><tt>def_value</tt>: un objeto (cero por defecto). Se devuelve cuando <tt>find_item</tt> no est&aacute; en <tt>source_list</tt> <strong>y</strong> <tt>target_list</tt> no es m&aacute;s larga que <tt>source_list</tt>.
+</li></ol>
+<!-- ..\include\std\search.e -->
+
+<a name="_2440_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>objeto</strong> </p>
+<ul><li>Si <tt>find_item</tt> est&aacute; en <tt>source_list</tt>, es el elemento correspondiente de <tt>target_list</tt>
+</li><li>Si <tt>find_item</tt> no est&aacute; en <tt>source_list</tt>: si <tt>target_list</tt> es m&aacute;s larga que <tt>source_list</tt>, se devuelve el &uacute;ltimo elemento de <tt>target_list</tt>; si no, <tt>def_value</tt>.
+</li></ul>
+<!-- ..\include\std\search.e -->
+
+<a name="_2441_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">lookup</font><font color="#880033">(</font><font color="#330033">'a'</font><font color="#330033">, </font><font color="#330033">"cat"</font><font color="#330033">, </font><font color="#330033">"dog"</font><font color="#880033">) </font><font color="#FF0055">--&gt; 'o'</font>
+<font color="#330033">lookup</font><font color="#880033">(</font><font color="#330033">'d'</font><font color="#330033">, </font><font color="#330033">"cat"</font><font color="#330033">, </font><font color="#330033">"dogx"</font><font color="#880033">) </font><font color="#FF0055">--&gt; 'x' </font>
+<font color="#330033">lookup</font><font color="#880033">(</font><font color="#330033">'d'</font><font color="#330033">, </font><font color="#330033">"cat"</font><font color="#330033">, </font><font color="#330033">"dog"</font><font color="#880033">) </font><font color="#FF0055">--&gt; 0 </font>
+<font color="#330033">lookup</font><font color="#880033">(</font><font color="#330033">'d'</font><font color="#330033">, </font><font color="#330033">"cat"</font><font color="#330033">, </font><font color="#330033">"dog"</font><font color="#330033">, -1</font><font color="#880033">) </font><font color="#FF0055">--&gt; -1 </font>
+<font color="#330033">lookup</font><font color="#880033">(</font><font color="#330033">"ant"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">"ant"</font><font color="#330033">,</font><font color="#330033">"bear"</font><font color="#330033">,</font><font color="#330033">"cat"</font><font color="#993333">}</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">"spider"</font><font color="#330033">,</font><font color="#330033">"seal"</font><font color="#330033">,</font><font color="#330033">"dog"</font><font color="#330033">,</font><font color="#330033">"unknown"</font><font color="#993333">}</font><font color="#880033">)  </font>
+<font color="#FF0055">            --&gt; "spider" </font>
+<font color="#330033">lookup</font><font color="#880033">(</font><font color="#330033">"dog"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">"ant"</font><font color="#330033">,</font><font color="#330033">"bear"</font><font color="#330033">,</font><font color="#330033">"cat"</font><font color="#993333">}</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">"spider"</font><font color="#330033">,</font><font color="#330033">"seal"</font><font color="#330033">,</font><font color="#330033">"dog"</font><font color="#330033">,</font><font color="#330033">"unknown"</font><font color="#993333">}</font><font color="#880033">)      </font>
+<font color="#FF0055">            --&gt; "unknown" </font>
+</pre>
+
+<p> 
+<a name="searchvlookup"></a> </p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2443_vlookup"></a><a name="vlookup"></a><h4>8.15.3.10 vlookup</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/search.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">search</font>
+<font color="#0000FF">public function </font><font color="#330033">vlookup</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">find_item, </font><font color="#0000FF">sequence </font><font color="#330033">grid_data, </font><font color="#0000FF">integer </font><font color="#330033">source_col,</font>
+<font color="#0000FF">        integer </font><font color="#330033">target_col, </font><font color="#0000FF">object </font><font color="#330033">def_value = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   devuelve el elemento correspondiente de la columna de destino si el elemento indicado est&aacute; en una columna de origen de la cuadr&iacute;cula.</p>
+
+<!-- ..\include\std\search.e -->
+
+<a name="_2444_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>find_item</tt>: un objeto que puede existir en <tt>source_col</tt>.
+</li><li><tt>grid_data</tt>: una secuencia, cuadr&iacute;cula de 2 dimensiones, que puede contener <tt>pITem</tt>.
+</li><li><tt>source_col</tt>: un entero, el n&uacute;mero de la columna donde se busca <tt>find_item</tt>.
+</li><li><tt>target_col</tt>: un entero, el n&uacute;mero de la columna de la que se devuelve el elemento correspondiente.
+</li><li><tt>def_value</tt>: un objeto (cero por defecto). Se devuelve cuando <tt>find_item</tt> no est&aacute; en la columna <tt>source_col</tt>, o si est&aacute; pero la columna de destino no existe.
+</li></ol>
+<!-- ..\include\std\search.e -->
+
+<a name="_2445_comments"></a><a name="comments"></a><h5>Comentarios:</h5><ul><li>Si una fila de la cuadr&iacute;cula es en realidad un solo &aacute;tomo, se ignora.
+</li><li>Si una fila es m&aacute;s corta que <tt>source_col</tt>, se ignora.
+</li></ul>
+<!-- ..\include\std\search.e -->
+
+<a name="_2446_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>objeto</strong>: </p>
+<ul><li>Si <tt>find_item</tt> est&aacute; en la columna <tt>source_col</tt>, es el elemento correspondiente de la columna <tt>target_col</tt>.
+</li></ul>
+<!-- ..\include\std\search.e -->
+
+<a name="_2447_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#0000FF">sequence </font><font color="#330033">grid</font>
+<font color="#330033">grid = </font><font color="#880033">{ </font>
+<font color="#993333">       {</font><font color="#330033">"ant"</font><font color="#330033">, </font><font color="#330033">"spider"</font><font color="#330033">, </font><font color="#330033">"mortein"</font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#993333">       {</font><font color="#330033">"bear"</font><font color="#330033">, </font><font color="#330033">"seal"</font><font color="#330033">, </font><font color="#330033">"gun"</font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#993333">       {</font><font color="#330033">"cat"</font><font color="#330033">, </font><font color="#330033">"dog"</font><font color="#330033">, </font><font color="#330033">"ranger"</font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#330033">       $ </font>
+<font color="#880033"> } </font>
+<font color="#330033">vlookup</font><font color="#880033">(</font><font color="#330033">"ant"</font><font color="#330033">, grid, 1, 2, </font><font color="#330033">"?"</font><font color="#880033">) </font><font color="#FF0055">--&gt; "spider" </font>
+<font color="#330033">vlookup</font><font color="#880033">(</font><font color="#330033">"ant"</font><font color="#330033">, grid, 1, 3, </font><font color="#330033">"?"</font><font color="#880033">) </font><font color="#FF0055">--&gt; "mortein" </font>
+<font color="#330033">vlookup</font><font color="#880033">(</font><font color="#330033">"seal"</font><font color="#330033">, grid, 2, 3, </font><font color="#330033">"?"</font><font color="#880033">) </font><font color="#FF0055">--&gt; "gun" </font>
+<font color="#330033">vlookup</font><font color="#880033">(</font><font color="#330033">"seal"</font><font color="#330033">, grid, 2, 1, </font><font color="#330033">"?"</font><font color="#880033">) </font><font color="#FF0055">--&gt; "bear" </font>
+<font color="#330033">vlookup</font><font color="#880033">(</font><font color="#330033">"mouse"</font><font color="#330033">, grid, 2, 3, </font><font color="#330033">"?"</font><font color="#880033">) </font><font color="#FF0055">--&gt; "?" </font>
+</pre>
+
+<p> 
+<!-- ..\include\std\sequence.e -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_get.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Arriba</a></td>
+									<td><a href="std_sequence.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Contenido</a></td>
+									<td><a href="key_index.html">&Iacute;ndice</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Herramientas incluidas</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_get.html">8.14 Rutinas de entrada</a>
+									</td>
+									<td width="20%">
+										Arriba: <a href="apiref.html">8 Referencia de la API</a>
+									</td>
+									<td width="20%">
+										<a href="std_sequence.html">8.16 Manipulaci&oacute;n de secuencias</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notas de la versi&oacute;n</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

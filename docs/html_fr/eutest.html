@@ -1,0 +1,265 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="fr">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria&nbsp;: le manuel</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			recherche par nom de <b>routine</b> ou de <b>constante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="perform.html"><img src="images/prev.png" /></a></td>
+									<td><a href="tools.html">Haut</a></td>
+									<td><a href="eudoc.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="miniguide.html">6 Petits guides</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="perform.html">6.11 Conseils de performance</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="tools.html">7 Outils fournis</a>
+									</td>
+									<td width="20%">
+										<a href="eudoc.html">7.2 EuDOC, outil de documentation du code source</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="apiref.html">8 R&eacute;f&eacute;rence de l'API</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\docs\eutest.txt -->
+
+<a name="_628_eutestunittesting"></a><a name="eutestunittesting"></a><h2>7.1 eutest, tests unitaires</h2>
+<p> <div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="eutest.html#_628_eutestunittesting">7.1 eutest, tests unitaires</a></div>
+<div class="toc_3"><a href="eutest.html#_629_introduction">7.1.1 Introduction</a></div>
+<div class="toc_3"><a href="eutest.html#_630_eutesttool">7.1.2 L'outil eutest</a></div>
+<div class="toc_4"><a href="eutest.html#_631_synopsisrunningtests">7.1.2.1 Synopsis, ex&eacute;cuter des tests</a></div>
+<div class="toc_4"><a href="eutest.html#_632_synopsisreportfromlog">7.1.2.2 Synopsis, rapport &agrave; partir du journal</a></div>
+<div class="toc_4"><a href="eutest.html#_633_generalbehavior">7.1.2.3 Comportement g&eacute;n&eacute;ral</a></div>
+<div class="toc_4"><a href="eutest.html#_634_optionsdetail">7.1.2.4 D&eacute;tail des options</a></div>
+<div class="toc_3"><a href="eutest.html#_635_theunittestfiles">7.1.3 Les fichiers de tests unitaires</a></div>
+<div class="toc_4"><a href="eutest.html#_636_trivialexample">7.1.3.1 Exemple minimal</a></div>
+<div class="toc_3"><a href="eutest.html#_637_theerrorcontrolfiles">7.1.4 Les fichiers de contr&ocirc;le d'erreurs</a></div>
+<div class="toc_3"><a href="eutest.html#_638_testcoverage">7.1.5 Couverture des tests</a></div>
+<div class="toc_4"><a href="eutest.html#_639_coveragecommandlineswitches">7.1.5.1 Options de ligne de commande pour la couverture</a></div>
+<div class="toc_4"><a href="eutest.html#_640_coveragepostprocessing">7.1.5.2 Post-traitement de la couverture</a></div>
+</div>
+</div>
+</p>
+
+<!-- ..\docs\eutest.txt -->
+
+<a name="_629_introduction"></a><a name="introduction"></a><h3>7.1.1 Introduction</h3>
+<p> Le syst&egrave;me de tests v&eacute;rifie, au moyen de <em>tests unitaires</em>, que la biblioth&egrave;que, l'interpr&eacute;teur et le traducteur fonctionnent correctement. Les tests unitaires sont des fichiers <em>include</em> Euphoria avec <tt>include unittest.e</tt> en haut, plusieurs routines de test comparant valeur attendue et valeur r&eacute;elle, et un appel &agrave; <tt>test_report</tt> &agrave; la fin. Des fichiers de contr&ocirc;le d'erreurs servent aux cas o&ugrave; l'interpr&eacute;teur doit &eacute;chouer avec un message pr&eacute;cis. Vous pouvez vous inspirer de cette section pour tester votre propre code.</p>
+
+<!-- ..\docs\eutest.txt -->
+
+<a name="_630_eutesttool"></a><a name="eutesttool"></a><h3>7.1.2 L'outil eutest</h3>
+<!-- ..\docs\eutest.txt -->
+
+<a name="_631_synopsisrunningtests"></a><a name="synopsisrunningtests"></a><h4>7.1.2.1 Synopsis, ex&eacute;cuter des tests</h4>
+<p> 
+<pre>eutest [-D NO_INET ] [-D NO_INET_TESTS ]
+    [-verbose] [-log] [-i include path] [-cc wat|gcc] [-exe interpreter]
+    [-ec translator] [-lib binary library path]
+    [optional list of unit test files]
+</pre>
+
+<!-- ..\docs\eutest.txt -->
+
+<a name="_632_synopsisreportfromlog"></a><a name="synopsisreportfromlog"></a><h4>7.1.2.2 Synopsis, rapport &agrave; partir du journal</h4>
+<p> 
+<pre>eutest -process-log [-html]
+</pre>
+
+<!-- ..\docs\eutest.txt -->
+
+<a name="_633_generalbehavior"></a><a name="generalbehavior"></a><h4>7.1.2.3 Comportement g&eacute;n&eacute;ral</h4>
+<p> Pour tester aussi la traduction de vos tests, et pas seulement leur interpr&eacute;tation, utilisez <tt>-ec</tt>.</p>
+
+<p> Si vous n'indiquez pas de tests unitaires en ligne de commande, eutest cherche dans le r&eacute;pertoire les fichiers correspondant au motif <tt>t_*.e</tt>. Si vous donnez un motif, il l'interpr&egrave;te lui-m&ecirc;me, car certains shells ne le font pas.</p>
+
+<!-- ..\docs\eutest.txt -->
+
+<a name="_634_optionsdetail"></a><a name="optionsdetail"></a><h4>7.1.2.4 D&eacute;tail des options</h4><ul><li>-D REC&nbsp;: cr&eacute;e des fichiers de contr&ocirc;le. &Agrave; n'utiliser que pour des tests qui fonctionnent d&eacute;j&agrave; avec un interpr&eacute;teur correct, ou qui y *&eacute;chouent* correctement. C'est la seule option qui doit pr&eacute;c&eacute;der le programme <tt>eutest.ex</tt> lui-m&ecirc;me dans la ligne de commande.
+</li><li>-log&nbsp;: cr&eacute;e un fichier journal pour un traitement ult&eacute;rieur
+</li><li>-verbose&nbsp;: <tt>eutest.ex</tt> d&eacute;taille ce qu'il fait
+</li><li>-i&nbsp;: indique le chemin d'inclusion transmis &agrave; l'interpr&eacute;teur et au traducteur pour les tests.
+</li><li>-cc&nbsp;: indique le compilateur&nbsp;: -wat, djg ou gcc. Chaque valeur repr&eacute;sente le type de compilateur que le traducteur doit utiliser.
+</li><li>-process-log&nbsp;: traite un journal cr&eacute;&eacute; par une ex&eacute;cution pr&eacute;c&eacute;dente de <tt>eutest.ex</tt>&nbsp;; un rapport sur les tests est envoy&eacute; sur la sortie standard, par d&eacute;faut en ASCII. Avec -html, il est en HTML.
+</li><li>-html&nbsp;: cr&eacute;e le rapport au format HTML
+</li><li>-D NO_INET&nbsp;: emp&ecirc;che les tests d'utiliser Internet. Les tests doivent le pr&eacute;voir avec des instructions ifdef/end ifdef. Comme certains tests unitaires d'Euphoria utilisent &laquo;&nbsp;-D NO_INET_TESTS&nbsp;&raquo; &agrave; la place, il faut indiquer les deux options pour emp&ecirc;cher toute connexion.
+</li><li>-D NO_INET_TESTS&nbsp;: voir NO_INET
+</li></ul>
+<!-- ..\docs\eutest.txt -->
+
+<a name="_635_theunittestfiles"></a><a name="theunittestfiles"></a><h3>7.1.3 Les fichiers de tests unitaires</h3>
+<p> Les fichiers de tests unitaires doivent correspondre au motif <tt>t_*.e</tt>. Si le fichier correspond &agrave; <tt>t_c_*.e</tt>, le programme de test s'attend &agrave; un &eacute;chec&nbsp;; s'il existe un fichier de contr&ocirc;le dans un r&eacute;pertoire de m&ecirc;me nom et d'extension 'd', l'&eacute;chec doit en plus correspondre &agrave; son contenu. Un tel &eacute;chec compte comme un test r&eacute;ussi. Mais si ce r&eacute;pertoire ou ce fichier n'existe pas, le contre-test est compt&eacute; comme &eacute;chou&eacute;.</p>
+
+<!-- ..\docs\eutest.txt -->
+
+<a name="_636_trivialexample"></a><a name="trivialexample"></a><h4>7.1.3.1 Exemple minimal</h4>
+<p> Voici un fichier de test unitaire minimal&nbsp;: 
+<pre>include std/unittest.e
+
+test_report()
+</pre>
+
+<p> Voir <a href="std_unittest.html#_6360_unittestingframework">Cadre de tests unitaires</a> pour savoir comment construire ces fichiers.</p>
+
+<!-- ..\docs\eutest.txt -->
+
+<a name="_637_theerrorcontrolfiles"></a><a name="theerrorcontrolfiles"></a><h3>7.1.4 Les fichiers de contr&ocirc;le d'erreurs</h3>
+<p> Il arrive que l'on attende un &eacute;chec. Un bon code EUPHORIA doit faire ce qu'il faut, et il y a aussi un comportement correct pour du *mauvais* code&nbsp;: l'interpr&eacute;teur doit indiquer pourquoi il a &eacute;chou&eacute;, le message doit &ecirc;tre juste et &ecirc;tre &eacute;crit dans <tt>ex.err</tt>. Il faut donc v&eacute;rifier que ex.err contient le bon message.</p>
+
+<p> Si le test unitaire est <tt>t_foo.e</tt>, son fichier de contr&ocirc;le peut se trouver aux emplacements suivants&nbsp;:</p>
+<ul><li><tt>t_foo.d/interpreter<em>/OSNAME/</em>control.err</tt>
+</li><li><tt>t_foo.d<em>/OSNAME/</em>control.err</tt>
+</li><li><tt>t_foo.d/control.err</tt>
+</li></ul>
+<p><em>OSNAME</em> est le nom du syst&egrave;me d'exploitation, soit UNIX, soit Win32.</p>
+
+<p> Si <tt>t_foo.d/Win32/control.err</tt> existe, le programme de test eutest.ex s'attend &agrave; ce que t_foo.e &eacute;choue avec l'interpr&eacute;teur <em>Windows</em>. Ce n'est pas forc&eacute;ment vrai ailleurs. Sous <em>Windows</em>, eutest l'ex&eacute;cute, constate l'&eacute;chec, puis compare ex.err &agrave; <tt>t_foo.d/Win32/control.err</tt>. S'ils diff&egrave;rent, un message d'erreur est &eacute;crit dans le journal. Sous NetBSD, par exemple, on attend que t_file.e renvoie 0 et que tous les tests r&eacute;ussissent, sauf si <tt>t_foo.d/UNIX/control.err</tt> ou <tt>t_foo.d/control.err</tt> existe aussi. Les attentes peuvent donc diff&eacute;rer selon la plateforme. Une fonction impossible &agrave; r&eacute;aliser sous <em>Windows</em> peut &ecirc;tre test&eacute;e, et le fichier <tt>ex.err</tt> obtenu servir de fichier de contr&ocirc;le pour <em>Windows</em>. Ces erreurs attendues ne d&eacute;tournent alors pas l'attention de celles qui la m&eacute;ritent. En revanche, si un message inattendu, diff&eacute;rent de <tt>t_foo.d/Win32/control.err</tt>, est produit sous <em>Windows</em>, <tt>eutest</tt> le signale.</p>
+
+<p> Comment construire ces fichiers de contr&ocirc;le&nbsp;? Ce n'est pas vraiment n&eacute;cessaire&nbsp;: prenez un fichier <tt>ex.err</tt> produit par un interpr&eacute;teur stable, renommez-le et placez-le au bon endroit.</p>
+
+<!-- ..\docs\eutest.txt -->
+
+<a name="_638_testcoverage"></a><a name="testcoverage"></a><h3>7.1.5 Couverture des tests</h3>
+<p> En &eacute;crivant des tests unitaires et en &eacute;valuant leurs r&eacute;sultats, il importe de savoir quelles parties du code sont test&eacute;es ou non. L'interpr&eacute;teur Euphoria peut instrumenter votre code pour compter combien de fois chaque ligne est ex&eacute;cut&eacute;e pendant vos tests. Les donn&eacute;es sont &eacute;crites dans une base EDS. Euphoria fournit aussi un post-processeur qui g&eacute;n&egrave;re des rapports HTML facilitant l'analyse de la couverture.</p>
+
+<p> La couverture peut &ecirc;tre utilis&eacute;e manuellement, avec des arguments en ligne de commande, ou transmise &agrave; <tt>eutest</tt>. En fait, <tt>eutest</tt> transmet simplement ces arguments &agrave; l'interpr&eacute;teur. Les tests unitaires d'Euphoria peuvent &ecirc;tre lanc&eacute;s par les makefiles, avec une cible sp&eacute;ciale pour analyser la couverture de la biblioth&egrave;que standard&nbsp;:</p>
+
+<p> 
+<pre>Windows:
+&gt; wmake coverage
+
+Unix:
+$ make coverage
+</pre>
+
+<p> Dans votre r&eacute;pertoire de construction, <tt>eutest</tt> ex&eacute;cute alors les tests, cr&eacute;e la base de couverture <tt>unit-test.edb</tt>, puis post-traite les r&eacute;sultats et place les rapports HTML dans un sous-r&eacute;pertoire unit-test.</p>
+
+<!-- ..\docs\eutest.txt -->
+
+<a name="_639_coveragecommandlineswitches"></a><a name="coveragecommandlineswitches"></a><h4>7.1.5.1 Options de ligne de commande pour la couverture</h4><ul><li><tt>-coverage [file|dir]</tt> Indique les fichiers pour lesquels recueillir des statistiques. Un r&eacute;pertoire est parcouru r&eacute;cursivement. Seuls les fichiers manifestement Euphoria sont pris en compte ( <tt>.e, .ew, .eu, .ex, .exw, .exu</tt>).
+</li></ul><ul><li><tt>-coverage-db &lt;file&gt;</tt> Indique l'emplacement et le nom de la base o&ugrave; sont stock&eacute;es les donn&eacute;es de couverture. C'est une base EDS. Par d&eacute;faut <tt>eui-cvg.edb</tt>.
+</li></ul><ul><li><tt>-coverage-erase</tt> Demande &agrave; l'interpr&eacute;teur de repartir de z&eacute;ro. Par d&eacute;faut, les ex&eacute;cutions successives s'accumulent dans la base, ce qui permet d'analyser la couverture d'un ensemble de fichiers de tests.
+</li></ul><ul><li><tt>-coverage-exclude &lt;pattern&gt;</tt> Indique une expression r&eacute;guli&egrave;re excluant des fichiers de l'analyse.
+</li></ul><ul><li><tt>-coverage-pp &lt;post-processor&gt;</tt> Pris en charge par <tt>eutest</tt> seulement (pas par l'interpr&eacute;teur). Indique &agrave; <tt>eutest</tt> comment post-traiter les donn&eacute;es. <tt>&lt;post-processor&gt;</tt> doit &ecirc;tre le chemin de l'application de post-traitement. Apr&egrave;s les tests, <tt>eutest</tt> l'ex&eacute;cute avec le chemin de la base de couverture en argument.
+</li></ul>
+<!-- ..\docs\eutest.txt -->
+
+<a name="_640_coveragepostprocessing"></a><a name="coveragepostprocessing"></a><h4>7.1.5.2 Post-traitement de la couverture</h4>
+<p> Une fois la base de couverture g&eacute;n&eacute;r&eacute;e, les donn&eacute;es ne sont pas faciles &agrave; lire. Euphoria fournit un post-processeur nomm&eacute; <tt>eucoverage.ex</tt>, install&eacute; dans le r&eacute;pertoire bin. Avec une installation par paquet sous <em>Unix</em>, il suffit d'utiliser <tt>eucoverage</tt>, configur&eacute; pour lancer <tt>eucoverage.ex</tt>.</p>
+
+<p> Le post-processeur g&eacute;n&egrave;re une page d'index avec les statistiques de chaque fichier et des pages HTML li&eacute;es pour chaque fichier analys&eacute;. Au niveau du fichier, les statistiques donnent le nombre total et ex&eacute;cut&eacute; de routines et de lignes. Les fichiers sont tri&eacute;s par nombre d&eacute;croissant de lignes jamais ex&eacute;cut&eacute;es, ce qui met en &eacute;vidence les parties les moins test&eacute;es. La page de chaque fichier montre ces informations et une ventilation semblable par routine, avec le nombre de lignes ex&eacute;cut&eacute;es. Les routines sont elles aussi tri&eacute;es par nombre d&eacute;croissant de lignes non ex&eacute;cut&eacute;es.  </p>
+
+<p> En outre, le source du fichier est affich&eacute; sous les statistiques. Les routines sont li&eacute;es &agrave; leur emplacement dans le code. Chaque ligne est verte, rouge ou blanche. Les lignes blanches ne sont pas ex&eacute;cutables&nbsp;: lignes vides, commentaires, d&eacute;clarations ou clauses &laquo;&nbsp;end&nbsp;&raquo; de blocs ne cr&eacute;ant aucun code. Les lignes rouges n'ont jamais &eacute;t&eacute; ex&eacute;cut&eacute;es, les vertes l'ont &eacute;t&eacute;. Le num&eacute;ro de ligne figure dans la marge gauche, et le nombre d'ex&eacute;cutions juste &agrave; gauche du code source.</p>
+
+<!-- ..\docs\eutest.txt -->
+
+<a name="_641_commandlineswitches"></a><a name="commandlineswitches"></a><h5>Options de ligne de commande</h5><ul><li><tt>-o &lt;dir&gt;</tt> Indique le r&eacute;pertoire de sortie. Par d&eacute;faut, un sous-r&eacute;pertoire est cr&eacute;&eacute; dans le r&eacute;pertoire de la base de couverture, portant le nom de celle-ci (sans extension).
+</li></ul><ul><li><tt>-v</tt> Sortie d&eacute;taill&eacute;e
+</li></ul>
+<p> 
+<!-- ..\docs\eudoc.txt -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="perform.html"><img src="images/prev.png" /></a></td>
+									<td><a href="tools.html">Haut</a></td>
+									<td><a href="eudoc.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="miniguide.html">6 Petits guides</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="perform.html">6.11 Conseils de performance</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="tools.html">7 Outils fournis</a>
+									</td>
+									<td width="20%">
+										<a href="eudoc.html">7.2 EuDOC, outil de documentation du code source</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="apiref.html">8 R&eacute;f&eacute;rence de l'API</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

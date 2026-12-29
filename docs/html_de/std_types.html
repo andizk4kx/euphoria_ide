@@ -1,0 +1,1848 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="de">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria-Handbuch</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			Suche nach dem Namen einer <b>Routine</b> oder <b>Konstante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_task.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Nach oben</a></td>
+									<td><a href="std_utils.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Mitgelieferte Werkzeuge</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_task.html">8.10 Multitasking</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="apiref.html">8 API-Referenz</a>
+									</td>
+									<td width="20%">
+										<a href="std_utils.html">8.12 Hilfsroutinen</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Versionshinweise</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1903_typesextended"></a><a name="typesextended"></a><h2>8.11 Typen - erweitert</h2>
+<p> <div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="std_types.html#_1903_typesextended">8.11 Typen - erweitert</a></div>
+<div class="toc_4"><a href="std_types.html#_1905_obj_unassigned">8.11.0.1 OBJ_UNASSIGNED</a></div>
+<div class="toc_4"><a href="std_types.html#_1907_obj_integer">8.11.0.2 OBJ_INTEGER</a></div>
+<div class="toc_4"><a href="std_types.html#_1909_obj_atom">8.11.0.3 OBJ_ATOM</a></div>
+<div class="toc_4"><a href="std_types.html#_1911_obj_sequence">8.11.0.4 OBJ_SEQUENCE</a></div>
+<div class="toc_4"><a href="std_types.html#_1913_object">8.11.0.5 object</a></div>
+<div class="toc_4"><a href="std_types.html#_1918_integer">8.11.0.6 integer</a></div>
+<div class="toc_4"><a href="std_types.html#_1923_atom">8.11.0.7 atom</a></div>
+<div class="toc_4"><a href="std_types.html#_1928_sequence">8.11.0.8 sequence</a></div>
+<div class="toc_4"><a href="std_types.html#_1933_false">8.11.0.9 FALSE</a></div>
+<div class="toc_4"><a href="std_types.html#_1935_true">8.11.0.10 TRUE</a></div>
+<div class="toc_3"><a href="std_types.html#_1936_predefinedcharactersets">8.11.1 Vordefinierte Zeichens&auml;tze</a></div>
+<div class="toc_4"><a href="std_types.html#_1938_cs_first">8.11.1.1 CS_FIRST</a></div>
+<div class="toc_4"><a href="std_types.html#_1940_cs_consonant">8.11.1.2 CS_Consonant</a></div>
+<div class="toc_4"><a href="std_types.html#_1942_cs_vowel">8.11.1.3 CS_Vowel</a></div>
+<div class="toc_4"><a href="std_types.html#_1944_cs_hexadecimal">8.11.1.4 CS_Hexadecimal</a></div>
+<div class="toc_4"><a href="std_types.html#_1946_cs_whitespace">8.11.1.5 CS_Whitespace</a></div>
+<div class="toc_4"><a href="std_types.html#_1948_cs_punctuation">8.11.1.6 CS_Punctuation</a></div>
+<div class="toc_4"><a href="std_types.html#_1950_cs_printable">8.11.1.7 CS_Printable</a></div>
+<div class="toc_4"><a href="std_types.html#_1952_cs_displayable">8.11.1.8 CS_Displayable</a></div>
+<div class="toc_4"><a href="std_types.html#_1954_cs_lowercase">8.11.1.9 CS_Lowercase</a></div>
+<div class="toc_4"><a href="std_types.html#_1956_cs_uppercase">8.11.1.10 CS_Uppercase</a></div>
+<div class="toc_4"><a href="std_types.html#_1958_cs_alphanumeric">8.11.1.11 CS_Alphanumeric</a></div>
+<div class="toc_4"><a href="std_types.html#_1960_cs_identifier">8.11.1.12 CS_Identifier</a></div>
+<div class="toc_4"><a href="std_types.html#_1962_cs_alphabetic">8.11.1.13 CS_Alphabetic</a></div>
+<div class="toc_4"><a href="std_types.html#_1964_cs_ascii">8.11.1.14 CS_ASCII</a></div>
+<div class="toc_4"><a href="std_types.html#_1966_cs_control">8.11.1.15 CS_Control</a></div>
+<div class="toc_4"><a href="std_types.html#_1968_cs_digit">8.11.1.16 CS_Digit</a></div>
+<div class="toc_4"><a href="std_types.html#_1970_cs_graphic">8.11.1.17 CS_Graphic</a></div>
+<div class="toc_4"><a href="std_types.html#_1972_cs_bytes">8.11.1.18 CS_Bytes</a></div>
+<div class="toc_4"><a href="std_types.html#_1974_cs_specword">8.11.1.19 CS_SpecWord</a></div>
+<div class="toc_4"><a href="std_types.html#_1976_cs_boolean">8.11.1.20 CS_Boolean</a></div>
+<div class="toc_4"><a href="std_types.html#_1978_cs_last">8.11.1.21 CS_LAST</a></div>
+<div class="toc_3"><a href="std_types.html#_1979_supportfunctions">8.11.2 Hilfsfunktionen</a></div>
+<div class="toc_4"><a href="std_types.html#_1981_char_test">8.11.2.1 char_test</a></div>
+<div class="toc_4"><a href="std_types.html#_1987_set_default_charsets">8.11.2.2 set_default_charsets</a></div>
+<div class="toc_4"><a href="std_types.html#_1990_get_charsets">8.11.2.3 get_charsets</a></div>
+<div class="toc_4"><a href="std_types.html#_1996_set_charsets">8.11.2.4 set_charsets</a></div>
+<div class="toc_3"><a href="std_types.html#_2001_types">8.11.3 Typen</a></div>
+<div class="toc_4"><a href="std_types.html#_2003_boolean">8.11.3.1 boolean</a></div>
+<div class="toc_4"><a href="std_types.html#_2007_t_boolean">8.11.3.2 t_boolean</a></div>
+<div class="toc_4"><a href="std_types.html#_2011_t_alnum">8.11.3.3 t_alnum</a></div>
+<div class="toc_4"><a href="std_types.html#_2015_t_identifier">8.11.3.4 t_identifier</a></div>
+<div class="toc_4"><a href="std_types.html#_2019_t_alpha">8.11.3.5 t_alpha</a></div>
+<div class="toc_4"><a href="std_types.html#_2023_t_ascii">8.11.3.6 t_ascii</a></div>
+<div class="toc_4"><a href="std_types.html#_2027_t_cntrl">8.11.3.7 t_cntrl</a></div>
+<div class="toc_4"><a href="std_types.html#_2031_t_digit">8.11.3.8 t_digit</a></div>
+<div class="toc_4"><a href="std_types.html#_2035_t_graph">8.11.3.9 t_graph</a></div>
+<div class="toc_4"><a href="std_types.html#_2039_t_specword">8.11.3.10 t_specword</a></div>
+<div class="toc_4"><a href="std_types.html#_2044_t_bytearray">8.11.3.11 t_bytearray</a></div>
+<div class="toc_4"><a href="std_types.html#_2048_t_lower">8.11.3.12 t_lower</a></div>
+<div class="toc_4"><a href="std_types.html#_2052_t_print">8.11.3.13 t_print</a></div>
+<div class="toc_4"><a href="std_types.html#_2056_t_display">8.11.3.14 t_display</a></div>
+<div class="toc_4"><a href="std_types.html#_2060_t_punct">8.11.3.15 t_punct</a></div>
+<div class="toc_4"><a href="std_types.html#_2064_t_space">8.11.3.16 t_space</a></div>
+<div class="toc_4"><a href="std_types.html#_2068_t_upper">8.11.3.17 t_upper</a></div>
+<div class="toc_4"><a href="std_types.html#_2072_t_xdigit">8.11.3.18 t_xdigit</a></div>
+<div class="toc_4"><a href="std_types.html#_2076_t_vowel">8.11.3.19 t_vowel</a></div>
+<div class="toc_4"><a href="std_types.html#_2080_t_consonant">8.11.3.20 t_consonant</a></div>
+<div class="toc_4"><a href="std_types.html#_2084_integer_array">8.11.3.21 integer_array</a></div>
+<div class="toc_4"><a href="std_types.html#_2088_t_text">8.11.3.22 t_text</a></div>
+<div class="toc_4"><a href="std_types.html#_2093_number_array">8.11.3.23 number_array</a></div>
+<div class="toc_4"><a href="std_types.html#_2097_sequence_array">8.11.3.24 sequence_array</a></div>
+<div class="toc_4"><a href="std_types.html#_2101_ascii_string">8.11.3.25 ascii_string</a></div>
+<div class="toc_4"><a href="std_types.html#_2106_string">8.11.3.26 string</a></div>
+<div class="toc_4"><a href="std_types.html#_2111_cstring">8.11.3.27 cstring</a></div>
+<div class="toc_4"><a href="std_types.html#_2116_invalid_routine_id">8.11.3.28 INVALID_ROUTINE_ID</a></div>
+<div class="toc_4"><a href="std_types.html#_2118_no_routine_id">8.11.3.29 NO_ROUTINE_ID</a></div>
+<div class="toc_4"><a href="std_types.html#_2120_t_integer32">8.11.3.30 t_integer32</a></div>
+</div>
+</div>
+</p>
+
+<p> 
+<a name="typesobj_unassigned"></a><a name="unassigned"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1905_obj_unassigned"></a><a name="obj_unassigned"></a><h4>8.11.0.1 OBJ_UNASSIGNED</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public constant </font><font color="#330033">OBJ_UNASSIGNED</font>
+</pre>
+
+<p>   Objekt nicht zugewiesen</p>
+
+<p> 
+<a name="typesobj_integer"></a><a name="integer"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1907_obj_integer"></a><a name="obj_integer"></a><h4>8.11.0.2 OBJ_INTEGER</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public constant </font><font color="#330033">OBJ_INTEGER</font>
+</pre>
+
+<p>   Objekt ist ein integer</p>
+
+<p> 
+<a name="typesobj_atom"></a><a name="atom"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1909_obj_atom"></a><a name="obj_atom"></a><h4>8.11.0.3 OBJ_ATOM</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public constant </font><font color="#330033">OBJ_ATOM</font>
+</pre>
+
+<p>   Objekt ist ein atom</p>
+
+<p> 
+<a name="typesobj_sequence"></a><a name="sequence"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1911_obj_sequence"></a><a name="obj_sequence"></a><h4>8.11.0.4 OBJ_SEQUENCE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public constant </font><font color="#330033">OBJ_SEQUENCE</font>
+</pre>
+
+<p>   Objekt ist eine sequence</p>
+
+<p> 
+<a name="euobject"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1913_object"></a><a name="object"></a><h4>8.11.0.5 object</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">type object</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">x</font><font color="#880033">)</font>
+</pre>
+
+<p> gibt Informationen &uuml;ber den Objekttyp des &uuml;bergebenen Arguments <tt>x</tt> zur&uuml;ck.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1914_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5><ol><li>Ein <strong>integer</strong>:<ul><li><tt>OBJ_UNASSIGNED</tt>, wenn <tt>x</tt> noch nichts zugewiesen wurde.
+</li><li><tt>OBJ_INTEGER</tt>, wenn <tt>x</tt> einen ganzzahligen Wert enth&auml;lt.
+</li><li><tt>OBJ_ATOM</tt>, wenn <tt>x</tt> eine Zahl enth&auml;lt, die keine Ganzzahl ist.
+</li><li><tt>OBJ_SEQUENCE</tt>, wenn <tt>x</tt> eine Sequenz enth&auml;lt.
+</li></ul>
+</li></ol>
+<!-- ..\include\std\types.e -->
+
+<a name="_1915_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">? </font><font color="#0000FF">object</font><font color="#880033">(</font><font color="#330033">1</font><font color="#880033">) </font><font color="#FF0055">--&gt; OBJ_INTEGER</font>
+<font color="#330033">? </font><font color="#0000FF">object</font><font color="#880033">(</font><font color="#330033">1.1</font><font color="#880033">) </font><font color="#FF0055">--&gt; OBJ_ATOM </font>
+<font color="#330033">? </font><font color="#0000FF">object</font><font color="#880033">(</font><font color="#330033">"1"</font><font color="#880033">) </font><font color="#FF0055">--&gt; OBJ_SEQUENCE </font>
+<font color="#0000FF">object </font><font color="#330033">x </font>
+<font color="#330033">? </font><font color="#0000FF">object</font><font color="#880033">(</font><font color="#330033">x</font><font color="#880033">) </font><font color="#FF0055">--&gt; OBJ_UNASSIGNED </font>
+</pre>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1916_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_types.html#_1928_sequence">sequence</a>, <a href="std_types.html#_1918_integer">integer</a>, <a href="std_types.html#_1923_atom">atom</a></p>
+
+<p> 
+<a name="euinteger"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1918_integer"></a><a name="integer"></a><h4>8.11.0.6 integer</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">type integer</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">x</font><font color="#880033">)</font>
+</pre>
+
+<p> pr&uuml;ft, ob das &uuml;bergebene Argument <tt>x</tt> ein integer ist.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1919_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5><ol><li>Ein <strong>integer</strong>.<ul><li>1 wenn <tt>x</tt> ein integer ist.
+</li><li>0 wenn <tt>x</tt> kein integer ist.
+</li></ul>
+</li></ol>
+<!-- ..\include\std\types.e -->
+
+<a name="_1920_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">? </font><font color="#0000FF">integer</font><font color="#880033">(</font><font color="#330033">1</font><font color="#880033">) </font><font color="#FF0055">--&gt; 1</font>
+<font color="#330033">? </font><font color="#0000FF">integer</font><font color="#880033">(</font><font color="#330033">1.1</font><font color="#880033">) </font><font color="#FF0055">--&gt; 0 </font>
+<font color="#330033">? </font><font color="#0000FF">integer</font><font color="#880033">(</font><font color="#330033">"1"</font><font color="#880033">) </font><font color="#FF0055">--&gt; 0 </font>
+</pre>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1921_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_types.html#_1928_sequence">sequence</a>, <a href="std_types.html#_1913_object">object</a>, <a href="std_types.html#_1923_atom">atom</a></p>
+
+<p> 
+<a name="euatom"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1923_atom"></a><a name="atom"></a><h4>8.11.0.7 atom</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">type atom</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">x</font><font color="#880033">)</font>
+</pre>
+
+<p> pr&uuml;ft, ob das &uuml;bergebene Argument <tt>x</tt> ein Atom ist.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1924_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5><ol><li>Ein <strong>integer</strong>:<ul><li>1 wenn <tt>x</tt> ein Atom ist.
+</li><li>0 wenn <tt>x</tt> kein Atom ist.
+</li></ul>
+</li></ol>
+<!-- ..\include\std\types.e -->
+
+<a name="_1925_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">? </font><font color="#0000FF">atom</font><font color="#880033">(</font><font color="#330033">1</font><font color="#880033">) </font><font color="#FF0055">--&gt; 1</font>
+<font color="#330033">? </font><font color="#0000FF">atom</font><font color="#880033">(</font><font color="#330033">1.1</font><font color="#880033">) </font><font color="#FF0055">--&gt; 1 </font>
+<font color="#330033">? </font><font color="#0000FF">atom</font><font color="#880033">(</font><font color="#330033">"1"</font><font color="#880033">) </font><font color="#FF0055">--&gt; 0 </font>
+</pre>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1926_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_types.html#_1928_sequence">sequence</a>, <a href="std_types.html#_1913_object">object</a>, <a href="std_types.html#_1918_integer">integer</a></p>
+
+<p> 
+<a name="eusequence"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1928_sequence"></a><a name="sequence"></a><h4>8.11.0.8 sequence</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">type sequence</font><font color="#880033">( </font><font color="#0000FF">object </font><font color="#330033">x</font><font color="#880033">)</font>
+</pre>
+
+<p> pr&uuml;ft, ob das &uuml;bergebene Argument <tt>x</tt> eine Sequenz ist.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1929_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5><ol><li>Ein integer: <ul><li>1 wenn <tt>x</tt> eine Sequenz ist.
+</li><li>0 wenn <tt>x</tt> keine Sequenz ist.
+</li></ul>
+</li></ol>
+<!-- ..\include\std\types.e -->
+
+<a name="_1930_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">? </font><font color="#0000FF">sequence</font><font color="#880033">(</font><font color="#330033">1</font><font color="#880033">) </font><font color="#FF0055">--&gt; 0</font>
+<font color="#330033">? </font><font color="#0000FF">sequence</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1</font><font color="#993333">}</font><font color="#880033">) </font><font color="#FF0055">--&gt; 1 </font>
+<font color="#330033">? </font><font color="#0000FF">sequence</font><font color="#880033">(</font><font color="#330033">"1"</font><font color="#880033">) </font><font color="#FF0055">--&gt; 1 </font>
+</pre>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1931_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_types.html#_1918_integer">integer</a>, <a href="std_types.html#_1913_object">object</a>, <a href="std_types.html#_1923_atom">atom</a></p>
+
+<p> 
+<a name="typesfalse"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1933_false"></a><a name="false"></a><h4>8.11.0.9 FALSE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public constant </font><font color="#330033">FALSE</font>
+</pre>
+
+<p>   Boolescher Wert FALSE</p>
+
+<p> 
+<a name="typestrue"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1935_true"></a><a name="true"></a><h4>8.11.0.10 TRUE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public constant </font><font color="#330033">TRUE</font>
+</pre>
+
+<p>   Boolescher Wert TRUE</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1936_predefinedcharactersets"></a><a name="predefinedcharactersets"></a><h3>8.11.1 Vordefinierte Zeichens&auml;tze</h3>
+<p> 
+<a name="typescs_first"></a><a name="first"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1938_cs_first"></a><a name="cs_first"></a><h4>8.11.1.1 CS_FIRST</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public enum </font><font color="#330033">CS_FIRST</font>
+</pre>
+
+<p> 
+<a name="typescs_consonant"></a><a name="consonant"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1940_cs_consonant"></a><a name="cs_consonant"></a><h4>8.11.1.2 CS_Consonant</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public enum </font><font color="#330033">CS_Consonant</font>
+</pre>
+
+<p> 
+<a name="typescs_vowel"></a><a name="vowel"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1942_cs_vowel"></a><a name="cs_vowel"></a><h4>8.11.1.3 CS_Vowel</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public enum </font><font color="#330033">CS_Vowel</font>
+</pre>
+
+<p> 
+<a name="typescs_hexadecimal"></a><a name="hexadecimal"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1944_cs_hexadecimal"></a><a name="cs_hexadecimal"></a><h4>8.11.1.4 CS_Hexadecimal</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public enum </font><font color="#330033">CS_Hexadecimal</font>
+</pre>
+
+<p> 
+<a name="typescs_whitespace"></a><a name="whitespace"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1946_cs_whitespace"></a><a name="cs_whitespace"></a><h4>8.11.1.5 CS_Whitespace</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public enum </font><font color="#330033">CS_Whitespace</font>
+</pre>
+
+<p> 
+<a name="typescs_punctuation"></a><a name="punctuation"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1948_cs_punctuation"></a><a name="cs_punctuation"></a><h4>8.11.1.6 CS_Punctuation</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public enum </font><font color="#330033">CS_Punctuation</font>
+</pre>
+
+<p> 
+<a name="typescs_printable"></a><a name="printable"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1950_cs_printable"></a><a name="cs_printable"></a><h4>8.11.1.7 CS_Printable</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public enum </font><font color="#330033">CS_Printable</font>
+</pre>
+
+<p> 
+<a name="typescs_displayable"></a><a name="displayable"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1952_cs_displayable"></a><a name="cs_displayable"></a><h4>8.11.1.8 CS_Displayable</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public enum </font><font color="#330033">CS_Displayable</font>
+</pre>
+
+<p> 
+<a name="typescs_lowercase"></a><a name="lowercase"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1954_cs_lowercase"></a><a name="cs_lowercase"></a><h4>8.11.1.9 CS_Lowercase</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public enum </font><font color="#330033">CS_Lowercase</font>
+</pre>
+
+<p> 
+<a name="typescs_uppercase"></a><a name="uppercase"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1956_cs_uppercase"></a><a name="cs_uppercase"></a><h4>8.11.1.10 CS_Uppercase</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public enum </font><font color="#330033">CS_Uppercase</font>
+</pre>
+
+<p> 
+<a name="typescs_alphanumeric"></a><a name="alphanumeric"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1958_cs_alphanumeric"></a><a name="cs_alphanumeric"></a><h4>8.11.1.11 CS_Alphanumeric</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public enum </font><font color="#330033">CS_Alphanumeric</font>
+</pre>
+
+<p> 
+<a name="typescs_identifier"></a><a name="identifier"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1960_cs_identifier"></a><a name="cs_identifier"></a><h4>8.11.1.12 CS_Identifier</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public enum </font><font color="#330033">CS_Identifier</font>
+</pre>
+
+<p> 
+<a name="typescs_alphabetic"></a><a name="alphabetic"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1962_cs_alphabetic"></a><a name="cs_alphabetic"></a><h4>8.11.1.13 CS_Alphabetic</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public enum </font><font color="#330033">CS_Alphabetic</font>
+</pre>
+
+<p> 
+<a name="typescs_ascii"></a><a name="ascii"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1964_cs_ascii"></a><a name="cs_ascii"></a><h4>8.11.1.14 CS_ASCII</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public enum </font><font color="#330033">CS_ASCII</font>
+</pre>
+
+<p> 
+<a name="typescs_control"></a><a name="control"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1966_cs_control"></a><a name="cs_control"></a><h4>8.11.1.15 CS_Control</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public enum </font><font color="#330033">CS_Control</font>
+</pre>
+
+<p> 
+<a name="typescs_digit"></a><a name="digit"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1968_cs_digit"></a><a name="cs_digit"></a><h4>8.11.1.16 CS_Digit</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public enum </font><font color="#330033">CS_Digit</font>
+</pre>
+
+<p> 
+<a name="typescs_graphic"></a><a name="graphic"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1970_cs_graphic"></a><a name="cs_graphic"></a><h4>8.11.1.17 CS_Graphic</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public enum </font><font color="#330033">CS_Graphic</font>
+</pre>
+
+<p> 
+<a name="typescs_bytes"></a><a name="bytes"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1972_cs_bytes"></a><a name="cs_bytes"></a><h4>8.11.1.18 CS_Bytes</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public enum </font><font color="#330033">CS_Bytes</font>
+</pre>
+
+<p> 
+<a name="typescs_specword"></a><a name="specword"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1974_cs_specword"></a><a name="cs_specword"></a><h4>8.11.1.19 CS_SpecWord</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public enum </font><font color="#330033">CS_SpecWord</font>
+</pre>
+
+<p> 
+<a name="typescs_boolean"></a><a name="boolean"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1976_cs_boolean"></a><a name="cs_boolean"></a><h4>8.11.1.20 CS_Boolean</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public enum </font><font color="#330033">CS_Boolean</font>
+</pre>
+
+<p> 
+<a name="typescs_last"></a><a name="last"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1978_cs_last"></a><a name="cs_last"></a><h4>8.11.1.21 CS_LAST</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public enum </font><font color="#330033">CS_LAST</font>
+</pre>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1979_supportfunctions"></a><a name="supportfunctions"></a><h3>8.11.2 Hilfsfunktionen</h3>
+<p> 
+<a name="typeschar_test"></a><a name="test"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1981_char_test"></a><a name="char_test"></a><h4>8.11.2.1 char_test</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public function </font><font color="#330033">char_test</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">test_data, </font><font color="#0000FF">sequence </font><font color="#330033">char_set</font><font color="#880033">)</font>
+</pre>
+
+<p>   stellt fest, ob ein oder mehrere Zeichen zu einem bestimmten Zeichensatz geh&ouml;ren.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1982_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>test_data</tt> : das zu pr&uuml;fende Objekt, ein Zeichen oder eine Zeichenkette
+</li><li><tt>char_set</tt> : eine Sequenz, entweder eine Liste zul&auml;ssiger Zeichen oder eine Liste von Paaren f&uuml;r zul&auml;ssige Bereiche.
+</li></ol>
+<!-- ..\include\std\types.e -->
+
+<a name="_1983_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>integer</strong>: 1, wenn alle Zeichen zul&auml;ssig sind, sonst 0.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1984_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> <tt>pCharset</tt> ist entweder eine einfache Folge von Zeichen (etwa <tt>"qwertyuiop[]\"</tt>) oder eine Sequenz von Zeichenpaaren, die zul&auml;ssige Bereiche darstellen. So ist Alphabetic definiert als <tt><img src="'a','z'}," alt="{'A', 'Z'" caption="{'A', 'Z'" /></tt>.</p>
+
+<p> Um einem &uuml;ber Bereiche definierten Zeichensatz ein einzelnes Zeichen hinzuzuf&uuml;gen, geben Sie es als Bereich der L&auml;nge 1 an, etwa <tt>{%,%}</tt>.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1985_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">char_test</font><font color="#880033">(</font><font color="#330033">"ABCD"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#0000FF">{</font><font color="#330033">'A'</font><font color="#330033">, </font><font color="#330033">'D'</font><font color="#0000FF">}</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#FF0055">-- TRUE, every char is in the range 'A' to 'D' </font>
+
+<font color="#330033">char_test</font><font color="#880033">(</font><font color="#330033">"ABCD"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#0000FF">{</font><font color="#330033">'A'</font><font color="#330033">, </font><font color="#330033">'C'</font><font color="#0000FF">}</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#FF0055">-- FALSE, not every char is in the range 'A' to 'C' </font>
+
+<font color="#330033">char_test</font><font color="#880033">(</font><font color="#330033">"Harry"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#0000FF">{</font><font color="#330033">'a'</font><font color="#330033">, </font><font color="#330033">'z'</font><font color="#0000FF">}</font><font color="#330033">, </font><font color="#0000FF">{</font><font color="#330033">'D'</font><font color="#330033">, </font><font color="#330033">'J'</font><font color="#0000FF">}</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#FF0055">-- TRUE, every char is either in the range 'a' to 'z',  </font>
+<font color="#FF0055">--       or in the range 'D' to 'J' </font>
+
+<font color="#330033">char_test</font><font color="#880033">(</font><font color="#330033">"Potter"</font><font color="#330033">, </font><font color="#330033">"novel"</font><font color="#880033">) </font>
+<font color="#FF0055">-- FALSE, not every character is in the set 'n', 'o', 'v', 'e', 'l' </font>
+</pre>
+
+<p> 
+<a name="typesset_default_charsets"></a><a name="default_charsets"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1987_set_default_charsets"></a><a name="set_default_charsets"></a><h4>8.11.2.2 set_default_charsets</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public procedure </font><font color="#330033">set_default_charsets</font><font color="#880033">()</font>
+</pre>
+
+<p>   setzt alle definierten Zeichens&auml;tze auf ihre Standarddefinitionen zur&uuml;ck.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1988_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">set_default_charsets</font><font color="#880033">()</font>
+</pre>
+
+<p> 
+<a name="typesget_charsets"></a><a name="charsets"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1990_get_charsets"></a><a name="get_charsets"></a><h4>8.11.2.3 get_charsets</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public function </font><font color="#330033">get_charsets</font><font color="#880033">()</font>
+</pre>
+
+<p>   ermittelt die Definition aller definierten Zeichens&auml;tze.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1991_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong> von Paaren. Das erste Element jedes Paars ist die Zeichensatz-ID (etwa <tt>CS_Whitespace</tt> ), das zweite die Definition dieses Zeichensatzes.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1992_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Dasselbe Format wird f&uuml;r die Routine <a href="std_types.html#_1996_set_charsets">set_charsets</a> ben&ouml;tigt.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1993_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">sequence </font><font color="#330033">sets</font>
+<font color="#330033">sets = get_charsets</font><font color="#880033">() </font>
+</pre>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1994_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_types.html#_1996_set_charsets">set_charsets</a>, <a href="std_types.html#_1987_set_default_charsets">set_default_charsets</a></p>
+
+<p> 
+<a name="typesset_charsets"></a><a name="charsets"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1996_set_charsets"></a><a name="set_charsets"></a><h4>8.11.2.4 set_charsets</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public procedure </font><font color="#330033">set_charsets</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">charset_list</font><font color="#880033">)</font>
+</pre>
+
+<p>   legt die Definition eines oder mehrerer definierter Zeichens&auml;tze fest.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1997_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>charset_list</tt> : eine Sequenz aus null oder mehr Zeichensatzdefinitionen.
+</li></ol>
+<!-- ..\include\std\types.e -->
+
+<a name="_1998_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> <tt>charset_list</tt> muss eine Sequenz von Paaren sein. Das erste Element jedes Paars ist die Zeichensatz-ID (etwa <tt>CS_Whitespace</tt>), das zweite die Definition dieses Zeichensatzes.</p>
+
+<p> Dasselbe Format gibt die Routine <a href="std_types.html#_1990_get_charsets">get_charsets</a> zur&uuml;ck.</p>
+
+<p> Neue Zeichens&auml;tze k&ouml;nnen Sie mit dieser Routine nicht anlegen.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_1999_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">set_charsets</font><font color="#880033">(</font><font color="#993333">{</font><font color="#0000FF">{</font><font color="#330033">CS_Whitespace, </font><font color="#330033">" \t"</font><font color="#0000FF">}</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#330033">t_space</font><font color="#880033">(</font><font color="#330033">'\n'</font><font color="#880033">) </font><font color="#FF0055">--&gt; FALSE </font>
+
+<font color="#330033">t_specword</font><font color="#880033">(</font><font color="#330033">'$'</font><font color="#880033">) </font><font color="#FF0055">--&gt; FALSE </font>
+<font color="#330033">set_charsets</font><font color="#880033">(</font><font color="#993333">{</font><font color="#0000FF">{</font><font color="#330033">CS_SpecWord, </font><font color="#330033">"_-#$%"</font><font color="#0000FF">}</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#330033">t_specword</font><font color="#880033">(</font><font color="#330033">'$'</font><font color="#880033">) </font><font color="#FF0055">--&gt; TRUE </font>
+</pre>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2000_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_types.html#_1990_get_charsets">get_charsets</a></p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2001_types"></a><a name="types"></a><h3>8.11.3 Typen</h3>
+<p> 
+<a name="typesboolean"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2003_boolean"></a><a name="boolean"></a><h4>8.11.3.1 boolean</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public type </font><font color="#330033">boolean</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">test_data</font><font color="#880033">)</font>
+</pre>
+
+<p>   pr&uuml;ft auf einen booleschen integer-Wert.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2004_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Gibt TRUE zur&uuml;ck, wenn das Argument 1 oder 0 ist</p>
+
+<p> Gibt FALSE zur&uuml;ck, wenn das Argument etwas anderes als 1 oder 0 ist.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2005_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">boolean</font><font color="#880033">(</font><font color="#330033">-1</font><font color="#880033">)            </font><font color="#FF0055">-- FALSE</font>
+<font color="#330033">boolean</font><font color="#880033">(</font><font color="#330033">0</font><font color="#880033">)             </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">boolean</font><font color="#880033">(</font><font color="#330033">1</font><font color="#880033">)             </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">boolean</font><font color="#880033">(</font><font color="#330033">1.234</font><font color="#880033">)         </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">boolean</font><font color="#880033">(</font><font color="#330033">'A'</font><font color="#880033">)           </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">boolean</font><font color="#880033">(</font><font color="#330033">'9'</font><font color="#880033">)           </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">boolean</font><font color="#880033">(</font><font color="#330033">'?'</font><font color="#880033">)           </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">boolean</font><font color="#880033">(</font><font color="#330033">"abc"</font><font color="#880033">)         </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">boolean</font><font color="#880033">(</font><font color="#330033">"ab3"</font><font color="#880033">)         </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">boolean</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1,2,</font><font color="#330033">"abc"</font><font color="#993333">}</font><font color="#880033">)   </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">boolean</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, 9.7</font><font color="#993333">)    </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">boolean</font><font color="#993333">(</font><font color="#0000FF">{}</font><font color="#993333">)            </font><font color="#FF0055">-- FALSE (empty sequence) </font>
+</pre>
+
+<p> 
+<a name="typest_boolean"></a><a name="boolean"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2007_t_boolean"></a><a name="t_boolean"></a><h4>8.11.3.2 t_boolean</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public type </font><font color="#330033">t_boolean</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">test_data</font><font color="#880033">)</font>
+</pre>
+
+<p>   pr&uuml;ft Elemente auf boolesche Werte.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2008_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Gibt TRUE zur&uuml;ck, wenn das Argument boolesch ist (1 oder 0) oder jedes seiner Elemente boolesch ist.</p>
+
+<p> Gibt FALSE zur&uuml;ck, wenn das Argument eine leere Sequenz ist oder Sequenzen oder nicht boolesche Elemente enth&auml;lt</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2009_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">t_boolean</font><font color="#880033">(</font><font color="#330033">-1</font><font color="#880033">)            </font><font color="#FF0055">-- FALSE</font>
+<font color="#330033">t_boolean</font><font color="#880033">(</font><font color="#330033">0</font><font color="#880033">)             </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_boolean</font><font color="#880033">(</font><font color="#330033">1</font><font color="#880033">)             </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_boolean</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 1, 0</font><font color="#993333">}</font><font color="#880033">)     </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_boolean</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 1, 9.7</font><font color="#993333">}</font><font color="#880033">)    </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_boolean</font><font color="#880033">(</font><font color="#993333">{}</font><font color="#880033">)            </font><font color="#FF0055">-- FALSE (empty sequence) </font>
+</pre>
+
+<p> 
+<a name="typest_alnum"></a><a name="alnum"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2011_t_alnum"></a><a name="t_alnum"></a><h4>8.11.3.3 t_alnum</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public type </font><font color="#330033">t_alnum</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">test_data</font><font color="#880033">)</font>
+</pre>
+
+<p>   pr&uuml;ft auf alphanumerische Zeichen.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2012_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Gibt TRUE zur&uuml;ck, wenn das Argument ein alphanumerisches Zeichen ist oder jedes seiner Elemente ein alphanumerisches Zeichen ist.</p>
+
+<p> Gibt FALSE zur&uuml;ck, wenn das Argument eine leere Sequenz ist oder Sequenzen oder nicht alphanumerische Elemente enth&auml;lt</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2013_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">t_alnum</font><font color="#880033">(</font><font color="#330033">-1</font><font color="#880033">)            </font><font color="#FF0055">-- FALSE</font>
+<font color="#330033">t_alnum</font><font color="#880033">(</font><font color="#330033">0</font><font color="#880033">)             </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_alnum</font><font color="#880033">(</font><font color="#330033">1</font><font color="#880033">)             </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_alnum</font><font color="#880033">(</font><font color="#330033">1.234</font><font color="#880033">)         </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_alnum</font><font color="#880033">(</font><font color="#330033">'A'</font><font color="#880033">)           </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_alnum</font><font color="#880033">(</font><font color="#330033">'9'</font><font color="#880033">)           </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_alnum</font><font color="#880033">(</font><font color="#330033">'?'</font><font color="#880033">)           </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_alnum</font><font color="#880033">(</font><font color="#330033">"abc"</font><font color="#880033">)         </font><font color="#FF0055">-- TRUE (every element is alphabetic or a digit) </font>
+<font color="#330033">t_alnum</font><font color="#880033">(</font><font color="#330033">"ab3"</font><font color="#880033">)         </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_alnum</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">"abc"</font><font color="#993333">}</font><font color="#880033">) </font><font color="#FF0055">-- FALSE (contains a sequence) </font>
+<font color="#330033">t_alnum</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, 9.7</font><font color="#993333">}</font><font color="#880033">)    </font><font color="#FF0055">-- FALSE (contains a non-integer) </font>
+<font color="#330033">t_alnum</font><font color="#880033">(</font><font color="#993333">{}</font><font color="#880033">)            </font><font color="#FF0055">-- FALSE (empty sequence) </font>
+</pre>
+
+<p> 
+<a name="typest_identifier"></a><a name="identifier"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2015_t_identifier"></a><a name="t_identifier"></a><h4>8.11.3.4 t_identifier</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public type </font><font color="#330033">t_identifier</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">test_data</font><font color="#880033">)</font>
+</pre>
+
+<p>   pr&uuml;ft, ob eine Zeichenkette ein g&uuml;ltiger Bezeichner ist.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2016_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Gibt TRUE zur&uuml;ck, wenn das Argument ein alphanumerisches Zeichen ist oder jedes seiner Elemente ein alphanumerisches Zeichen ist, das erste Zeichen keine Ziffer ist und nicht alle Zeichen Ziffern sind.</p>
+
+<p> Gibt FALSE zur&uuml;ck, wenn das Argument eine leere Sequenz ist oder Sequenzen oder nicht alphanumerische Elemente enth&auml;lt</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2017_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">t_identifier</font><font color="#880033">(</font><font color="#330033">-1</font><font color="#880033">)            </font><font color="#FF0055">-- FALSE</font>
+<font color="#330033">t_identifier</font><font color="#880033">(</font><font color="#330033">0</font><font color="#880033">)             </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_identifier</font><font color="#880033">(</font><font color="#330033">1</font><font color="#880033">)             </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_identifier</font><font color="#880033">(</font><font color="#330033">1.234</font><font color="#880033">)         </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_identifier</font><font color="#880033">(</font><font color="#330033">'A'</font><font color="#880033">)           </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_identifier</font><font color="#880033">(</font><font color="#330033">'9'</font><font color="#880033">)           </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_identifier</font><font color="#880033">(</font><font color="#330033">'?'</font><font color="#880033">)           </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_identifier</font><font color="#880033">(</font><font color="#330033">"abc"</font><font color="#880033">)         </font><font color="#FF0055">-- TRUE (every element is alphabetic or a digit) </font>
+<font color="#330033">t_identifier</font><font color="#880033">(</font><font color="#330033">"ab3"</font><font color="#880033">)         </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_identifier</font><font color="#880033">(</font><font color="#330033">"ab_3"</font><font color="#880033">)        </font><font color="#FF0055">-- TRUE (underscore is allowed) </font>
+<font color="#330033">t_identifier</font><font color="#880033">(</font><font color="#330033">"1abc"</font><font color="#880033">)        </font><font color="#FF0055">-- FALSE (identifier cannot start with a number) </font>
+<font color="#330033">t_identifier</font><font color="#880033">(</font><font color="#330033">"102"</font><font color="#880033">)         </font><font color="#FF0055">-- FALSE (identifier cannot be all numeric) </font>
+<font color="#330033">t_identifier</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">"abc"</font><font color="#993333">}</font><font color="#880033">) </font><font color="#FF0055">-- FALSE (contains a sequence) </font>
+<font color="#330033">t_identifier</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, 9.7</font><font color="#993333">}</font><font color="#880033">)    </font><font color="#FF0055">-- FALSE (contains a non-integer) </font>
+<font color="#330033">t_identifier</font><font color="#880033">(</font><font color="#993333">{}</font><font color="#880033">)            </font><font color="#FF0055">-- FALSE (empty sequence) </font>
+</pre>
+
+<p> 
+<a name="typest_alpha"></a><a name="alpha"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2019_t_alpha"></a><a name="t_alpha"></a><h4>8.11.3.5 t_alpha</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public type </font><font color="#330033">t_alpha</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">test_data</font><font color="#880033">)</font>
+</pre>
+
+<p>   pr&uuml;ft auf Buchstaben.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2020_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Gibt TRUE zur&uuml;ck, wenn das Argument ein Buchstabe ist oder jedes seiner Elemente ein Buchstabe ist.</p>
+
+<p> Gibt FALSE zur&uuml;ck, wenn das Argument eine leere Sequenz ist oder Sequenzen oder Elemente enth&auml;lt, die keine Buchstaben sind</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2021_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">t_alpha</font><font color="#880033">(</font><font color="#330033">-1</font><font color="#880033">)            </font><font color="#FF0055">-- FALSE</font>
+<font color="#330033">t_alpha</font><font color="#880033">(</font><font color="#330033">0</font><font color="#880033">)             </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_alpha</font><font color="#880033">(</font><font color="#330033">1</font><font color="#880033">)             </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_alpha</font><font color="#880033">(</font><font color="#330033">1.234</font><font color="#880033">)         </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_alpha</font><font color="#880033">(</font><font color="#330033">'A'</font><font color="#880033">)           </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_alpha</font><font color="#880033">(</font><font color="#330033">'9'</font><font color="#880033">)           </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_alpha</font><font color="#880033">(</font><font color="#330033">'?'</font><font color="#880033">)           </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_alpha</font><font color="#880033">(</font><font color="#330033">"abc"</font><font color="#880033">)         </font><font color="#FF0055">-- TRUE (every element is alphabetic) </font>
+<font color="#330033">t_alpha</font><font color="#880033">(</font><font color="#330033">"ab3"</font><font color="#880033">)         </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_alpha</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">"abc"</font><font color="#993333">}</font><font color="#880033">) </font><font color="#FF0055">-- FALSE (contains a sequence) </font>
+<font color="#330033">t_alpha</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, 9.7</font><font color="#993333">}</font><font color="#880033">)    </font><font color="#FF0055">-- FALSE (contains a non-integer) </font>
+<font color="#330033">t_alpha</font><font color="#880033">(</font><font color="#993333">{}</font><font color="#880033">)            </font><font color="#FF0055">-- FALSE (empty sequence) </font>
+</pre>
+
+<p> 
+<a name="typest_ascii"></a><a name="ascii"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2023_t_ascii"></a><a name="t_ascii"></a><h4>8.11.3.6 t_ascii</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public type </font><font color="#330033">t_ascii</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">test_data</font><font color="#880033">)</font>
+</pre>
+
+<p>   pr&uuml;ft auf ASCII-Zeichen.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2024_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Gibt TRUE zur&uuml;ck, wenn das Argument ein ASCII-Zeichen ist oder jedes seiner Elemente ein ASCII-Zeichen ist.</p>
+
+<p> Gibt FALSE zur&uuml;ck, wenn das Argument eine leere Sequenz ist oder Sequenzen oder Nicht-ASCII-Elemente enth&auml;lt</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2025_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">t_ascii</font><font color="#880033">(</font><font color="#330033">-1</font><font color="#880033">)            </font><font color="#FF0055">-- FALSE</font>
+<font color="#330033">t_ascii</font><font color="#880033">(</font><font color="#330033">0</font><font color="#880033">)             </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_ascii</font><font color="#880033">(</font><font color="#330033">1</font><font color="#880033">)             </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_ascii</font><font color="#880033">(</font><font color="#330033">1.234</font><font color="#880033">)         </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_ascii</font><font color="#880033">(</font><font color="#330033">'A'</font><font color="#880033">)           </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_ascii</font><font color="#880033">(</font><font color="#330033">'9'</font><font color="#880033">)           </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_ascii</font><font color="#880033">(</font><font color="#330033">'?'</font><font color="#880033">)           </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_ascii</font><font color="#880033">(</font><font color="#330033">"abc"</font><font color="#880033">)         </font><font color="#FF0055">-- TRUE (every element is ascii) </font>
+<font color="#330033">t_ascii</font><font color="#880033">(</font><font color="#330033">"ab3"</font><font color="#880033">)         </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_ascii</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">"abc"</font><font color="#993333">}</font><font color="#880033">) </font><font color="#FF0055">-- FALSE (contains a sequence) </font>
+<font color="#330033">t_ascii</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, 9.7</font><font color="#993333">}</font><font color="#880033">)    </font><font color="#FF0055">-- FALSE (contains a non-integer) </font>
+<font color="#330033">t_ascii</font><font color="#880033">(</font><font color="#993333">{}</font><font color="#880033">)            </font><font color="#FF0055">-- FALSE (empty sequence) </font>
+</pre>
+
+<p> 
+<a name="typest_cntrl"></a><a name="cntrl"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2027_t_cntrl"></a><a name="t_cntrl"></a><h4>8.11.3.7 t_cntrl</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public type </font><font color="#330033">t_cntrl</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">test_data</font><font color="#880033">)</font>
+</pre>
+
+<p>   pr&uuml;ft auf Steuerzeichen.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2028_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Gibt TRUE zur&uuml;ck, wenn das Argument ein Steuerzeichen ist oder jedes seiner Elemente ein Steuerzeichen ist.</p>
+
+<p> Gibt FALSE zur&uuml;ck, wenn das Argument eine leere Sequenz ist oder Sequenzen oder Elemente enth&auml;lt, die keine Steuerzeichen sind</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2029_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">t_cntrl</font><font color="#880033">(</font><font color="#330033">-1</font><font color="#880033">)            </font><font color="#FF0055">-- FALSE</font>
+<font color="#330033">t_cntrl</font><font color="#880033">(</font><font color="#330033">0</font><font color="#880033">)             </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_cntrl</font><font color="#880033">(</font><font color="#330033">1</font><font color="#880033">)             </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_cntrl</font><font color="#880033">(</font><font color="#330033">1.234</font><font color="#880033">)         </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_cntrl</font><font color="#880033">(</font><font color="#330033">'A'</font><font color="#880033">)           </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_cntrl</font><font color="#880033">(</font><font color="#330033">'9'</font><font color="#880033">)           </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_cntrl</font><font color="#880033">(</font><font color="#330033">'?'</font><font color="#880033">)           </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_cntrl</font><font color="#880033">(</font><font color="#330033">"abc"</font><font color="#880033">)         </font><font color="#FF0055">-- FALSE (every element is ascii) </font>
+<font color="#330033">t_cntrl</font><font color="#880033">(</font><font color="#330033">"ab3"</font><font color="#880033">)         </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_cntrl</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">"abc"</font><font color="#993333">}</font><font color="#880033">) </font><font color="#FF0055">-- FALSE (contains a sequence) </font>
+<font color="#330033">t_cntrl</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, 9.7</font><font color="#993333">}</font><font color="#880033">)    </font><font color="#FF0055">-- FALSE (contains a non-integer) </font>
+<font color="#330033">t_cntrl</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">'a'</font><font color="#993333">}</font><font color="#880033">)    </font><font color="#FF0055">-- FALSE (contains a non-control) </font>
+<font color="#330033">t_cntrl</font><font color="#880033">(</font><font color="#993333">{}</font><font color="#880033">)            </font><font color="#FF0055">-- FALSE (empty sequence) </font>
+</pre>
+
+<p> 
+<a name="typest_digit"></a><a name="digit"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2031_t_digit"></a><a name="t_digit"></a><h4>8.11.3.8 t_digit</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public type </font><font color="#330033">t_digit</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">test_data</font><font color="#880033">)</font>
+</pre>
+
+<p>   pr&uuml;ft auf Ziffern.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2032_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Gibt TRUE zur&uuml;ck, wenn das Argument eine Ziffer ist oder jedes seiner Elemente eine Ziffer ist.</p>
+
+<p> Gibt FALSE zur&uuml;ck, wenn das Argument eine leere Sequenz ist oder Sequenzen oder Elemente enth&auml;lt, die keine Ziffern sind</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2033_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">t_digit</font><font color="#880033">(</font><font color="#330033">-1</font><font color="#880033">)            </font><font color="#FF0055">-- FALSE</font>
+<font color="#330033">t_digit</font><font color="#880033">(</font><font color="#330033">0</font><font color="#880033">)             </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_digit</font><font color="#880033">(</font><font color="#330033">1</font><font color="#880033">)             </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_digit</font><font color="#880033">(</font><font color="#330033">1.234</font><font color="#880033">)         </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_digit</font><font color="#880033">(</font><font color="#330033">'A'</font><font color="#880033">)           </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_digit</font><font color="#880033">(</font><font color="#330033">'9'</font><font color="#880033">)           </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_digit</font><font color="#880033">(</font><font color="#330033">'?'</font><font color="#880033">)           </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_digit</font><font color="#880033">(</font><font color="#330033">"abc"</font><font color="#880033">)         </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_digit</font><font color="#880033">(</font><font color="#330033">"ab3"</font><font color="#880033">)         </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_digit</font><font color="#880033">(</font><font color="#330033">"123"</font><font color="#880033">)         </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_digit</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">"abc"</font><font color="#993333">}</font><font color="#880033">) </font><font color="#FF0055">-- FALSE (contains a sequence) </font>
+<font color="#330033">t_digit</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, 9.7</font><font color="#993333">}</font><font color="#880033">)    </font><font color="#FF0055">-- FALSE (contains a non-integer) </font>
+<font color="#330033">t_digit</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">'a'</font><font color="#993333">}</font><font color="#880033">)    </font><font color="#FF0055">-- FALSE (contains a non-digit) </font>
+<font color="#330033">t_digit</font><font color="#880033">(</font><font color="#993333">{}</font><font color="#880033">)            </font><font color="#FF0055">-- FALSE (empty sequence) </font>
+</pre>
+
+<p> 
+<a name="typest_graph"></a><a name="graph"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2035_t_graph"></a><a name="t_graph"></a><h4>8.11.3.9 t_graph</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public type </font><font color="#330033">t_graph</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">test_data</font><font color="#880033">)</font>
+</pre>
+
+<p>   pr&uuml;ft auf Glyphen (sichtbare druckbare Zeichen).</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2036_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Gibt TRUE zur&uuml;ck, wenn das Argument ein Glyphenzeichen ist oder jedes seiner Elemente ein Glyphenzeichen ist (bei der Anzeige sichtbar)</p>
+
+<p> Gibt FALSE zur&uuml;ck, wenn das Argument eine leere Sequenz ist oder Sequenzen oder Elemente ohne Glyphe enth&auml;lt</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2037_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">t_graph</font><font color="#880033">(</font><font color="#330033">-1</font><font color="#880033">)            </font><font color="#FF0055">-- FALSE</font>
+<font color="#330033">t_graph</font><font color="#880033">(</font><font color="#330033">0</font><font color="#880033">)             </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_graph</font><font color="#880033">(</font><font color="#330033">1</font><font color="#880033">)             </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_graph</font><font color="#880033">(</font><font color="#330033">1.234</font><font color="#880033">)         </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_graph</font><font color="#880033">(</font><font color="#330033">'A'</font><font color="#880033">)           </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_graph</font><font color="#880033">(</font><font color="#330033">'9'</font><font color="#880033">)           </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_graph</font><font color="#880033">(</font><font color="#330033">'?'</font><font color="#880033">)           </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_graph</font><font color="#880033">(</font><font color="#330033">' '</font><font color="#880033">)           </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_graph</font><font color="#880033">(</font><font color="#330033">"abc"</font><font color="#880033">)         </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_graph</font><font color="#880033">(</font><font color="#330033">"ab3"</font><font color="#880033">)         </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_graph</font><font color="#880033">(</font><font color="#330033">"123"</font><font color="#880033">)         </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_graph</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">"abc"</font><font color="#993333">}</font><font color="#880033">) </font><font color="#FF0055">-- FALSE (contains a sequence) </font>
+<font color="#330033">t_graph</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, 9.7</font><font color="#993333">}</font><font color="#880033">)    </font><font color="#FF0055">-- FALSE (contains a non-integer) </font>
+<font color="#330033">t_graph</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">'a'</font><font color="#993333">}</font><font color="#880033">)    </font><font color="#FF0055">-- FALSE (control chars (1,2) don't have glyphs) </font>
+<font color="#330033">t_graph</font><font color="#880033">(</font><font color="#993333">{}</font><font color="#880033">)            </font><font color="#FF0055">-- FALSE (empty sequence) </font>
+</pre>
+
+<p> 
+<a name="typest_specword"></a><a name="specword"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2039_t_specword"></a><a name="t_specword"></a><h4>8.11.3.10 t_specword</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public type </font><font color="#330033">t_specword</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">test_data</font><font color="#880033">)</font>
+</pre>
+
+<p>   pr&uuml;ft auf besondere Wortzeichen.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2040_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Gibt TRUE zur&uuml;ck, wenn das Argument ein besonderes Wortzeichen ist oder jedes seiner Elemente ein besonderes Wortzeichen ist.</p>
+
+<p> Gibt FALSE zur&uuml;ck, wenn das Argument eine leere Sequenz ist oder Sequenzen oder Zeichen enth&auml;lt, die keine besonderen Wortzeichen sind.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2041_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Ein <em>besonderes Wortzeichen</em> ist ein Zeichen, das normalerweise nicht Teil eines Worts ist, in bestimmten F&auml;llen aber dazugez&auml;hlt werden kann. Am h&auml;ufigsten dient das der Suche nach W&ouml;rtern in Programmquelltext, wo der Unterstrich als Wortzeichen erlaubt ist.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2042_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">t_specword</font><font color="#880033">(</font><font color="#330033">-1</font><font color="#880033">)            </font><font color="#FF0055">-- FALSE</font>
+<font color="#330033">t_specword</font><font color="#880033">(</font><font color="#330033">0</font><font color="#880033">)             </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_specword</font><font color="#880033">(</font><font color="#330033">1</font><font color="#880033">)             </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_specword</font><font color="#880033">(</font><font color="#330033">1.234</font><font color="#880033">)         </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_specword</font><font color="#880033">(</font><font color="#330033">'A'</font><font color="#880033">)           </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_specword</font><font color="#880033">(</font><font color="#330033">'9'</font><font color="#880033">)           </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_specword</font><font color="#880033">(</font><font color="#330033">'?'</font><font color="#880033">)           </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_specword</font><font color="#880033">(</font><font color="#330033">'_'</font><font color="#880033">)           </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_specword</font><font color="#880033">(</font><font color="#330033">"abc"</font><font color="#880033">)         </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_specword</font><font color="#880033">(</font><font color="#330033">"ab3"</font><font color="#880033">)         </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_specword</font><font color="#880033">(</font><font color="#330033">"123"</font><font color="#880033">)         </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_specword</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">"abc"</font><font color="#993333">}</font><font color="#880033">) </font><font color="#FF0055">-- FALSE (contains a sequence) </font>
+<font color="#330033">t_specword</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, 9.7</font><font color="#993333">}</font><font color="#880033">)    </font><font color="#FF0055">-- FALSE (contains a non-integer) </font>
+<font color="#330033">t_specword</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">'a'</font><font color="#993333">}</font><font color="#880033">)    </font><font color="#FF0055">-- FALSE (control chars (1,2) don't have glyphs) </font>
+<font color="#330033">t_specword</font><font color="#880033">(</font><font color="#993333">{}</font><font color="#880033">)            </font><font color="#FF0055">-- FALSE (empty sequence) </font>
+</pre>
+
+<p> 
+<a name="typest_bytearray"></a><a name="bytearray"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2044_t_bytearray"></a><a name="t_bytearray"></a><h4>8.11.3.11 t_bytearray</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public type </font><font color="#330033">t_bytearray</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">test_data</font><font color="#880033">)</font>
+</pre>
+
+<p>   pr&uuml;ft auf Bytes.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2045_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Gibt TRUE zur&uuml;ck, wenn das Argument ein Byte ist oder jedes seiner Elemente ein Byte ist (Ganzzahlen von 0 bis 255)</p>
+
+<p> Gibt FALSE zur&uuml;ck, wenn das Argument eine leere Sequenz ist oder Sequenzen oder Elemente enth&auml;lt, die keine Bytes sind</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2046_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">t_bytearray</font><font color="#880033">(</font><font color="#330033">-1</font><font color="#880033">)            </font><font color="#FF0055">-- FALSE (contains value less than zero)</font>
+<font color="#330033">t_bytearray</font><font color="#880033">(</font><font color="#330033">0</font><font color="#880033">)             </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_bytearray</font><font color="#880033">(</font><font color="#330033">1</font><font color="#880033">)             </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_bytearray</font><font color="#880033">(</font><font color="#330033">10</font><font color="#880033">)            </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_bytearray</font><font color="#880033">(</font><font color="#330033">100</font><font color="#880033">)           </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_bytearray</font><font color="#880033">(</font><font color="#330033">1000</font><font color="#880033">)          </font><font color="#FF0055">-- FALSE (greater than 255) </font>
+<font color="#330033">t_bytearray</font><font color="#880033">(</font><font color="#330033">1.234</font><font color="#880033">)         </font><font color="#FF0055">-- FALSE (contains a floating number) </font>
+<font color="#330033">t_bytearray</font><font color="#880033">(</font><font color="#330033">'A'</font><font color="#880033">)           </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_bytearray</font><font color="#880033">(</font><font color="#330033">'9'</font><font color="#880033">)           </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_bytearray</font><font color="#880033">(</font><font color="#330033">'?'</font><font color="#880033">)           </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_bytearray</font><font color="#880033">(</font><font color="#330033">' '</font><font color="#880033">)           </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_bytearray</font><font color="#880033">(</font><font color="#330033">"abc"</font><font color="#880033">)         </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_bytearray</font><font color="#880033">(</font><font color="#330033">"ab3"</font><font color="#880033">)         </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_bytearray</font><font color="#880033">(</font><font color="#330033">"123"</font><font color="#880033">)         </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_bytearray</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">"abc"</font><font color="#993333">}</font><font color="#880033">) </font><font color="#FF0055">-- FALSE (contains a sequence) </font>
+<font color="#330033">t_bytearray</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, 9.7</font><font color="#993333">}</font><font color="#880033">)    </font><font color="#FF0055">-- FALSE (contains a non-integer) </font>
+<font color="#330033">t_bytearray</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">'a'</font><font color="#993333">}</font><font color="#880033">)    </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_bytearray</font><font color="#880033">(</font><font color="#993333">{}</font><font color="#880033">)            </font><font color="#FF0055">-- FALSE (empty sequence) </font>
+</pre>
+
+<p> 
+<a name="typest_lower"></a><a name="lower"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2048_t_lower"></a><a name="t_lower"></a><h4>8.11.3.12 t_lower</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public type </font><font color="#330033">t_lower</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">test_data</font><font color="#880033">)</font>
+</pre>
+
+<p>   pr&uuml;ft auf Kleinbuchstaben.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2049_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Gibt TRUE zur&uuml;ck, wenn das Argument ein Kleinbuchstabe ist oder jedes seiner Elemente ein Kleinbuchstabe ist.</p>
+
+<p> Gibt FALSE zur&uuml;ck, wenn das Argument eine leere Sequenz ist oder Sequenzen oder Elemente enth&auml;lt, die keine Kleinbuchstaben sind</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2050_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">t_lower</font><font color="#880033">(</font><font color="#330033">-1</font><font color="#880033">)            </font><font color="#FF0055">-- FALSE</font>
+<font color="#330033">t_lower</font><font color="#880033">(</font><font color="#330033">0</font><font color="#880033">)             </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_lower</font><font color="#880033">(</font><font color="#330033">1</font><font color="#880033">)             </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_lower</font><font color="#880033">(</font><font color="#330033">1.234</font><font color="#880033">)         </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_lower</font><font color="#880033">(</font><font color="#330033">'A'</font><font color="#880033">)           </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_lower</font><font color="#880033">(</font><font color="#330033">'9'</font><font color="#880033">)           </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_lower</font><font color="#880033">(</font><font color="#330033">'?'</font><font color="#880033">)           </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_lower</font><font color="#880033">(</font><font color="#330033">"abc"</font><font color="#880033">)         </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_lower</font><font color="#880033">(</font><font color="#330033">"ab3"</font><font color="#880033">)         </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_lower</font><font color="#880033">(</font><font color="#330033">"123"</font><font color="#880033">)         </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_lower</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">"abc"</font><font color="#993333">}</font><font color="#880033">) </font><font color="#FF0055">-- FALSE (contains a sequence) </font>
+<font color="#330033">t_lower</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, 9.7</font><font color="#993333">}</font><font color="#880033">)    </font><font color="#FF0055">-- FALSE (contains a non-integer) </font>
+<font color="#330033">t_lower</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">'a'</font><font color="#993333">}</font><font color="#880033">)    </font><font color="#FF0055">-- FALSE (contains a non-digit) </font>
+<font color="#330033">t_lower</font><font color="#880033">(</font><font color="#993333">{}</font><font color="#880033">)            </font><font color="#FF0055">-- FALSE (empty sequence) </font>
+</pre>
+
+<p> 
+<a name="typest_print"></a><a name="print"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2052_t_print"></a><a name="t_print"></a><h4>8.11.3.13 t_print</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public type </font><font color="#330033">t_print</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">test_data</font><font color="#880033">)</font>
+</pre>
+
+<p>   pr&uuml;ft auf Zeichen mit ASCII-Glyphe.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2053_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Gibt TRUE zur&uuml;ck, wenn das Argument ein Zeichen mit ASCII-Glyphe ist oder jedes seiner Elemente ein Zeichen mit ASCII-Glyphe ist.</p>
+
+<p> Gibt FALSE zur&uuml;ck, wenn das Argument eine leere Sequenz ist oder Sequenzen oder Zeichen ohne ASCII-Glyphe enth&auml;lt.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2054_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">t_print</font><font color="#880033">(</font><font color="#330033">-1</font><font color="#880033">)            </font><font color="#FF0055">-- FALSE</font>
+<font color="#330033">t_print</font><font color="#880033">(</font><font color="#330033">0</font><font color="#880033">)             </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_print</font><font color="#880033">(</font><font color="#330033">1</font><font color="#880033">)             </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_print</font><font color="#880033">(</font><font color="#330033">1.234</font><font color="#880033">)         </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_print</font><font color="#880033">(</font><font color="#330033">'A'</font><font color="#880033">)           </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_print</font><font color="#880033">(</font><font color="#330033">'9'</font><font color="#880033">)           </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_print</font><font color="#880033">(</font><font color="#330033">'?'</font><font color="#880033">)           </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_print</font><font color="#880033">(</font><font color="#330033">"abc"</font><font color="#880033">)         </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_print</font><font color="#880033">(</font><font color="#330033">"ab3"</font><font color="#880033">)         </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_print</font><font color="#880033">(</font><font color="#330033">"123"</font><font color="#880033">)         </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_print</font><font color="#880033">(</font><font color="#330033">"123 "</font><font color="#880033">)        </font><font color="#FF0055">-- FALSE (contains a space) </font>
+<font color="#330033">t_print</font><font color="#880033">(</font><font color="#330033">"123\n"</font><font color="#880033">)       </font><font color="#FF0055">-- FALSE (contains a new-line) </font>
+<font color="#330033">t_print</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">"abc"</font><font color="#993333">}</font><font color="#880033">) </font><font color="#FF0055">-- FALSE (contains a sequence) </font>
+<font color="#330033">t_print</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, 9.7</font><font color="#993333">}</font><font color="#880033">)    </font><font color="#FF0055">-- FALSE (contains a non-integer) </font>
+<font color="#330033">t_print</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">'a'</font><font color="#993333">}</font><font color="#880033">)    </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_print</font><font color="#880033">(</font><font color="#993333">{}</font><font color="#880033">)            </font><font color="#FF0055">-- FALSE (empty sequence) </font>
+</pre>
+
+<p> 
+<a name="typest_display"></a><a name="display"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2056_t_display"></a><a name="t_display"></a><h4>8.11.3.14 t_display</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public type </font><font color="#330033">t_display</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">test_data</font><font color="#880033">)</font>
+</pre>
+
+<p>   pr&uuml;ft auf druckbare Zeichen.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2057_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Gibt TRUE zur&uuml;ck, wenn das Argument ein anzeigbares Zeichen ist oder jedes seiner Elemente ein anzeigbares Zeichen ist.</p>
+
+<p> Gibt FALSE zur&uuml;ck, wenn das Argument eine leere Sequenz ist oder Sequenzen oder nicht anzeigbare Zeichen enth&auml;lt.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2058_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">t_display</font><font color="#880033">(</font><font color="#330033">-1</font><font color="#880033">)            </font><font color="#FF0055">-- FALSE</font>
+<font color="#330033">t_display</font><font color="#880033">(</font><font color="#330033">0</font><font color="#880033">)             </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_display</font><font color="#880033">(</font><font color="#330033">1</font><font color="#880033">)             </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_display</font><font color="#880033">(</font><font color="#330033">1.234</font><font color="#880033">)         </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_display</font><font color="#880033">(</font><font color="#330033">'A'</font><font color="#880033">)           </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_display</font><font color="#880033">(</font><font color="#330033">'9'</font><font color="#880033">)           </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_display</font><font color="#880033">(</font><font color="#330033">'?'</font><font color="#880033">)           </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_display</font><font color="#880033">(</font><font color="#330033">"abc"</font><font color="#880033">)         </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_display</font><font color="#880033">(</font><font color="#330033">"ab3"</font><font color="#880033">)         </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_display</font><font color="#880033">(</font><font color="#330033">"123"</font><font color="#880033">)         </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_display</font><font color="#880033">(</font><font color="#330033">"123 "</font><font color="#880033">)        </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_display</font><font color="#880033">(</font><font color="#330033">"123\n"</font><font color="#880033">)       </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_display</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">"abc"</font><font color="#993333">}</font><font color="#880033">) </font><font color="#FF0055">-- FALSE (contains a sequence) </font>
+<font color="#330033">t_display</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, 9.7</font><font color="#993333">}</font><font color="#880033">)    </font><font color="#FF0055">-- FALSE (contains a non-integer) </font>
+<font color="#330033">t_display</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">'a'</font><font color="#993333">}</font><font color="#880033">)    </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_display</font><font color="#880033">(</font><font color="#993333">{}</font><font color="#880033">)            </font><font color="#FF0055">-- FALSE (empty sequence) </font>
+</pre>
+
+<p> 
+<a name="typest_punct"></a><a name="punct"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2060_t_punct"></a><a name="t_punct"></a><h4>8.11.3.15 t_punct</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public type </font><font color="#330033">t_punct</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">test_data</font><font color="#880033">)</font>
+</pre>
+
+<p>   pr&uuml;ft auf Satzzeichen.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2061_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Gibt TRUE zur&uuml;ck, wenn das Argument ein Satzzeichen ist oder jedes seiner Elemente ein Satzzeichen ist.</p>
+
+<p> Gibt FALSE zur&uuml;ck, wenn das Argument eine leere Sequenz ist oder Sequenzen oder Symbole enth&auml;lt, die keine Satzzeichen sind.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2062_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">t_punct</font><font color="#880033">(</font><font color="#330033">-1</font><font color="#880033">)            </font><font color="#FF0055">-- FALSE</font>
+<font color="#330033">t_punct</font><font color="#880033">(</font><font color="#330033">0</font><font color="#880033">)             </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_punct</font><font color="#880033">(</font><font color="#330033">1</font><font color="#880033">)             </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_punct</font><font color="#880033">(</font><font color="#330033">1.234</font><font color="#880033">)         </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_punct</font><font color="#880033">(</font><font color="#330033">'A'</font><font color="#880033">)           </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_punct</font><font color="#880033">(</font><font color="#330033">'9'</font><font color="#880033">)           </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_punct</font><font color="#880033">(</font><font color="#330033">'?'</font><font color="#880033">)           </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_punct</font><font color="#880033">(</font><font color="#330033">"abc"</font><font color="#880033">)         </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_punct</font><font color="#880033">(</font><font color="#330033">"(-)"</font><font color="#880033">)         </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_punct</font><font color="#880033">(</font><font color="#330033">"123"</font><font color="#880033">)         </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_punct</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">"abc"</font><font color="#993333">}</font><font color="#880033">) </font><font color="#FF0055">-- FALSE (contains a sequence) </font>
+<font color="#330033">t_punct</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, 9.7</font><font color="#993333">}</font><font color="#880033">)    </font><font color="#FF0055">-- FALSE (contains a non-integer) </font>
+<font color="#330033">t_punct</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">'a'</font><font color="#993333">}</font><font color="#880033">)    </font><font color="#FF0055">-- FALSE (contains a non-digit) </font>
+<font color="#330033">t_punct</font><font color="#880033">(</font><font color="#993333">{}</font><font color="#880033">)            </font><font color="#FF0055">-- FALSE (empty sequence) </font>
+</pre>
+
+<p> 
+<a name="typest_space"></a><a name="space"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2064_t_space"></a><a name="t_space"></a><h4>8.11.3.16 t_space</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public type </font><font color="#330033">t_space</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">test_data</font><font color="#880033">)</font>
+</pre>
+
+<p>   pr&uuml;ft auf Leerraumzeichen.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2065_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Gibt TRUE zur&uuml;ck, wenn das Argument ein Leerraumzeichen ist oder jedes seiner Elemente ein Leerraumzeichen ist.</p>
+
+<p> Gibt FALSE zur&uuml;ck, wenn das Argument eine leere Sequenz ist oder Sequenzen oder Zeichen enth&auml;lt, die kein Leerraum sind.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2066_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">t_space</font><font color="#880033">(</font><font color="#330033">-1</font><font color="#880033">)            </font><font color="#FF0055">-- FALSE</font>
+<font color="#330033">t_space</font><font color="#880033">(</font><font color="#330033">0</font><font color="#880033">)             </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_space</font><font color="#880033">(</font><font color="#330033">1</font><font color="#880033">)             </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_space</font><font color="#880033">(</font><font color="#330033">1.234</font><font color="#880033">)         </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_space</font><font color="#880033">(</font><font color="#330033">'A'</font><font color="#880033">)           </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_space</font><font color="#880033">(</font><font color="#330033">'9'</font><font color="#880033">)           </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_space</font><font color="#880033">(</font><font color="#330033">'\t'</font><font color="#880033">)          </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_space</font><font color="#880033">(</font><font color="#330033">"abc"</font><font color="#880033">)         </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_space</font><font color="#880033">(</font><font color="#330033">"123"</font><font color="#880033">)         </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_space</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">"abc"</font><font color="#993333">}</font><font color="#880033">) </font><font color="#FF0055">-- FALSE (contains a sequence) </font>
+<font color="#330033">t_space</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, 9.7</font><font color="#993333">}</font><font color="#880033">)    </font><font color="#FF0055">-- FALSE (contains a non-integer) </font>
+<font color="#330033">t_space</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">'a'</font><font color="#993333">}</font><font color="#880033">)    </font><font color="#FF0055">-- FALSE (contains a non-digit) </font>
+<font color="#330033">t_space</font><font color="#880033">(</font><font color="#993333">{}</font><font color="#880033">)            </font><font color="#FF0055">-- FALSE (empty sequence) </font>
+</pre>
+
+<p> 
+<a name="typest_upper"></a><a name="upper"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2068_t_upper"></a><a name="t_upper"></a><h4>8.11.3.17 t_upper</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public type </font><font color="#330033">t_upper</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">test_data</font><font color="#880033">)</font>
+</pre>
+
+<p>   pr&uuml;ft auf Gro&szlig;buchstaben.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2069_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Gibt TRUE zur&uuml;ck, wenn das Argument ein Gro&szlig;buchstabe ist oder jedes seiner Elemente ein Gro&szlig;buchstabe ist.</p>
+
+<p> Gibt FALSE zur&uuml;ck, wenn das Argument eine leere Sequenz ist oder Sequenzen oder Zeichen enth&auml;lt, die keine Gro&szlig;buchstaben sind.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2070_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">t_upper</font><font color="#880033">(</font><font color="#330033">-1</font><font color="#880033">)            </font><font color="#FF0055">-- FALSE</font>
+<font color="#330033">t_upper</font><font color="#880033">(</font><font color="#330033">0</font><font color="#880033">)             </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_upper</font><font color="#880033">(</font><font color="#330033">1</font><font color="#880033">)             </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_upper</font><font color="#880033">(</font><font color="#330033">1.234</font><font color="#880033">)         </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_upper</font><font color="#880033">(</font><font color="#330033">'A'</font><font color="#880033">)           </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_upper</font><font color="#880033">(</font><font color="#330033">'9'</font><font color="#880033">)           </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_upper</font><font color="#880033">(</font><font color="#330033">'?'</font><font color="#880033">)           </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_upper</font><font color="#880033">(</font><font color="#330033">"abc"</font><font color="#880033">)         </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_upper</font><font color="#880033">(</font><font color="#330033">"ABC"</font><font color="#880033">)         </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_upper</font><font color="#880033">(</font><font color="#330033">"123"</font><font color="#880033">)         </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_upper</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">"abc"</font><font color="#993333">}</font><font color="#880033">) </font><font color="#FF0055">-- FALSE (contains a sequence) </font>
+<font color="#330033">t_upper</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, 9.7</font><font color="#993333">}</font><font color="#880033">)    </font><font color="#FF0055">-- FALSE (contains a non-integer) </font>
+<font color="#330033">t_upper</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">'a'</font><font color="#993333">}</font><font color="#880033">)    </font><font color="#FF0055">-- FALSE (contains a non-digit) </font>
+<font color="#330033">t_upper</font><font color="#880033">(</font><font color="#993333">{}</font><font color="#880033">)            </font><font color="#FF0055">-- FALSE (empty sequence) </font>
+</pre>
+
+<p> 
+<a name="typest_xdigit"></a><a name="xdigit"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2072_t_xdigit"></a><a name="t_xdigit"></a><h4>8.11.3.18 t_xdigit</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public type </font><font color="#330033">t_xdigit</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">test_data</font><font color="#880033">)</font>
+</pre>
+
+<p>   pr&uuml;ft auf Hexadezimalziffern.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2073_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Gibt TRUE zur&uuml;ck, wenn das Argument eine Hexadezimalziffer ist oder jedes seiner Elemente eine Hexadezimalziffer ist.</p>
+
+<p> Gibt FALSE zur&uuml;ck, wenn das Argument eine leere Sequenz ist oder Sequenzen oder Zeichen enth&auml;lt, die keine Hexadezimalziffern sind.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2074_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">t_xdigit</font><font color="#880033">(</font><font color="#330033">-1</font><font color="#880033">)            </font><font color="#FF0055">-- FALSE</font>
+<font color="#330033">t_xdigit</font><font color="#880033">(</font><font color="#330033">0</font><font color="#880033">)             </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_xdigit</font><font color="#880033">(</font><font color="#330033">1</font><font color="#880033">)             </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_xdigit</font><font color="#880033">(</font><font color="#330033">1.234</font><font color="#880033">)         </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_xdigit</font><font color="#880033">(</font><font color="#330033">'A'</font><font color="#880033">)           </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_xdigit</font><font color="#880033">(</font><font color="#330033">'9'</font><font color="#880033">)           </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_xdigit</font><font color="#880033">(</font><font color="#330033">'?'</font><font color="#880033">)           </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_xdigit</font><font color="#880033">(</font><font color="#330033">"abc"</font><font color="#880033">)         </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_xdigit</font><font color="#880033">(</font><font color="#330033">"fgh"</font><font color="#880033">)         </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_xdigit</font><font color="#880033">(</font><font color="#330033">"123"</font><font color="#880033">)         </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_xdigit</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">"abc"</font><font color="#993333">}</font><font color="#880033">) </font><font color="#FF0055">-- FALSE (contains a sequence) </font>
+<font color="#330033">t_xdigit</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, 9.7</font><font color="#993333">}</font><font color="#880033">)    </font><font color="#FF0055">-- FALSE (contains a non-integer) </font>
+<font color="#330033">t_xdigit</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">'a'</font><font color="#993333">}</font><font color="#880033">)    </font><font color="#FF0055">-- FALSE (contains a non-digit) </font>
+<font color="#330033">t_xdigit</font><font color="#880033">(</font><font color="#993333">{}</font><font color="#880033">)            </font><font color="#FF0055">-- FALSE (empty sequence) </font>
+</pre>
+
+<p> 
+<a name="typest_vowel"></a><a name="vowel"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2076_t_vowel"></a><a name="t_vowel"></a><h4>8.11.3.19 t_vowel</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public type </font><font color="#330033">t_vowel</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">test_data</font><font color="#880033">)</font>
+</pre>
+
+<p>   pr&uuml;ft auf Vokale.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2077_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Gibt TRUE zur&uuml;ck, wenn das Argument ein Vokal ist oder jedes seiner Elemente ein Vokal ist.</p>
+
+<p> Gibt FALSE zur&uuml;ck, wenn das Argument eine leere Sequenz ist oder Sequenzen oder Elemente enth&auml;lt, die keine Vokale sind</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2078_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">t_vowel</font><font color="#880033">(</font><font color="#330033">-1</font><font color="#880033">)            </font><font color="#FF0055">-- FALSE</font>
+<font color="#330033">t_vowel</font><font color="#880033">(</font><font color="#330033">0</font><font color="#880033">)             </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_vowel</font><font color="#880033">(</font><font color="#330033">1</font><font color="#880033">)             </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_vowel</font><font color="#880033">(</font><font color="#330033">1.234</font><font color="#880033">)         </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_vowel</font><font color="#880033">(</font><font color="#330033">'A'</font><font color="#880033">)           </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_vowel</font><font color="#880033">(</font><font color="#330033">'9'</font><font color="#880033">)           </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_vowel</font><font color="#880033">(</font><font color="#330033">'?'</font><font color="#880033">)           </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_vowel</font><font color="#880033">(</font><font color="#330033">"abc"</font><font color="#880033">)         </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_vowel</font><font color="#880033">(</font><font color="#330033">"aiu"</font><font color="#880033">)         </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_vowel</font><font color="#880033">(</font><font color="#330033">"123"</font><font color="#880033">)         </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_vowel</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">"abc"</font><font color="#993333">}</font><font color="#880033">) </font><font color="#FF0055">-- FALSE (contains a sequence) </font>
+<font color="#330033">t_vowel</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, 9.7</font><font color="#993333">}</font><font color="#880033">)    </font><font color="#FF0055">-- FALSE (contains a non-integer) </font>
+<font color="#330033">t_vowel</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">'a'</font><font color="#993333">}</font><font color="#880033">)    </font><font color="#FF0055">-- FALSE (contains a non-digit) </font>
+<font color="#330033">t_vowel</font><font color="#880033">(</font><font color="#993333">{}</font><font color="#880033">)            </font><font color="#FF0055">-- FALSE (empty sequence) </font>
+</pre>
+
+<p> 
+<a name="typest_consonant"></a><a name="consonant"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2080_t_consonant"></a><a name="t_consonant"></a><h4>8.11.3.20 t_consonant</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public type </font><font color="#330033">t_consonant</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">test_data</font><font color="#880033">)</font>
+</pre>
+
+<p>   pr&uuml;ft auf Konsonanten.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2081_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Gibt TRUE zur&uuml;ck, wenn das Argument ein Konsonant ist oder jedes seiner Elemente ein Konsonant ist.</p>
+
+<p> Gibt FALSE zur&uuml;ck, wenn das Argument eine leere Sequenz ist oder Sequenzen oder Zeichen enth&auml;lt, die keine Konsonanten sind.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2082_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">t_consonant</font><font color="#880033">(</font><font color="#330033">-1</font><font color="#880033">)            </font><font color="#FF0055">-- FALSE</font>
+<font color="#330033">t_consonant</font><font color="#880033">(</font><font color="#330033">0</font><font color="#880033">)             </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_consonant</font><font color="#880033">(</font><font color="#330033">1</font><font color="#880033">)             </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_consonant</font><font color="#880033">(</font><font color="#330033">1.234</font><font color="#880033">)         </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_consonant</font><font color="#880033">(</font><font color="#330033">'A'</font><font color="#880033">)           </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_consonant</font><font color="#880033">(</font><font color="#330033">'9'</font><font color="#880033">)           </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_consonant</font><font color="#880033">(</font><font color="#330033">'?'</font><font color="#880033">)           </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_consonant</font><font color="#880033">(</font><font color="#330033">"abc"</font><font color="#880033">)         </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_consonant</font><font color="#880033">(</font><font color="#330033">"rTfM"</font><font color="#880033">)        </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_consonant</font><font color="#880033">(</font><font color="#330033">"123"</font><font color="#880033">)         </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">t_consonant</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">"abc"</font><font color="#993333">}</font><font color="#880033">) </font><font color="#FF0055">-- FALSE (contains a sequence) </font>
+<font color="#330033">t_consonant</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, 9.7</font><font color="#993333">}</font><font color="#880033">)    </font><font color="#FF0055">-- FALSE (contains a non-integer) </font>
+<font color="#330033">t_consonant</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">'a'</font><font color="#993333">}</font><font color="#880033">)    </font><font color="#FF0055">-- FALSE (contains a non-digit) </font>
+<font color="#330033">t_consonant</font><font color="#880033">(</font><font color="#993333">{}</font><font color="#880033">)            </font><font color="#FF0055">-- FALSE (empty sequence) </font>
+</pre>
+
+<p> 
+<a name="typesinteger_array"></a><a name="array"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2084_integer_array"></a><a name="integer_array"></a><h4>8.11.3.21 integer_array</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public type </font><font color="#330033">integer_array</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">x</font><font color="#880033">)</font>
+</pre>
+
+<p>   pr&uuml;ft auf ganzzahlige Elemente.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2085_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> TRUE, wenn das Argument eine Sequenz ist, die nur null oder mehr Ganzzahlen enth&auml;lt.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2086_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">integer_array</font><font color="#880033">(</font><font color="#330033">-1</font><font color="#880033">)            </font><font color="#FF0055">-- FALSE (not a sequence)</font>
+<font color="#330033">integer_array</font><font color="#880033">(</font><font color="#330033">"abc"</font><font color="#880033">)         </font><font color="#FF0055">-- TRUE (all single characters) </font>
+<font color="#330033">integer_array</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">"abc"</font><font color="#993333">}</font><font color="#880033">) </font><font color="#FF0055">-- FALSE (contains a sequence) </font>
+<font color="#330033">integer_array</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, 9.7</font><font color="#993333">}</font><font color="#880033">)    </font><font color="#FF0055">-- FALSE (contains a non-integer) </font>
+<font color="#330033">integer_array</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">'a'</font><font color="#993333">}</font><font color="#880033">)    </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">integer_array</font><font color="#880033">(</font><font color="#993333">{}</font><font color="#880033">)            </font><font color="#FF0055">-- TRUE </font>
+</pre>
+
+<p> 
+<a name="typest_text"></a><a name="text"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2088_t_text"></a><a name="t_text"></a><h4>8.11.3.22 t_text</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public type </font><font color="#330033">t_text</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">x</font><font color="#880033">)</font>
+</pre>
+
+<p>   pr&uuml;ft auf Textzeichen.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2089_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> TRUE, wenn das Argument eine Sequenz ist, die nur null oder mehr Zeichen enth&auml;lt.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2090_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Ein <strong>Zeichen</strong> ist definiert als positive Ganzzahl oder null. Diese weite Definition wird eventuell verfeinert, sobald richtige UNICODE-Unterst&uuml;tzung umgesetzt ist.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2091_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">t_text</font><font color="#880033">(</font><font color="#330033">-1</font><font color="#880033">)            </font><font color="#FF0055">-- FALSE (not a sequence)</font>
+<font color="#330033">t_text</font><font color="#880033">(</font><font color="#330033">"abc"</font><font color="#880033">)         </font><font color="#FF0055">-- TRUE (all single characters) </font>
+<font color="#330033">t_text</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">"abc"</font><font color="#993333">}</font><font color="#880033">) </font><font color="#FF0055">-- FALSE (contains a sequence) </font>
+<font color="#330033">t_text</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, 9.7</font><font color="#993333">}</font><font color="#880033">)    </font><font color="#FF0055">-- FALSE (contains a non-integer) </font>
+<font color="#330033">t_text</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">'a'</font><font color="#993333">}</font><font color="#880033">)    </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">t_text</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, -2, </font><font color="#330033">'a'</font><font color="#993333">}</font><font color="#880033">)   </font><font color="#FF0055">-- FALSE (contains a negative integer) </font>
+<font color="#330033">t_text</font><font color="#880033">(</font><font color="#993333">{}</font><font color="#880033">)            </font><font color="#FF0055">-- TRUE </font>
+</pre>
+
+<p> 
+<a name="typesnumber_array"></a><a name="array"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2093_number_array"></a><a name="number_array"></a><h4>8.11.3.23 number_array</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public type </font><font color="#330033">number_array</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">x</font><font color="#880033">)</font>
+</pre>
+
+<p>   pr&uuml;ft auf atom-Elemente.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2094_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> TRUE, wenn das Argument eine Sequenz ist, die nur null oder mehr Zahlen enth&auml;lt.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2095_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">number_array</font><font color="#880033">(</font><font color="#330033">-1</font><font color="#880033">)            </font><font color="#FF0055">-- FALSE (not a sequence)</font>
+<font color="#330033">number_array</font><font color="#880033">(</font><font color="#330033">"abc"</font><font color="#880033">)         </font><font color="#FF0055">-- TRUE (all single characters) </font>
+<font color="#330033">number_array</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">"abc"</font><font color="#993333">}</font><font color="#880033">) </font><font color="#FF0055">-- FALSE (contains a sequence) </font>
+<font color="#330033">number_array</font><font color="#880033">(</font><font color="#330033">1, 2, 9.7</font><font color="#880033">}</font><font color="#330033">)    </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">number_array(1, 2, </font><font color="#330033">'a'</font><font color="#330033">})    </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">number_array({})            </font><font color="#FF0055">-- TRUE </font>
+</pre>
+
+<p> 
+<a name="typessequence_array"></a><a name="array"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2097_sequence_array"></a><a name="sequence_array"></a><h4>8.11.3.24 sequence_array</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public type </font><font color="#330033">sequence_array</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">x</font><font color="#880033">)</font>
+</pre>
+
+<p>   pr&uuml;ft auf eine Sequenz mit m&ouml;glicherweise verschachtelten Sequenzen.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2098_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> TRUE, wenn das Argument eine Sequenz ist, die nur null oder mehr Sequenzen enth&auml;lt.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2099_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">sequence_array</font><font color="#880033">(</font><font color="#330033">-1</font><font color="#880033">)            </font><font color="#FF0055">-- FALSE (not a sequence)</font>
+<font color="#330033">sequence_array</font><font color="#880033">(</font><font color="#330033">"abc"</font><font color="#880033">)         </font><font color="#FF0055">-- FALSE (all single characters) </font>
+<font color="#330033">sequence_array</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">"abc"</font><font color="#993333">}</font><font color="#880033">) </font><font color="#FF0055">-- FALSE (contains some atoms) </font>
+<font color="#330033">sequence_array</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, 9.7</font><font color="#993333">}</font><font color="#880033">)   </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">sequence_array</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">'a'</font><font color="#993333">}</font><font color="#880033">)   </font><font color="#FF0055">-- FALSE </font>
+<font color="#330033">sequence_array</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">"abc"</font><font color="#330033">, </font><font color="#0000FF">{</font><font color="#330033">3.4, 99182.78737</font><font color="#0000FF">}</font><font color="#993333">}</font><font color="#880033">) </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">sequence_array</font><font color="#880033">(</font><font color="#993333">{}</font><font color="#880033">)            </font><font color="#FF0055">-- TRUE </font>
+</pre>
+
+<p> 
+<a name="typesascii_string"></a><a name="string"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2101_ascii_string"></a><a name="ascii_string"></a><h4>8.11.3.25 ascii_string</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public type </font><font color="#330033">ascii_string</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">x</font><font color="#880033">)</font>
+</pre>
+
+<p>   pr&uuml;ft auf ASCII-Elemente.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2102_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> TRUE, wenn das Argument eine Sequenz ist, die nur null oder mehr ASCII-Zeichen enth&auml;lt.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2103_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Ein ASCII-'Zeichen' ist definiert als Ganzzahl im Bereich [0 bis 127].</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2104_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">ascii_string</font><font color="#880033">(</font><font color="#330033">-1</font><font color="#880033">)            </font><font color="#FF0055">-- FALSE (not a sequence)</font>
+<font color="#330033">ascii_string</font><font color="#880033">(</font><font color="#330033">"abc"</font><font color="#880033">)         </font><font color="#FF0055">-- TRUE (all single ASCII characters) </font>
+<font color="#330033">ascii_string</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">"abc"</font><font color="#993333">}</font><font color="#880033">) </font><font color="#FF0055">-- FALSE (contains a sequence) </font>
+<font color="#330033">ascii_string</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, 9.7</font><font color="#993333">}</font><font color="#880033">)    </font><font color="#FF0055">-- FALSE (contains a non-integer) </font>
+<font color="#330033">ascii_string</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">'a'</font><font color="#993333">}</font><font color="#880033">)    </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">ascii_string</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, -2, </font><font color="#330033">'a'</font><font color="#993333">}</font><font color="#880033">)   </font><font color="#FF0055">-- FALSE (contains a negative integer) </font>
+<font color="#330033">ascii_string</font><font color="#880033">(</font><font color="#993333">{}</font><font color="#880033">)            </font><font color="#FF0055">-- TRUE </font>
+</pre>
+
+<p> 
+<a name="typesstring"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2106_string"></a><a name="string"></a><h4>8.11.3.26 string</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public type </font><font color="#330033">string</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">x</font><font color="#880033">)</font>
+</pre>
+
+<p>   pr&uuml;ft auf eine Zeichenkette.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2107_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> TRUE, wenn das Argument eine Sequenz ist, die nur null oder mehr Byte-Zeichen enth&auml;lt.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2108_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Ein Byte-'Zeichen' ist definiert als Ganzzahl im Bereich [0 bis 255].</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2109_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">string</font><font color="#880033">(</font><font color="#330033">-1</font><font color="#880033">)            </font><font color="#FF0055">-- FALSE (not a sequence)</font>
+<font color="#330033">string</font><font color="#880033">(</font><font color="#330033">"abc'6"</font><font color="#880033">)       </font><font color="#FF0055">-- TRUE (all single byte characters) </font>
+<font color="#330033">string</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">"abc'6"</font><font color="#993333">}</font><font color="#880033">) </font><font color="#FF0055">-- FALSE (contains a sequence) </font>
+<font color="#330033">string</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, 9.7</font><font color="#993333">}</font><font color="#880033">)    </font><font color="#FF0055">-- FALSE (contains a non-integer) </font>
+<font color="#330033">string</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">'a'</font><font color="#993333">}</font><font color="#880033">)    </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">string</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">'a'</font><font color="#330033">, 0</font><font color="#993333">}</font><font color="#880033">) </font><font color="#FF0055">-- TRUE (even though it contains a null byte) </font>
+<font color="#330033">string</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, -2, </font><font color="#330033">'a'</font><font color="#993333">}</font><font color="#880033">)   </font><font color="#FF0055">-- FALSE (contains a negative integer) </font>
+<font color="#330033">string</font><font color="#880033">(</font><font color="#993333">{}</font><font color="#880033">)            </font><font color="#FF0055">-- TRUE </font>
+</pre>
+
+<p> 
+<a name="typescstring"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2111_cstring"></a><a name="cstring"></a><h4>8.11.3.27 cstring</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public type </font><font color="#330033">cstring</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">x</font><font color="#880033">)</font>
+</pre>
+
+<p>   pr&uuml;ft auf eine Zeichenkette (ohne Nullzeichen).</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2112_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> TRUE, wenn das Argument eine Sequenz ist, die nur null oder mehr Byte-Zeichen ungleich null enth&auml;lt.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2113_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Ein Byte-'Zeichen' ungleich null ist definiert als Ganzzahl im Bereich [1 bis 255].</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2114_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">cstring</font><font color="#880033">(</font><font color="#330033">-1</font><font color="#880033">)            </font><font color="#FF0055">-- FALSE (not a sequence)</font>
+<font color="#330033">cstring</font><font color="#880033">(</font><font color="#330033">"abc'6"</font><font color="#880033">)       </font><font color="#FF0055">-- TRUE (all single byte characters) </font>
+<font color="#330033">cstring</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">"abc'6"</font><font color="#993333">}</font><font color="#880033">) </font><font color="#FF0055">-- FALSE (contains a sequence) </font>
+<font color="#330033">cstring</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, 9.7</font><font color="#993333">}</font><font color="#880033">)    </font><font color="#FF0055">-- FALSE (contains a non-integer) </font>
+<font color="#330033">cstring</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">'a'</font><font color="#993333">}</font><font color="#880033">)    </font><font color="#FF0055">-- TRUE </font>
+<font color="#330033">cstring</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, </font><font color="#330033">'a'</font><font color="#330033">, 0</font><font color="#993333">}</font><font color="#880033">) </font><font color="#FF0055">-- FALSE (contains a null byte) </font>
+<font color="#330033">cstring</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, -2, </font><font color="#330033">'a'</font><font color="#993333">}</font><font color="#880033">)   </font><font color="#FF0055">-- FALSE (contains a negative integer) </font>
+<font color="#330033">cstring</font><font color="#880033">(</font><font color="#993333">{}</font><font color="#880033">)            </font><font color="#FF0055">-- TRUE </font>
+</pre>
+
+<p> 
+<a name="typesinvalid_routine_id"></a><a name="routine_id"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2116_invalid_routine_id"></a><a name="invalid_routine_id"></a><h4>8.11.3.28 INVALID_ROUTINE_ID</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public constant </font><font color="#330033">INVALID_ROUTINE_ID</font>
+</pre>
+
+<p>   R&uuml;ckgabewert von <a href="std_machine.html#_5810_routine_id">routine_id</a>, wenn die Routine nicht existiert oder nicht sichtbar ist. In altem Code steht daf&uuml;r typischerweise -1.</p>
+
+<p> 
+<a name="typesno_routine_id"></a><a name="routine_id"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2118_no_routine_id"></a><a name="no_routine_id"></a><h4>8.11.3.29 NO_ROUTINE_ID</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public constant </font><font color="#330033">NO_ROUTINE_ID</font>
+</pre>
+
+<p>   Kennzeichnet, dass keine <a href="std_machine.html#_5810_routine_id">routine_id</a> angegeben wurde.</p>
+
+<p> 
+<a name="typest_integer32"></a><a name="integer32"></a> </p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2120_t_integer32"></a><a name="t_integer32"></a><h4>8.11.3.30 t_integer32</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/types.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">types</font>
+<font color="#0000FF">public type </font><font color="#330033">t_integer32</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">o</font><font color="#880033">)</font>
+</pre>
+
+<p>   pr&uuml;ft auf eine Euphoria-Ganzzahl.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2121_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> TRUE, wenn das Argument eine g&uuml;ltige 31-Bit-Euphoria-Ganzzahl ist.</p>
+
+<!-- ..\include\std\types.e -->
+
+<a name="_2122_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Diese Funktion entspricht im 32-Bit-Euphoria <tt>integer(o)</tt>, ist aber auf 64-Bit-Architekturen portierbar.</p>
+
+<p> 
+<!-- ..\include\std\utils.e -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_task.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Nach oben</a></td>
+									<td><a href="std_utils.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Mitgelieferte Werkzeuge</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_task.html">8.10 Multitasking</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="apiref.html">8 API-Referenz</a>
+									</td>
+									<td width="20%">
+										<a href="std_utils.html">8.12 Hilfsroutinen</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Versionshinweise</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

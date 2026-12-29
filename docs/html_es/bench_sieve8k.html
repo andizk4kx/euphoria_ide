@@ -1,0 +1,301 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="es">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria: el manual</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			b&uacute;squeda por nombre de <b>rutina</b> o de <b>constante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="where.html"><img src="images/prev.png" /></a></td>
+									<td><a href="miniguide.html">Arriba</a></td>
+									<td><a href="win32_taskwire.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Contenido</a></td>
+									<td><a href="key_index.html">&Iacute;ndice</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="syntax_toc.html">5 Sintaxis formal</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="where.html">6.1.24 where.ex</a>
+									</td>
+									<td width="20%">
+										Arriba: <a href="miniguide.html">6 Minigu&iacute;as</a>
+									</td>
+									<td width="20%">
+										<a href="win32_taskwire.html">6.1.26 win32/taskwire.exw</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="tools.html">7 Herramientas incluidas</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\demo\bench\sieve8k.ex -->
+
+<a name="_426_benchsieve8kex"></a><a name="benchsieve8kex"></a><h3>6.1.25 bench/sieve8k.ex</h3>
+<p> Benchmark de la criba de n&uacute;meros primos, versi&oacute;n &laquo;Shootout&raquo;</p>
+
+<!-- ..\demo\bench\sieve8k.ex -->
+
+<a name="_427_usage"></a><a name="usage"></a><h4>6.1.25.1 Uso</h4>
+<p> 
+<pre>eui sieve8k &lt;iterations&gt; &lt;largest&gt;
+</pre>
+
+<p> por defecto, 1 iteraci&oacute;n con 8192 como mayor n&uacute;mero primo permitido</p>
+
+<!-- ..\demo\bench\sieve8k.ex -->
+
+<a name="_428_interpreterbenchmarkresults"></a><a name="interpreterbenchmarkresults"></a><h4>6.1.25.2 Resultados del benchmark de int&eacute;rpretes</h4>
+<p> &iexcl;El int&eacute;rprete de Euphoria parece ser el m&aacute;s r&aacute;pido del mundo!</p>
+
+<p> Aunque comprueba los &iacute;ndices y las variables sin inicializar, asigna la memoria de forma totalmente din&aacute;mica, ofrece tipos de datos gen&eacute;ricos y flexibles y detecta los desbordamientos de enteros, logra &laquo;arrasar&raquo; a todos los dem&aacute;s int&eacute;rpretes que conocemos.</p>
+
+<p> Los resultados siguientes se basan en el benchmark de la criba de n&uacute;meros primos del Great Computer Language Shootout, de Doug Bagley. Las cifras proceden de la versi&oacute;n WIN32 del Shootout, en</p>
+
+<p> <a class="external" href="http://dada.perl.it/shootout">http://dada.perl.it/shootout</a></p>
+
+<p> Elegimos la criba porque exige mucha CPU y es menos trivial que otros benchmarks. Adem&aacute;s se basa en enteros, como la mayor&iacute;a de los programas reales. Naturalmente, conviene que haga sus propias pruebas con el tipo de programas que le importen.</p>
+
+<!-- ..\demo\bench\sieve8k.ex -->
+
+<a name="_429_ourmethodology"></a><a name="ourmethodology"></a><h4>6.1.25.3 Nuestro m&eacute;todo:</h4>
+<p> Medimos la velocidad de Euphoria con la versi&oacute;n de la criba usada en el Shootout, tanto con el int&eacute;rprete de Euphoria como con el traductor de Euphoria a C. La m&aacute;quina del Shootout de WIN32 era un Pentium-4 a 1.6GHz con Windows XP. La nuestra era un Pentium-4 a 1.8GHz, tambi&eacute;n con Windows XP. Por eso multiplicamos nuestros tiempos por 1.8/1.6, es decir, les sumamos un 12.5%. Como comprobaci&oacute;n, descargamos Python 2.1 y ejecutamos la criba con N=900 en nuestra m&aacute;quina. Python solo fue un 3% m&aacute;s r&aacute;pido, probablemente porque la velocidad de la CPU no es el &uacute;nico factor. El tiempo de acceso a la cach&eacute; de nivel 2 tambi&eacute;n puede ser importante. Para ser justos, aumentamos de todos modos todos los tiempos de Euphoria en el 12.5% completo.</p>
+
+<p> Ejecutamos las cribas de Euphoria con N=90000 para obtener tiempos exactos. Para comparar, dividimos por 100, a fin de ajustarnos al N=900 del Shootout de WIN32, y sumamos un 12.5%.</p>
+
+<p> El Shootout usaba un cron&oacute;metro externo, que necesariamente inclu&iacute;a los tiempos de arranque. Nosotros usamos un cron&oacute;metro interno en los programas de Euphoria, porque es m&aacute;s exacto y porque no ten&iacute;amos un buen mecanismo externo. Para eliminar los tiempos de arranque de los dem&aacute;s lenguajes, restamos su tiempo con N=1 del tiempo con N=900. En la mayor&iacute;a de los casos, el tiempo con N=1 era solo un porcentaje m&iacute;nimo del tiempo con N=900. (As&iacute; que en realidad solo medimos 899 iteraciones de los dem&aacute;s lenguajes.)</p>
+
+<!-- ..\demo\bench\sieve8k.ex -->
+
+<a name="_430_theresults"></a><a name="theresults"></a><h4>6.1.25.4 Los resultados</h4>
+<p> Int&eacute;rprete de Euphoria, eui.exe: 
+<pre>For N=90000 on 1.8GHz machine: 41.39 seconds
+
+scaled to N=900 (divide by 100): .4139 seconds
+
+adjusted +12.5% to compare with 1.6 GHz: .4656
+</pre>
+
+<p> Traductor de Euphoria a C (con compilaci&oacute;n de C por Watcom para WIN32): 
+<pre>For N=90000 on 1.8GHz machine: 11.28 seconds
+
+scaled to N=900 (divide by 100): .1128 seconds
+
+adjusted +12.5% to compare with 1.6 GHz: .1269
+</pre>
+
+<p> De dada.perl.it/shootout/, benchmark de la criba de n&uacute;meros primos (lenguajes interpretados)</p>
+
+<p> N=900 iteraciones. Se rest&oacute; el tiempo de arranque (N=1). Pentium-4 1.6 GHz</p>
+
+<p> Int&eacute;rpretes, ordenados por segundos: (EtoC a&ntilde;adido para comparar)</p>
+<table><tr><th>Lenguaje    </th>
+<th>Tiempo </th>
+<th>Notas                                            </th>
+</tr>
+<tr><td> Euphoria</td>
+<td>  0.13 </td>
+<td> Traductor EtoC / Watcom                         </td>
+</tr>
+<tr><td> Euphoria</td>
+<td>  0.47 </td>
+<td> Interpretado con eui.exe                         </td>
+</tr>
+<tr><td> pliant  </td>
+<td>  0.68 </td>
+<td>                                                  </td>
+</tr>
+<tr><td> gforth  </td>
+<td>  0.75 </td>
+<td>                                                  </td>
+</tr>
+<tr><td> parrot  </td>
+<td>  2.98 </td>
+<td>                                                  </td>
+</tr>
+<tr><td> ocamlb  </td>
+<td>  3.21 </td>
+<td>                                                  </td>
+</tr>
+<tr><td> poplisp </td>
+<td>  3.34 </td>
+<td>                                                  </td>
+</tr>
+<tr><td> eu en eu</td>
+<td>  7.15 </td>
+<td> Euphoria de c&oacute;digo PD traducido/compilado a eu.exe </td>
+</tr>
+<tr><td> erlang  </td>
+<td>  7.16 </td>
+<td>                                                  </td>
+</tr>
+<tr><td> lua     </td>
+<td>  8.70 </td>
+<td>                                                  </td>
+</tr>
+<tr><td> pike    </td>
+<td> 10.36 </td>
+<td>                                                  </td>
+</tr>
+<tr><td> python  </td>
+<td> 14.33 </td>
+<td>                                                  </td>
+</tr>
+<tr><td> icon    </td>
+<td> 15.12 </td>
+<td>                                                  </td>
+</tr>
+<tr><td> perl    </td>
+<td> 16.36 </td>
+<td>                                                  </td>
+</tr>
+<tr><td> elastic </td>
+<td> 16.88 </td>
+<td>                                                  </td>
+</tr>
+<tr><td> guile   </td>
+<td> 18.64 </td>
+<td>                                                  </td>
+</tr>
+<tr><td> cygperl </td>
+<td> 19.22 </td>
+<td>                                                  </td>
+</tr>
+<tr><td> ruby    </td>
+<td> 27.59 </td>
+<td>                                                  </td>
+</tr>
+<tr><td> mawk    </td>
+<td> 28.00 </td>
+<td>                                                  </td>
+</tr>
+<tr><td> vbscript</td>
+<td> 32.02 </td>
+<td>                                                  </td>
+</tr>
+<tr><td> php     </td>
+<td> 67.32 </td>
+<td>                                                  </td>
+</tr>
+<tr><td> jscript </td>
+<td> 77.43 </td>
+<td>                                                  </td>
+</tr>
+<tr><td> tcl     </td>
+<td> 83.10 </td>
+<td>                                                  </td>
+</tr>
+<tr><td> gawk    </td>
+<td> 158.49</td>
+<td>                                                  </td>
+</tr>
+<tr><td> rexx    </td>
+<td> 166.85</td>
+<td>                                                  </td>
+</tr>
+</table>
+
+<!-- ..\demo\bench\sieve8k.ex -->
+
+<a name="_431_conclusions"></a><a name="conclusions"></a><h4>6.1.25.5 Conclusiones</h4><ol><li>Euphoria (interpretado) supera a todos los dem&aacute;s lenguajes interpretados del Shootout, y a los m&aacute;s conocidos por un margen enorme. Por ejemplo, Perl es 16.36/.4656 = 35 veces m&aacute;s lento que Euphoria interpretado. Python es 31 veces m&aacute;s lento.
+</li><li>Si quiere a&uacute;n m&aacute;s velocidad, el traductor de Euphoria a C puede darle un factor de .4656/.1269 = 3.7 respecto al ya r&aacute;pido int&eacute;rprete. De hecho, EtoC supera con facilidad en este benchmark a muchos lenguajes compilados, como Java y C-Sharp (C#), y se acerca al C escrito a mano y totalmente optimizado. Es notable, porque el c&oacute;digo de Euphoria es *mucho* m&aacute;s f&aacute;cil de escribir y depurar que el de C. &iexcl;EtoC supera a Perl y Python por un factor de m&aacute;s de 100!
+</li><li>Observe que incluso la versi&oacute;n de Euphoria escrita en Euphoria puro puede ser el doble de r&aacute;pida que Python o Perl, ambos escritos en C.
+</li></ol>
+<p> 
+<!-- ..\demo\win32\taskwire.exw -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="where.html"><img src="images/prev.png" /></a></td>
+									<td><a href="miniguide.html">Arriba</a></td>
+									<td><a href="win32_taskwire.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Contenido</a></td>
+									<td><a href="key_index.html">&Iacute;ndice</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="syntax_toc.html">5 Sintaxis formal</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="where.html">6.1.24 where.ex</a>
+									</td>
+									<td width="20%">
+										Arriba: <a href="miniguide.html">6 Minigu&iacute;as</a>
+									</td>
+									<td width="20%">
+										<a href="win32_taskwire.html">6.1.26 win32/taskwire.exw</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="tools.html">7 Herramientas incluidas</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

@@ -1,0 +1,609 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="de">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria-Handbuch</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			Suche nach dem Namen einer <b>Routine</b> oder <b>Konstante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_sort.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Nach oben</a></td>
+									<td><a href="std_localeconv.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Mitgelieferte Werkzeuge</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_sort.html">8.18 Sortieren</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="apiref.html">8 API-Referenz</a>
+									</td>
+									<td width="20%">
+										<a href="std_localeconv.html">8.20 Locale-Namen</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Versionshinweise</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_2933_localeroutines"></a><a name="localeroutines"></a><h2>8.19 Locale-Routinen</h2>
+<p> <div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="std_locale.html#_2933_localeroutines">8.19 Locale-Routinen</a></div>
+<div class="toc_3"><a href="std_locale.html#_2934_messagetranslationfunctions">8.19.1 Funktionen zur &Uuml;bersetzung von Meldungen</a></div>
+<div class="toc_4"><a href="std_locale.html#_2936_set_lang_path">8.19.1.1 set_lang_path</a></div>
+<div class="toc_4"><a href="std_locale.html#_2941_get_lang_path">8.19.1.2 get_lang_path</a></div>
+<div class="toc_4"><a href="std_locale.html#_2945_lang_load">8.19.1.3 lang_load</a></div>
+<div class="toc_4"><a href="std_locale.html#_2952_set_def_lang">8.19.1.4 set_def_lang</a></div>
+<div class="toc_4"><a href="std_locale.html#_2956_get_def_lang">8.19.1.5 get_def_lang</a></div>
+<div class="toc_4"><a href="std_locale.html#_2961_translate">8.19.1.6 translate</a></div>
+<div class="toc_4"><a href="std_locale.html#_2968_trsprintf">8.19.1.7 trsprintf</a></div>
+<div class="toc_3"><a href="std_locale.html#_2973_timeandnumbertranslation">8.19.2 &Uuml;bersetzung von Zeiten und Zahlen</a></div>
+<div class="toc_4"><a href="std_locale.html#_2975_set">8.19.2.1 set</a></div>
+<div class="toc_4"><a href="std_locale.html#_2980_get">8.19.2.2 get</a></div>
+<div class="toc_4"><a href="std_locale.html#_2984_money">8.19.2.3 money</a></div>
+<div class="toc_4"><a href="std_locale.html#_2990_number">8.19.2.4 number</a></div>
+<div class="toc_4"><a href="std_locale.html#_2996_datetime">8.19.2.5 datetime</a></div>
+<div class="toc_4"><a href="std_locale.html#_3002_get_text">8.19.2.6 get_text</a></div>
+</div>
+</div>
+</p>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_2934_messagetranslationfunctions"></a><a name="messagetranslationfunctions"></a><h3>8.19.1 Funktionen zur &Uuml;bersetzung von Meldungen</h3>
+<p> 
+<a name="localeset_lang_path"></a><a name="lang_path"></a> </p>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_2936_set_lang_path"></a><a name="set_lang_path"></a><h4>8.19.1.1 set_lang_path</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/locale.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">locale</font>
+<font color="#0000FF">public procedure </font><font color="#330033">set_lang_path</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">pp</font><font color="#880033">)</font>
+</pre>
+
+<p>   setzt den Sprachpfad.</p>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_2937_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>pp</tt> : ein Objekt, entweder ein tats&auml;chlicher Pfad oder ein Atom.
+</li></ol>
+<!-- ..\include\std\locale.e -->
+
+<a name="_2938_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Ist kein Sprachpfad gesetzt, was die Vorgabe ist, l&auml;dt <a href="std_locale.html#_2975_set">set</a> keine Sprachdatei.</p>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_2939_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_locale.html#_2975_set">set</a></p>
+
+<p> 
+<a name="localeget_lang_path"></a><a name="lang_path"></a> </p>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_2941_get_lang_path"></a><a name="get_lang_path"></a><h4>8.19.1.2 get_lang_path</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/locale.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">locale</font>
+<font color="#0000FF">public function </font><font color="#330033">get_lang_path</font><font color="#880033">()</font>
+</pre>
+
+<p>   ermittelt den Sprachpfad.</p>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_2942_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>Objekt</strong>, der aktuelle Sprachpfad.</p>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_2943_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_locale.html#_2941_get_lang_path">get_lang_path</a></p>
+
+<p> 
+<a name="localelang_load"></a><a name="load"></a> </p>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_2945_lang_load"></a><a name="lang_load"></a><h4>8.19.1.3 lang_load</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/locale.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">locale</font>
+<font color="#0000FF">public function </font><font color="#330033">lang_load</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">filename</font><font color="#880033">)</font>
+</pre>
+
+<p>   l&auml;dt eine Sprachdatei.</p>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_2946_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>filename</tt> : eine Sequenz, der Name der zu ladenden Datei. Ohne Dateiendung wird <tt>".lng"</tt> verwendet.
+</li></ol>
+<!-- ..\include\std\locale.e -->
+
+<a name="_2947_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Bei Erfolg eine Sprach-<strong>Map</strong>. Sie wird beim Aufruf von <a href="std_locale.html#_2961_translate">translate</a> verwendet.</p>
+
+<p> Schl&auml;gt das Laden fehl, wird null zur&uuml;ckgegeben.</p>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_2948_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Die Sprachdatei muss aus Zeilen bestehen, die Kommentare, Leerzeilen oder &Uuml;bersetzungen sind. F&uuml;hrender Leerraum wird in allen Zeilen au&szlig;er Fortsetzungszeilen ignoriert.</p>
+<ul><li><em>Kommentare</em> sind Zeilen, die mit dem Zeichen <tt>#</tt> beginnen; sie reichen bis zum Zeilenende.
+</li><li><em>Leerzeilen</em> werden ignoriert.
+</li><li><em>&Uuml;bersetzungen</em> haben zwei Formen.
+</li></ul>
+<p>
+<pre>keyword translation_text
+</pre>
+Hier ist 'keyword' ein Wort, das keine Leerzeichen enthalten darf. 
+<pre>keyphrase = translation_text
+</pre>
+Hier ist 'keyphrase' alles bis zum ersten Zeichen <tt>'='</tt>.</p>
+
+<p> Der &uuml;bersetzte Text kann sich &uuml;ber mehrere Zeilen erstrecken. Setzen Sie dazu <tt>'&amp;'</tt> als letztes Zeichen der Zeile. Beim Laden wird es durch einen Zeilenvorschub ersetzt.</p>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_2949_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<p> 
+<pre># Example translation file
+#
+
+
+hello Hola
+world Mundo
+greeting %s, %s!
+
+help text = &amp;
+This is an example of some &amp;
+translation text that spans &amp;
+multiple lines.
+
+# End of example PO #2
+</pre>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_2950_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_locale.html#_2961_translate">translate</a></p>
+
+<p> 
+<a name="localeset_def_lang"></a><a name="def_lang"></a> </p>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_2952_set_def_lang"></a><a name="set_def_lang"></a><h4>8.19.1.4 set_def_lang</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/locale.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">locale</font>
+<font color="#0000FF">public procedure </font><font color="#330033">set_def_lang</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">langmap</font><font color="#880033">)</font>
+</pre>
+
+<p>   setzt die Standard-Sprachmap (&Uuml;bersetzungsmap).</p>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_2953_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>langmap</tt> : Ein von <a href="std_locale.html#_2945_lang_load">lang_load</a> zur&uuml;ckgegebener Wert oder null, um eine Standardmap zu entfernen.
+</li></ol>
+<!-- ..\include\std\locale.e -->
+
+<a name="_2954_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">set_def_lang</font><font color="#880033">( </font><font color="#330033">lang_load</font><font color="#993333">(</font><font color="#330033">"appmsgs"</font><font color="#993333">) </font><font color="#880033">)</font>
+</pre>
+
+<p> 
+<a name="localeget_def_lang"></a><a name="def_lang"></a> </p>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_2956_get_def_lang"></a><a name="get_def_lang"></a><h4>8.19.1.5 get_def_lang</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/locale.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">locale</font>
+<font color="#0000FF">public function </font><font color="#330033">get_def_lang</font><font color="#880033">()</font>
+</pre>
+
+<p>   ermittelt die Standard-Sprachmap (&Uuml;bersetzungsmap).</p>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_2957_parameters"></a><a name="parameters"></a><h5>Parameter:</h5>
+<p> keine.</p>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_2958_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>Objekt</strong>: eine Sprachmap oder null, wenn es noch keine Standard-Sprachmap gibt.</p>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_2959_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">object </font><font color="#330033">langmap = get_def_lang</font><font color="#880033">()</font>
+</pre>
+
+<p> 
+<a name="localetranslate"></a> </p>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_2961_translate"></a><a name="translate"></a><h4>8.19.1.6 translate</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/locale.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">locale</font>
+<font color="#0000FF">public function </font><font color="#330033">translate</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">word, </font><font color="#0000FF">object </font><font color="#330033">langmap = 0, </font><font color="#0000FF">object </font><font color="#330033">defval = </font><font color="#330033">""</font><font color="#330033">,</font>
+<font color="#0000FF">        integer </font><font color="#330033">mode = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   &uuml;bersetzt ein Wort mit der aktuellen Sprachdatei.</p>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_2962_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>word</tt> : eine Sequenz, das zu &uuml;bersetzende Wort.
+</li><li><tt>langmap</tt> : Entweder ein von <a href="std_locale.html#_2945_lang_load">lang_load</a> zur&uuml;ckgegebener Wert oder null f&uuml;r die Standard-Sprachmap
+</li><li><tt>defval</tt> : ein Objekt. Der R&uuml;ckgabewert, wenn das Wort nicht &uuml;bersetzt werden kann. Vorgabe ist "". Ist <tt>defval</tt> gleich <tt>PINF</tt>, wird <tt>word</tt> zur&uuml;ckgegeben, wenn es nicht &uuml;bersetzt werden kann.
+</li><li><tt>mode</tt> : ein integer. Bei null (Vorgabe) ist <tt>word</tt> das Schl&uuml;sselwort, und der &uuml;bersetzte Text wird zur&uuml;ckgegeben. Sonst ist <tt>word</tt> die &Uuml;bersetzung, und das Schl&uuml;sselwort wird zur&uuml;ckgegeben.
+</li></ol>
+<!-- ..\include\std\locale.e -->
+
+<a name="_2963_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong>: der zu <tt>word</tt> geh&ouml;rende Wert oder <tt>defval</tt>, wenn es keinen gibt.</p>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_2964_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">sequence </font><font color="#330033">newword</font>
+<font color="#330033">newword = translate</font><font color="#880033">(</font><font color="#330033">msgtext</font><font color="#880033">) </font>
+<font color="#0000FF">if length</font><font color="#880033">(</font><font color="#330033">msgtext</font><font color="#880033">) </font><font color="#330033">= 0 </font><font color="#0000FF">then </font>
+<font color="#330033">   error_message</font><font color="#880033">(</font><font color="#330033">msgtext</font><font color="#880033">) </font>
+<font color="#0000FF">else </font>
+<font color="#330033">   error_message</font><font color="#880033">(</font><font color="#330033">newword</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+</pre>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_2965_example2"></a><a name="example2"></a><h5>Beispiel 2:</h5>
+<pre class="examplecode"><font color="#330033">error_message</font><font color="#880033">(</font><font color="#330033">translate</font><font color="#993333">(</font><font color="#330033">msgtext, , PINF</font><font color="#993333">)</font><font color="#880033">)</font>
+</pre>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_2966_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_locale.html#_2975_set">set</a>, <a href="std_locale.html#_2945_lang_load">lang_load</a></p>
+
+<p> 
+<a name="localetrsprintf"></a> </p>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_2968_trsprintf"></a><a name="trsprintf"></a><h4>8.19.1.7 trsprintf</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/locale.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">locale</font>
+<font color="#0000FF">public function </font><font color="#330033">trsprintf</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">fmt, </font><font color="#0000FF">sequence </font><font color="#330033">data, </font><font color="#0000FF">object </font><font color="#330033">langmap = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   gibt eine formatierte Zeichenkette zur&uuml;ck, wobei die Parameter automatisch &uuml;bersetzt werden.</p>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_2969_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>fmt</tt> : Eine Sequenz mit dem Formattext. Einzelheiten siehe <a href="std_io.html#_1468_printf">printf</a>.
+</li><li><tt>data</tt> : Eine Sequenz mit den Daten f&uuml;r das formatierte Ergebnis. Einzelheiten siehe <a href="std_io.html#_1468_printf">printf</a>.
+</li><li><tt>langmap</tt> : Ein Objekt. Entweder 0 (Vorgabe) f&uuml;r die Standard-Sprachmaps oder das Ergebnis von <a href="std_locale.html#_2945_lang_load">lang_load</a> f&uuml;r eine bestimmte Sprachmap.
+</li></ol>
+<!-- ..\include\std\locale.e -->
+
+<a name="_2970_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong>, das formatierte Ergebnis.</p>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_2971_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Funktioniert &auml;hnlich wie <a href="std_text.html#_3256_sprintf">sprintf</a>. Der Unterschied: <tt>fmt</tt> und die in <tt>data</tt> enthaltenen Sequenzen werden <a href="std_locale.html#_2961_translate">&uuml;bersetzt</a>, bevor sie an <a href="std_text.html#_3256_sprintf">sprintf</a> &uuml;bergeben werden. Elemente ohne &Uuml;bersetzung bleiben unver&auml;ndert.</p>
+
+<p> Beginnt der Ergebnistext nach der &Uuml;bersetzung mit "__", wird "__" entfernt. Das ist n&uuml;tzlich, wenn ein Element nicht &uuml;bersetzt werden soll.</p>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_2972_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#FF0055">-- Assuming a language has been loaded and</font>
+<font color="#FF0055">--   "greeting" translates as '%s %s, %s' </font>
+<font color="#FF0055">--   "hello"  translates as "G'day" </font>
+<font color="#FF0055">--   "how are you today" translates as "How's the family?" </font>
+<font color="#0000FF">sequence </font><font color="#330033">UserName = </font><font color="#330033">"Bob" </font>
+<font color="#0000FF">sequence </font><font color="#330033">result = trsprintf</font><font color="#880033">( </font><font color="#330033">"greeting"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">"hello"</font><font color="#330033">, </font><font color="#330033">"__" </font><font color="#330033">&amp; UserName, </font><font color="#330033">"how are you today"</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#FF0055">   --&gt; "G'day Bob, How's the family?" </font>
+</pre>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_2973_timeandnumbertranslation"></a><a name="timeandnumbertranslation"></a><h3>8.19.2 &Uuml;bersetzung von Zeiten und Zahlen</h3>
+<p> 
+<a name="localeset"></a> </p>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_2975_set"></a><a name="set"></a><h4>8.19.2.1 set</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/locale.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">locale</font>
+<font color="#0000FF">public function </font><font color="#330033">set</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">new_locale</font><font color="#880033">)</font>
+</pre>
+
+<p>   setzt die Locale des Computers und l&auml;dt eventuell eine passende &Uuml;bersetzungsdatei.</p>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_2976_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>new_locale</tt> : eine Sequenz, die eine neue Locale angibt.
+</li></ol>
+<!-- ..\include\std\locale.e -->
+
+<a name="_2977_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>integer</strong>: 0 bei einem Fehler, 1 bei Erfolg.</p>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_2978_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Locale-Zeichenketten haben das Format <tt>xx_YY</tt> oder <tt>xx_YY.xyz</tt> . Der Teil <tt>xx</tt> bezeichnet eine Kultur, Hauptsprache oder Schrift. So steht <tt>"en"</tt> f&uuml;r Englisch, <tt>"de"</tt> f&uuml;r Deutsch und so weiter. Bei manchen Sprachen kann eine Schrift angegeben werden, etwa <tt>"mn_Cyrl_MN"</tt> (Mongolisch in kyrillischer Schrift).</p>
+
+<p> Der Teil <tt>YY</tt> bezeichnet eine Subkultur oder Variante der Hauptsprache. So steht <tt>"fr_FR"</tt> f&uuml;r das franz&ouml;sische Mutterland, <tt>"fr_BE"</tt> f&uuml;r die in Wallonien, der franz&ouml;sischsprachigen Region Belgiens, gesprochene Variante.</p>
+
+<p> Der optionale Teil <tt>.xyz</tt> gibt eine Kodierung an, etwa <tt>.utf8</tt> oder <tt>.1252</tt> . In manchen F&auml;llen ist er erforderlich.</p>
+
+<p> 
+<a name="localeget"></a> </p>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_2980_get"></a><a name="get"></a><h4>8.19.2.2 get</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/locale.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">locale</font>
+<font color="#0000FF">public function </font><font color="#330033">get</font><font color="#880033">()</font>
+</pre>
+
+<p>   ermittelt die aktuelle Locale-Zeichenkette.</p>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_2981_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong>, eine Locale-Zeichenkette.</p>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_2982_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_locale.html#_2975_set">set</a></p>
+
+<p> 
+<a name="localemoney"></a> </p>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_2984_money"></a><a name="money"></a><h4>8.19.2.3 money</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/locale.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">locale</font>
+<font color="#0000FF">public function </font><font color="#330033">money</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">amount</font><font color="#880033">)</font>
+</pre>
+
+<p>   wandelt einen Geldbetrag in eine Zeichenkette um, die ihn darstellt.</p>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_2985_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>amount</tt> : ein Atom, der auszugebende Wert.
+</li></ol>
+<!-- ..\include\std\locale.e -->
+
+<a name="_2986_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong>, eine Zeichenkette mit <tt>amount</tt> in der aktuellen W&auml;hrung.</p>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_2987_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#FF0055">-- Assuming an en_US locale</font>
+<font color="#330033">money</font><font color="#880033">(</font><font color="#330033">1020.5</font><font color="#880033">) </font><font color="#FF0055">-- returns"$1,020.50" </font>
+</pre>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_2988_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_locale.html#_2975_set">set</a>, <a href="std_locale.html#_2990_number">number</a></p>
+
+<p> 
+<a name="localenumber"></a> </p>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_2990_number"></a><a name="number"></a><h4>8.19.2.4 number</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/locale.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">locale</font>
+<font color="#0000FF">public function </font><font color="#330033">number</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">num</font><font color="#880033">)</font>
+</pre>
+
+<p>   wandelt eine Zahl in eine Zeichenkette um, die sie darstellt.</p>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_2991_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>num</tt> : ein Atom, der auszugebende Wert.
+</li></ol>
+<!-- ..\include\std\locale.e -->
+
+<a name="_2992_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong>, eine Zeichenkette mit <tt>num</tt>.</p>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_2993_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#FF0055">-- Assuming an en_US locale</font>
+<font color="#330033">number</font><font color="#880033">(</font><font color="#330033">1020.5</font><font color="#880033">) </font><font color="#FF0055">-- returns "1,020.50" </font>
+</pre>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_2994_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_locale.html#_2975_set">set</a>, <a href="std_locale.html#_2984_money">money</a></p>
+
+<p> 
+<a name="localedatetime"></a> </p>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_2996_datetime"></a><a name="datetime"></a><h4>8.19.2.5 datetime</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/locale.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">locale</font>
+<font color="#0000FF">public function </font><font color="#330033">datetime</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">fmt, datetime :datetime dtm</font><font color="#880033">)</font>
+</pre>
+
+<p>   formatiert ein Datum nach der aktuellen Locale.</p>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_2997_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>fmt</tt> : Ein Formattext wie unter datetime:<a href="std_datetime.html#_1062_format">format</a> beschrieben
+</li><li><tt>dtm</tt> : der auszugebende datetime-Wert.
+</li></ol>
+<!-- ..\include\std\locale.e -->
+
+<a name="_2998_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong> mit dem formatierten Datum.</p>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_2999_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/datetime.e</font>
+
+<font color="#330033">datetime</font><font color="#880033">(</font><font color="#330033">"Today is a %A"</font><font color="#330033">, datetime:now</font><font color="#993333">()</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_3000_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_datetime.html#datetimeformat">datetime:format</a></p>
+
+<p> 
+<a name="localeget_text"></a><a name="text"></a> </p>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_3002_get_text"></a><a name="get_text"></a><h4>8.19.2.6 get_text</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/locale.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">locale</font>
+<font color="#0000FF">public function </font><font color="#330033">get_text</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">MsgNum, </font><font color="#0000FF">sequence </font><font color="#330033">LocalQuals = </font><font color="#993333">{}</font><font color="#330033">, </font><font color="#0000FF">sequence </font><font color="#330033">DBBase = </font><font color="#330033">"teksto"</font><font color="#880033">)</font>
+</pre>
+
+<p>   ermittelt den Text zu einer Meldungsnummer in der gew&uuml;nschten Locale.</p>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_3003_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>MsgNum</tt> : Ein integer. Die Nummer der Meldung, deren Text ermittelt werden soll.
+</li><li><tt>LocalQuals</tt> : Eine Sequenz. Null oder mehr Locale-Codes. Vorgabe ist <tt>{}</tt>.
+</li><li><tt>DBBase</tt>: Eine Sequenz. Der Basisname der Datenbankdateien mit den Texten der Locales. Vorgabe ist <tt>"teksto"</tt>.
+</li></ol>
+<!-- ..\include\std\locale.e -->
+
+<a name="_3004_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine Zeichenketten-<strong>Sequenz</strong>, der Text zu Meldungsnummer und Locale.<br />
+Der <strong>integer</strong> null, wenn aus irgendeinem Grund kein Text gefunden wird.</p>
+
+<!-- ..\include\std\locale.e -->
+
+<a name="_3005_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5><ul><li>Zuerst werden die Datenbanken durchsucht, die zu den angegebenen Locale-Codes geh&ouml;ren.
+</li><li>Der Datenbankname f&uuml;r jede Locale hat das Format <tt>"&lt;DBBase&gt;_&lt;Locale&gt;.edb"</tt>. Mit der Vorgabe f&uuml;r <tt>DBBase</tt> und den Locales <tt>{"enus", "enau"}</tt> werden also <tt>"teksto_enus.edb"</tt> und <tt>"teksto_enau.edb"</tt> durchsucht. Die durchsuchte Tabelle hei&szlig;t <tt>"1"</tt>, der Schl&uuml;ssel ist die Meldungsnummer, und der Text steht in den Daten des Datensatzes.
+</li><li>Wird die Meldung dort nicht gefunden (oder existieren die Datenbanken nicht), wird eine Datenbank namens <tt>"&lt;DBBase&gt;.edb"</tt> durchsucht. Auch hier hei&szlig;t die Tabelle <tt>"1"</tt>. Zuerst wird nach Schl&uuml;sseln der Form <tt>{&lt;locale&gt;,msgnum}</tt> gesucht, dann der Form <tt>{"", msgnum}</tt> und schlie&szlig;lich nach dem Schl&uuml;ssel <tt>msgnum</tt> allein.
+</li></ul>
+<p> 
+<!-- ..\include\std\localeconv.e -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_sort.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Nach oben</a></td>
+									<td><a href="std_localeconv.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Mitgelieferte Werkzeuge</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_sort.html">8.18 Sortieren</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="apiref.html">8 API-Referenz</a>
+									</td>
+									<td width="20%">
+										<a href="std_localeconv.html">8.20 Locale-Namen</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Versionshinweise</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

@@ -1,0 +1,549 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="de">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria-Handbuch</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			Suche nach dem Namen einer <b>Routine</b> oder <b>Konstante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="trouble.html"><img src="images/prev.png" /></a></td>
+									<td><a href="miniguide.html">Nach oben</a></td>
+									<td><a href="perform.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="syntax_toc.html">5 Formale Syntax</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="trouble.html">6.9 Euphoria-Leitfaden zur Fehlerbehebung</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="miniguide.html">6 Kurzanleitungen</a>
+									</td>
+									<td width="20%">
+										<a href="perform.html">6.11 Tipps zur Leistung</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="tools.html">7 Mitgelieferte Werkzeuge</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\docs\platform.txt -->
+
+<a name="_594_platformspecificissues"></a><a name="platformspecificissues"></a><h2>6.10 Plattformspezifische Besonderheiten</h2>
+<p> <div style="margin-left:2em"><div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="platform.html#_594_platformspecificissues">6.10 Plattformspezifische Besonderheiten</a></div>
+<div class="toc_3"><a href="platform.html#_595_introduction">6.10.1 Einf&uuml;hrung</a></div>
+<div class="toc_3"><a href="platform.html#_596_thediscontinueddos32platform">6.10.2 Die eingestellte Plattform DOS32</a></div>
+<div class="toc_3"><a href="platform.html#_597_thewindowsplatform">6.10.3 Die Windows-Plattform</a></div>
+<div class="toc_4"><a href="platform.html#_598_highlevelwindowsprogramming">6.10.3.1 Windows-Programmierung auf hoher Ebene</a></div>
+<div class="toc_4"><a href="platform.html#_599_lowlevelwindowsprogramming">6.10.3.2 WINDOWS-Programmierung auf niedriger Ebene</a></div>
+<div class="toc_3"><a href="platform.html#_600_theunixplatforms">6.10.4 Die Unix-Plattformen</a></div>
+<div class="toc_3"><a href="platform.html#_601_interfacingwithccode">6.10.5 Schnittstelle zu C-Code</a></div>
+<div class="toc_4"><a href="platform.html#_602_callingcfunctions">6.10.5.1 C-Funktionen aufrufen</a></div>
+<div class="toc_4"><a href="platform.html#_603_accessingcvariables">6.10.5.2 Auf C-Variablen zugreifen</a></div>
+<div class="toc_4"><a href="platform.html#_604_accessingcstructures">6.10.5.3 Auf C-Strukturen zugreifen</a></div>
+<div class="toc_4"><a href="platform.html#_605_callbackstoyoureuphoriaroutines">6.10.5.4 Callbacks zu Ihren Euphoria-Routinen</a></div>
+</div>
+</div>
+</p>
+</div>
+<!-- ..\docs\platform.txt -->
+
+<a name="_595_introduction"></a><a name="introduction"></a><h3>6.10.1 Einf&uuml;hrung</h3>
+<p> OpenEuphoria unterst&uuml;tzt Euphoria derzeit auf vielen verschiedenen <strong>Plattformen</strong>. Weitere werden in Zukunft hinzukommen.</p>
+
+<p> Die Unterst&uuml;tzung der Plattform <a href="platform.html#_596_thediscontinueddos32platform">**DOS**</a> wurde eingestellt.</p>
+
+<p> <a href="platform.html#_597_thewindowsplatform">**Windows**</a>, genauer die 32-Bit-x86-kompatible Version von <em>Windows</em>. Mindestversion ist Windows 95 Original Equipment Manufacturer Service Release 2.5. EUPHORIA funktioniert auf allen alten und neuen Versionen von <em>Windows</em>, die nach Windows 95 erschienen sind. Um alle Funktionen zu nutzen, ben&ouml;tigen Sie jedoch Windows XP oder neuer. Siehe ''.</p>
+
+<p> <strong>Linux</strong>. Linux ist vom Betriebssystem UNIX inspiriert und in letzter Zeit auf PCs sehr beliebt geworden. Es gibt viele Linux-Distributoren, darunter Red Hat, Debian, Ubuntu und viele mehr. Linux ist auf CD sehr g&uuml;nstig erh&auml;ltlich. Linux ist ein quelloffenes Betriebssystem.</p>
+
+<p> <strong>FreeBSD</strong>. FreeBSD beruht ebenfalls auf dem Betriebssystem UNIX. Es ist auf Internetservern sehr beliebt und auch quelloffen.</p>
+
+<p> <strong>OS X</strong> von Apple. OS X beruht ebenfalls auf dem Betriebssystem UNIX. Es ist zwar nicht quelloffen, gewinnt wegen seiner einfachen Bedienung und Leistungsf&auml;higkeit aber viele Anh&auml;nger.</p>
+
+<p> <strong>OpenBSD</strong>. OpenBSD ist ebenfalls ein UNIX-artiges Betriebssystem und wird von Freiwilligen entwickelt.</p>
+
+<p> <strong>NetBSD</strong>. NetBSD ist ebenfalls ein UNIX-artiges Betriebssystem und so entworfen, dass es sich leicht auf andere Hardwareplattformen portieren l&auml;sst.</p>
+
+<p> Euphoria-Quelldateien haben verschiedene Dateiendungen. Die &uuml;blichen sind:</p>
+<table><tr><th>Erweiterung </th>
+<th> Verwendung </th>
+</tr>
+<tr><td> .e </td>
+<td> Euphoria-Include-Datei </td>
+</tr>
+<tr><td> .ew </td>
+<td> Euphoria-Include-Datei nur f&uuml;r eine Fensteranwendung (GUI) </td>
+</tr>
+<tr><td> .ex </td>
+<td> Hauptprogrammdatei f&uuml;r die Konsole <br />
+oder ein beliebiges ausf&uuml;hrbares Programm </td>
+</tr>
+<tr><td> .exw </td>
+<td> Hauptprogrammdatei f&uuml;r Fensteranwendungen (GUI)<br />
+oder ein <em>Windows</em>-spezifisches Programm </td>
+</tr>
+<tr><td> .exu </td>
+<td> Unix-spezifisches Programm </td>
+</tr>
+</table>
+
+<p> Diese Dateiendungen sind praktisch, aber nicht vorgeschrieben. </p>
+
+<p> Die Installationsdatei von Euphoria f&uuml;r <em>Windows</em> enth&auml;lt <strong>eui.exe</strong>. Es f&uuml;hrt Euphoria-Programme auf der 32-Bit-Plattform <em>Windows</em> aus.</p>
+
+<p> Die .tar-Datei von Euphoria f&uuml;r <em>Linux</em> enth&auml;lt nur <strong>eui</strong>. Es f&uuml;hrt Euphoria-Programme auf der Linux-Plattform aus.</p>
+
+<p> Andere Euphoria-Versionen werden installiert, indem zuerst die Linux-Version installiert, eui durch die Version f&uuml;r das jeweilige Betriebssystem ersetzt und die &uuml;brigen Bin&auml;rdateien dann aus dem Quelltext neu gebaut werden.</p>
+
+<p> Manchmal ist der Gro&szlig;teil Ihres Codes auf allen Plattformen gleich, einige kleine Teile m&uuml;ssen aber je Plattform unterschiedlich geschrieben werden. Mit der <a href="syntax.html#_205_ifdef">ifdef</a>-Anweisung stellen Sie fest, <a href="lang_branch.html#_154_platformdefinitions">auf welcher Plattform Ihr Programm gerade l&auml;uft</a>.</p>
+
+<p> Sie k&ouml;nnen auch die Funktionen <a href="std_console.html#_909_platform">platform</a> und <a href="euphoria_info.html#_6055_platform_name">platform_name</a> verwenden:</p>
+
+<pre class="examplecode"><font color="#0000FF">printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"Our platform number is: %d"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#0000FF">platform</font><font color="#0000FF">()</font><font color="#993333">}</font><font color="#880033">)</font>
+</pre>
+
+<p> <tt>platform</tt> wird zur 'Laufzeit' ausgewertet; Sie k&ouml;nnen damit sogar eine switch-Anweisung verwenden.</p>
+
+<pre class="examplecode"><font color="#0000FF">switch platform</font><font color="#880033">() </font><font color="#0000FF">do</font>
+<font color="#0000FF">    case </font><font color="#330033">WINDOWS </font><font color="#0000FF">then</font>
+<font color="#FF0055">       -- Windows code</font>
+<font color="#0000FF">    case </font><font color="#330033">LINUX </font><font color="#0000FF">then</font>
+<font color="#FF0055">       -- LINUX code</font>
+<font color="#0000FF">    case </font><font color="#330033">FREEBSD,NETBSD </font><font color="#0000FF">then</font>
+<font color="#FF0055">       -- BSD code</font>
+<font color="#330033">       ... etc</font>
+<font color="#0000FF">    case else</font>
+<font color="#330033">       crash</font><font color="#880033">(</font><font color="#330033">"Unsupported platform"</font><font color="#880033">)</font>
+<font color="#0000FF">end switch</font>
+</pre>
+
+<p> Eine andere M&ouml;glichkeit ist die Auswertung beim Parsen mit ifdefs.  </p>
+
+<pre class="examplecode"><font color="#0000FF">ifdef </font><font color="#330033">WINDOWS </font><font color="#0000FF">then</font>
+<font color="#FF0055">  -- Windows code</font>
+<font color="#0000FF">elsifdef </font><font color="#330033">LINUX </font><font color="#0000FF">then</font>
+<font color="#FF0055">  -- LINUX code</font>
+<font color="#0000FF">elsifdef </font><font color="#330033">FREEBSD </font><font color="#0000FF">or </font><font color="#330033">NETBSD </font><font color="#0000FF">then</font>
+<font color="#FF0055">  -- BSD code</font>
+<font color="#0000FF">elsedef</font>
+<font color="#330033">    crash</font><font color="#880033">(</font><font color="#330033">"Unsupported platform"</font><font color="#880033">)</font>
+<font color="#0000FF">end ifdef</font>
+</pre>
+
+<p> Bei der Auswertung w&auml;hrend des Parsens l&auml;uft das Programm schneller, da der endg&uuml;ltige Code keine Bedingung enth&auml;lt. Sie k&ouml;nnen sie ohne Nachteil tief in einer Schleife verwenden. Mit <tt>UNIX</tt> pr&uuml;fen Sie, ob die Plattform <em>Unix</em>-artige Eigenschaften hat; das funktioniert dann auch auf neuen <em>Unix</em>-artigen Plattformen ohne &Auml;nderung. Sie k&ouml;nnen dort sogar Anweisungen der obersten Ebene wie Konstanten- und Routinendefinitionen unterbringen. Da der Interpreter jedoch die Plattformen &uuml;berspringt, auf denen er nicht l&auml;uft, k&ouml;nnen sich in diesem Konstrukt Syntaxfehler verbergen, und bei einem falsch geschriebenen Betriebssystemnamen erhalten Sie keine Warnung.</p>
+
+<pre class="examplecode"><font color="#0000FF">ifdef </font><font color="#330033">UNIX </font><font color="#0000FF">then</font>
+<font color="#0000FF">	public constant </font><font color="#330033">SLASH=</font><font color="#330033">'/'</font>
+<font color="#0000FF">	public constant </font><font color="#330033">SLASHES = </font><font color="#330033">"/"</font>
+<font color="#0000FF">	public constant </font><font color="#330033">EOLSEP = </font><font color="#330033">"\n"</font>
+<font color="#0000FF">	public constant </font><font color="#330033">PATHSEP = </font><font color="#330033">':'</font>
+<font color="#0000FF">	public constant </font><font color="#330033">NULLDEVICE = </font><font color="#330033">"/dev/null"</font>
+<font color="#0000FF">	ifdef </font><font color="#330033">OSX </font><font color="#0000FF">then</font>
+<font color="#0000FF">		public constant </font><font color="#330033">SHARED_LIB_EXT = </font><font color="#330033">"dylib"</font>
+<font color="#0000FF">	elsedef</font>
+<font color="#0000FF">		public constant </font><font color="#330033">SHARED_LIB_EXT = </font><font color="#330033">"so"</font>
+<font color="#0000FF">	end ifdef</font>
+        
+<font color="#0000FF">	public constant </font><font color="#330033">FOO =  SLASH == PATHSEP </font><font color="#FF0055">-- this has a hidden syntax error</font>
+	
+<font color="#0000FF">elsifdef </font><font color="#330033">WINDOWS </font><font color="#0000FF">then</font>
+
+<font color="#0000FF">	public constant </font><font color="#330033">SLASH=</font><font color="#330033">'\\'</font>
+<font color="#0000FF">	public constant </font><font color="#330033">SLASHES = </font><font color="#330033">"\\/:"</font>
+<font color="#0000FF">	public constant </font><font color="#330033">EOLSEP = </font><font color="#330033">"\r\n"</font>
+<font color="#0000FF">	public constant </font><font color="#330033">PATHSEP = </font><font color="#330033">';'</font>
+<font color="#0000FF">	public constant </font><font color="#330033">NULLDEVICE = </font><font color="#330033">"NUL:"</font>
+<font color="#0000FF">	public constant </font><font color="#330033">SHARED_LIB_EXT = </font><font color="#330033">"dll"</font>
+	
+<font color="#0000FF">elsifdef </font><font color="#330033">TRASHOS </font><font color="#0000FF">then  </font><font color="#FF0055">-- this symbol is never defined -- no error here either</font>
+       
+<font color="#0000FF">end ifdef</font>
+</pre>
+
+<p> Im obigen Beispiel gibt es Konstantendeklarationen, die sich je nach Betriebssystem unterscheiden. Die Zeile mit FOO enth&auml;lt einen Syntaxfehler, den Ihr Interpreter unter <em>Windows</em> aber nicht bemerkt. Ein Betriebssystem namens 'TRASHOS' gibt es nicht. Ich habe es einfach erfunden; vor solchen Fehlern warnt dieses Konstrukt nicht.</p>
+
+<p> Bei der Auswertung zur Laufzeit wird die Syntax immer gepr&uuml;ft. Sie k&ouml;nnen sogar Ausdr&uuml;cke mit Vergleichen bilden und so Verzweigungen beim Parsen wie zur Laufzeit ganz vermeiden.</p>
+
+<pre class="examplecode"><font color="#330033">add_code = </font><font color="#880033">{</font>
+<font color="#FF0055">    -- first int argument is at stack offset +4, 2nd int is at +8 </font>
+<font color="#330033">       #8B, #44, #24, #04,                  </font><font color="#FF0055">-- mov   eax, +4[esp]</font>
+<font color="#330033">       #03, #44, #24, #08,                  </font><font color="#FF0055">-- add   eax, +8[esp]</font>
+<font color="#330033">       #C2, #00, #08 * </font><font color="#993333">(</font><font color="#0000FF">platform</font><font color="#0000FF">() </font><font color="#330033">= WINDOWS</font><font color="#993333">) </font><font color="#FF0055">-- ret 8  </font>
+<font color="#FF0055">                                            -- pop 8 bytes off the stack</font>
+<font color="#880033">}</font>
+</pre>
+
+<p> Das ist Maschinencode, der in den Speicher geschrieben wird, ein Beispiel aus <tt>.../euphoria/demo/callmach.ex</tt>. Ist <tt>platform() = WINDOWS</tt> wahr, entfernt der Code 8 Byte vom Stapel, sonst 0 Byte. Das ist n&ouml;tig, weil die Aufrufkonventionen in den verschiedenen Compilern unterschiedlich umgesetzt sind. F&uuml;r <em>Windows</em> verwenden wir Watcom C, f&uuml;r die anderen GCC. H&auml;tte der Programmierer hier ein nicht vorhandenes Symbol wie ARCH64 angegeben, w&uuml;rde der Parser anhalten und den Fehler melden, und der Programmierer k&ouml;nnte ihn beheben.</p>
+
+<!-- ..\docs\platform.txt -->
+
+<a name="_596_thediscontinueddos32platform"></a><a name="thediscontinueddos32platform"></a><h3>6.10.2 Die eingestellte Plattform DOS32</h3>
+<p> Diese Plattform wird nicht mehr unterst&uuml;tzt.  </p>
+
+<p> Wer DOS-Programme in Euphoria schreiben m&ouml;chte, kann Version 3.1 verwenden, die auf der urspr&uuml;nglichen ~RapidEuphoria-Website heruntergeladen werden kann: <a class="external" href="http://www.rapideuphoria.com/v20.htm">http://www.rapideuphoria.com/v20.htm</a>.</p>
+
+<p> Die Plattform <tt>DOS32</tt> war f&uuml;r Computer ohne das Betriebssystem <em>Windows</em> bestimmt. Zwar konnten die daf&uuml;r gebauten Euphoria-Bin&auml;rdateien auch unter <em>Windows</em> verwendet werden, sie waren aber langsamer und hatten weniger Funktionen als die f&uuml;r die Plattform <tt>WINDOWS</tt> gebauten.</p>
+
+<p> Die Bin&auml;rdateien f&uuml;r diese Plattform unterst&uuml;tzten einfache Grafik. Obwohl DOS ein 16-Bit-System war, verwendeten die Euphoria-Bin&auml;rdateien f&uuml;r <tt>DOS32</tt> Verfahren, mit denen sich 32-Bit-Adressen transparent nutzen lie&szlig;en; daher der Name <tt>DOS32</tt>. Dynamisch ladbare Bibliotheken konnten Sie auf dieser Plattform jedoch nicht verwenden, und Dateinamen mussten beim Anlegen einer Datei aus acht Buchstaben, einem Punkt und drei Buchstaben bestehen. Das Fenstersystem war selbst dann nicht nutzbar, wenn <em>Windows</em> auf dem Computer vorhanden war. Sie waren auf Vollbildgrafik und die Textkonsole beschr&auml;nkt.</p>
+
+<!-- ..\docs\platform.txt -->
+
+<a name="_597_thewindowsplatform"></a><a name="thewindowsplatform"></a><h3>6.10.3 Die Windows-Plattform</h3>
+<p> Auf der Plattform <em>Windows</em> k&ouml;nnen Ihre Programme weiterhin die <tt><em>Textkonsole</em></tt> verwenden. Da die meisten Bibliotheksroutinen auf allen Plattformen gleich arbeiten, laufen die meisten Textmodus-Programme unver&auml;ndert mit dem Konsoleninterpreter jeder Plattform.</p>
+
+<p> Da der Euphoria-Interpreter direkt mit Ihrem Betriebssystem zusammenarbeiten kann, k&ouml;nnen Sie auch GUI-Programme erstellen. Sie k&ouml;nnen eine von Anwendern beigesteuerte Bibliothek aus dem Archiv verwenden oder die DLLs direkt aufrufen. Auf der <a class="external" href="http://www.RapidEuphoria.com/archive.htm">Euphoria-Website</a> gibt es Grafikbibliotheken f&uuml;r Direct3D und OpenGL.</p>
+
+<p> Ein Konsolenfenster wird automatisch ge&ouml;ffnet, wenn ein <em>Windows</em>-Euphoria-Programm zum ersten Mal etwas auf dem Bildschirm ausgibt oder von der Tastatur liest. Sie sehen es auch, wenn Sie von der Standardeingabe lesen oder auf die Standardausgabe schreiben, selbst wenn diese in Dateien umgeleitet wurden. Die Konsole verschwindet, wenn Ihr Programm endet oder <a href="std_console.html#_921_free_console">free_console</a> aufruft.</p>
+
+<p> Soll keine Konsole erscheinen, k&ouml;nnen folgende Anweisungen am Anfang Ihres Euphoria-Programms helfen:</p>
+
+<pre class="examplecode"><font color="#FF0055">-- Now, when there is input or output to the console we will get an error</font>
+<font color="#FF0055">-- and see in which line number this happens. </font>
+<font color="#0000FF">close</font><font color="#880033">(</font><font color="#330033">STDOUT</font><font color="#880033">)</font>
+<font color="#0000FF">close</font><font color="#880033">(</font><font color="#330033">STDIN</font><font color="#880033">)</font>
+</pre>
+
+<p> Mit diesen Zeilen ist der Interpreter gezwungen, einen Laufzeitfehler mit der Stelle zu melden, an der die Standardein- oder -ausgabe verwendet wird. In Programmen mit vielen auskommentierten oder nur im Debug-Modus aktiven Konsolenein- und -ausgaben ist die betreffende Anweisung sonst schwer zu finden.</p>
+
+<p> Wenn Sie die Konsole tats&auml;chlich verwenden *m&ouml;chten* und der Anwender dort etwas lesen soll, sollten Sie ihn vor dem Ende des Programms zu einer Eingabe auffordern und darauf warten. Damit die Konsole nicht sofort verschwindet, k&ouml;nnen Sie zum Beispiel diese Anweisung einf&uuml;gen:</p>
+
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/console.e</font>
+
+<font color="#330033">any_key</font><font color="#880033">(</font><font color="#330033">"Press any key to close this Window"</font><font color="#880033">)</font>
+</pre>
+
+<p> die wartet, bis der Anwender etwas eingibt.</p>
+
+<p> Soll ein interpretiertes Euphoria-Programm die aktuelle Konsole verwenden, nehmen Sie <tt>eui.exe</tt>; soll es ein neues Konsolenfenster &ouml;ffnen, nehmen Sie <tt>euiw.exe</tt>.</p>
+
+<p> Auch vom Translator f&uuml;r diese Plattform &uuml;bersetzte Programme &ouml;ffnen eine neue Konsole, sobald eine Eingabe angefordert oder etwas auf dem Bildschirm ausgegeben wird, sofern Sie nicht die Option <tt>-CON</tt> angeben.</p>
+
+<p> Bei einem Interpreter oder Translator f&uuml;r die Plattform <em>Windows</em> gibt <tt>platform</tt> WINDOWS zur&uuml;ck, und eine Verzweigung beim Parsen (mit ifdef/end ifdef) mit <tt>WINDOWS</tt> wird ausgef&uuml;hrt.</p>
+
+<p> Um <a href="std_socket.html#socketsok">Sockets</a> zu verwenden, ben&ouml;tigen Sie Windows 2000 Professional oder neuer. Damit sich die Routinen <a href="std_console.html#_772_has_console">has_console</a> und <a href="std_console.html#_836_maybe_any_key">maybe_any_key</a> sinnvoll verhalten, ben&ouml;tigen Sie Windows XP oder neuer.</p>
+
+<!-- ..\docs\platform.txt -->
+
+<a name="_598_highlevelwindowsprogramming"></a><a name="highlevelwindowsprogramming"></a><h4>6.10.3.1 Windows-Programmierung auf hoher Ebene</h4>
+<p> Dank <strong>David Cuny</strong>, <strong>Derek Parnell</strong>, <strong>Judith Evans</strong> und vieler anderer gibt es ein Paket namens <strong>Win32Lib</strong>, mit dem Sie <em>Windows</em>-GUI-Anwendungen in Euphoria entwickeln k&ouml;nnen. Es ist bemerkenswert leicht zu erlernen und zu verwenden und bringt gute Dokumentation und viele kleine Beispielprogramme mit.  </p>
+
+<p> Mit einem SVN-Client erhalten Sie eine mit Euphoria 4.0 kompatible Win32lib unter:</p>
+
+<p> <a class="external" href="https://win32libex.svn.sourceforge.net/svnroot/win32libex/trunk">https://win32libex.svn.sourceforge.net/svnroot/win32libex/trunk</a>.  </p>
+
+<p> Holen Sie sich Version 68.</p>
+
+<p> Von Judith Evans gibt es au&szlig;erdem eine <strong>IDE</strong> f&uuml;r <strong>Win32lib</strong>. <a class="external" href="https://euvide.svn.sourceforge.net/svnroot/euvide">https://euvide.svn.sourceforge.net/svnroot/euvide</a>.</p>
+
+<p> <strong>Matt Lewis</strong> hat f&uuml;r Euphoria einen Wrapper um die wxWidgets-Bibliothek entwickelt: wxEuphoria. Er ist plattform&uuml;bergreifend.</p>
+
+<p> WxEuphoria, Win32Lib und Judiths IDE k&ouml;nnen Sie von der <a class="external" href="http://www.RapidEuphoria.com/archive.htm">Euphoria-Website</a> herunterladen.</p>
+
+<!-- ..\docs\platform.txt -->
+
+<a name="_599_lowlevelwindowsprogramming"></a><a name="lowlevelwindowsprogramming"></a><h4>6.10.3.2 WINDOWS-Programmierung auf niedriger Ebene</h4>
+<p> F&uuml;r den Zugriff auf <em>Windows</em> auf niedrigerer Ebene bietet Euphoria einen Mechanismus, mit dem Sie jede C-Funktion in jeder .dll-Datei der <em>Windows</em>-API aufrufen k&ouml;nnen, ebenso in jeder 32-Bit-<em>Windows</em>-.dll-Datei, die Sie oder andere erstellt haben. Es gibt auch einen Callback-Mechanismus, &uuml;ber den <em>Windows</em> Ihre Euphoria-Routinen aufrufen kann. Callbacks sind n&ouml;tig, wenn Sie eine grafische Benutzeroberfl&auml;che erstellen.</p>
+
+<p> Um die Plattform <em>Windows</em> voll auszusch&ouml;pfen, ben&ouml;tigen Sie Dokumentation zur 32-Bit-Windows-Programmierung, insbesondere zur <em>Windows</em>-API mit den dort definierten C-Strukturen. Es gibt eine umfangreiche Datei WINDOWS.HLP (c) Microsoft, die mit vielen Programmierwerkzeugen f&uuml;r <em>Windows</em> erh&auml;ltlich ist. Zur <em>Windows</em>-Programmierung in C/C++ gibt es zahlreiche B&uuml;cher. Das meiste daraus l&auml;sst sich auf die Euphoria-Programmierung f&uuml;r <em>Windows</em> &uuml;bertragen. Ein gutes Buch ist <strong><em>Programming Windows von Charles Petzold</em></strong>.</p>
+
+<p> Eine Windows-Hilfedatei zur <em>Windows</em>-API (8 MB) kann von <a class="external" href="ftp://ftp.borland.com/pub/delphi/techpubs/delphi2/win32.zip">ftp://ftp.borland.com/pub/delphi/techpubs/delphi2/win32.zip</a>, der Website von Borland, heruntergeladen werden.</p>
+
+<!-- ..\docs\platform.txt -->
+
+<a name="_600_theunixplatforms"></a><a name="theunixplatforms"></a><h3>6.10.4 Die Unix-Plattformen</h3>
+<p> Wie unter <em>Windows</em> k&ouml;nnen Sie Text in einer Konsole oder einem xterm-Fenster mehrfarbig und an jeder Zeilen- oder Spaltenposition ausgeben.</p>
+
+<p> Ebenso wie unter <em>Windows</em> k&ouml;nnen Sie C-Routinen in gemeinsam genutzten Bibliotheken aufrufen, und C-Code kann Ihre Euphoria-Routinen aufrufen.</p>
+
+<p> Eine Euphoria-Schnittstelle zur Grafikbibliothek <strong>OpenGL</strong> erhalten Sie auf der <a class="external" href="http://www.RapidEuphoria.com/archive.htm">Euphoria-Website</a>. OpenGL funktioniert auch unter <em>Windows</em>.</p>
+
+<p> Einfache GUI-Programmierung f&uuml;r X-Windows ist mit EuGTK von Irv Mullin, einer Schnittstelle zur GUI-Bibliothek GTK, oder mit wxEuphoria von Matt Lewis m&ouml;glich. wxEuphoria l&auml;uft auch unter Windows.</p>
+
+<p> Beim Portieren von Code von <em>Windows</em> nach <em>Unix</em> werden Ihnen folgende Unterschiede auffallen:</p>
+<ul><li>Einige der Nummern der 16 Hauptfarben in graphics.e sind anders. Mit den in graphics.e definierten Konstanten haben Sie kein Problem. Schreiben Sie Farbnummern fest in den Code, werden Sie sehen, dass Blau und Rot vertauscht sind usw.
+</li><li>Die Tastencodes f&uuml;r Sondertasten wie Pos1, Ende und Pfeiltasten sind anders, und unter XTERM gibt es weitere Unterschiede.
+</li><li>Die Eingabetaste hat unter Linux den Code 10 (Zeilenvorschub), unter Windows war es 13 (Wagenr&uuml;cklauf).
+</li><li>Andere Betriebssysteme verwenden in Dateipfaden '/' (Schr&auml;gstrich), Windows '\' (umgekehrter Schr&auml;gstrich). Mit der Konstante SLASH aus std/filesys.e m&uuml;ssen Sie sich darum aber nicht k&uuml;mmern.
+</li><li>Aufrufe von <tt>system</tt> und <tt>system_exec</tt> mit <em>Windows</em>-Befehlen m&uuml;ssen nat&uuml;rlich auf den entsprechenden Linux- oder FreeBSD-Befehl ge&auml;ndert werden. So wird &bdquo;DEL&ldquo; zu &bdquo;rm&ldquo; und &bdquo;MOVE&ldquo; zu &bdquo;mv&ldquo;. Oft k&ouml;nnen Sie stattdessen eine Routine der Standardbibliothek aufrufen, die plattform&uuml;bergreifend funktioniert, zum Beispiel <a href="std_filesys.html#filesyscreate_directory">filesys:create_directory</a> oder <a href="std_filesys.html#filesysdelete_file">filesys:delete_file</a>.
+</li></ul>
+<p>Bei einem Interpreter oder Translator f&uuml;r eine <em>Unix</em>-Plattform gibt <tt>platform</tt> eines der Symbole f&uuml;r <tt>UNIX</tt> zur&uuml;ck, und eine Verzweigung beim Parsen (mit ifdef/end ifdef) mit <tt>UNIX</tt> und dem Symbol des jeweiligen Betriebssystems wird ausgef&uuml;hrt.</p>
+
+<p> In zwei Routinen nehmen wir an, dass die Umgebung immer aus einer Kommandozeile gestartet wird: <a href="std_console.html#_772_has_console">has_console</a> gibt immer 0 zur&uuml;ck, und <a href="std_console.html#_836_maybe_any_key">maybe_any_key</a> wartet nie auf einen Tastendruck.</p>
+
+<!-- ..\docs\platform.txt -->
+
+<a name="_601_interfacingwithccode"></a><a name="interfacingwithccode"></a><h3>6.10.5 Schnittstelle zu C-Code</h3>
+<p> Unter <em>Windows</em> und <em>Unix</em> kann Euphoria-Code mit C-Code verbunden werden. Ihr Euphoria-Programm kann C-Routinen aufrufen und C-Variablen lesen und schreiben. C-Routinen k&ouml;nnen sogar Ihre Euphoria-Routinen aufrufen (&bdquo;Callback&ldquo;). Der C-Code muss sich in einer dynamischen oder gemeinsam genutzten Bibliothek befinden. &Uuml;ber solche Bibliotheken haben Sie Zugriff auf die gesamte Programmierschnittstelle dieser Systeme.</p>
+
+<p> Mit dem Euphoria-nach-C-Translator k&ouml;nnen Sie Euphoria-Routinen nach C &uuml;bersetzen und zu einer gemeinsam genutzten Bibliothek kompilieren. Diesen kompilierten Routinen k&ouml;nnen Sie Euphoria-Atome und -Sequenzen &uuml;bergeben und Euphoria-Daten als Ergebnis erhalten. &Uuml;bersetzte/kompilierte Routinen laufen typischerweise viel schneller als interpretierte. Weitere Informationen finden Sie unter <a href="e2c.html#_487_euphoriatoctranslator">Translator</a>.</p>
+
+<!-- ..\docs\platform.txt -->
+
+<a name="_602_callingcfunctions"></a><a name="callingcfunctions"></a><h4>6.10.5.1 C-Funktionen aufrufen</h4>
+<p> Um eine C-Funktion in einer gemeinsam genutzten Bibliothek aufzurufen, f&uuml;hren Sie folgende Schritte aus: </p>
+<ol><li>&Ouml;ffnen Sie die Bibliotheksdatei mit der C-Funktion durch Aufruf von <a href="std_dll.html#_5399_open_dll">open_dll</a>.
+</li><li>Definieren Sie die C-Funktion durch Aufruf von <a href="std_dll.html#_5423_define_c_func">define_c_func</a> oder <a href="std_dll.html#_5415_define_c_proc">define_c_proc</a>. Damit erf&auml;hrt Euphoria Anzahl und Typ der Argumente sowie den Typ des R&uuml;ckgabewerts.<br />
+Euphoria unterst&uuml;tzt derzeit alle Ganzzahl- und Zeigertypen von C als Argumente und R&uuml;ckgabewerte, au&szlig;erdem Gleitkommaargumente und -r&uuml;ckgabewerte (C-Typ double). C-Strukturen als Wert zu &uuml;bergeben oder als Funktionsergebnis zu erhalten, ist derzeit nicht m&ouml;glich; einen Zeiger auf eine Struktur k&ouml;nnen Sie aber selbstverst&auml;ndlich &uuml;bergeben und erhalten. Bei Betriebssystemaufrufen m&uuml;ssen C-Strukturen selten als Wert &uuml;bergeben werden.<br />
+Euphoria unterst&uuml;tzt au&szlig;erdem alle Arten von Euphoria-Daten, also Atome und beliebig komplexe Sequenzen, als Argumente f&uuml;r &uuml;bersetzte/kompilierte Euphoria-Routinen.
+</li><li>Rufen Sie die C-Funktion mit <a href="std_dll.html#_5431_c_func">c_func</a> oder <a href="std_dll.html#_5439_c_proc">c_proc</a> auf
+</li></ol>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">dll.e</font>
+
+<font color="#0000FF">atom </font><font color="#330033">user32</font>
+<font color="#0000FF">integer </font><font color="#330033">LoadIcon, icon</font>
+
+<font color="#330033">user32 = open_dll</font><font color="#880033">(</font><font color="#330033">"user32.dll"</font><font color="#880033">)</font>
+
+<font color="#FF0055">-- The name of the routine in user32.dll is "LoadIconA".</font>
+<font color="#FF0055">-- It takes a pointer and an 32-bit integers as arguments,</font>
+<font color="#FF0055">-- and it returns a 32-bit integer.</font>
+<font color="#330033">LoadIcon = define_c_func</font><font color="#880033">(</font><font color="#330033">user32, </font><font color="#330033">"LoadIconA"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">C_POINTER, C_INT</font><font color="#993333">}</font><font color="#330033">, C_INT</font><font color="#880033">)</font>
+
+<font color="#330033">icon = </font><font color="#0000FF">c_func</font><font color="#880033">(</font><font color="#330033">LoadIcon, </font><font color="#993333">{</font><font color="#330033">NULL, IDI_APPLICATION</font><font color="#993333">}</font><font color="#880033">)</font>
+</pre>
+
+<p> Siehe <a href="std_dll.html#_5431_c_func">c_func</a>, <a href="std_dll.html#_5439_c_proc">c_proc</a>, <a href="std_dll.html#_5423_define_c_func">define_c_func</a>, <a href="std_dll.html#_5415_define_c_proc">define_c_proc</a>, <a href="std_dll.html#_5399_open_dll">open_dll</a></p>
+
+<p> Beispielprogramme finden Sie in <tt><strong>demo\win32</strong></tt> oder <tt><strong>demo/linux</strong></tt>.</p>
+
+<p> Unter <em>Windows</em> gibt es mehr als eine C-Aufrufkonvention. Die Routinen der Windows-API verwenden alle die Konvention <strong>__stdcall</strong>. Die meisten C-Compiler haben jedoch <strong>__cdecl</strong> als Vorgabe. __cdecl erlaubt eine variable Anzahl von Argumenten. Euphoria nimmt __stdcall an; m&uuml;ssen Sie eine C-Routine mit __cdecl aufrufen, setzen Sie in define_<tt>c_proc</tt> und <tt>define_c_func</tt> ein '+' an den Anfang des Routinennamens. Im obigen Beispiel w&auml;re das &bdquo;+LoadIconA&ldquo; statt &bdquo;LoadIconA&ldquo;.</p>
+
+<p> Eine <tt>dll</tt>-Datei k&ouml;nnen Sie untersuchen, indem Sie mit der rechten Maustaste darauf klicken und &bdquo;QuickView&ldquo; w&auml;hlen (falls auf Ihrem System vorhanden). Sie sehen dann eine Liste aller C-Routinen, die die <tt>dll</tt> exportiert.</p>
+
+<p> Welche <strong>.</strong>dll-Datei eine bestimmte <em>Windows</em>-C-Funktion enth&auml;lt, erfahren Sie mit <strong>Euphoria\demo\dsearch.ex</strong></p>
+
+<!-- ..\docs\platform.txt -->
+
+<a name="_603_accessingcvariables"></a><a name="accessingcvariables"></a><h4>6.10.5.2 Auf C-Variablen zugreifen</h4>
+<p> Die Adresse einer C-Variablen erhalten Sie mit <a href="std_dll.html#_5408_define_c_var">define_c_var</a>. Mit <a href="std_machine.html#_5682_poke">poke</a> und <a href="std_machine.html#_5595_peek">peek</a> k&ouml;nnen Sie dann auf den Wert der Variablen zugreifen.</p>
+
+<!-- ..\docs\platform.txt -->
+
+<a name="_604_accessingcstructures"></a><a name="accessingcstructures"></a><h4>6.10.5.3 Auf C-Strukturen zugreifen</h4>
+<p> Viele C-Routinen verlangen Zeiger auf Strukturen. C-Strukturen k&ouml;nnen Sie mit belegten Speicherbl&ouml;cken nachbilden. Die von <a href="std_machine.html#_5562_allocate">allocate</a> zur&uuml;ckgegebene Adresse kann wie ein C-Zeiger &uuml;bergeben werden.</p>
+
+<p> Elemente von C-Strukturen lesen und schreiben Sie mit <a href="std_machine.html#_5595_peek">peek</a> und <a href="std_machine.html#_5682_poke">poke</a> oder mit <a href="std_machine.html#_5643_peek4u">peek4u</a>, <a href="std_machine.html#_5627_peek4s">peek4s</a> und <a href="std_machine.html#_5697_poke4">poke4</a>. Speicherplatz f&uuml;r Strukturen belegen Sie mit <a href="std_machine.html#_5562_allocate">allocate</a>.<br />
+Den Offset eines Elements einer C-Struktur m&uuml;ssen Sie berechnen. Das ist meist einfach, denn alles, was in C 4 Byte braucht, erh&auml;lt in der Struktur 4 Byte. C-int, -char, -unsigned int, Zeiger usw. belegen also alle 4 Byte. Sieht die C-Deklaration so aus:</p>
+
+<p> 
+<pre>// Warning C code ahead!
+
+struct example {
+    int a;           // offset  0
+    char *b;         // offset  4
+    char c;          // offset  8
+    long d;          // offset 12
+};
+</pre>
+
+<p> dann belegen Sie den Speicherplatz f&uuml;r &bdquo;struct example&ldquo; mit: </p>
+
+<pre class="examplecode"><font color="#0000FF">atom </font><font color="#330033">p = allocate</font><font color="#880033">(</font><font color="#330033">16</font><font color="#880033">) </font><font color="#FF0055">-- size of "struct example"</font>
+</pre>
+
+<p> Die von <a href="std_machine.html#_5562_allocate">allocate</a> gelieferte Adresse ist immer mindestens an 4 Byte ausgerichtet. Das ist n&uuml;tzlich, da <em>Windows</em>-Strukturen an einer 4-Byte-Grenze beginnen sollen. Felder einer C-Struktur mit 4 oder mehr Byte m&uuml;ssen an einer 4-Byte-Grenze im Speicher beginnen, 2-Byte-Felder an einer 2-Byte-Grenze. Daf&uuml;r m&uuml;ssen Sie eventuell kleine L&uuml;cken in der Struktur lassen. In der Praxis lassen sich die meisten Strukturen leicht ausrichten, da 90 % der Felder 4-Byte-Zeiger oder 4-Byte-Ganzzahlen sind.</p>
+
+<p> Die Felder k&ouml;nnen Sie etwa so setzen: </p>
+
+<pre class="examplecode"><font color="#0000FF">poke4</font><font color="#880033">(</font><font color="#330033">p + 0, a</font><font color="#880033">)</font>
+<font color="#0000FF">poke4</font><font color="#880033">(</font><font color="#330033">p + 4, b</font><font color="#880033">)</font>
+<font color="#0000FF">poke4</font><font color="#880033">(</font><font color="#330033">p + 8, c</font><font color="#880033">)</font>
+<font color="#0000FF">poke4</font><font color="#880033">(</font><font color="#330033">p +12, d</font><font color="#880033">)</font>
+</pre>
+
+<p> Ein Feld k&ouml;nnen Sie etwa so lesen: </p>
+
+<pre class="examplecode"><font color="#330033">d = peek4</font><font color="#880033">(</font><font color="#330033">p+12</font><font color="#880033">)</font>
+</pre>
+
+<p> <dl>
+<dt>Tipp:
+</dt>
+<dd>Legen Sie der Lesbarkeit halber Euphoria-Konstanten f&uuml;r die Feld-Offsets an. Siehe das Beispiel unten.</dd>
+</dl>
+
+<pre class="examplecode"><font color="#0000FF">constant </font><font color="#330033">RECT_LEFT = 0,</font>
+<font color="#330033">RECT_TOP  = 4,</font>
+<font color="#330033">RECT_RIGHT = 8,</font>
+<font color="#330033">RECT_BOTTOM = 12,</font>
+<font color="#330033">RECT_SIZEOF = 16</font>
+
+<font color="#0000FF">atom </font><font color="#330033">rect = allocate</font><font color="#880033">(</font><font color="#330033">RECT_SIZEOF</font><font color="#880033">)</font>
+
+<font color="#0000FF">poke4</font><font color="#880033">(</font><font color="#330033">rect + RECT_LEFT,    10</font><font color="#880033">)</font>
+<font color="#0000FF">poke4</font><font color="#880033">(</font><font color="#330033">rect + RECT_TOP,     20</font><font color="#880033">)</font>
+<font color="#0000FF">poke4</font><font color="#880033">(</font><font color="#330033">rect + RECT_RIGHT,   90</font><font color="#880033">)</font>
+<font color="#0000FF">poke4</font><font color="#880033">(</font><font color="#330033">rect + RECT_BOTTOM, 100</font><font color="#880033">)</font>
+
+<font color="#FF0055">-- pass rect as a pointer to a C structure</font>
+<font color="#FF0055">-- hWnd is a "handle" to the window</font>
+<font color="#0000FF">if not c_func</font><font color="#880033">(</font><font color="#330033">InvalidateRect, </font><font color="#993333">{</font><font color="#330033">hWnd, rect, 1</font><font color="#993333">}</font><font color="#880033">) </font><font color="#0000FF">then</font>
+<font color="#0000FF">    puts</font><font color="#880033">(</font><font color="#330033">2, </font><font color="#330033">"InvalidateRect failed\n"</font><font color="#880033">)</font>
+<font color="#0000FF">end if</font>
+</pre>
+
+<p> Der Euphoria-Code f&uuml;r den Zugriff auf C-Routinen und -Datenstrukturen mag etwas unsch&ouml;n aussehen, macht aber typischerweise nur einen kleinen Teil Ihres Programms aus, besonders wenn Sie Win32Lib, EuWinGUI oder die X-Windows-Bibliothek von Irv Mullin verwenden. Der gr&ouml;&szlig;te Teil Ihres Programms ist in reinem Euphoria geschrieben, was Ihnen einen gro&szlig;en Vorteil gegen&uuml;ber allen verschafft, die in C programmieren m&uuml;ssen.</p>
+
+<!-- ..\docs\platform.txt -->
+
+<a name="_605_callbackstoyoureuphoriaroutines"></a><a name="callbackstoyoureuphoriaroutines"></a><h4>6.10.5.4 Callbacks zu Ihren Euphoria-Routinen</h4>
+<p> Wenn Sie ein Fenster erzeugen, muss das Betriebssystem <em>Windows</em> Ihre Euphoria-Routine aufrufen. Daf&uuml;r ben&ouml;tigen Sie eine 32-Bit-&bdquo;Callback&ldquo;-Adresse Ihrer Routine, die Sie Windows &uuml;bergeben. Zum Beispiel (aus <strong>demo\win32\window.exw</strong>): </p>
+
+<pre class="examplecode"><font color="#0000FF">integer </font><font color="#330033">id</font>
+<font color="#0000FF">atom </font><font color="#330033">WndProcAddress</font>
+
+<font color="#330033">id = </font><font color="#0000FF">routine_id</font><font color="#880033">(</font><font color="#330033">"WndProc"</font><font color="#880033">)</font>
+
+<font color="#330033">WndProcAddress = call_back</font><font color="#880033">(</font><font color="#330033">id</font><font color="#880033">)</font>
+</pre>
+
+<p> <a href="std_machine.html#_5810_routine_id">routine_id</a> kennzeichnet eine Euphoria-Prozedur oder -Funktion eindeutig, indem es einen ganzzahligen Wert zur&uuml;ckgibt. Damit k&ouml;nnen Sie die Routine sp&auml;ter aufrufen. Sie k&ouml;nnen ihn auch als Argument der Funktion <a href="std_dll.html#_5446_call_back">call_back</a> verwenden.</p>
+
+<p> Im obigen Beispiel kann die 32-Bit-<em>Callback-Adresse</em> <tt>WndProcAddress</tt> in einer C-Struktur gespeichert und &uuml;ber die C-API-Funktion ~RegisterClass() an <em>Windows</em> &uuml;bergeben werden.<br />
+<strong>Damit kann <em>Windows</em> die Euphoria-Routine ~WndProc() aufrufen, sobald der Anwender in einem Fenster dieser Klasse eine Aktion ausf&uuml;hrt.</strong> Aktionen sind zum Beispiel Mausklicks, Tastendr&uuml;cke oder Gr&ouml;&szlig;en&auml;nderungen des Fensters.<br />
+<em>Das vollst&auml;ndige Beispiel finden Sie im Demoprogramm <strong>window.exw</strong>.</em></p>
+
+<p> <dl>
+<dt>Hinweis:
+</dt>
+<dd>Eine <em>Callback-Adresse</em> ist f&uuml;r <strong><em>jede</em></strong> Euphoria-Routine m&ouml;glich, die folgende Bedingungen erf&uuml;llt: * Die Routine muss eine Funktion sein, keine Prozedur. * Sie muss 0 bis 9 Parameter haben. * Alle Parameter sollten vom Typ atom (oder integer usw.) sein, nicht sequence. * Der R&uuml;ckgabewert sollte ein ganzzahliger Wert von h&ouml;chstens 32 Bit sein.</dd>
+</dl>
+Sie k&ouml;nnen beliebig viele Callback-Adressen erzeugen, sollten <a href="std_dll.html#_5446_call_back">call_back</a> aber nicht mehrfach f&uuml;r dieselbe Euphoria-Routine aufrufen, da jede erzeugte Adresse einen kleinen Speicherblock ben&ouml;tigt.</p>
+
+<p> An Ihre Euphoria-Routine k&ouml;nnen beliebige 32-Bit-<tt>unsigned</tt>-Atome &uuml;bergeben werden, d. h. nicht negative Werte. Ihre Routine kann gro&szlig;e positive Zahlen bei Bedarf als negativ interpretieren. Versucht eine C-Routine zum Beispiel, -1 zu &uuml;bergeben, erscheint dies als hexadezimal FFFFFFFF. Passt ein &uuml;bergebener Wert nicht zum gew&auml;hlten Typ des Parameters, kann ein Typpr&uuml;fungsfehler auftreten (abh&auml;ngig von <a href="lang_decl.html#type_check">type_check</a>) <br />
+Deklarieren Sie alle Parameter als <tt>atom</tt>, tritt kein Fehler auf.</p>
+
+<p> Normalerweise l&ouml;st <em>Windows</em> diese Callbacks an Ihre Routinen aus, wie oben bei ~WndProc(). <strong>Auch eine C-Routine in einer beliebigen .dll kann eine Ihrer Euphoria-Routinen aufrufen.</strong> Sie m&uuml;ssen die C-Routine nur richtig deklarieren und ihr die Callback-Adresse &uuml;bergeben.</p>
+
+<p> Hier ein Beispiel f&uuml;r eine WATCOM-C-Routine, die Ihre Callback-Adresse als einzigen Parameter nimmt und dann Ihre Euphoria-Routine mit 3 Parametern aufruft:</p>
+
+<p> 
+<pre>/* 1-parameter C routine that you call from Euphoria */
+unsigned EXPORT APIENTRY test1(
+    LRESULT CALLBACK (*eu_callback)(unsigned a,
+    unsigned b,
+    unsigned c))
+{
+    /* Your 3-parameter Euphoria routine is called here
+    via eu_callback pointer */
+    return (*eu_callback)(111, 222, 333);
+}
+</pre>
+
+<p> Die obige C-Deklaration deklariert test1 als extern aufrufbare C-Routine mit einem Parameter. Dieser ist ein Zeiger auf eine Routine mit 3 unsigned-Parametern, also Ihre Euphoria-Routine.</p>
+
+<p> In WATCOM C ist &bdquo;CALLBACK&ldquo; dasselbe wie &bdquo;__stdcall&ldquo;. Diese Aufrufkonvention gilt f&uuml;r die Routinen der <em>Windows</em>-API, und auch der C-Zeiger auf Ihre Euphoria-Routine sollte so deklariert sein, sonst tritt ein Fehler auf, wenn Ihre Euphoria-Routine zu Ihrer .DLL zur&uuml;ckkehren will.</p>
+
+<p> Soll Ihre Euphoria-Routine mit der Konvention __cdecl aufgerufen werden, m&uuml;ssen Sie den Aufruf von <tt>call_back</tt> so schreiben:</p>
+
+<pre class="examplecode"><font color="#330033">myroutineaddr = call_back</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">'+'</font><font color="#330033">, id</font><font color="#993333">}</font><font color="#880033">)</font>
+</pre>
+
+<p> Pluszeichen und geschweifte Klammern stehen f&uuml;r die Konvention __cdecl. Der einfache Fall ohne Klammern ist __stdcall.</p>
+
+<p> Im obigen Beispiel erh&auml;lt Ihre Euphoria-Routine die drei Werte 111, 222 und 333 als Argumente. Sie gibt einen Wert an test1 zur&uuml;ck, der sofort an den Aufrufer von test1 weitergegeben wird (der an einer anderen Stelle Ihres Euphoria-Programms stehen kann).</p>
+
+<p> Eine Callback-Adresse kann der UNIX-Funktion signal() &uuml;bergeben werden, um eine Euphoria-Routine f&uuml;r verschiedene Signale (z. B. SIGTERM) festzulegen. Sie kann auch an C-Routinen wie <tt>qsort</tt> &uuml;bergeben werden, um eine Euphoria-Vergleichsfunktion anzugeben.</p>
+
+<p> 
+<!-- ..\docs\perform.txt -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="trouble.html"><img src="images/prev.png" /></a></td>
+									<td><a href="miniguide.html">Nach oben</a></td>
+									<td><a href="perform.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="syntax_toc.html">5 Formale Syntax</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="trouble.html">6.9 Euphoria-Leitfaden zur Fehlerbehebung</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="miniguide.html">6 Kurzanleitungen</a>
+									</td>
+									<td width="20%">
+										<a href="perform.html">6.11 Tipps zur Leistung</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="tools.html">7 Mitgelieferte Werkzeuge</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

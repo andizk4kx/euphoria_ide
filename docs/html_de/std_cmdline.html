@@ -1,0 +1,901 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="de">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria-Handbuch</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			Suche nach dem Namen einer <b>Routine</b> oder <b>Konstante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="builtins.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Nach oben</a></td>
+									<td><a href="std_console.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Mitgelieferte Werkzeuge</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="builtins.html">8.1 Eingebaute Routinen</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="apiref.html">8 API-Referenz</a>
+									</td>
+									<td width="20%">
+										<a href="std_console.html">8.3 Konsole</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Versionshinweise</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_677_commandlinehandling"></a><a name="commandlinehandling"></a><h2>8.2 Verarbeitung der Kommandozeile</h2>
+<p> <div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="std_cmdline.html#_677_commandlinehandling">8.2 Verarbeitung der Kommandozeile</a></div>
+<div class="toc_3"><a href="std_cmdline.html#_678_constants">8.2.1 Konstanten</a></div>
+<div class="toc_4"><a href="std_cmdline.html#_680_no_parameter">8.2.1.1 NO_PARAMETER</a></div>
+<div class="toc_4"><a href="std_cmdline.html#_682_has_parameter">8.2.1.2 HAS_PARAMETER</a></div>
+<div class="toc_4"><a href="std_cmdline.html#_684_no_case">8.2.1.3 NO_CASE</a></div>
+<div class="toc_4"><a href="std_cmdline.html#_686_has_case">8.2.1.4 HAS_CASE</a></div>
+<div class="toc_4"><a href="std_cmdline.html#_688_mandatory">8.2.1.5 MANDATORY</a></div>
+<div class="toc_4"><a href="std_cmdline.html#_690_optional">8.2.1.6 OPTIONAL</a></div>
+<div class="toc_4"><a href="std_cmdline.html#_692_once">8.2.1.7 ONCE</a></div>
+<div class="toc_4"><a href="std_cmdline.html#_694_multiple">8.2.1.8 MULTIPLE</a></div>
+<div class="toc_4"><a href="std_cmdline.html#_696_help">8.2.1.9 HELP</a></div>
+<div class="toc_4"><a href="std_cmdline.html#_698_header">8.2.1.10 HEADER</a></div>
+<div class="toc_4"><a href="std_cmdline.html#_700_versioning">8.2.1.11 VERSIONING</a></div>
+<div class="toc_4"><a href="std_cmdline.html#_702_help_rid">8.2.1.12 HELP_RID</a></div>
+<div class="toc_4"><a href="std_cmdline.html#_704_validate_all">8.2.1.13 VALIDATE_ALL</a></div>
+<div class="toc_4"><a href="std_cmdline.html#_706_no_validation">8.2.1.14 NO_VALIDATION</a></div>
+<div class="toc_4"><a href="std_cmdline.html#_708_no_validation_after_first_extra">8.2.1.15 NO_VALIDATION_AFTER_FIRST_EXTRA</a></div>
+<div class="toc_4"><a href="std_cmdline.html#_710_show_only_options">8.2.1.16 SHOW_ONLY_OPTIONS</a></div>
+<div class="toc_4"><a href="std_cmdline.html#_712_at_expansion">8.2.1.17 AT_EXPANSION</a></div>
+<div class="toc_4"><a href="std_cmdline.html#_714_no_at_expansion">8.2.1.18 NO_AT_EXPANSION</a></div>
+<div class="toc_4"><a href="std_cmdline.html#_716_pause_msg">8.2.1.19 PAUSE_MSG</a></div>
+<div class="toc_4"><a href="std_cmdline.html#_718_no_help">8.2.1.20 NO_HELP</a></div>
+<div class="toc_4"><a href="std_cmdline.html#_720_no_help_on_error">8.2.1.21 NO_HELP_ON_ERROR</a></div>
+<div class="toc_4"><a href="std_cmdline.html#_722_opt_idx">8.2.1.22 OPT_IDX</a></div>
+<div class="toc_4"><a href="std_cmdline.html#_724_opt_cnt">8.2.1.23 OPT_CNT</a></div>
+<div class="toc_4"><a href="std_cmdline.html#_726_opt_val">8.2.1.24 OPT_VAL</a></div>
+<div class="toc_4"><a href="std_cmdline.html#_728_opt_rev">8.2.1.25 OPT_REV</a></div>
+<div class="toc_4"><a href="std_cmdline.html#_730_extras">8.2.1.26 EXTRAS</a></div>
+<div class="toc_3"><a href="std_cmdline.html#_731_routines">8.2.2 Routinen</a></div>
+<div class="toc_4"><a href="std_cmdline.html#_733_command_line">8.2.2.1 command_line</a></div>
+<div class="toc_4"><a href="std_cmdline.html#_739_option_switches">8.2.2.2 option_switches</a></div>
+<div class="toc_4"><a href="std_cmdline.html#_745_show_help">8.2.2.3 show_help</a></div>
+<div class="toc_4"><a href="std_cmdline.html#_751_cmd_parse">8.2.2.4 cmd_parse</a></div>
+<div class="toc_4"><a href="std_cmdline.html#_755_build_commandline">8.2.2.5 build_commandline</a></div>
+<div class="toc_4"><a href="std_cmdline.html#_763_parse_commandline">8.2.2.6 parse_commandline</a></div>
+</div>
+</div>
+</p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_678_constants"></a><a name="constants"></a><h3>8.2.1 Konstanten</h3>
+<p> 
+<a name="cmdlineno_parameter"></a><a name="parameter"></a> </p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_680_no_parameter"></a><a name="no_parameter"></a><h4>8.2.1.1 NO_PARAMETER</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/cmdline.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">cmdline</font>
+<font color="#0000FF">public constant </font><font color="#330033">NO_PARAMETER</font>
+</pre>
+
+<p>  Dieser Optionsschalter hat keinen Parameter. Siehe <a href="std_cmdline.html#_751_cmd_parse">cmd_parse</a> </p>
+
+<p> 
+<a name="cmdlinehas_parameter"></a><a name="parameter"></a> </p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_682_has_parameter"></a><a name="has_parameter"></a><h4>8.2.1.2 HAS_PARAMETER</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/cmdline.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">cmdline</font>
+<font color="#0000FF">public constant </font><font color="#330033">HAS_PARAMETER</font>
+</pre>
+
+<p>  Dieser Optionsschalter hat einen Parameter. Siehe <a href="std_cmdline.html#_751_cmd_parse">cmd_parse</a> </p>
+
+<p> 
+<a name="cmdlineno_case"></a><a name="case"></a> </p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_684_no_case"></a><a name="no_case"></a><h4>8.2.1.3 NO_CASE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/cmdline.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">cmdline</font>
+<font color="#0000FF">public constant </font><font color="#330033">NO_CASE</font>
+</pre>
+
+<p>  Bei diesem Optionsschalter wird Gro&szlig;-/Kleinschreibung nicht beachtet. Siehe <a href="std_cmdline.html#_751_cmd_parse">cmd_parse</a> </p>
+
+<p> 
+<a name="cmdlinehas_case"></a><a name="case"></a> </p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_686_has_case"></a><a name="has_case"></a><h4>8.2.1.4 HAS_CASE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/cmdline.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">cmdline</font>
+<font color="#0000FF">public constant </font><font color="#330033">HAS_CASE</font>
+</pre>
+
+<p>  Bei diesem Optionsschalter wird Gro&szlig;-/Kleinschreibung beachtet. Siehe <a href="std_cmdline.html#_751_cmd_parse">cmd_parse</a> </p>
+
+<p> 
+<a name="cmdlinemandatory"></a> </p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_688_mandatory"></a><a name="mandatory"></a><h4>8.2.1.5 MANDATORY</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/cmdline.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">cmdline</font>
+<font color="#0000FF">public constant </font><font color="#330033">MANDATORY</font>
+</pre>
+
+<p>  Dieser Optionsschalter muss auf der Kommandozeile angegeben werden. Siehe <a href="std_cmdline.html#_751_cmd_parse">cmd_parse</a> </p>
+
+<p> 
+<a name="cmdlineoptional"></a> </p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_690_optional"></a><a name="optional"></a><h4>8.2.1.6 OPTIONAL</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/cmdline.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">cmdline</font>
+<font color="#0000FF">public constant </font><font color="#330033">OPTIONAL</font>
+</pre>
+
+<p>  Dieser Optionsschalter muss nicht auf der Kommandozeile stehen. Siehe <a href="std_cmdline.html#_751_cmd_parse">cmd_parse</a> </p>
+
+<p> 
+<a name="cmdlineonce"></a> </p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_692_once"></a><a name="once"></a><h4>8.2.1.7 ONCE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/cmdline.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">cmdline</font>
+<font color="#0000FF">public constant </font><font color="#330033">ONCE</font>
+</pre>
+
+<p>  Dieser Optionsschalter darf nur einmal auf der Kommandozeile vorkommen. Siehe <a href="std_cmdline.html#_751_cmd_parse">cmd_parse</a> </p>
+
+<p> 
+<a name="cmdlinemultiple"></a> </p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_694_multiple"></a><a name="multiple"></a><h4>8.2.1.8 MULTIPLE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/cmdline.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">cmdline</font>
+<font color="#0000FF">public constant </font><font color="#330033">MULTIPLE</font>
+</pre>
+
+<p>  Dieser Optionsschalter darf mehrmals auf der Kommandozeile vorkommen. Siehe <a href="std_cmdline.html#_751_cmd_parse">cmd_parse</a> </p>
+
+<p> 
+<a name="cmdlinehelp"></a> </p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_696_help"></a><a name="help"></a><h4>8.2.1.9 HELP</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/cmdline.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">cmdline</font>
+<font color="#0000FF">public constant </font><font color="#330033">HELP</font>
+</pre>
+
+<p>   Dieser Optionsschalter l&ouml;st die Anzeige der Hilfe aus. Siehe <a href="std_cmdline.html#_751_cmd_parse">cmd_parse</a></p>
+
+<p> 
+<a name="cmdlineheader"></a> </p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_698_header"></a><a name="header"></a><h4>8.2.1.10 HEADER</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/cmdline.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">cmdline</font>
+<font color="#0000FF">public constant </font><font color="#330033">HEADER</font>
+</pre>
+
+<p>   Dieser Optionsschalter ist nur eine &Uuml;berschrift in der Hilfeanzeige, um verwandte Optionen zu gruppieren. Siehe <a href="std_cmdline.html#_751_cmd_parse">cmd_parse</a></p>
+
+<p> 
+<a name="cmdlineversioning"></a> </p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_700_versioning"></a><a name="versioning"></a><h4>8.2.1.11 VERSIONING</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/cmdline.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">cmdline</font>
+<font color="#0000FF">public constant </font><font color="#330033">VERSIONING</font>
+</pre>
+
+<p>   Dieser Optionsschalter legt die Versionsinformation des Programms fest. W&auml;hlt der Anwender diese Option, zeigt <tt>cmd_parse</tt> die Versionsinformation an und beendet das Programm mit dem Fehlercode null.</p>
+
+<p> 
+<a name="cmdlinehelp_rid"></a><a name="rid"></a> </p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_702_help_rid"></a><a name="help_rid"></a><h4>8.2.1.12 HELP_RID</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/cmdline.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">cmdline</font>
+<font color="#0000FF">public enum </font><font color="#330033">HELP_RID</font>
+</pre>
+
+<p>  ID einer zus&auml;tzlichen Hilferoutine. Siehe <a href="std_cmdline.html#_751_cmd_parse">cmd_parse</a></p>
+
+<p> 
+<a name="cmdlinevalidate_all"></a><a name="all"></a> </p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_704_validate_all"></a><a name="validate_all"></a><h4>8.2.1.13 VALIDATE_ALL</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/cmdline.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">cmdline</font>
+<font color="#0000FF">public enum </font><font color="#330033">VALIDATE_ALL</font>
+</pre>
+
+<p>  Alle Parameter pr&uuml;fen (Vorgabe). Siehe <a href="std_cmdline.html#_751_cmd_parse">cmd_parse</a></p>
+
+<p> 
+<a name="cmdlineno_validation"></a><a name="validation"></a> </p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_706_no_validation"></a><a name="no_validation"></a><h4>8.2.1.14 NO_VALIDATION</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/cmdline.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">cmdline</font>
+<font color="#0000FF">public enum </font><font color="#330033">NO_VALIDATION</font>
+</pre>
+
+<p>  Bei einem ung&uuml;ltigen Parameter keinen Fehler ausl&ouml;sen. Siehe <a href="std_cmdline.html#_751_cmd_parse">cmd_parse</a></p>
+
+<p> 
+<a name="cmdlineno_validation_after_first_extra"></a><a name="validation_after_first_extra"></a> </p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_708_no_validation_after_first_extra"></a><a name="no_validation_after_first_extra"></a><h4>8.2.1.15 NO_VALIDATION_AFTER_FIRST_EXTRA</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/cmdline.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">cmdline</font>
+<font color="#0000FF">public enum </font><font color="#330033">NO_VALIDATION_AFTER_FIRST_EXTRA</font>
+</pre>
+
+<p>  Bei einem ung&uuml;ltigen Parameter nach dem ersten zus&auml;tzlichen Element keinen Fehler ausl&ouml;sen. Das ist hilfreich f&uuml;r Prozesse wie den Interpreter selbst, die mit Kommandozeilenparametern umgehen m&uuml;ssen, die nicht f&uuml;r sie bestimmt sind. Auch die @-Ersetzung ist nach dem ersten zus&auml;tzlichen Element ausgeschaltet.</p>
+
+<p> Zum Beispiel:</p>
+
+<p> <tt>eui -D TEST greet.ex -name John -greeting Bye</tt></p>
+
+<p> <tt>-D TEST</tt> ist f&uuml;r <tt>eui</tt> bestimmt, die Optionen <tt>-name</tt> und <tt>-greeting</tt> dagegen f&uuml;r <tt>greet.ex</tt>. Siehe <a href="std_cmdline.html#_751_cmd_parse">cmd_parse</a></p>
+
+<p> <tt>eui @euopts.txt greet.ex @hotmail.com</tt></p>
+
+<p> hier wird 'hotmail.com' nicht in die Kommandozeile eingesetzt, 'euopts.txt' dagegen schon.</p>
+
+<p> 
+<a name="cmdlineshow_only_options"></a><a name="only_options"></a> </p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_710_show_only_options"></a><a name="show_only_options"></a><h4>8.2.1.16 SHOW_ONLY_OPTIONS</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/cmdline.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">cmdline</font>
+<font color="#0000FF">public enum </font><font color="#330033">SHOW_ONLY_OPTIONS</font>
+</pre>
+
+<p>  In <tt>show_help</tt> nur die Optionsliste anzeigen, keine weiteren Informationen (wie Programmname, Optionen und so weiter). Siehe <a href="std_cmdline.html#_751_cmd_parse">cmd_parse</a></p>
+
+<p> 
+<a name="cmdlineat_expansion"></a><a name="expansion"></a> </p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_712_at_expansion"></a><a name="at_expansion"></a><h4>8.2.1.17 AT_EXPANSION</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/cmdline.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">cmdline</font>
+<font color="#0000FF">public enum </font><font color="#330033">AT_EXPANSION</font>
+</pre>
+
+<p>  Argumente, die mit <tt>'@'</tt> beginnen, in die Kommandozeile einsetzen (Vorgabe). So setzt <tt>@filename</tt> den Inhalt der Datei 'filename' ein, als w&auml;re er auf der Kommandozeile angegeben worden. Argumente nach dem ersten zus&auml;tzlichen Element werden nicht ersetzt, wenn <tt>NO_VALIDATION_AFTER_FIRST_EXTRA</tt> angegeben ist.</p>
+
+<p> 
+<a name="cmdlineno_at_expansion"></a><a name="at_expansion"></a> </p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_714_no_at_expansion"></a><a name="no_at_expansion"></a><h4>8.2.1.18 NO_AT_EXPANSION</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/cmdline.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">cmdline</font>
+<font color="#0000FF">public enum </font><font color="#330033">NO_AT_EXPANSION</font>
+</pre>
+
+<p>  Argumente, die mit <tt>'@'</tt> beginnen, nicht in die Kommandozeile einsetzen. Normalerweise setzt <tt>@filename</tt> den Inhalt der Datei ein, als w&auml;re er auf der Kommandozeile angegeben worden. Diese Option unterdr&uuml;ckt dieses Verhalten.</p>
+
+<p> 
+<a name="cmdlinepause_msg"></a><a name="msg"></a> </p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_716_pause_msg"></a><a name="pause_msg"></a><h4>8.2.1.19 PAUSE_MSG</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/cmdline.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">cmdline</font>
+<font color="#0000FF">public enum </font><font color="#330033">PAUSE_MSG</font>
+</pre>
+
+<p>  Eine Meldung angeben, die unmittelbar vor dem Aufruf von <tt>abort</tt> angezeigt wird, und dort anhalten.</p>
+
+<p> 
+<a name="cmdlineno_help"></a><a name="help"></a> </p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_718_no_help"></a><a name="no_help"></a><h4>8.2.1.20 NO_HELP</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/cmdline.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">cmdline</font>
+<font color="#0000FF">public enum </font><font color="#330033">NO_HELP</font>
+</pre>
+
+<p>  Die automatische Aufnahme von <tt>-h</tt>, <tt>-?</tt> und <tt>--help</tt> als Hilfeschalter ausschalten.</p>
+
+<p> 
+<a name="cmdlineno_help_on_error"></a><a name="help_on_error"></a> </p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_720_no_help_on_error"></a><a name="no_help_on_error"></a><h4>8.2.1.21 NO_HELP_ON_ERROR</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/cmdline.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">cmdline</font>
+<font color="#0000FF">public enum </font><font color="#330033">NO_HELP_ON_ERROR</font>
+</pre>
+
+<p>  Die automatische Anzeige aller m&ouml;glichen Optionen bei einem Fehler ausschalten.</p>
+
+<p> 
+<a name="cmdlineopt_idx"></a><a name="idx"></a> </p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_722_opt_idx"></a><a name="opt_idx"></a><h4>8.2.1.22 OPT_IDX</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/cmdline.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">cmdline</font>
+<font color="#0000FF">public enum </font><font color="#330033">OPT_IDX</font>
+</pre>
+
+<p>  Ein Index in die Liste <tt>opts</tt>. Siehe <a href="std_cmdline.html#_751_cmd_parse">cmd_parse</a></p>
+
+<p> 
+<a name="cmdlineopt_cnt"></a><a name="cnt"></a> </p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_724_opt_cnt"></a><a name="opt_cnt"></a><h4>8.2.1.23 OPT_CNT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/cmdline.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">cmdline</font>
+<font color="#0000FF">public enum </font><font color="#330033">OPT_CNT</font>
+</pre>
+
+<p>  Gibt an, wie oft <tt>cmd_parse</tt> die Routine f&uuml;r diese Option aufgerufen hat. Siehe <a href="std_cmdline.html#_751_cmd_parse">cmd_parse</a></p>
+
+<p> 
+<a name="cmdlineopt_val"></a><a name="val"></a> </p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_726_opt_val"></a><a name="opt_val"></a><h4>8.2.1.24 OPT_VAL</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/cmdline.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">cmdline</font>
+<font color="#0000FF">public enum </font><font color="#330033">OPT_VAL</font>
+</pre>
+
+<p>  Der auf der Kommandozeile gefundene Wert der Option. Siehe <a href="std_cmdline.html#_751_cmd_parse">cmd_parse</a></p>
+
+<p> 
+<a name="cmdlineopt_rev"></a><a name="rev"></a> </p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_728_opt_rev"></a><a name="opt_rev"></a><h4>8.2.1.25 OPT_REV</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/cmdline.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">cmdline</font>
+<font color="#0000FF">public enum </font><font color="#330033">OPT_REV</font>
+</pre>
+
+<p>  Der Wert <tt>1</tt>, wenn die Kommandozeile angibt, dass diese Option alle fr&uuml;heren Vorkommen entfernen soll. Siehe <a href="std_cmdline.html#_751_cmd_parse">cmd_parse</a></p>
+
+<p> 
+<a name="cmdlineextras"></a> </p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_730_extras"></a><a name="extras"></a><h4>8.2.1.26 EXTRAS</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/cmdline.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">cmdline</font>
+<font color="#0000FF">public constant </font><font color="#330033">EXTRAS</font>
+</pre>
+
+<p>  Die zus&auml;tzlichen Parameter der Kommandozeile, die zu keiner bestimmten Option geh&ouml;ren. Siehe <a href="std_cmdline.html#_751_cmd_parse">cmd_parse</a></p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_731_routines"></a><a name="routines"></a><h3>8.2.2 Routinen</h3>
+<p> 
+<a name="eucommand_line"></a><a name="line"></a> </p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_733_command_line"></a><a name="command_line"></a><h4>8.2.2.1 command_line</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function command_line</font><font color="#880033">()</font>
+</pre>
+
+<p> gibt eine Sequenz von Zeichenketten mit den einzelnen W&ouml;rtern der Kommandozeile zur&uuml;ck, mit der Ihr Programm gestartet wurde.</p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_734_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5><ol><li>Der <tt>path</tt> (Pfad) zur ausf&uuml;hrbaren Euphoria-Datei (<tt>eui</tt>, <tt>eui.exe</tt>, <tt>euid.exe</tt>, <tt>euiw.exe</tt>) oder zu Ihrer gebundenen ausf&uuml;hrbaren Datei.
+</li><li>Das <tt>next word</tt> (n&auml;chste Wort) ist entweder der Name Ihrer Euphoria-Hauptdatei oder (erneut) der Pfad zu Ihrer gebundenen ausf&uuml;hrbaren Datei.
+</li><li>Beliebige <tt>extra words</tt> (weitere W&ouml;rter), die der Anwender eingegeben hat. Sie k&ouml;nnen sie in Ihrem Programm verwenden.
+</li></ol>
+<p>Es gibt so viele Eintr&auml;ge wie W&ouml;rter, plus die beiden oben genannten.</p>
+
+<p> Der Euphoria-Interpreter selbst verwendet keine Kommandozeilenoptionen. Sie k&ouml;nnen f&uuml;r Ihr eigenes Programm beliebige Optionen verwenden. Der Interpreter hat allerdings <a href="command_switches.html#_74_commandlineswitches">Kommandozeilenschalter</a>.</p>
+
+<p> Der Anwender kann mehrere W&ouml;rter in Anf&uuml;hrungszeichen setzen, um sie zu einem einzigen Argument zu machen.</p>
+
+<p> Wandeln Sie Ihr Programm durch Binden oder &Uuml;bersetzen nach C in eine ausf&uuml;hrbare Datei um, bleiben alle Kommandozeilenargumente bis auf die ersten beiden gleich, obwohl der Anwender nicht mehr &bdquo;eui&ldquo; eingibt (siehe die Beispiele unten).</p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_735_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#FF0055">-- The user types:  eui myprog myfile.dat 12345 "the end"</font>
+
+<font color="#330033">cmd = </font><font color="#0000FF">command_line</font><font color="#880033">() </font>
+
+<font color="#FF0055">-- cmd will be: </font>
+<font color="#880033">      {</font><font color="#330033">"C:\EUPHORIA\BIN\EUI.EXE"</font><font color="#330033">, </font>
+<font color="#330033">       "myprog"</font><font color="#330033">, </font>
+<font color="#330033">       "myfile.dat"</font><font color="#330033">, </font>
+<font color="#330033">       "12345"</font><font color="#330033">, </font>
+<font color="#330033">       "the end"</font><font color="#880033">} </font>
+</pre>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_736_example2"></a><a name="example2"></a><h5>Beispiel 2:</h5>
+<pre class="examplecode"><font color="#FF0055">-- Your program is bound with the name "myprog.exe"</font>
+<font color="#FF0055">-- and is stored in the directory c:\myfiles </font>
+<font color="#FF0055">-- The user types:  myprog myfile.dat 12345 "the end" </font>
+
+<font color="#330033">cmd = </font><font color="#0000FF">command_line</font><font color="#880033">() </font>
+
+<font color="#FF0055">-- cmd will be: </font>
+<font color="#880033">       {</font><font color="#330033">"C:\MYFILES\MYPROG.EXE"</font><font color="#330033">, </font>
+<font color="#330033">        "C:\MYFILES\MYPROG.EXE"</font><font color="#330033">, </font><font color="#FF0055">-- place holder </font>
+<font color="#330033">        "myfile.dat"</font><font color="#330033">, </font>
+<font color="#330033">        "12345"</font><font color="#330033">, </font>
+<font color="#330033">        "the end" </font>
+<font color="#880033">        } </font>
+
+<font color="#FF0055">-- Note that all arguments remain the same as in Example 1 </font>
+<font color="#FF0055">-- except for the first two. The second argument is always </font>
+<font color="#FF0055">-- the same as the first and is inserted to keep the numbering </font>
+<font color="#FF0055">-- of the subsequent arguments the same, whether your program </font>
+<font color="#FF0055">-- is bound or translated as a .exe, or not. </font>
+</pre>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_737_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_cmdline.html#_755_build_commandline">build_commandline</a>, <a href="std_cmdline.html#_739_option_switches">option_switches</a>,  <a href="std_os.html#_1705_getenv">getenv</a>, <a href="std_cmdline.html#_751_cmd_parse">cmd_parse</a>, <a href="std_cmdline.html#_745_show_help">show_help</a></p>
+
+<p> 
+<a name="euoption_switches"></a><a name="switches"></a> </p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_739_option_switches"></a><a name="option_switches"></a><h4>8.2.2.2 option_switches</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function option_switches</font><font color="#880033">()</font>
+</pre>
+
+<p> ruft die Liste der Schalter ab, die dem Interpreter auf der Kommandozeile &uuml;bergeben wurden.</p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_740_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong> von Zeichenketten, die jeweils ein zu den Schaltern geh&ouml;rendes Wort enthalten.</p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_741_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Alle Schalter werden in Gro&szlig;buchstaben gespeichert.</p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_742_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">euiw -d helLo</font>
+<font color="#FF0055">-- will result in </font>
+<font color="#FF0055">-- option_switches() being {"-D","helLo"} </font>
+</pre>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_743_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="command_switches.html#_74_commandlineswitches">Kommandozeilenschalter</a></p>
+
+<p> 
+<a name="cmdlineshow_help"></a><a name="help"></a> </p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_745_show_help"></a><a name="show_help"></a><h4>8.2.2.3 show_help</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/cmdline.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">cmdline</font>
+<font color="#0000FF">public procedure </font><font color="#330033">show_help</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">opts, </font><font color="#0000FF">object </font><font color="#330033">add_help_rid = - 1,</font>
+<font color="#0000FF">        sequence </font><font color="#330033">cmds = </font><font color="#0000FF">command_line</font><font color="#993333">()</font><font color="#330033">, </font><font color="#0000FF">object </font><font color="#330033">parse_options = </font><font color="#993333">{}</font><font color="#880033">)</font>
+</pre>
+
+<p>   zeigt die Hilfemeldung f&uuml;r die angegebenen opts an.</p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_746_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>opts</tt> : eine Sequenz von Optionen. Einzelheiten siehe <a href="std_cmdline.html#_751_cmd_parse">cmd_parse</a>.
+</li><li><tt>add_help_rid</tt> : ein Objekt. Entweder eine routine_id oder eine Reihe von Textzeichenketten. Der Vorgabewert -1 bedeutet, dass kein zus&auml;tzlicher Hilfetext verwendet wird.
+</li><li><tt>cmds</tt> : eine Sequenz von Zeichenketten. Standardm&auml;&szlig;ig die Ausgabe von <a href="std_cmdline.html#_733_command_line">command_line</a>
+</li><li><tt>parse_options</tt> : Eine Reihe von Optionen, die das Verhalten ver&auml;ndern. Einzelheiten siehe <a href="std_cmdline.html#_751_cmd_parse">cmd_parse</a>.
+</li></ol>
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_747_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5><ul><li><tt>opts</tt> ist identisch mit dem von <a href="std_cmdline.html#_751_cmd_parse">cmd_parse</a> verwendeten
+</li><li><tt>add_help_rid</tt> kann zus&auml;tzlichen Hilfetext liefern. Standardm&auml;&szlig;ig werden nur die Optionsschalter und ihre Beschreibungen angezeigt. Zus&auml;tzlichen Text geben Sie entweder &uuml;ber die routine_id einer Prozedur ohne Parameter an, die Text auf stdout ausgeben soll, oder als eine oder mehrere Textzeilen, die angezeigt werden.
+</li></ul>
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_748_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#FF0055">-- in myfile.ex</font>
+<font color="#0000FF">constant </font><font color="#330033">description = </font><font color="#880033">{ </font>
+<font color="#330033">       "Creates a file containing an analysis of the weather."</font><font color="#330033">, </font>
+<font color="#330033">       "The analysis includes temperature and rainfall data"</font><font color="#330033">, </font>
+<font color="#330033">       "for the past week." </font>
+<font color="#880033">    } </font>
+
+<font color="#330033">show_help</font><font color="#880033">(</font><font color="#993333">{ </font>
+<font color="#0000FF">    {</font><font color="#330033">"q"</font><font color="#330033">, </font><font color="#330033">"silent"</font><font color="#330033">, </font><font color="#330033">"Suppresses any output to console"</font><font color="#330033">, NO_PARAMETER, -1</font><font color="#0000FF">}</font><font color="#330033">, </font>
+<font color="#0000FF">    {</font><font color="#330033">"r"</font><font color="#330033">, 0, </font><font color="#330033">"Sets how many lines the console should display"</font><font color="#330033">,  </font>
+<font color="#5500FF">    {</font><font color="#330033">HAS_PARAMETER,</font><font color="#330033">"lines"</font><font color="#5500FF">}</font><font color="#330033">, -1</font><font color="#0000FF">}</font><font color="#993333">}</font><font color="#330033">, description</font><font color="#880033">) </font>
+</pre>
+
+<p> Ausgabe: 
+<pre>myfile.ex options:
+-q, --silent      Suppresses any output to console
+-r lines          Sets how many lines the console should display
+
+Creates a file containing an analysis of the weather.
+The analysis includes temperature and rainfall data
+for the past week.
+</pre>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_749_example2"></a><a name="example2"></a><h5>Beispiel 2:</h5>
+<pre class="examplecode"><font color="#FF0055">-- in myfile.ex</font>
+<font color="#0000FF">constant </font><font color="#330033">description = </font><font color="#880033">{ </font>
+<font color="#330033">       "Creates a file containing an analysis of the weather."</font><font color="#330033">, </font>
+<font color="#330033">       "The analysis includes temperature and rainfall data"</font><font color="#330033">, </font>
+<font color="#330033">       "for the past week." </font>
+<font color="#880033">    } </font>
+<font color="#0000FF">procedure </font><font color="#330033">sh</font><font color="#880033">() </font>
+<font color="#0000FF">  for </font><font color="#330033">i = 1 </font><font color="#0000FF">to length</font><font color="#880033">(</font><font color="#330033">description</font><font color="#880033">) </font><font color="#0000FF">do </font>
+<font color="#0000FF">     printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">" &gt;&gt; %s &lt;&lt;\n"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">description</font><font color="#0000FF">[</font><font color="#330033">i</font><font color="#0000FF">]</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#0000FF">  end for </font>
+<font color="#0000FF">end procedure </font>
+
+<font color="#330033">show_help</font><font color="#880033">(</font><font color="#993333">{ </font>
+<font color="#0000FF">    {</font><font color="#330033">"q"</font><font color="#330033">, </font><font color="#330033">"silent"</font><font color="#330033">, </font><font color="#330033">"Suppresses any output to console"</font><font color="#330033">, NO_PARAMETER, -1</font><font color="#0000FF">}</font><font color="#330033">, </font>
+<font color="#0000FF">    {</font><font color="#330033">"r"</font><font color="#330033">, 0, </font><font color="#330033">"Sets how many lines the console should display"</font><font color="#330033">,  </font>
+<font color="#5500FF">     {</font><font color="#330033">HAS_PARAMETER,</font><font color="#330033">"lines"</font><font color="#5500FF">}</font><font color="#330033">, -1</font><font color="#0000FF">}</font><font color="#993333">}</font><font color="#330033">, </font><font color="#0000FF">routine_id</font><font color="#993333">(</font><font color="#330033">"sh"</font><font color="#993333">)</font><font color="#880033">) </font>
+</pre>
+
+<p> Ausgabe: 
+<pre>myfile.ex options:
+-q, --silent      Suppresses any output to console
+-r lines          Sets how many lines the console should display
+
+&gt;&gt; Creates a file containing an analysis of the weather. &lt;&lt;
+&gt;&gt; The analysis includes temperature and rainfall data  &lt;&lt;
+&gt;&gt; for the past week.  &lt;&lt;
+</pre>
+
+<p> 
+<a name="cmdlinecmd_parse"></a><a name="parse"></a> </p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_751_cmd_parse"></a><a name="cmd_parse"></a><h4>8.2.2.4 cmd_parse</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/cmdline.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">cmdline</font>
+<font color="#0000FF">public function </font><font color="#330033">cmd_parse</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">opts, </font><font color="#0000FF">object </font><font color="#330033">parse_options = </font><font color="#993333">{}</font><font color="#330033">,</font>
+<font color="#0000FF">        sequence </font><font color="#330033">cmds = </font><font color="#0000FF">command_line</font><font color="#993333">()</font><font color="#880033">)</font>
+</pre>
+
+<p>   wertet Kommandozeilenoptionen aus und ruft optional anhand dieser Optionen Prozeduren auf.</p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_752_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>opts</tt> : eine Sequenz von Datens&auml;tzen, die die f&uuml;r die Anwendung g&uuml;ltigen <em>Schalter</em> und <em>Optionen</em> der Kommandozeile definieren. Einzelheiten siehe den Abschnitt Anmerkungen
+</li><li><tt>parse_options</tt> : eine optionale Liste besonderer Verhaltens&auml;nderungen. Einzelheiten siehe den Abschnitt Parse-Optionen
+</li><li><tt>cmds</tt> : eine optionale Sequenz von Kommandozeilenargumenten. Fehlt sie, wird die Ausgabe von <tt>command_line</tt> verwendet.
+</li></ol>
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_753_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Map</strong> mit den tats&auml;chlich in <tt>cmds</tt> verwendeten Optionen. Die zur&uuml;ckgegebene Map hat den besonderen Schl&uuml;ssel <tt>EXTRAS</tt> f&uuml;r Werte der Kommandozeile, die zu keiner der definierten Optionen geh&ouml;ren. &Uuml;blicherweise erh&auml;lt man so die Liste der eingegebenen Dateien. Lautete die Kommandozeile zum Beispiel <em><tt>myprog -verbose file1.txt file2.txt</tt></em>, dann ist der Wert zu <tt>EXTRAS</tt> <tt>{"file1.txt", "file2.txt"}</tt>.<em> HINWEIS: Die zus&auml;tzlichen Werte werden von dieser Routine nicht gepr&uuml;ft; daf&uuml;r ist Ihr Code verantwortlich.</p>
+
+<p> Beginnt ein Element der Kommandozeile mit dem Zeichen <strong><tt>@</tt></strong>, wird angenommen, dass ein Dateiname folgt. Diese Datei wird ge&ouml;ffnet und ihr Inhalt der Kommandozeile hinzugef&uuml;gt, als w&auml;re er Teil der urspr&uuml;nglichen Eingabe.</p>
+
+<p> Parse-Optionen: <tt>parse_options</tt> enth&auml;lt Verhaltens&auml;nderungen, die von den Standardregeln f&uuml;r die Auswertung der Kommandozeile abweichen. Es ist eine Liste von Werten, die die Auswertung der Kommandozeilenoptionen beeinflussen.</p>
+
+<p> M&ouml;glich ist eine beliebige Kombination von:</p>
+
+<p> # <tt>VALIDATE_ALL</tt> -- Die Vorgabe. Alle Optionen werden auf alle m&ouml;glichen Fehler gepr&uuml;ft. # <tt>NO_VALIDATION</tt> -- Keinen Parameter pr&uuml;fen. # <tt>NO_VALIDATION_AFTER_FIRST_EXTRA</tt> -- Nach dem ersten zus&auml;tzlichen Element keinen Parameter mehr pr&uuml;fen. Das ist hilfreich f&uuml;r Programme wie den Interpreter selbst: <tt>eui -D TEST greet.ex -name John</tt>. -D TEST soll gepr&uuml;ft werden, alles nach &bdquo;greet.ex&ldquo; aber nicht, da es f&uuml;r greet.ex und nicht f&uuml;r eui bestimmt ist. # <tt>HELP_RID</tt> -- Die n&auml;chste Parse-Option muss entweder eine Routinen-ID oder eine Reihe von Textzeichenketten sein. Bei einem Auswertungsfehler (ung&uuml;ltige Option, fehlende Pflichtoption, fehlender Parameter usw.) wird die Routine aufgerufen oder der Text angezeigt. So l&auml;sst sich zus&auml;tzlicher Hilfetext bereitstellen. Standardm&auml;&szlig;ig werden nur die Optionsschalter und ihre Beschreibungen angezeigt. Zus&auml;tzlichen Text geben Sie &uuml;ber die routine_id einer Prozedur ohne Parameter an oder als Sequenz von Textzeilen (eine Zeile je Element). Die Prozedur soll Text auf stdout ausgeben. # <tt>NO_HELP_ON_ERROR</tt> -- Bei einem Kommandozeilenfehler keine Optionsliste anzeigen. # <tt>NO_HELP</tt> -- Die Schalter '-h', '-?' und '<del>help' nicht automatisch hinzuf&uuml;gen, die den Hilfetext (falls vorhanden) anzeigen. # <tt>NO_AT_EXPANSION</tt> ~</del> Argumente, die mit '@.' beginnen, nicht ersetzen. # <tt>AT_EXPANSION</tt> -- Argumente ersetzen, die mit '@' beginnen. Der Name nach @ wird als Datei ge&ouml;ffnet und gelesen; jede nicht leere Zeile, die nicht mit '#' beginnt, wird ohne umgebende Leerzeichen als Argument in die Kommandozeile eingef&uuml;gt. Diese Zeilen ersetzen das urspr&uuml;ngliche '@'-Argument, als w&auml;ren sie auf der Kommandozeile eingegeben worden. <br />
+** Beginnt der Name nach dem '@' mit einem weiteren '@', wird dieses entfernt, und der Rest ist der Dateiname. Kann die Datei nicht gelesen werden, wird sie dann einfach ignoriert. So lassen sich </em>optionale<em> Dateien in die Kommandozeile aufnehmen. Bei nur einem '@' bricht das Programm ab, wenn die Datei nicht gefunden wird. <strong> Zeilen, deren erstes sichtbares Zeichen '#' ist, gelten als Kommentar und werden ignoriert.</p>
+</strong> Bei Zeilen in doppelten Anf&uuml;hrungszeichen werden diese entfernt und das Ergebnis als Argument verwendet. Das eignet sich zum Beispiel f&uuml;r Argumente, die mit '#' beginnen. <strong> Bei Zeilen in einfachen Anf&uuml;hrungszeichen werden diese entfernt, und die Zeile wird an Leerzeichen weiter aufgeteilt. Die entstandenen 'W&ouml;rter' gelten dann alle als einzelne Argumente der Kommandozeile.</p>
+
+<p> Ein Beispiel f&uuml;r Parse-Optionen: </p>
+
+<pre class="examplecode"><font color="#880033">{ </font><font color="#330033">HELP_RID, </font><font color="#0000FF">routine_id</font><font color="#993333">(</font><font color="#330033">"my_help"</font><font color="#993333">)</font><font color="#330033">, NO_VALIDATION </font><font color="#880033">}</font>
+</pre>
+
+<p> ===== Anmerkungen: Auf der Kommandozeile erkannte Token-Arten:</p>
+
+<p> # ein einzelnes '-'. Wird einfach der Liste 'extras' hinzugef&uuml;gt # ein einzelnes "--". Es zeigt das Ende der Kommandozeilenoptionen an. Der Rest der Kommandozeile wird der Liste 'extras' hinzugef&uuml;gt, und die Auswertung endet. # -shortName. Die Option wird im Feld f&uuml;r den Kurznamen in <tt>opts</tt> gesucht. # /shortName. Wie -shortName. # -!shortName. Wurde 'shortName' bereits gefunden, wird die Option entfernt. # /!shortName. Wie -!shortName # --longName. Die Option wird im Feld f&uuml;r den Langnamen in <tt>opts</tt> gesucht. # --!longName. Wurde 'longName' bereits gefunden, wird die Option entfernt. # alles andere. Das Wort wird einfach der Liste 'extras' hinzugef&uuml;gt.</p>
+
+<p> Verlangt eine Option einen Parameter, kann er als n&auml;chstes Kommandozeilenargument angegeben oder mit '=' oder ':' an die Option angeh&auml;ngt werden. <br />
+Zum Beispiel </strong><tt>-path=/usr/local</tt><strong> oder </strong><tt>-path /usr/local</tt>**.</p>
+
+<p> Wird eine Option nicht gefunden, zeigt das Programm mit <a href="std_cmdline.html#_745_show_help">show_help</a>(<tt>opts</tt>, <tt>add_help_rid</tt>, <tt>cmds</tt>) die Hilfe an und endet mit dem Statuscode 1.</p>
+
+<p> Wenn Sie die Schalter <tt>-h</tt>, <tt>-?</tt> oder <tt>--help</tt> nicht ausdr&uuml;cklich definieren, werden sie automatisch in die Liste g&uuml;ltiger Schalter aufgenommen und rufen die Routine <a href="std_cmdline.html#_745_show_help">show_help</a> auf.</p>
+
+<p> Sie k&ouml;nnen jeden davon als standardm&auml;&szlig;igen Hilfeschalter entfernen, indem Sie ihn ausdr&uuml;cklich f&uuml;r etwas anderes verwenden.</p>
+
+<p> Mit der Parse-Option <tt>NO_HELP</tt> k&ouml;nnen Sie alle diese Schalter als </em>automatische<em> Hilfeschalter entfernen. Sie werden dann nicht automatisch als Hilfeschalter verwendet, unabh&auml;ngig davon, ob Sie sie ausdr&uuml;cklich nutzen. M&ouml;chten Sie bei <tt>NO_HELP</tt> dem Anwender trotzdem eine Hilfeanzeige bieten, m&uuml;ssen Sie daf&uuml;r selbst einen Schalter einrichten. <strong>N.B.</strong>: Die Hilfe wird bei einem ung&uuml;ltigen Kommandozeilenschalter trotzdem angezeigt, unabh&auml;ngig von <tt>NO_HELP</tt>.</p>
+
+<p> Optionsdatens&auml;tze haben folgenden Aufbau: # eine Sequenz mit dem Text (Kurzname), der auf das Format &bdquo;-&ldquo; folgt; ein Atom, falls nicht zutreffend # eine Sequenz mit dem Text (Langname), der auf das Format &bdquo;--&ldquo; folgt; ein Atom, falls nicht zutreffend # eine Sequenz, Text zur Beschreibung der Option; meist kurz, da er angezeigt wird, wenn &bdquo;-h&ldquo;/&bdquo;<del>help&ldquo; auf der Kommandozeile steht; ein Atom, falls nicht ben&ouml;tigt. # Ein Objekt ... <strong> Ist es ein </strong>Atom<strong>, kann es <tt>HAS_PARAMETER</tt> sein oder etwas anderes, wenn die Option keinen Parameter hat. Dieses Format bedeutet auch, dass die Option optional ist, Gro&szlig;-/Kleinschreibung beachtet und nur einmal vorkommen darf.</p>
+</strong> Ist es eine <strong>Sequenz</strong>, kann sie null oder mehr Verarbeitungsflags in beliebiger Reihenfolge enthalten ... <strong>* <tt>MANDATORY</tt>: Die Option muss immer angegeben werden. *</strong> <tt>HAS_PARAMETER</tt>: Auf die Option muss ein Parameter folgen. Direkt nach dem Flag <tt>HAS_PARAMETER</tt> kann optional ein Name f&uuml;r den Parameter stehen. Fehlt er, zeigt der Hilfetext &bdquo;x&ldquo;, sonst den angegebenen Namen. <strong>* <tt>NO_CASE</tt>: Gro&szlig;-/Kleinschreibung der Option wird nicht beachtet. *</strong> <tt>ONCE</tt>: Die Option darf nur einmal auf der Kommandozeile vorkommen. <strong>* <tt>MULTIPLE</tt>: Die Option darf beliebig oft auf der Kommandozeile vorkommen.</p>
+</strong> Fehlen sowohl <tt>ONCE</tt> als auch <tt>MULTIPLE</tt>, sind Schalter mit <tt>HAS_PARAMETER</tt> nur einmal erlaubt; Schalter ohne <tt>HAS_PARAMETER</tt> k&ouml;nnen mehrfach vorkommen, in der Ausgabe-Map wird aber nur einer erfasst. # eine Ganzzahl; eine <a href="std_machine.html#_5810_routine_id">routine_id</a>. Diese Funktion wird aufgerufen, wenn die Option auf der Kommandozeile gefunden wird, und zwar vor der Aktualisierung der Map. <br />
+Verwenden Sie -1, wenn cmd_parse f&uuml;r diese Option keine Funktion aufrufen soll.<br />
+Die benutzerdefinierte Funktion muss einen einzelnen Sequenzparameter mit vier Werten akzeptieren. Gibt sie <tt>1</tt> zur&uuml;ck, aktualisiert die Option die Map nicht. F&uuml;r den Zugriff auf die Parameterelemente k&ouml;nnen Sie die vordefinierten Indexwerte <tt>OPT_IDX</tt>, <tt>OPT_CNT</tt>, <tt>OPT_VAL</tt>, <tt>OPT_REV</tt> verwenden. <tt> Ein Index in die Liste </tt>opts<tt>.</p>
+</tt> Gibt an, wie oft cmd_parse die Routine f&uuml;r diese Option aufgerufen hat <tt> Der auf der Kommandozeile gefundene Wert der Option</p>
+</tt> 1 wenn die Kommandozeile angibt, dass diese Option alle fr&uuml;heren Vorkommen entfernen soll.</p>
+
+<p> Ein Sonderfall ist die &Uuml;berschrift einer Optionsgruppe. Sie darf nur zwei Elemente enthalten: # Die &Uuml;berschriftskonstante: HEADER # Eine Sequenz, die als Gruppen&uuml;berschrift angezeigt wird</p>
+
+<p> Beim Zuweisen eines Werts an die entstandene Map ist der Schl&uuml;ssel der Langname, falls vorhanden, sonst der Kurzname. F&uuml;r Optionen m&uuml;ssen Sie einen Kurznamen, einen Langnamen oder beides angeben.</p>
+
+<p> Soll <tt>cmd_parse</tt> f&uuml;r die zus&auml;tzlichen Kommandozeilenwerte eine eigene Routine aufrufen, m&uuml;ssen Sie einen Optionsdatensatz ohne Kurz- und Langnamen angeben; dann wird nur das Feld routine_id verwendet.</p>
+
+<p> Weitere Einzelheiten zur Vorauswertung der Kommandozeile finden Sie unter <a href="std_cmdline.html#_733_command_line">command_line</a>.</p>
+
+<p> ===== Beispiel 1: </p>
+
+<pre class="examplecode"></pre>
+</del> einfache Verwendung </p>
+
+<p> map args = cmd_parse({       { "o", 0, "Output directory", { HAS_PARAMETER } },       { "v", 0, "Verbose mode" }   }) </p>
+
+<p> if map:get(args, "v") then     printf(1, "Output directory is %s\n", { map:get(args, "o") }) end if &lt;/eucode&gt;</p>
+
+<p> ===== Beispiel 2: </p>
+
+<pre class="examplecode"><font color="#FF0055">-- complex usage</font>
+</pre>
+
+<p>sequence option_definition integer gVerbose = 0 sequence gOutFile = {} sequence gInFile = {} function opt_verbose( sequence value) if value[OPT_VAL] = -1 then </em> } </p>
+
+<p> map:map opts = cmd_parse(option_definition, NO_HELP) </p>
+
+<p> <del> Bei Ausf&uuml;hrung mit:  </p>
+</del>             eui myprog.ex -v @output.txt -i /etc/app input1.txt input2.txt <del> und wenn die Datei &bdquo;output.txt&ldquo; die beiden Zeilen ... </p>
+</del>   <del>output=john.txt </p>
+</del>   '-i /usr/local' <del> </p>
+</del> map:get(opts, "verbose") <del>&gt; 1 </p>
+</del> map:get(opts, "hash") <del>&gt; 0 (nicht auf der Kommandozeile angegeben) </p>
+</del> map:get(opts, "output") <del>&gt; "john.txt" </p>
+</del> map:get(opts, "import") <del>&gt; {"/usr/local", "/etc/app"} </p>
+</del> map:get(opts, EXTRAS) <del>&gt; {"input1.txt", "input2.txt"} &lt;/eucode&gt;</p>
+
+<p> ===== Siehe auch: <a href="std_cmdline.html#_745_show_help">show_help</a>, <a href="std_cmdline.html#_733_command_line">command_line</a></del></p>
+
+<p> 
+<a name="cmdlinebuild_commandline"></a><a name="commandline"></a> </p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_755_build_commandline"></a><a name="build_commandline"></a><h4>8.2.2.5 build_commandline</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/cmdline.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">cmdline</font>
+<font color="#0000FF">public function </font><font color="#330033">build_commandline</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">cmds</font><font color="#880033">)</font>
+</pre>
+
+<p>   gibt eine Textzeichenkette zur&uuml;ck, die aus den &uuml;bergebenen Zeichenketten gebildet wird.</p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_756_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>cmds</tt> : Eine Sequenz. Enth&auml;lt null oder mehr Zeichenketten.
+</li></ol>
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_757_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong>, n&auml;mlich eine Textzeichenkette. Jede Zeichenkette in <tt>cmds</tt> wird in Anf&uuml;hrungszeichen gesetzt, wenn sie Leerzeichen enth&auml;lt; danach werden alle zu einer einzigen Zeichenkette verkettet.</p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_758_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Typischerweise stellt man damit sicher, dass Argumente richtig aufgebaut sind, bevor die Kommandozeile an die Shell &uuml;bergeben wird.</p>
+
+<p> Diese Funktion setzt zwar Anf&uuml;hrungszeichen, sch&uuml;tzt Ihre Programme aber nicht vor der Platzhalterersetzung <tt>*</tt>, <tt>?</tt> . Was bei Umleitungs- oder Pipe-Zeichen geschieht, ist hier nicht festgelegt.</p>
+
+<p> &Uuml;bergeben Sie das Ergebnis von build_commandline an <a href="std_os.html#_1737_system_exec">system_exec</a>, ist f&uuml;r Dateiargumente <a href="std_filesys.html#_1302_canonical_path">canonical_path</a> mit <a href="std_filesys.html#_1298_to_short">TO_SHORT</a> zu empfehlen. Unter <em>Windows</em> ist dies n&ouml;tig, damit Dateiargumente immer funktionieren, da Dateinamen mit Leerzeichen Probleme machen. Auch unter <em>Unix</em> liefert dieser Aufruf einen brauchbaren Dateinamen.</p>
+
+<p> Alternativ k&ouml;nnen Sie auf <a href="std_filesys.html#_1302_canonical_path">canonical_path</a> verzichten und stattdessen <a href="std_os.html#_1729_system">system</a> verwenden.</p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_759_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">s = build_commandline</font><font color="#880033">( </font><font color="#993333">{ </font><font color="#330033">"-d"</font><font color="#330033">, canonical_path</font><font color="#0000FF">(</font><font color="#330033">"/usr/my docs/"</font><font color="#330033">,,TO_SHORT</font><font color="#0000FF">)</font><font color="#993333">} </font><font color="#880033">)</font>
+<font color="#FF0055">-- s now contains a short name equivalent to '-d "/usr/my docs/"' </font>
+</pre>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_760_example2"></a><a name="example2"></a><h5>Beispiel 2:</h5>
+<p> Damit k&ouml;nnen Sie auch Programme ausf&uuml;hren, bei denen Anf&uuml;hrungszeichen schwierig sind. Verlangt ein Programm Anf&uuml;hrungszeichen auf der Kommandozeile, &uuml;bergeben Sie sie mit dieser Funktion:</p>
+
+<pre class="examplecode"><font color="#330033">s = build_commandline</font><font color="#880033">( </font><font color="#993333">{ </font><font color="#330033">"awk"</font><font color="#330033">, </font><font color="#330033">"-e"</font><font color="#330033">, </font><font color="#330033">"'{ print $1"x"" </font><font color="#993333">} </font><font color="#880033">)</font>
+<font color="#0000FF">system</font><font color="#880033">(</font><font color="#330033">s,0</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_761_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_cmdline.html#_763_parse_commandline">parse_commandline</a>, <a href="std_os.html#_1729_system">system</a>, <a href="std_os.html#_1737_system_exec">system_exec</a>, <a href="std_cmdline.html#_733_command_line">command_line</a>, <a href="std_filesys.html#_1302_canonical_path">canonical_path</a>,  <a href="std_filesys.html#_1298_to_short">TO_SHORT</a></p>
+
+<p> 
+<a name="cmdlineparse_commandline"></a><a name="commandline"></a> </p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_763_parse_commandline"></a><a name="parse_commandline"></a><h4>8.2.2.6 parse_commandline</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/cmdline.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">cmdline</font>
+<font color="#0000FF">public function </font><font color="#330033">parse_commandline</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">cmdline</font><font color="#880033">)</font>
+</pre>
+
+<p>   zerlegt eine Kommandozeile in eine Sequenz von Kommandozeilenoptionen.</p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_764_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>cmdline</tt> : Kommandozeile (Zeichenkette)
+</li></ol>
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_765_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong> von Kommandozeilenoptionen</p>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_766_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">sequence </font><font color="#330033">opts = parse_commandline</font><font color="#880033">(</font><font color="#330033">"-v -f '%Y-%m-%d %H:%M'"</font><font color="#880033">)</font>
+<font color="#FF0055">-- opts = { "-v", "-f", "%Y-%m-%d %H:%M" } </font>
+</pre>
+
+<!-- ..\include\std\cmdline.e -->
+
+<a name="_767_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_cmdline.html#_755_build_commandline">build_commandline</a></p>
+
+<p> 
+<!-- ..\include\std\console.e -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="builtins.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Nach oben</a></td>
+									<td><a href="std_console.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Mitgelieferte Werkzeuge</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="builtins.html">8.1 Eingebaute Routinen</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="apiref.html">8 API-Referenz</a>
+									</td>
+									<td width="20%">
+										<a href="std_console.html">8.3 Konsole</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Versionshinweise</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="fr">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria&nbsp;: le manuel</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			recherche par nom de <b>routine</b> ou de <b>constante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="lang_flow.html"><img src="images/prev.png" /></a></td>
+									<td><a href="langref_index.html">Haut</a></td>
+									<td><a href="lang_toplevel.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="using.html">3 Utiliser Euphoria</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="lang_flow.html">4.6 Instructions de contr&ocirc;le de flux</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="langref_index.html">4 R&eacute;f&eacute;rence du langage</a>
+									</td>
+									<td width="20%">
+										<a href="lang_toplevel.html">4.8 Instructions sp&eacute;ciales de premier niveau</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="syntax_toc.html">5 Syntaxe formelle</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							 </p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_174_shortcircuitevaluation"></a><a name="shortcircuitevaluation"></a><h2>4.7 &Eacute;valuation en court-circuit</h2>
+<p> 
+<a name="short_circuit"></a><a name="circuit"></a> <div style="margin-left:2em"><div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="lang_short_circuit.html#_174_shortcircuitevaluation">4.7 &Eacute;valuation en court-circuit</a></div>
+</div>
+</div>
+</p>
+</div>
+<p> Lorsque la condition test&eacute;e par if, elsif, until ou while contient les op&eacute;rateurs <tt>and</tt> ou <tt>or</tt>, l'<a href="lang_short_circuit.html#short_circuit">&eacute;valuation en court-circuit</a> est utilis&eacute;e. Par exemple,</p>
+
+<pre class="examplecode"><font color="#0000FF">if </font><font color="#330033">a &lt; 0 </font><font color="#0000FF">and </font><font color="#330033">b &gt; 0 </font><font color="#0000FF">then </font><font color="#330033">...</font>
+</pre>
+
+<p> Si a &lt; 0 est faux, Euphoria ne teste m&ecirc;me pas si b est sup&eacute;rieur &agrave; 0&nbsp;: il sait que le r&eacute;sultat global est faux de toute fa&ccedil;on. De m&ecirc;me,</p>
+
+<pre class="examplecode"><font color="#0000FF">if </font><font color="#330033">a &lt; 0 </font><font color="#0000FF">or </font><font color="#330033">b &gt; 0 </font><font color="#0000FF">then </font><font color="#330033">...</font>
+</pre>
+
+<p> si a &lt; 0 est vrai, Euphoria d&eacute;cide imm&eacute;diatement que le r&eacute;sultat est vrai, sans tester la valeur de b, puisque ce test serait sans effet.</p>
+
+<p> De fa&ccedil;on g&eacute;n&eacute;rale, pour une condition de la forme&nbsp;:</p>
+
+<pre class="examplecode"><font color="#330033">A </font><font color="#0000FF">and </font><font color="#330033">B</font>
+</pre>
+
+<p> o&ugrave; A et B sont deux expressions quelconques, Euphoria prend un raccourci lorsque A est faux et rend imm&eacute;diatement le r&eacute;sultat global faux, sans m&ecirc;me regarder l'expression B.</p>
+
+<p> De m&ecirc;me, avec&nbsp;:</p>
+
+<pre class="examplecode"><font color="#330033">A </font><font color="#0000FF">or </font><font color="#330033">B</font>
+</pre>
+
+<p> lorsque A est vrai, Euphoria saute l'&eacute;valuation de l'expression B et d&eacute;clare le r&eacute;sultat vrai.</p>
+
+<p> Si l'expression B contient un appel de fonction pouvant avoir des <strong>effets de bord</strong>, c'est-&agrave;-dire faire plus que renvoyer une valeur, vous obtenez un avertissement &agrave; la compilation. Les anciennes versions d'Euphoria (avant 2.1) n'utilisaient pas l'<a href="lang_short_circuit.html#short_circuit">&eacute;valuation en court-circuit</a>, et du code ancien peut ne plus fonctionner correctement. Une recherche dans les archives d'Euphoria n'a r&eacute;v&eacute;l&eacute; aucun programme d&eacute;pendant ainsi d'effets de bord, mais d'autres codes Euphoria pourraient l'&ecirc;tre.</p>
+
+<p> L'expression B pourrait contenir quelque chose qui causerait normalement une erreur d'ex&eacute;cution. Si Euphoria saute son &eacute;valuation, l'erreur n'est pas d&eacute;couverte. Par exemple&nbsp;:</p>
+
+<pre class="examplecode"><font color="#0000FF">if </font><font color="#330033">x != 0 </font><font color="#0000FF">and </font><font color="#330033">1/x &gt; 10 </font><font color="#0000FF">then  </font><font color="#FF0055">-- divide by zero error avoided</font>
+
+<font color="#0000FF">while </font><font color="#330033">1 </font><font color="#0000FF">or </font><font color="#880033">{</font><font color="#330033">1,2,3,4,5</font><font color="#880033">} </font><font color="#0000FF">do    </font><font color="#FF0055">-- illegal sequence result avoided</font>
+</pre>
+
+<p> B pourrait m&ecirc;me contenir des variables non initialis&eacute;es, des indices hors limites, etc.</p>
+
+<p> Cela peut ressembler &agrave; du code n&eacute;glig&eacute;, mais permet en fait souvent d'&eacute;crire plus simplement et plus lisiblement. Par exemple&nbsp;:</p>
+
+<pre class="examplecode"><font color="#0000FF">if length</font><font color="#880033">(</font><font color="#330033">x</font><font color="#880033">) </font><font color="#330033">&gt; 1 </font><font color="#0000FF">and </font><font color="#330033">x</font><font color="#880033">[</font><font color="#330033">2</font><font color="#880033">] </font><font color="#330033">= y </font><font color="#0000FF">then</font>
+</pre>
+
+<p> Sans court-circuit, il y aurait un probl&egrave;me lorsque x contient moins de 2 &eacute;l&eacute;ments. Avec le court-circuit, l'affectation &agrave; x[2] n'a lieu que si x a au moins 2 &eacute;l&eacute;ments. De m&ecirc;me&nbsp;:</p>
+
+<pre class="examplecode"><font color="#FF0055">-- find 'a' or 'A' in s</font>
+<font color="#330033">i = 1</font>
+<font color="#0000FF">while </font><font color="#330033">i &lt;= </font><font color="#0000FF">length</font><font color="#880033">(</font><font color="#330033">s</font><font color="#880033">) </font><font color="#0000FF">and </font><font color="#330033">s</font><font color="#880033">[</font><font color="#330033">i</font><font color="#880033">] </font><font color="#330033">!= </font><font color="#330033">'a' </font><font color="#0000FF">and </font><font color="#330033">s</font><font color="#880033">[</font><font color="#330033">i</font><font color="#880033">] </font><font color="#330033">!= </font><font color="#330033">'A' </font><font color="#0000FF">do</font>
+<font color="#330033">     i += 1</font>
+<font color="#0000FF">end while</font>
+</pre>
+
+<p> Dans cette boucle, la variable i peut finir par d&eacute;passer length(s). Sans court-circuit, une erreur d'indice hors limites se produirait lors de l'&eacute;valuation de s[i] &agrave; la derni&egrave;re it&eacute;ration. Avec le court-circuit, la boucle se termine d&egrave;s que i &lt;= length(s) devient faux. Euphoria n'&eacute;value ni s[i] != 'a' ni s[i] != 'A'. Aucune erreur d'indice ne se produit.</p>
+
+<p> L'&eacute;valuation en <strong>court-circuit</strong> de <tt>and</tt> et <tt>or</tt> a lieu dans les expressions de d&eacute;cision, que l'on trouve dans l'<a href="lang_branch.html#_146_ifstatement">instruction if</a>, l'<a href="lang_loop.html#_160_whilestatement">instruction while</a> et l'<a href="lang_loop.html#_161_loopuntilstatement">instruction loop until</a>. Elle n'est pas utilis&eacute;e ailleurs. Par exemple, dans l'instruction d'affectation&nbsp;:</p>
+
+<pre class="examplecode"><font color="#330033">x = 1 </font><font color="#0000FF">or </font><font color="#880033">{</font><font color="#330033">1,2,3,4,5</font><font color="#880033">}  </font><font color="#FF0055">-- x should be set to {1,1,1,1,1}</font>
+</pre>
+
+<p> Si le court-circuit &eacute;tait utilis&eacute; ici, x recevrait 1 sans m&ecirc;me que {1,2,3,4,5} soit examin&eacute;, ce qui serait faux. Le court-circuit est possible dans les conditions if/elsif/until/while, car seul importe que le r&eacute;sultat soit vrai ou faux, et une condition doit donner un atome.</p>
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="lang_flow.html"><img src="images/prev.png" /></a></td>
+									<td><a href="langref_index.html">Haut</a></td>
+									<td><a href="lang_toplevel.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="using.html">3 Utiliser Euphoria</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="lang_flow.html">4.6 Instructions de contr&ocirc;le de flux</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="langref_index.html">4 R&eacute;f&eacute;rence du langage</a>
+									</td>
+									<td width="20%">
+										<a href="lang_toplevel.html">4.8 Instructions sp&eacute;ciales de premier niveau</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="syntax_toc.html">5 Syntaxe formelle</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

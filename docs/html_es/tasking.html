@@ -1,0 +1,266 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="es">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria: el manual</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			b&uacute;squeda por nombre de <b>rutina</b> o de <b>constante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="dynamic.html"><img src="images/prev.png" /></a></td>
+									<td><a href="miniguide.html">Arriba</a></td>
+									<td><a href="database.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Contenido</a></td>
+									<td><a href="key_index.html">&Iacute;ndice</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="syntax_toc.html">5 Sintaxis formal</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="dynamic.html">6.5 Llamada indirecta a rutinas</a>
+									</td>
+									<td width="20%">
+										Arriba: <a href="miniguide.html">6 Minigu&iacute;as</a>
+									</td>
+									<td width="20%">
+										<a href="database.html">6.7 Sistema de base de datos de Euphoria (EDS)</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="tools.html">7 Herramientas incluidas</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\docs\tasking.txt -->
+
+<a name="_537_multitaskingineuphoria"></a><a name="multitaskingineuphoria"></a><h2>6.6 Multitarea en Euphoria</h2>
+<p> <div style="margin-left:2em"><div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="tasking.html#_537_multitaskingineuphoria">6.6 Multitarea en Euphoria</a></div>
+<div class="toc_3"><a href="tasking.html#_538_introduction">6.6.1 Introducci&oacute;n</a></div>
+<div class="toc_3"><a href="tasking.html#_539_whymultitask">6.6.2 &iquest;Por qu&eacute; multitarea?</a></div>
+<div class="toc_3"><a href="tasking.html#_540_typesoftasks">6.6.3 Tipos de tareas</a></div>
+<div class="toc_3"><a href="tasking.html#_541_asmallexample">6.6.4 Un peque&ntilde;o ejemplo</a></div>
+<div class="toc_3"><a href="tasking.html#_542_comparisonwithearliermultitaskingschemes">6.6.5 Comparaci&oacute;n con esquemas multitarea anteriores</a></div>
+<div class="toc_3"><a href="tasking.html#_543_comparisonwithmultithreading">6.6.6 Comparaci&oacute;n con los hilos</a></div>
+<div class="toc_3"><a href="tasking.html#_544_summary">6.6.7 Resumen</a></div>
+</div>
+</div>
+</p>
+</div>
+<!-- ..\docs\tasking.txt -->
+
+<a name="_538_introduction"></a><a name="introduction"></a><h3>6.6.1 Introducci&oacute;n</h3>
+<p> Euphoria permite crear varias tareas independientes. Cada tarea tiene su propia sentencia actual, su propia pila de llamadas y su propio conjunto de variables privadas. Las tareas se ejecutan en paralelo. Es decir, antes de que una tarea termine su trabajo, otras pueden tener ocasi&oacute;n de ejecutarse. El planificador de tareas de Euphoria decide qu&eacute; tarea est&aacute; activa en cada momento.</p>
+
+<!-- ..\docs\tasking.txt -->
+
+<a name="_539_whymultitask"></a><a name="whymultitask"></a><h3>6.6.2 &iquest;Por qu&eacute; multitarea?</h3>
+<p> La mayor&iacute;a de los programas no necesitan la multitarea ni se beneficiar&iacute;an de ella. Pero en algunos casos es muy &uacute;til:</p>
+<ul><li>Juegos de acci&oacute;n en los que hay que mostrar de forma realista numerosos personajes, proyectiles, etc., como si todos fueran independientes entre s&iacute;. Language War es un buen ejemplo.
+</li><li>Situaciones en las que su programa a veces debe esperar una entrada de una persona o de otro ordenador. Mientras una tarea espera, otra puede hacer c&aacute;lculos, buscar en el disco, etc.
+</li><li>Todos los sistemas operativos actuales tienen rutinas de API especiales que permiten iniciar una operaci&oacute;n de entrada o salida y continuar sin esperar a que termine. Una tarea puede comprobar peri&oacute;dicamente si ha terminado mientras otra hace c&aacute;lculos &uacute;tiles o inicia quiz&aacute; otra operaci&oacute;n.
+</li><li>Situaciones en las que su programa podr&iacute;a tener que atender a muchos usuarios a la vez. Con varias tareas es f&aacute;cil seguir el estado de la interacci&oacute;n con cada uno de ellos.
+</li><li>Quiz&aacute; pueda dividir su programa en dos procesos l&oacute;gicos, con una tarea para cada uno. Uno produce datos y los guarda; el otro los lee y los procesa. Tal vez el primero dependa del tiempo, porque interact&uacute;a con el usuario, mientras que el segundo se puede ejecutar en los momentos de calma, cuando el usuario piensa o hace algo que no exige una respuesta r&aacute;pida.
+</li></ul>
+<!-- ..\docs\tasking.txt -->
+
+<a name="_540_typesoftasks"></a><a name="typesoftasks"></a><h3>6.6.3 Tipos de tareas</h3>
+<p> Euphoria admite dos tipos de tareas: de tiempo real y de tiempo compartido.</p>
+
+<p> Las <strong>tareas de tiempo real</strong> se planifican a intervalos, indicados en segundos o fracciones de segundo. Puede planificar una tarea de tiempo real que se active cada 3 segundos y otra cada 0.1 segundos. En Language War, cuando la nave de Euphoria se mueve a warp 4 o un torpedo cruza la pantalla, es importante que lo hagan a un ritmo constante.</p>
+
+<p> Las <strong>tareas de tiempo compartido</strong> necesitan una parte de la CPU, pero no hace falta planificarlas estrictamente seg&uacute;n un reloj.</p>
+
+<p> Se puede replanificar una tarea en cualquier momento, cambiando sus tiempos o su parte de la CPU. Incluso puede convertir din&aacute;micamente una tarea de un tipo al otro.</p>
+
+<!-- ..\docs\tasking.txt -->
+
+<a name="_541_asmallexample"></a><a name="asmallexample"></a><h3>6.6.4 Un peque&ntilde;o ejemplo</h3>
+<p> Este ejemplo muestra la tarea principal (con la que empiezan todos los programas de Euphoria) creando otras dos tareas de tiempo real. Las llamamos de tiempo real porque est&aacute;n planificadas para recibir el control cada pocos segundos.</p>
+
+<p> Copie y pegue este ejemplo y ejec&uacute;telo. Ver&aacute; que la tarea 1 recibe el control cada 2.5 a 3 segundos y la tarea 2, cada 5 a 5.1 segundos. Entre tanto, el control lo tiene la tarea principal (tarea 0), que comprueba si se ha pulsado 'q' para interrumpir la ejecuci&oacute;n.</p>
+
+<pre class="examplecode"><font color="#0000FF">constant </font><font color="#330033">TRUE = 1, FALSE = 0</font>
+
+<font color="#0000FF">type </font><font color="#330033">boolean</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">x</font><font color="#880033">)</font>
+<font color="#0000FF">	return </font><font color="#330033">x = 0 </font><font color="#0000FF">or </font><font color="#330033">x = 1</font>
+<font color="#0000FF">end type</font>
+
+<font color="#330033">boolean t1_running, t2_running</font>
+
+<font color="#0000FF">procedure </font><font color="#330033">task1</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">message</font><font color="#880033">)</font>
+<font color="#0000FF">	for </font><font color="#330033">i = 1 </font><font color="#0000FF">to </font><font color="#330033">10 </font><font color="#0000FF">do</font>
+<font color="#0000FF">		printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"task1 (%d) %s\n"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">i, message</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#0000FF">		task_yield</font><font color="#880033">()</font>
+<font color="#0000FF">	end for</font>
+<font color="#330033">	t1_running = FALSE</font>
+<font color="#0000FF">end procedure</font>
+
+<font color="#0000FF">procedure </font><font color="#330033">task2</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">message</font><font color="#880033">)</font>
+<font color="#0000FF">	for </font><font color="#330033">i = 1 </font><font color="#0000FF">to </font><font color="#330033">10 </font><font color="#0000FF">do</font>
+<font color="#0000FF">		printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"task2 (%d) %s\n"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">i, message</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#0000FF">		task_yield</font><font color="#880033">()</font>
+<font color="#0000FF">	end for</font>
+<font color="#330033">	t2_running = FALSE</font>
+<font color="#0000FF">end procedure</font>
+
+<font color="#0000FF">puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"main task: start\n"</font><font color="#880033">)</font>
+
+<font color="#0000FF">atom </font><font color="#330033">t1, t2</font>
+
+<font color="#330033">t1 = </font><font color="#0000FF">task_create</font><font color="#880033">(</font><font color="#0000FF">routine_id</font><font color="#993333">(</font><font color="#330033">"task1"</font><font color="#993333">)</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">"Hello"</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#330033">t2 = </font><font color="#0000FF">task_create</font><font color="#880033">(</font><font color="#0000FF">routine_id</font><font color="#993333">(</font><font color="#330033">"task2"</font><font color="#993333">)</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">"Goodbye"</font><font color="#993333">}</font><font color="#880033">)</font>
+
+<font color="#0000FF">task_schedule</font><font color="#880033">(</font><font color="#330033">t1, </font><font color="#993333">{</font><font color="#330033">2.5, 3</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#0000FF">task_schedule</font><font color="#880033">(</font><font color="#330033">t2, </font><font color="#993333">{</font><font color="#330033">5, 5.1</font><font color="#993333">}</font><font color="#880033">)</font>
+
+<font color="#330033">t1_running = TRUE</font>
+<font color="#330033">t2_running = TRUE</font>
+
+<font color="#0000FF">while </font><font color="#330033">t1_running </font><font color="#0000FF">or </font><font color="#330033">t2_running </font><font color="#0000FF">do</font>
+<font color="#0000FF">	if get_key</font><font color="#880033">() </font><font color="#330033">= </font><font color="#330033">'q' </font><font color="#0000FF">then</font>
+<font color="#0000FF">		exit</font>
+<font color="#0000FF">	end if</font>
+<font color="#0000FF">	task_yield</font><font color="#880033">()</font>
+<font color="#0000FF">end while</font>
+
+<font color="#0000FF">puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"main task: stop\n"</font><font color="#880033">)</font>
+<font color="#FF0055">-- program ends when main task is finished</font>
+</pre>
+
+<!-- ..\docs\tasking.txt -->
+
+<a name="_542_comparisonwithearliermultitaskingschemes"></a><a name="comparisonwithearliermultitaskingschemes"></a><h3>6.6.5 Comparaci&oacute;n con esquemas multitarea anteriores</h3>
+<p> En versiones anteriores de Euphoria, Language War ya ten&iacute;a un mecanismo multitarea, y algunas personas enviaron a User Contributions sus propios esquemas. Todos estaban implementados en c&oacute;digo normal de Euphoria, mientras que esta nueva funci&oacute;n multitarea est&aacute; integrada en el int&eacute;rprete. En el antiguo esquema de Language War, un planificador *llamaba* a una tarea, que en alg&uacute;n momento ten&iacute;a que *volver* al planificador para que este iniciara la siguiente.</p>
+
+<p> En el nuevo sistema, una tarea puede llamar en cualquier punto al procedimiento incorporado <tt>task_yield</tt>, quiz&aacute; a muchos niveles de profundidad en llamadas a subrutinas, y el planificador, que ahora forma parte del int&eacute;rprete, puede pasar el control a cualquier otra tarea. Cuando el control vuelve a la tarea original, esta contin&uacute;a en la sentencia que sigue a <tt>task_yield</tt>, con su pila de llamadas y todas sus variables privadas intactas. Cada tarea tiene su propia pila de llamadas, su contador de programa (es decir, la sentencia que se ejecuta) y sus variables privadas. Varias tareas pueden ejecutar a la vez la misma rutina, y cada una tiene su propio conjunto de valores de las variables privadas. Las variables globales y locales las comparten todas las tareas.</p>
+
+<p> Es bastante f&aacute;cil tomar cualquier fragmento de c&oacute;digo y ejecutarlo como tarea. Basta con insertar unas cuantas sentencias <tt>task_yield</tt> para que no acapare la CPU.</p>
+
+<!-- ..\docs\tasking.txt -->
+
+<a name="_543_comparisonwithmultithreading"></a><a name="comparisonwithmultithreading"></a><h3>6.6.6 Comparaci&oacute;n con los hilos</h3>
+<p> Cuando se habla de hilos (threads), normalmente se piensa en un mecanismo del sistema operativo. Por eso preferimos el t&eacute;rmino &laquo;multitarea&raquo;. Los hilos son generalmente &laquo;expropiativos&raquo; (preemptive), mientras que la multitarea de Euphoria es &laquo;cooperativa&raquo;. Con hilos expropiativos, el sistema operativo puede forzar el cambio de un hilo a otro casi en cualquier momento. Con multitarea cooperativa, cada tarea decide cu&aacute;ndo cede la CPU y deja el control a otra. Una tarea &laquo;avariciosa&raquo; podr&iacute;a quedarse con la CPU durante largos intervalos. Pero como un programa lo escribe una persona o un grupo que quiere que funcione bien, ser&iacute;a absurdo favorecer as&iacute; a una tarea. Procurar&aacute; equilibrar las cosas de modo que convenga al usuario. Un sistema operativo puede ejecutar muchos hilos y muchos programas escritos por distintas personas, y ah&iacute; es &uacute;til imponer un reparto razonable. La expropiaci&oacute;n tiene sentido en el conjunto del sistema operativo. Dentro de un solo programa tiene mucho menos.</p>
+
+<p> Adem&aacute;s, los hilos tienen fama de causar errores sutiles. Pueden pasar cosas desagradables si una tarea pierde el control justo en el peor momento. Quiz&aacute; estaba actualizando una variable global y la deja en un estado incoherente. Incluso algo tan trivial como incrementar una variable puede salir mal si el cambio de hilo se produce en mal momento. Considere, por ejemplo, dos hilos. Uno contiene:</p>
+
+<pre class="examplecode"><font color="#330033">x = x + 1</font>
+</pre>
+
+<p> y el otro contiene tambi&eacute;n:</p>
+
+<pre class="examplecode"><font color="#330033">x = x + 1</font>
+</pre>
+
+<p> A nivel de m&aacute;quina, la primera tarea carga el valor de x en un registro y despu&eacute;s pierde el control a favor de la segunda, que incrementa x y guarda el resultado en x en memoria. En alg&uacute;n momento el control vuelve a la primera, que tambi&eacute;n incrementa x *usando el valor de x del registro* y lo guarda en x en memoria. As&iacute; x solo se ha incrementado una vez, no dos como se pretend&iacute;a. Para evitar este problema, cada hilo necesitar&iacute;a algo como:</p>
+
+<pre class="examplecode"><font color="#330033">lock x</font>
+<font color="#330033">x = x + 1</font>
+<font color="#330033">unlock x</font>
+</pre>
+
+<p> donde lock y unlock ser&iacute;an primitivas especiales seguras para los hilos. A menudo los programadores olvidan bloquear los datos, pero su programa parece funcionar bien. Hasta que un d&iacute;a, muchos meses despu&eacute;s de escribir el c&oacute;digo, el programa falla misteriosamente.</p>
+
+<p> La multitarea cooperativa es mucho m&aacute;s segura y necesita muchas menos operaciones costosas de bloqueo. Las tareas ceden el control en puntos seguros, tras completar una operaci&oacute;n l&oacute;gica.</p>
+
+<!-- ..\docs\tasking.txt -->
+
+<a name="_544_summary"></a><a name="summary"></a><h3>6.6.7 Resumen</h3>
+<p> Para una referencia completa de las funciones, v&eacute;ase <a href="std_task.html#_1841_multitasking">Multitarea</a> en la documentaci&oacute;n de la biblioteca.</p>
+
+<p> 
+<!-- ..\docs\database.txt -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="dynamic.html"><img src="images/prev.png" /></a></td>
+									<td><a href="miniguide.html">Arriba</a></td>
+									<td><a href="database.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Contenido</a></td>
+									<td><a href="key_index.html">&Iacute;ndice</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="syntax_toc.html">5 Sintaxis formal</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="dynamic.html">6.5 Llamada indirecta a rutinas</a>
+									</td>
+									<td width="20%">
+										Arriba: <a href="miniguide.html">6 Minigu&iacute;as</a>
+									</td>
+									<td width="20%">
+										<a href="database.html">6.7 Sistema de base de datos de Euphoria (EDS)</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="tools.html">7 Herramientas incluidas</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

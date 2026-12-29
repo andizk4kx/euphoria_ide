@@ -1,0 +1,352 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="fr">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria&nbsp;: le manuel</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			recherche par nom de <b>routine</b> ou de <b>constante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="preproc.html"><img src="images/prev.png" /></a></td>
+									<td><a href="miniguide.html">Haut</a></td>
+									<td><a href="platform.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="syntax_toc.html">5 Syntaxe formelle</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="preproc.html">6.8 Le pr&eacute;processeur d&eacute;fini par l'utilisateur</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="miniguide.html">6 Petits guides</a>
+									</td>
+									<td width="20%">
+										<a href="platform.html">6.10 Particularit&eacute;s des plateformes</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="tools.html">7 Outils fournis</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\docs\trouble.txt -->
+
+<a name="_574_euphoriatroubleshootingguide"></a><a name="euphoriatroubleshootingguide"></a><h2>6.9 Guide de d&eacute;pannage d'Euphoria</h2>
+<p> <div style="margin-left:2em"><div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="trouble.html#_574_euphoriatroubleshootingguide">6.9 Guide de d&eacute;pannage d'Euphoria</a></div>
+<div class="toc_3"><a href="trouble.html#_575_commonproblemsandsolutions">6.9.1 Probl&egrave;mes courants et solutions</a></div>
+<div class="toc_4"><a href="trouble.html#_576_consolewindowdisappeared">6.9.1.1 La fen&ecirc;tre de console a disparu</a></div>
+<div class="toc_4"><a href="trouble.html#_577_pressenter">6.9.1.2 Appuyez sur Entr&eacute;e</a></div>
+<div class="toc_4"><a href="trouble.html#_578_cgiprogramhangsnooutput">6.9.1.3 Le programme CGI se bloque / aucune sortie</a></div>
+<div class="toc_4"><a href="trouble.html#_579_readwriteports">6.9.1.4 Lire / &eacute;crire des ports&nbsp;?</a></div>
+<div class="toc_4"><a href="trouble.html#_580_programhasnoerrorsnooutput">6.9.1.5 Le programme n'a ni erreur ni sortie</a></div>
+<div class="toc_4"><a href="trouble.html#_581_routinenotdeclared">6.9.1.6 Routine non d&eacute;clar&eacute;e</a></div>
+<div class="toc_4"><a href="trouble.html#_582_routinenotdeclaredmyfile">6.9.1.7 Routine non d&eacute;clar&eacute;e, mon fichier</a></div>
+<div class="toc_4"><a href="trouble.html#_583_afteruserinputleftmarginproblem">6.9.1.8 Apr&egrave;s une saisie, probl&egrave;me de marge gauche</a></div>
+<div class="toc_4"><a href="trouble.html#_584_floatingpointcalculationsnotexact">6.9.1.9 Calculs &agrave; virgule flottante inexacts</a></div>
+<div class="toc_4"><a href="trouble.html#_585_numbertoastring">6.9.1.10 Un nombre en cha&icirc;ne&nbsp;?</a></div>
+<div class="toc_4"><a href="trouble.html#_586_stringtoanumber">6.9.1.11 Une cha&icirc;ne en nombre&nbsp;?</a></div>
+<div class="toc_4"><a href="trouble.html#_587_redefinemyforloopvariable">6.9.1.12 Red&eacute;finition de ma variable de boucle for&nbsp;?</a></div>
+<div class="toc_4"><a href="trouble.html#_588_unknownescapecharacter">6.9.1.13 Caract&egrave;re d'&eacute;chappement inconnu</a></div>
+<div class="toc_4"><a href="trouble.html#_589_onlyfirstcharacterinprintf">6.9.1.14 Seul le premier caract&egrave;re avec printf</a></div>
+<div class="toc_4"><a href="trouble.html#_590_only10significantdigitsduringprinting">6.9.1.15 Seulement 10 chiffres significatifs &agrave; l'affichage</a></div>
+<div class="toc_4"><a href="trouble.html#_591_atypeisexpectedhere">6.9.1.16 A type is expected here</a></div>
+<div class="toc_4"><a href="trouble.html#_592_expectedtosee">6.9.1.17 Expected to see...</a></div>
+</div>
+</div>
+</p>
+</div>
+<p> Si vous &ecirc;tes bloqu&eacute;, voici ce que vous pouvez faire&nbsp;:</p>
+<ol><li>Tapez&nbsp;: <tt>guru</tt> suivi de quelques mots-cl&eacute;s li&eacute;s &agrave; votre probl&egrave;me. Par exemple, <tt>guru declare global include</tt>
+</li><li>Consultez la liste des probl&egrave;mes courants (<a href="trouble.html#_575_commonproblemsandsolutions">Probl&egrave;mes courants et solutions</a>).
+</li><li>Lisez les parties pertinentes de la documentation&nbsp;: <a href="eu_intro.html#toc">Langage de programmation Euphoria v4.0</a> ou <a href="apiref.html#_673_apireference">R&eacute;f&eacute;rence de l'API</a>.
+</li><li>Essayez d'ex&eacute;cuter votre programme en mode trace&nbsp;:
+</li></ol>
+<pre class="examplecode"><font color="#0000FF">with trace</font>
+<font color="#0000FF">trace</font><font color="#880033">(</font><font color="#330033">1</font><font color="#880033">)</font>
+</pre>
+<ol><li>Le <a class="external" href="http://openeuphoria.org/forum/index.wc">forum Euphoria</a> dispose d'une fonction de recherche dans les archives de tous les messages. Votre question a probablement d&eacute;j&agrave; &eacute;t&eacute; abord&eacute;e.
+</li><li>Publiez un message sur le forum.
+</li><li>Rejoignez le canal IRC d'Euphoria, <a class="external" href="irc://irc.freenode.net/#euphoria">irc://irc.freenode.net/#euphoria</a>.
+</li></ol>
+<!-- ..\docs\trouble.txt -->
+
+<a name="_575_commonproblemsandsolutions"></a><a name="commonproblemsandsolutions"></a><h3>6.9.1 Probl&egrave;mes courants et solutions</h3>
+<p> Voici quelques probl&egrave;mes souvent signal&eacute;s et leurs solutions.</p>
+
+<!-- ..\docs\trouble.txt -->
+
+<a name="_576_consolewindowdisappeared"></a><a name="consolewindowdisappeared"></a><h4>6.9.1.1 La fen&ecirc;tre de console a disparu</h4>
+<p> <em>J'ai ex&eacute;cut&eacute; mon programme avec <tt>euiw.exe</tt>, et la fen&ecirc;tre de console a disparu avant que je puisse lire la sortie.</em></p>
+
+<p> La fen&ecirc;tre de console n'appara&icirc;t que si n&eacute;cessaire et dispara&icirc;t d&egrave;s la fin de votre programme. Vous pourriez &eacute;crire quelque chose comme&nbsp;:</p>
+
+<pre class="examplecode"><font color="#0000FF">puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"\nPress Enter\n"</font><font color="#880033">)</font>
+<font color="#0000FF">if getc</font><font color="#880033">(</font><font color="#330033">0</font><font color="#880033">) </font><font color="#0000FF">then</font>
+<font color="#0000FF">end if</font>
+</pre>
+
+<p> &agrave; la fin de votre programme.</p>
+
+<p> Vous pouvez aussi ex&eacute;cuter votre programme console avec <tt>eui.exe</tt>.</p>
+
+<!-- ..\docs\trouble.txt -->
+
+<a name="_577_pressenter"></a><a name="pressenter"></a><h4>6.9.1.2 Appuyez sur Entr&eacute;e</h4>
+<p> <em>&Agrave; la fin de l'ex&eacute;cution de mon programme, je vois &laquo;&nbsp;Press Enter&nbsp;&raquo; et je dois appuyer sur Entr&eacute;e. Comment m'en d&eacute;barrasser&nbsp;?</em></p>
+
+<p> Appelez <a href="std_console.html#_921_free_console">free_console</a> juste avant la fin de votre programme.</p>
+
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">dll.e</font>
+
+<font color="#330033">free_console</font><font color="#880033">()</font>
+</pre>
+
+<!-- ..\docs\trouble.txt -->
+
+<a name="_578_cgiprogramhangsnooutput"></a><a name="cgiprogramhangsnooutput"></a><h4>6.9.1.3 Le programme CGI se bloque / aucune sortie</h4>
+<p> <em>Mon programme CGI Euphoria se bloque ou ne produit aucune sortie</em></p>
+<ol><li>V&eacute;rifiez que vous transmettez le param&egrave;tre <tt>-batch</tt> &agrave; <tt>eui</tt>. Euphoria n'affiche alors pas l'invite habituelle &laquo;&nbsp;Press any key to continue...&nbsp;&raquo; en cas d'avertissement ou d'erreur. Le serveur web ne r&eacute;pond pas &agrave; cette invite, et votre application resterait bloqu&eacute;e dans l'attente d'ENTR&Eacute;E.
+</li><li>Utilisez le param&egrave;tre <tt>-wf</tt> pour &eacute;crire tous les avertissements dans un fichier au lieu de la console. Ceux qu'Euphoria &eacute;crit dans la console peuvent perturber votre contenu web.
+</li><li>Cherchez un fichier ex.err dans votre r&eacute;pertoire cgi-bin. Activez <tt>with trace</tt> / <tt>trace(3)</tt> pour voir quelles instructions sont ex&eacute;cut&eacute;es (voir <tt>ctrace.out</tt> dans cgi-bin). Sous <em>Windows</em>, utilisez toujours <tt>eui.exe</tt> pour les programmes CGI, sinon la sortie standard peut poser probl&egrave;me. Avec le serveur web Apache, la premi&egrave;re ligne de votre programme peut &ecirc;tre&nbsp;:
+</li><li>!.\eui.exe pour ex&eacute;cuter votre programme avec le eui.exe du r&eacute;pertoire courant (cgi-bin). Veillez &agrave; ce que la premi&egrave;re ligne se termine par les caract&egrave;res de fin de ligne propres &agrave; votre plateforme, sinon le <tt>!</tt> n'est pas trait&eacute; correctement. Vous devez aussi d&eacute;finir correctement les droits d'ex&eacute;cution de votre programme, et <tt>ex.err</tt> et ctrace.out doivent &ecirc;tre accessibles en &eacute;criture au processus du serveur, sinon ils ne sont pas mis &agrave; jour.
+</li></ol>
+<!-- ..\docs\trouble.txt -->
+
+<a name="_579_readwriteports"></a><a name="readwriteports"></a><h4>6.9.1.4 Lire / &eacute;crire des ports&nbsp;?</h4>
+<p> <em>Comment lire et &eacute;crire des ports&nbsp;?</em></p>
+
+<p> Des collections de routines de niveau machine sont disponibles sur la <a class="external" href="http://www.rapideuphoria.com">page web d'Euphoria</a>.</p>
+
+<!-- ..\docs\trouble.txt -->
+
+<a name="_580_programhasnoerrorsnooutput"></a><a name="programhasnoerrorsnooutput"></a><h4>6.9.1.5 Le programme n'a ni erreur ni sortie</h4>
+<p> <em>Lorsque j'ex&eacute;cute mon programme, il n'y a pas d'erreur, mais rien ne se passe.</em></p>
+
+<p> Vous avez sans doute oubli&eacute; d'appeler votre proc&eacute;dure principale. Il faut, apr&egrave;s celle-ci, une instruction de premier niveau qui l'appelle et lance l'ex&eacute;cution.</p>
+
+<!-- ..\docs\trouble.txt -->
+
+<a name="_581_routinenotdeclared"></a><a name="routinenotdeclared"></a><h4>6.9.1.6 Routine non d&eacute;clar&eacute;e</h4>
+<p> <em>J'essaie d'appeler une routine document&eacute;e dans <tt>library.doc</tt>, mais on me dit qu'elle n'a pas &eacute;t&eacute; d&eacute;clar&eacute;e.</em></p>
+
+<p> Avez-vous inclus le fichier <tt>.e</tt> n&eacute;cessaire du r&eacute;pertoire <tt>euphoria\include</tt>&nbsp;? Si la syntaxe de la routine indique par exemple &laquo;&nbsp;<tt>include\std\graphics.e</tt>&nbsp;&raquo;, votre programme doit contenir &laquo;&nbsp;<tt>include\std\graphics.e</tt>&nbsp;&raquo; (sans les guillemets) avant le premier appel de la routine.</p>
+
+<!-- ..\docs\trouble.txt -->
+
+<a name="_582_routinenotdeclaredmyfile"></a><a name="routinenotdeclaredmyfile"></a><h4>6.9.1.7 Routine non d&eacute;clar&eacute;e, mon fichier</h4>
+<p> <em>J'ai un fichier d'inclusion avec une routine que je veux appeler, mais on me dit qu'elle n'a pas &eacute;t&eacute; d&eacute;clar&eacute;e. Pourtant, elle <strong>a &eacute;t&eacute;</strong> d&eacute;clar&eacute;e.</em></p>
+
+<p> Avez-vous d&eacute;fini la routine <tt>public</tt>, <tt>export</tt> ou &eacute;ventuellement <tt>global</tt>&nbsp;? Sinon, elle n'est pas visible hors de son propre fichier.</p>
+
+<!-- ..\docs\trouble.txt -->
+
+<a name="_583_afteruserinputleftmarginproblem"></a><a name="afteruserinputleftmarginproblem"></a><h4>6.9.1.8 Apr&egrave;s une saisie, probl&egrave;me de marge gauche</h4>
+<p> <em>Apr&egrave;s la saisie d'une cha&icirc;ne avec <tt>gets</tt>, la ligne suivante affich&eacute;e &agrave; l'&eacute;cran ne commence pas &agrave; la marge gauche.</em></p>
+
+<p> Votre programme doit &eacute;crire un caract&egrave;re de <em>saut de ligne</em>, par ex.</p>
+
+<pre class="examplecode"><font color="#330033">input = </font><font color="#0000FF">gets</font><font color="#880033">()</font>
+<font color="#0000FF">puts</font><font color="#880033">(</font><font color="#330033">SCREEN, </font><font color="#330033">'\n'</font><font color="#880033">)</font>
+</pre>
+
+<!-- ..\docs\trouble.txt -->
+
+<a name="_584_floatingpointcalculationsnotexact"></a><a name="floatingpointcalculationsnotexact"></a><h4>6.9.1.9 Calculs &agrave; virgule flottante inexacts</h4>
+<p> <em>Pourquoi mes calculs &agrave; virgule flottante ne sont-ils pas exacts&nbsp;?</em></p>
+
+<p> Les processeurs Intel, comme la plupart des autres, repr&eacute;sentent les fractions par des nombres binaires. Les fractions d&eacute;cimales comme 0.1 ou 0.01 ne peuvent pas &ecirc;tre repr&eacute;sent&eacute;es exactement. 0.1 peut &ecirc;tre stock&eacute; en interne comme <tt>0.0999999999999999</tt> . <tt>10 * 0.1</tt> peut donc donner <tt>0.999999999999999</tt>, et <tt>floor(10 * 0.1)</tt> peut valoir <tt>0</tt> et non <tt>1</tt> comme attendu. C'est g&ecirc;nant pour des calculs d'argent, mais ce n'est pas un probl&egrave;me d'Euphoria&nbsp;: on le rencontre dans la plupart des langages. N'oubliez jamais que les nombres &agrave; virgule flottante ne sont qu'une approximation des nombres &laquo;&nbsp;r&eacute;els&nbsp;&raquo; des math&eacute;matiques. Supposez que tout calcul de ce type peut comporter une petite erreur. L'arrondi r&eacute;sout parfois le probl&egrave;me&nbsp;: x = round( x, 100 ) arrondit x au centi&egrave;me le plus proche. Stocker des sommes comme nombre entier de centimes plut&ocirc;t que comme fraction d'euros ou de dollars aide, mais certains calculs peuvent encore poser probl&egrave;me.</p>
+
+<!-- ..\docs\trouble.txt -->
+
+<a name="_585_numbertoastring"></a><a name="numbertoastring"></a><h4>6.9.1.10 Un nombre en cha&icirc;ne&nbsp;?</h4>
+<p> <em>Comment convertir un nombre en cha&icirc;ne&nbsp;?</em></p>
+
+<p> Utilisez <a href="std_text.html#_3256_sprintf">sprintf</a>&nbsp;:</p>
+
+<pre class="examplecode"><font color="#330033">string = eu:</font><font color="#0000FF">sprintf</font><font color="#880033">(</font><font color="#330033">"%d"</font><font color="#330033">, 10</font><font color="#880033">) </font><font color="#FF0055">-- string is "10"</font>
+</pre>
+
+<p> ou utilisez <a href="std_locale.html#_2990_number">number</a>&nbsp;:</p>
+
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/locale.e </font><font color="#0000FF">as </font><font color="#330033">locale</font>
+<font color="#330033">string = locale:number</font><font color="#880033">(</font><font color="#330033">10</font><font color="#880033">) </font>
+<font color="#FF0055">         -- string is probably "10.00" if called in the U.S.</font>
+<font color="#FF0055">         -- It depends on the locale preferences set on your computer.</font>
+</pre>
+
+<p> number met en forme selon les r&eacute;glages r&eacute;gionaux de votre ordinateur&nbsp;; curieusement, cela donne deux d&eacute;cimales avec les r&eacute;glages am&eacute;ricains, que vous fournissiez ou non un entier.</p>
+
+<p> Outre <tt>%d</tt>, vous pouvez essayer d'autres formats, comme <tt>%x</tt> (hexad&eacute;cimal) ou <tt>%f</tt> (virgule flottante).</p>
+
+<!-- ..\docs\trouble.txt -->
+
+<a name="_586_stringtoanumber"></a><a name="stringtoanumber"></a><h4>6.9.1.11 Une cha&icirc;ne en nombre&nbsp;?</h4>
+<p> <em>Comment convertir une cha&icirc;ne en nombre&nbsp;?</em></p>
+
+<p> Utilisez <a href="std_get.html#_2256_value">value</a>.</p>
+
+<!-- ..\docs\trouble.txt -->
+
+<a name="_587_redefinemyforloopvariable"></a><a name="redefinemyforloopvariable"></a><h4>6.9.1.12 Red&eacute;finition de ma variable de boucle for&nbsp;?</h4>
+<p> <em>On me dit que j'essaie de red&eacute;finir ma variable de boucle for.</em></p>
+
+<p> Les variables de boucle for sont d&eacute;clar&eacute;es automatiquement. Vous avez apparemment d&eacute;j&agrave; une d&eacute;claration de m&ecirc;me nom plus haut dans votre routine ou votre programme. Supprimez-la ou changez le nom de votre variable de boucle.</p>
+
+<!-- ..\docs\trouble.txt -->
+
+<a name="_588_unknownescapecharacter"></a><a name="unknownescapecharacter"></a><h4>6.9.1.13 Caract&egrave;re d'&eacute;chappement inconnu</h4>
+<p> <em>J'obtiens le message &laquo;&nbsp;unknown escape character&nbsp;&raquo; sur une ligne o&ugrave; j'indique un nom de fichier.</em></p>
+
+<p> N'&eacute;crivez <strong>pas</strong> <tt>"C:\TMP\MYFILE"</tt>. Il faut &eacute;crire <tt>"C:\\TMP\\MYFILE"</tt> ou utiliser des accents graves <tt>`C:\TMP\MYFILE`</tt>.</p>
+
+<p> La barre oblique inverse sert aux caract&egrave;res d'&eacute;chappement comme <tt>\n</tt> ou <tt>\t</tt>. Pour en obtenir une seule dans une cha&icirc;ne, tapez <tt>\\</tt>. &Eacute;crivez donc <tt>"C:\\TMP\\MYFILE"</tt> au lieu de <tt>"C:\TMP\MYFILE"</tt></p>
+
+<!-- ..\docs\trouble.txt -->
+
+<a name="_589_onlyfirstcharacterinprintf"></a><a name="onlyfirstcharacterinprintf"></a><h4>6.9.1.14 Seul le premier caract&egrave;re avec printf</h4>
+<p> <em>J'essaie d'afficher une cha&icirc;ne avec <a href="std_io.html#_1468_printf">printf</a>, mais seul le premier caract&egrave;re appara&icirc;t.</em></p>
+
+<p> Il faut entourer d'accolades la s&eacute;quence de param&egrave;tres de <a href="std_io.html#_1468_printf">printf</a>. Vous avez sans doute &eacute;crit&nbsp;:</p>
+
+<pre class="examplecode"><font color="#0000FF">printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"Hello, %s!\n"</font><font color="#330033">, mystring</font><font color="#880033">)</font>
+</pre>
+
+<p> mais il faut&nbsp;:</p>
+
+<pre class="examplecode"><font color="#0000FF">printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"Hello, %s!\n"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">mystring</font><font color="#993333">}</font><font color="#880033">)</font>
+</pre>
+
+<!-- ..\docs\trouble.txt -->
+
+<a name="_590_only10significantdigitsduringprinting"></a><a name="only10significantdigitsduringprinting"></a><h4>6.9.1.15 Seulement 10 chiffres significatifs &agrave; l'affichage</h4>
+<p> <em>Lorsque j'affiche des nombres avec <a href="std_io.html#_1468_printf">printf</a> ou <a href="std_io.html#q_print">?</a>, seuls 10 chiffres significatifs apparaissent.</em></p>
+
+<p> Euphoria n'affiche normalement qu'environ 10 chiffres. En interne, tous les calculs se font avec au moins 15 chiffres significatifs. Pour en voir plus, utilisez <a href="std_io.html#_1468_printf">printf</a>. Par exemple,</p>
+
+<pre class="examplecode"><font color="#0000FF">printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"%.15f"</font><font color="#330033">, 1/3</font><font color="#880033">)</font>
+</pre>
+
+<p> Ceci affiche 15 chiffres.</p>
+
+<!-- ..\docs\trouble.txt -->
+
+<a name="_591_atypeisexpectedhere"></a><a name="atypeisexpectedhere"></a><h4>6.9.1.16 A type is expected here</h4>
+<p> <em>On me reproche ma d&eacute;claration de routine&nbsp;: &laquo;&nbsp;a type is expected here.&nbsp;&raquo;</em></p>
+
+<p> Dans la d&eacute;claration des param&egrave;tres d'un sous-programme, Euphoria exige un type explicite pour chaque param&egrave;tre, par ex.</p>
+
+<pre class="examplecode"><font color="#0000FF">procedure </font><font color="#330033">foo</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">x, y</font><font color="#880033">)         </font><font color="#FF0055">-- WRONG</font>
+<font color="#0000FF">procedure </font><font color="#330033">foo</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">x, </font><font color="#0000FF">integer </font><font color="#330033">y</font><font color="#880033">) </font><font color="#FF0055">-- RIGHT</font>
+</pre>
+
+<p> Partout ailleurs, une liste est permise&nbsp;:</p>
+
+<pre class="examplecode"><font color="#0000FF">atom </font><font color="#330033">a, b, c, d, e</font>
+</pre>
+
+<!-- ..\docs\trouble.txt -->
+
+<a name="_592_expectedtosee"></a><a name="expectedtosee"></a><h4>6.9.1.17 Expected to see...</h4>
+<p> <em>Le message est&nbsp;: <tt>Syntax Error - expected to see possibly 'xxx', not 'yyy'</tt></em></p>
+
+<p> &Agrave; cet endroit du programme, vous avez tap&eacute; une variable, un mot-cl&eacute;, un nombre ou un signe de ponctuation, yyy, incompatible syntaxiquement avec ce qui pr&eacute;c&egrave;de. Le compilateur vous propose un exemple, xxx, de ce qui serait accept&eacute; &agrave; la place de yyy. Il peut y avoir beaucoup d'autres possibilit&eacute;s l&eacute;gales (et bien meilleures) que xxx, mais xxx vous donne au moins une id&eacute;e de ce que &laquo;&nbsp;pense&nbsp;&raquo; le compilateur.</p>
+
+<p> 
+<!-- ..\docs\platform.txt -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="preproc.html"><img src="images/prev.png" /></a></td>
+									<td><a href="miniguide.html">Haut</a></td>
+									<td><a href="platform.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="syntax_toc.html">5 Syntaxe formelle</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="preproc.html">6.8 Le pr&eacute;processeur d&eacute;fini par l'utilisateur</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="miniguide.html">6 Petits guides</a>
+									</td>
+									<td width="20%">
+										<a href="platform.html">6.10 Particularit&eacute;s des plateformes</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="tools.html">7 Outils fournis</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="de">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria-Handbuch</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			Suche nach dem Namen einer <b>Routine</b> oder <b>Konstante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="tasking.html"><img src="images/prev.png" /></a></td>
+									<td><a href="miniguide.html">Nach oben</a></td>
+									<td><a href="preproc.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="syntax_toc.html">5 Formale Syntax</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="tasking.html">6.6 Multitasking in Euphoria</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="miniguide.html">6 Kurzanleitungen</a>
+									</td>
+									<td width="20%">
+										<a href="preproc.html">6.8 Der benutzerdefinierte Pr&auml;prozessor</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="tools.html">7 Mitgelieferte Werkzeuge</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\docs\database.txt -->
+
+<a name="_546_euphoriadatabasesystemeds"></a><a name="euphoriadatabasesystemeds"></a><h2>6.7 Euphoria-Datenbanksystem (EDS)</h2>
+<p> <div style="margin-left:2em"><div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="database.html#_546_euphoriadatabasesystemeds">6.7 Euphoria-Datenbanksystem (EDS)</a></div>
+<div class="toc_3"><a href="database.html#_547_introduction">6.7.1 Einf&uuml;hrung</a></div>
+<div class="toc_3"><a href="database.html#_548_edsdatabasestructure">6.7.2 Aufbau einer EDS-Datenbank</a></div>
+<div class="toc_3"><a href="database.html#_549_accessingdata">6.7.3 Auf Daten zugreifen</a></div>
+<div class="toc_4"><a href="database.html#_550_currentdatabase">6.7.3.1 Aktuelle Datenbank.</a></div>
+<div class="toc_4"><a href="database.html#_551_currenttable">6.7.3.2 Aktuelle Tabelle.</a></div>
+<div class="toc_4"><a href="database.html#_552_accessingdata">6.7.3.3 Auf Daten zugreifen</a></div>
+<div class="toc_3"><a href="database.html#_553_storagerecycling">6.7.4 Wiederverwendung von Speicherplatz</a></div>
+<div class="toc_3"><a href="database.html#_554_securityandmultiuseraccess">6.7.5 Sicherheit und Mehrbenutzerzugriff</a></div>
+<div class="toc_3"><a href="database.html#_555_scalability">6.7.6 Skalierbarkeit</a></div>
+<div class="toc_3"><a href="database.html#_556_edsapi">6.7.7 EDS API</a></div>
+<div class="toc_3"><a href="database.html#_557_disclaimer">6.7.8 Haftungsausschluss</a></div>
+<div class="toc_3"><a href="database.html#_558_warningusebinaryfilemode">6.7.9 Warnung: Bin&auml;rmodus f&uuml;r Dateien verwenden</a></div>
+</div>
+</div>
+</p>
+</div>
+<!-- ..\docs\database.txt -->
+
+<a name="_547_introduction"></a><a name="introduction"></a><h3>6.7.1 Einf&uuml;hrung</h3>
+<p> Sie k&ouml;nnen Euphoria zwar mit den meisten Datenbanken verbinden (MySQL, SQLite, PostgreSQL usw.), manchmal brauchen Sie aber nicht so viel Leistung. Das <strong>Euphoria-Datenbanksystem</strong> (EDS) ist eine einfache, leicht zu bedienende, flexible und auf Euphoria zugeschnittene Datenbank f&uuml;r F&auml;lle, in denen eine Textdatei nicht reicht, die Leistung und Komplexit&auml;t gr&ouml;&szlig;erer Datenbankpakete aber nicht n&ouml;tig oder erw&uuml;nscht ist.</p>
+
+<!-- ..\docs\database.txt -->
+
+<a name="_548_edsdatabasestructure"></a><a name="edsdatabasestructure"></a><h3>6.7.2 Aufbau einer EDS-Datenbank</h3>
+<p> In EDS ist eine <strong>Datenbank</strong> &bdquo;eine einzelne Datei mit der Endung <tt>.edb</tt>&ldquo;. Eine EDS-Datenbank enth&auml;lt null oder mehr <strong>Tabellen</strong>. Jede Tabelle hat einen <strong>Namen</strong> und enth&auml;lt null oder mehr <strong>Datens&auml;tze</strong>. Jeder Datensatz besteht aus einem <strong>Schl&uuml;ssel</strong> und einem <strong>Datenteil</strong>. Der Schl&uuml;ssel kann <em>jedes</em> Euphoria-Objekt sein: ein Atom, eine Sequenz, eine tief verschachtelte Sequenz oder was auch immer. Auch die Daten k&ouml;nnen <em>jedes</em> Euphoria-Objekt sein. F&uuml;r Gr&ouml;&szlig;e und Struktur von Schl&uuml;ssel und Daten gibt es <em>keine</em> Beschr&auml;nkungen. Innerhalb einer Tabelle sind alle Schl&uuml;ssel eindeutig, d. h. keine zwei Datens&auml;tze derselben Tabelle k&ouml;nnen denselben Schl&uuml;ssel haben.</p>
+
+<p> Die Datens&auml;tze einer Tabelle werden aufsteigend nach Schl&uuml;sselwert gespeichert. Wenn Sie einen Datensatz &uuml;ber seinen Schl&uuml;ssel ansprechen, wird eine effiziente Bin&auml;rsuche verwendet. Sie k&ouml;nnen auch ohne Suche direkt zugreifen, wenn Sie die aktuelle <strong>Datensatznummer</strong> in der Tabelle kennen. Datensatznummern sind Ganzzahlen von eins bis zur L&auml;nge (aktuellen Anzahl der Datens&auml;tze) der Tabelle. Durch Erh&ouml;hen der Nummer k&ouml;nnen Sie alle Datens&auml;tze effizient in Schl&uuml;sselreihenfolge durchlaufen. Beachten Sie aber, dass sich die Nummer eines Datensatzes &auml;ndern kann, wenn ein neuer eingef&uuml;gt oder ein vorhandener gel&ouml;scht wird.</p>
+
+<p> Schl&uuml;ssel und Daten werden in kompakter Form gespeichert, beim Speichern und Wiederherstellen von Gleitkommazahlen oder <em>anderen</em> Euphoria-Daten geht aber <em>keine</em> Genauigkeit verloren.</p>
+
+<p> <tt>std/eds.e</tt> funktioniert unver&auml;ndert auf allen Plattformen. Auch EDS-Datenbankdateien k&ouml;nnen kopiert und zwischen Programmen auf allen Plattformen ausgetauscht werden. Achten Sie dabei auf eine exakte Byte-f&uuml;r-Byte-Kopie im &bdquo;Bin&auml;rmodus&ldquo; und nicht im &bdquo;Text-&ldquo; oder &bdquo;ASCII-Modus&ldquo;, der die Zeilenenden ver&auml;ndern k&ouml;nnte.</p>
+
+<p> Beispiel:</p>
+
+<p> 
+<pre>database: "mydata.edb"
+    first table: "passwords"
+        record #1:  key: "jones"   data: "euphor123"
+        record #2:  key: "smith"   data: "billgates"
+        
+    second table: "parts"
+        record #1:  key: 134525    data: {"hammer", 15.95, 500}
+        record #2:  key: 134526    data: {"saw", 25.95, 100}
+        record #3:  key: 134530    data: {"screw driver", 5.50, 1500}
+</pre>
+
+<p> Die Bedeutung von Schl&uuml;ssel und Daten legen Sie selbst fest. <em>Ganz im Geist von Euphoria haben Sie v&ouml;llige Flexibilit&auml;t.</em> Anders als bei den meisten anderen Datenbanksystemen muss ein EDS-Datensatz <em>weder</em> eine feste Anzahl von Feldern noch Felder mit vorgegebener H&ouml;chstl&auml;nge haben.</p>
+
+<p> In vielen F&auml;llen gibt es f&uuml;r Ihre Datens&auml;tze keinen nat&uuml;rlichen Schl&uuml;ssel. Erzeugen Sie dann einfach eine bedeutungslose, aber eindeutige Ganzzahl als Schl&uuml;ssel. Denken Sie daran, dass Sie immer &uuml;ber die Datensatznummer auf die Daten zugreifen k&ouml;nnen. Es ist einfach, die Datens&auml;tze in einer Schleife nach einem bestimmten Feldwert zu durchsuchen.</p>
+
+<!-- ..\docs\database.txt -->
+
+<a name="_549_accessingdata"></a><a name="accessingdata"></a><h3>6.7.3 Auf Daten zugreifen</h3>
+<p> Damit weniger Parameter &uuml;bergeben werden m&uuml;ssen, gibt es die Begriffe <strong>aktuelle Datenbank</strong> und <strong>aktuelle Tabelle</strong>. </p>
+
+<!-- ..\docs\database.txt -->
+
+<a name="_550_currentdatabase"></a><a name="currentdatabase"></a><h4>6.7.3.1 Aktuelle Datenbank.</h4>
+<p> Alle Daten- und Tabellenoperationen setzen voraus, dass eine aktuelle Datenbank festgelegt ist. Das geschieht durch &Ouml;ffnen, Anlegen oder Ausw&auml;hlen einer Datenbank. Wird die aktuelle Datenbank gel&ouml;scht, ist keine mehr festgelegt.</p>
+
+<!-- ..\docs\database.txt -->
+
+<a name="_551_currenttable"></a><a name="currenttable"></a><h4>6.7.3.2 Aktuelle Tabelle.</h4>
+<p> Alle Datenoperationen setzen voraus, dass eine aktuelle Tabelle festgelegt ist. Dazu m&uuml;ssen Sie eine Tabelle anlegen, ausw&auml;hlen oder umbenennen. Wird die aktuelle Tabelle gel&ouml;scht, ist keine mehr festgelegt.</p>
+
+<!-- ..\docs\database.txt -->
+
+<a name="_552_accessingdata"></a><a name="accessingdata"></a><h4>6.7.3.3 Auf Daten zugreifen</h4>
+<p> Die meisten Routinen verwenden diese <em>aktuellen</em> Werte automatisch. Normalerweise &ouml;ffnen (oder erzeugen) Sie zuerst eine Datenbankdatei und w&auml;hlen dann die Tabelle aus, mit der Sie arbeiten m&ouml;chten.</p>
+
+<p> Mit <a href="std_eds.html#_4202_db_find_key">db_find_key</a> ermitteln Sie zu einem Schl&uuml;ssel die Datensatznummer; dabei wird eine effiziente Bin&auml;rsuche verwendet. Die meisten anderen Routinen auf Datensatzebene erwarten die Datensatznummer als Parameter. Mit der Nummer k&ouml;nnen Sie sehr schnell auf jeden Datensatz zugreifen. Alle Datens&auml;tze erreichen Sie in einer Schleife von Nummer eins bis zu der von <a href="std_eds.html#_4229_db_table_size">db_table_size</a> zur&uuml;ckgegebenen Nummer.</p>
+
+<!-- ..\docs\database.txt -->
+
+<a name="_553_storagerecycling"></a><a name="storagerecycling"></a><h3>6.7.4 Wiederverwendung von Speicherplatz</h3>
+<p> Wenn Sie etwas l&ouml;schen, zum Beispiel einen Datensatz, kommt der Platz zur sp&auml;teren Verwendung auf eine Freiliste. Benachbarte freie Bereiche werden zusammengefasst. Wird mehr Platz ben&ouml;tigt und findet sich auf der Freiliste kein passender, w&auml;chst die Datei. Derzeit gibt es keine M&ouml;glichkeit, eine Datei automatisch zu verkleinern; mit <a href="std_eds.html#_4261_db_compress">db_compress</a> k&ouml;nnen Sie eine Datenbank aber vollst&auml;ndig neu schreiben und dabei ungenutzten Platz entfernen.</p>
+
+<!-- ..\docs\database.txt -->
+
+<a name="_554_securityandmultiuseraccess"></a><a name="securityandmultiuseraccess"></a><h3>6.7.5 Sicherheit und Mehrbenutzerzugriff</h3>
+<p> Diese Version bietet eine einfache M&ouml;glichkeit, eine gesamte Datenbank zu sperren, um unsicheren Zugriff durch andere Prozesse zu verhindern.</p>
+
+<!-- ..\docs\database.txt -->
+
+<a name="_555_scalability"></a><a name="scalability"></a><h3>6.7.6 Skalierbarkeit</h3>
+<p> Interne Zeiger sind 4 Byte gro&szlig;. Theoretisch begrenzt das die Gr&ouml;&szlig;e einer Datenbankdatei auf 4 GB. In der Praxis liegt die Grenze wegen Beschr&auml;nkungen verschiedener von Euphoria verwendeter C-Dateifunktionen bei 2 GB. Bei ausreichender Nachfrage k&ouml;nnten EDS-Datenbanken k&uuml;nftig weit &uuml;ber 2 GB hinaus erweitert werden.</p>
+
+<p> Der derzeitige Algorithmus belegt je Datensatz der aktuellen Tabelle vier Byte Speicher. Pro Million Datens&auml;tze auf der Festplatte ben&ouml;tigen Sie also mindestens 4 MB RAM.</p>
+
+<p> Die Bin&auml;rsuche nach Schl&uuml;sseln sollte auch bei gro&szlig;en Tabellen recht gut funktionieren. </p>
+
+<p> Einf&uuml;gen und L&ouml;schen dauert mit wachsender Tabelle etwas l&auml;nger. </p>
+
+<p> Am unteren Ende der Skala lassen sich extrem kleine Datenbanken ohne gro&szlig;en Mehrbedarf an Speicherplatz anlegen.</p>
+
+<!-- ..\docs\database.txt -->
+
+<a name="_556_edsapi"></a><a name="edsapi"></a><h3>6.7.7 EDS API</h3>
+<p> Weitere Einzelheiten zu EDS, einschlie&szlig;lich der vollst&auml;ndigen EDS-API, finden Sie unter <a href="std_eds.html#_4039_euphoriadatabaseeds">Euphoria-Datenbank (EDS)</a>.</p>
+
+<!-- ..\docs\database.txt -->
+
+<a name="_557_disclaimer"></a><a name="disclaimer"></a><h3>6.7.8 Haftungsausschluss</h3>
+<p> Speichern Sie keine wertvollen Daten ohne Sicherungskopie. RDS &uuml;bernimmt keine Verantwortung f&uuml;r Sch&auml;den oder Datenverlust.</p>
+
+<!-- ..\docs\database.txt -->
+
+<a name="_558_warningusebinaryfilemode"></a><a name="warningusebinaryfilemode"></a><h3>6.7.9 Warnung: Bin&auml;rmodus f&uuml;r Dateien verwenden</h3>
+<p> <tt>.edb</tt>-Dateien sind Bin&auml;rdateien, keine Textdateien. Sie <strong>m&uuml;ssen</strong> den Modus <tt>BINARY</tt> verwenden, wenn Sie eine <tt>.edb</tt>-Datei per FTP von einem Rechner auf einen anderen &uuml;bertragen. Laden Sie eine <tt>.edb</tt>-Datei auch nicht in einen Editor, um sie dann zu speichern. Wenn Sie eine <tt>.edb</tt>-Datei direkt mit <tt>open</tt> von Euphoria &ouml;ffnen, was nicht empfohlen wird, m&uuml;ssen Sie den Bin&auml;r- statt des Textmodus verwenden. Werden diese Regeln nicht befolgt, k&ouml;nnen Bytes mit den Werten 10 (Zeilenvorschub) und 13 (Wagenr&uuml;cklauf) ver&auml;ndert werden, was Ihre Datenbank mehr oder weniger auff&auml;llig besch&auml;digt.</p>
+
+<p> 
+<!-- ..\docs\preproc.txt -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="tasking.html"><img src="images/prev.png" /></a></td>
+									<td><a href="miniguide.html">Nach oben</a></td>
+									<td><a href="preproc.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="syntax_toc.html">5 Formale Syntax</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="tasking.html">6.6 Multitasking in Euphoria</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="miniguide.html">6 Kurzanleitungen</a>
+									</td>
+									<td width="20%">
+										<a href="preproc.html">6.8 Der benutzerdefinierte Pr&auml;prozessor</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="tools.html">7 Mitgelieferte Werkzeuge</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

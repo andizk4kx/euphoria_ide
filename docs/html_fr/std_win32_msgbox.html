@@ -1,0 +1,650 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="fr">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria&nbsp;: le manuel</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			recherche par nom de <b>routine</b> ou de <b>constante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="euphoria_debug_debug.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Haut</a></td>
+									<td><a href="std_win32_sounds.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Outils fournis</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="euphoria_debug_debug.html">8.55 Outils de d&eacute;bogage</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="apiref.html">8 R&eacute;f&eacute;rence de l'API</a>
+									</td>
+									<td width="20%">
+										<a href="std_win32_sounds.html">8.57 Son sous Windows</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notes de version</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\include\std\win32\msgbox.e -->
+
+<a name="_6508_windowsmessagebox"></a><a name="windowsmessagebox"></a><h2>8.56 Bo&icirc;te de message Windows</h2>
+<p> <div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="std_win32_msgbox.html#_6508_windowsmessagebox">8.56 Bo&icirc;te de message Windows</a></div>
+<div class="toc_3"><a href="std_win32_msgbox.html#_6509_styleconstants">8.56.1 Constantes de style</a></div>
+<div class="toc_4"><a href="std_win32_msgbox.html#_6511_mb_abortretryignore">8.56.1.1 MB_ABORTRETRYIGNORE</a></div>
+<div class="toc_4"><a href="std_win32_msgbox.html#_6513_mb_applmodal">8.56.1.2 MB_APPLMODAL</a></div>
+<div class="toc_4"><a href="std_win32_msgbox.html#_6515_mb_default_desktop_only">8.56.1.3 MB_DEFAULT_DESKTOP_ONLY</a></div>
+<div class="toc_4"><a href="std_win32_msgbox.html#_6517_mb_defbutton1">8.56.1.4 MB_DEFBUTTON1</a></div>
+<div class="toc_4"><a href="std_win32_msgbox.html#_6519_mb_defbutton2">8.56.1.5 MB_DEFBUTTON2</a></div>
+<div class="toc_4"><a href="std_win32_msgbox.html#_6521_mb_defbutton3">8.56.1.6 MB_DEFBUTTON3</a></div>
+<div class="toc_4"><a href="std_win32_msgbox.html#_6523_mb_defbutton4">8.56.1.7 MB_DEFBUTTON4</a></div>
+<div class="toc_4"><a href="std_win32_msgbox.html#_6525_mb_help">8.56.1.8 MB_HELP</a></div>
+<div class="toc_4"><a href="std_win32_msgbox.html#_6527_mb_iconasterisk">8.56.1.9 MB_ICONASTERISK</a></div>
+<div class="toc_4"><a href="std_win32_msgbox.html#_6529_mb_iconerror">8.56.1.10 MB_ICONERROR</a></div>
+<div class="toc_4"><a href="std_win32_msgbox.html#_6531_mb_iconexclamation">8.56.1.11 MB_ICONEXCLAMATION</a></div>
+<div class="toc_4"><a href="std_win32_msgbox.html#_6533_mb_iconhand">8.56.1.12 MB_ICONHAND</a></div>
+<div class="toc_4"><a href="std_win32_msgbox.html#_6535_mb_iconinformation">8.56.1.13 MB_ICONINFORMATION</a></div>
+<div class="toc_4"><a href="std_win32_msgbox.html#_6537_mb_iconquestion">8.56.1.14 MB_ICONQUESTION</a></div>
+<div class="toc_4"><a href="std_win32_msgbox.html#_6539_mb_iconstop">8.56.1.15 MB_ICONSTOP</a></div>
+<div class="toc_4"><a href="std_win32_msgbox.html#_6541_mb_iconwarning">8.56.1.16 MB_ICONWARNING</a></div>
+<div class="toc_4"><a href="std_win32_msgbox.html#_6543_mb_ok">8.56.1.17 MB_OK</a></div>
+<div class="toc_4"><a href="std_win32_msgbox.html#_6545_mb_okcancel">8.56.1.18 MB_OKCANCEL</a></div>
+<div class="toc_4"><a href="std_win32_msgbox.html#_6547_mb_retrycancel">8.56.1.19 MB_RETRYCANCEL</a></div>
+<div class="toc_4"><a href="std_win32_msgbox.html#_6549_mb_right">8.56.1.20 MB_RIGHT</a></div>
+<div class="toc_4"><a href="std_win32_msgbox.html#_6551_mb_rtlreading">8.56.1.21 MB_RTLREADING</a></div>
+<div class="toc_4"><a href="std_win32_msgbox.html#_6553_mb_service_notification">8.56.1.22 MB_SERVICE_NOTIFICATION</a></div>
+<div class="toc_4"><a href="std_win32_msgbox.html#_6555_mb_setforeground">8.56.1.23 MB_SETFOREGROUND</a></div>
+<div class="toc_4"><a href="std_win32_msgbox.html#_6557_mb_systemmodal">8.56.1.24 MB_SYSTEMMODAL</a></div>
+<div class="toc_4"><a href="std_win32_msgbox.html#_6559_mb_taskmodal">8.56.1.25 MB_TASKMODAL</a></div>
+<div class="toc_4"><a href="std_win32_msgbox.html#_6561_mb_yesno">8.56.1.26 MB_YESNO</a></div>
+<div class="toc_4"><a href="std_win32_msgbox.html#_6563_mb_yesnocancel">8.56.1.27 MB_YESNOCANCEL</a></div>
+<div class="toc_3"><a href="std_win32_msgbox.html#_6564_returnvalueconstants">8.56.2 Constantes de valeurs renvoy&eacute;es</a></div>
+<div class="toc_4"><a href="std_win32_msgbox.html#_6566_idabort">8.56.2.1 IDABORT</a></div>
+<div class="toc_4"><a href="std_win32_msgbox.html#_6568_idcancel">8.56.2.2 IDCANCEL</a></div>
+<div class="toc_4"><a href="std_win32_msgbox.html#_6570_idignore">8.56.2.3 IDIGNORE</a></div>
+<div class="toc_4"><a href="std_win32_msgbox.html#_6572_idno">8.56.2.4 IDNO</a></div>
+<div class="toc_4"><a href="std_win32_msgbox.html#_6574_idok">8.56.2.5 IDOK</a></div>
+<div class="toc_4"><a href="std_win32_msgbox.html#_6576_idretry">8.56.2.6 IDRETRY</a></div>
+<div class="toc_4"><a href="std_win32_msgbox.html#_6578_idyes">8.56.2.7 IDYES</a></div>
+<div class="toc_3"><a href="std_win32_msgbox.html#_6579_routines">8.56.3 Routines</a></div>
+<div class="toc_4"><a href="std_win32_msgbox.html#_6581_message_box">8.56.3.1 message_box</a></div>
+</div>
+</div>
+</p>
+
+<!-- ..\include\std\win32\msgbox.e -->
+
+<a name="_6509_styleconstants"></a><a name="styleconstants"></a><h3>8.56.1 Constantes de style</h3>
+<p> Valeurs possibles de la s&eacute;quence de style de message_box()</p>
+
+<p> 
+<a name="msgboxmb_abortretryignore"></a><a name="abortretryignore"></a> </p>
+
+<!-- ..\include\std\win32\msgbox.e -->
+
+<a name="_6511_mb_abortretryignore"></a><a name="mb_abortretryignore"></a><h4>8.56.1.1 MB_ABORTRETRYIGNORE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/win32/msgbox.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">msgbox</font>
+<font color="#0000FF">public constant </font><font color="#330033">MB_ABORTRETRYIGNORE</font>
+</pre>
+
+<p>  Abandonner, R&eacute;essayer, Ignorer </p>
+
+<p> 
+<a name="msgboxmb_applmodal"></a><a name="applmodal"></a> </p>
+
+<!-- ..\include\std\win32\msgbox.e -->
+
+<a name="_6513_mb_applmodal"></a><a name="mb_applmodal"></a><h4>8.56.1.2 MB_APPLMODAL</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/win32/msgbox.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">msgbox</font>
+<font color="#0000FF">public constant </font><font color="#330033">MB_APPLMODAL</font>
+</pre>
+
+<p>  L'utilisateur doit r&eacute;pondre avant de faire autre chose </p>
+
+<p> 
+<a name="msgboxmb_default_desktop_only"></a><a name="default_desktop_only"></a> </p>
+
+<!-- ..\include\std\win32\msgbox.e -->
+
+<a name="_6515_mb_default_desktop_only"></a><a name="mb_default_desktop_only"></a><h4>8.56.1.3 MB_DEFAULT_DESKTOP_ONLY</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/win32/msgbox.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">msgbox</font>
+<font color="#0000FF">public constant </font><font color="#330033">MB_DEFAULT_DESKTOP_ONLY</font>
+</pre>
+
+<p> 
+<a name="msgboxmb_defbutton1"></a><a name="defbutton1"></a> </p>
+
+<!-- ..\include\std\win32\msgbox.e -->
+
+<a name="_6517_mb_defbutton1"></a><a name="mb_defbutton1"></a><h4>8.56.1.4 MB_DEFBUTTON1</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/win32/msgbox.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">msgbox</font>
+<font color="#0000FF">public constant </font><font color="#330033">MB_DEFBUTTON1</font>
+</pre>
+
+<p>  Le premier bouton est le bouton par d&eacute;faut </p>
+
+<p> 
+<a name="msgboxmb_defbutton2"></a><a name="defbutton2"></a> </p>
+
+<!-- ..\include\std\win32\msgbox.e -->
+
+<a name="_6519_mb_defbutton2"></a><a name="mb_defbutton2"></a><h4>8.56.1.5 MB_DEFBUTTON2</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/win32/msgbox.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">msgbox</font>
+<font color="#0000FF">public constant </font><font color="#330033">MB_DEFBUTTON2</font>
+</pre>
+
+<p>  Le deuxi&egrave;me bouton est le bouton par d&eacute;faut </p>
+
+<p> 
+<a name="msgboxmb_defbutton3"></a><a name="defbutton3"></a> </p>
+
+<!-- ..\include\std\win32\msgbox.e -->
+
+<a name="_6521_mb_defbutton3"></a><a name="mb_defbutton3"></a><h4>8.56.1.6 MB_DEFBUTTON3</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/win32/msgbox.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">msgbox</font>
+<font color="#0000FF">public constant </font><font color="#330033">MB_DEFBUTTON3</font>
+</pre>
+
+<p>  Le troisi&egrave;me bouton est le bouton par d&eacute;faut </p>
+
+<p> 
+<a name="msgboxmb_defbutton4"></a><a name="defbutton4"></a> </p>
+
+<!-- ..\include\std\win32\msgbox.e -->
+
+<a name="_6523_mb_defbutton4"></a><a name="mb_defbutton4"></a><h4>8.56.1.7 MB_DEFBUTTON4</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/win32/msgbox.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">msgbox</font>
+<font color="#0000FF">public constant </font><font color="#330033">MB_DEFBUTTON4</font>
+</pre>
+
+<p>  Le quatri&egrave;me bouton est le bouton par d&eacute;faut </p>
+
+<p> 
+<a name="msgboxmb_help"></a><a name="help"></a> </p>
+
+<!-- ..\include\std\win32\msgbox.e -->
+
+<a name="_6525_mb_help"></a><a name="mb_help"></a><h4>8.56.1.8 MB_HELP</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/win32/msgbox.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">msgbox</font>
+<font color="#0000FF">public constant </font><font color="#330033">MB_HELP</font>
+</pre>
+
+<p>  Windows 95&nbsp;: le bouton Aide produit un &eacute;v&eacute;nement d'aide </p>
+
+<p> 
+<a name="msgboxmb_iconasterisk"></a><a name="iconasterisk"></a> </p>
+
+<!-- ..\include\std\win32\msgbox.e -->
+
+<a name="_6527_mb_iconasterisk"></a><a name="mb_iconasterisk"></a><h4>8.56.1.9 MB_ICONASTERISK</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/win32/msgbox.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">msgbox</font>
+<font color="#0000FF">public constant </font><font color="#330033">MB_ICONASTERISK</font>
+</pre>
+
+<p> 
+<a name="msgboxmb_iconerror"></a><a name="iconerror"></a> </p>
+
+<!-- ..\include\std\win32\msgbox.e -->
+
+<a name="_6529_mb_iconerror"></a><a name="mb_iconerror"></a><h4>8.56.1.10 MB_ICONERROR</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/win32/msgbox.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">msgbox</font>
+<font color="#0000FF">public constant </font><font color="#330033">MB_ICONERROR</font>
+</pre>
+
+<p> 
+<a name="msgboxmb_iconexclamation"></a><a name="iconexclamation"></a> </p>
+
+<!-- ..\include\std\win32\msgbox.e -->
+
+<a name="_6531_mb_iconexclamation"></a><a name="mb_iconexclamation"></a><h4>8.56.1.11 MB_ICONEXCLAMATION</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/win32/msgbox.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">msgbox</font>
+<font color="#0000FF">public constant </font><font color="#330033">MB_ICONEXCLAMATION</font>
+</pre>
+
+<p>  Un point d'exclamation appara&icirc;t dans la bo&icirc;te </p>
+
+<p> 
+<a name="msgboxmb_iconhand"></a><a name="iconhand"></a> </p>
+
+<!-- ..\include\std\win32\msgbox.e -->
+
+<a name="_6533_mb_iconhand"></a><a name="mb_iconhand"></a><h4>8.56.1.12 MB_ICONHAND</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/win32/msgbox.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">msgbox</font>
+<font color="#0000FF">public constant </font><font color="#330033">MB_ICONHAND</font>
+</pre>
+
+<p>  Une main appara&icirc;t </p>
+
+<p> 
+<a name="msgboxmb_iconinformation"></a><a name="iconinformation"></a> </p>
+
+<!-- ..\include\std\win32\msgbox.e -->
+
+<a name="_6535_mb_iconinformation"></a><a name="mb_iconinformation"></a><h4>8.56.1.13 MB_ICONINFORMATION</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/win32/msgbox.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">msgbox</font>
+<font color="#0000FF">public constant </font><font color="#330033">MB_ICONINFORMATION</font>
+</pre>
+
+<p>  Un i minuscule dans un cercle appara&icirc;t </p>
+
+<p> 
+<a name="msgboxmb_iconquestion"></a><a name="iconquestion"></a> </p>
+
+<!-- ..\include\std\win32\msgbox.e -->
+
+<a name="_6537_mb_iconquestion"></a><a name="mb_iconquestion"></a><h4>8.56.1.14 MB_ICONQUESTION</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/win32/msgbox.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">msgbox</font>
+<font color="#0000FF">public constant </font><font color="#330033">MB_ICONQUESTION</font>
+</pre>
+
+<p>  Une ic&ocirc;ne de point d'interrogation appara&icirc;t </p>
+
+<p> 
+<a name="msgboxmb_iconstop"></a><a name="iconstop"></a> </p>
+
+<!-- ..\include\std\win32\msgbox.e -->
+
+<a name="_6539_mb_iconstop"></a><a name="mb_iconstop"></a><h4>8.56.1.15 MB_ICONSTOP</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/win32/msgbox.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">msgbox</font>
+<font color="#0000FF">public constant </font><font color="#330033">MB_ICONSTOP</font>
+</pre>
+
+<p> 
+<a name="msgboxmb_iconwarning"></a><a name="iconwarning"></a> </p>
+
+<!-- ..\include\std\win32\msgbox.e -->
+
+<a name="_6541_mb_iconwarning"></a><a name="mb_iconwarning"></a><h4>8.56.1.16 MB_ICONWARNING</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/win32/msgbox.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">msgbox</font>
+<font color="#0000FF">public constant </font><font color="#330033">MB_ICONWARNING</font>
+</pre>
+
+<p> 
+<a name="msgboxmb_ok"></a><a name="ok"></a> </p>
+
+<!-- ..\include\std\win32\msgbox.e -->
+
+<a name="_6543_mb_ok"></a><a name="mb_ok"></a><h4>8.56.1.17 MB_OK</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/win32/msgbox.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">msgbox</font>
+<font color="#0000FF">public constant </font><font color="#330033">MB_OK</font>
+</pre>
+
+<p>  La bo&icirc;te de message contient un bouton&nbsp;: OK </p>
+
+<p> 
+<a name="msgboxmb_okcancel"></a><a name="okcancel"></a> </p>
+
+<!-- ..\include\std\win32\msgbox.e -->
+
+<a name="_6545_mb_okcancel"></a><a name="mb_okcancel"></a><h4>8.56.1.18 MB_OKCANCEL</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/win32/msgbox.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">msgbox</font>
+<font color="#0000FF">public constant </font><font color="#330033">MB_OKCANCEL</font>
+</pre>
+
+<p>  La bo&icirc;te de message contient OK et Annuler </p>
+
+<p> 
+<a name="msgboxmb_retrycancel"></a><a name="retrycancel"></a> </p>
+
+<!-- ..\include\std\win32\msgbox.e -->
+
+<a name="_6547_mb_retrycancel"></a><a name="mb_retrycancel"></a><h4>8.56.1.19 MB_RETRYCANCEL</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/win32/msgbox.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">msgbox</font>
+<font color="#0000FF">public constant </font><font color="#330033">MB_RETRYCANCEL</font>
+</pre>
+
+<p>  La bo&icirc;te de message contient R&eacute;essayer et Annuler </p>
+
+<p> 
+<a name="msgboxmb_right"></a><a name="right"></a> </p>
+
+<!-- ..\include\std\win32\msgbox.e -->
+
+<a name="_6549_mb_right"></a><a name="mb_right"></a><h4>8.56.1.20 MB_RIGHT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/win32/msgbox.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">msgbox</font>
+<font color="#0000FF">public constant </font><font color="#330033">MB_RIGHT</font>
+</pre>
+
+<p>  Windows 95&nbsp;: le texte est align&eacute; &agrave; droite </p>
+
+<p> 
+<a name="msgboxmb_rtlreading"></a><a name="rtlreading"></a> </p>
+
+<!-- ..\include\std\win32\msgbox.e -->
+
+<a name="_6551_mb_rtlreading"></a><a name="mb_rtlreading"></a><h4>8.56.1.21 MB_RTLREADING</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/win32/msgbox.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">msgbox</font>
+<font color="#0000FF">public constant </font><font color="#330033">MB_RTLREADING</font>
+</pre>
+
+<p>  Windows 95&nbsp;: pour les syst&egrave;mes h&eacute;breux et arabes </p>
+
+<p> 
+<a name="msgboxmb_service_notification"></a><a name="service_notification"></a> </p>
+
+<!-- ..\include\std\win32\msgbox.e -->
+
+<a name="_6553_mb_service_notification"></a><a name="mb_service_notification"></a><h4>8.56.1.22 MB_SERVICE_NOTIFICATION</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/win32/msgbox.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">msgbox</font>
+<font color="#0000FF">public constant </font><font color="#330033">MB_SERVICE_NOTIFICATION</font>
+</pre>
+
+<p>  Windows NT&nbsp;: l'appelant est un service </p>
+
+<p> 
+<a name="msgboxmb_setforeground"></a><a name="setforeground"></a> </p>
+
+<!-- ..\include\std\win32\msgbox.e -->
+
+<a name="_6555_mb_setforeground"></a><a name="mb_setforeground"></a><h4>8.56.1.23 MB_SETFOREGROUND</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/win32/msgbox.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">msgbox</font>
+<font color="#0000FF">public constant </font><font color="#330033">MB_SETFOREGROUND</font>
+</pre>
+
+<p>  La bo&icirc;te de message devient la fen&ecirc;tre de premier plan </p>
+
+<p> 
+<a name="msgboxmb_systemmodal"></a><a name="systemmodal"></a> </p>
+
+<!-- ..\include\std\win32\msgbox.e -->
+
+<a name="_6557_mb_systemmodal"></a><a name="mb_systemmodal"></a><h4>8.56.1.24 MB_SYSTEMMODAL</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/win32/msgbox.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">msgbox</font>
+<font color="#0000FF">public constant </font><font color="#330033">MB_SYSTEMMODAL</font>
+</pre>
+
+<p>  Toutes les applications sont suspendues jusqu'&agrave; la r&eacute;ponse de l'utilisateur </p>
+
+<p> 
+<a name="msgboxmb_taskmodal"></a><a name="taskmodal"></a> </p>
+
+<!-- ..\include\std\win32\msgbox.e -->
+
+<a name="_6559_mb_taskmodal"></a><a name="mb_taskmodal"></a><h4>8.56.1.25 MB_TASKMODAL</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/win32/msgbox.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">msgbox</font>
+<font color="#0000FF">public constant </font><font color="#330033">MB_TASKMODAL</font>
+</pre>
+
+<p>  Semblable &agrave; MB_APPLMODAL </p>
+
+<p> 
+<a name="msgboxmb_yesno"></a><a name="yesno"></a> </p>
+
+<!-- ..\include\std\win32\msgbox.e -->
+
+<a name="_6561_mb_yesno"></a><a name="mb_yesno"></a><h4>8.56.1.26 MB_YESNO</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/win32/msgbox.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">msgbox</font>
+<font color="#0000FF">public constant </font><font color="#330033">MB_YESNO</font>
+</pre>
+
+<p>  La bo&icirc;te de message contient Oui et Non </p>
+
+<p> 
+<a name="msgboxmb_yesnocancel"></a><a name="yesnocancel"></a> </p>
+
+<!-- ..\include\std\win32\msgbox.e -->
+
+<a name="_6563_mb_yesnocancel"></a><a name="mb_yesnocancel"></a><h4>8.56.1.27 MB_YESNOCANCEL</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/win32/msgbox.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">msgbox</font>
+<font color="#0000FF">public constant </font><font color="#330033">MB_YESNOCANCEL</font>
+</pre>
+
+<p>  La bo&icirc;te de message contient Oui, Non et Annuler </p>
+
+<!-- ..\include\std\win32\msgbox.e -->
+
+<a name="_6564_returnvalueconstants"></a><a name="returnvalueconstants"></a><h3>8.56.2 Constantes de valeurs renvoy&eacute;es</h3>
+<p> valeurs possibles renvoy&eacute;es par MessageBox(). 0 signifie un &eacute;chec</p>
+
+<p> 
+<a name="msgboxidabort"></a> </p>
+
+<!-- ..\include\std\win32\msgbox.e -->
+
+<a name="_6566_idabort"></a><a name="idabort"></a><h4>8.56.2.1 IDABORT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/win32/msgbox.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">msgbox</font>
+<font color="#0000FF">public constant </font><font color="#330033">IDABORT</font>
+</pre>
+
+<p>  Le bouton Abandonner a &eacute;t&eacute; choisi. </p>
+
+<p> 
+<a name="msgboxidcancel"></a> </p>
+
+<!-- ..\include\std\win32\msgbox.e -->
+
+<a name="_6568_idcancel"></a><a name="idcancel"></a><h4>8.56.2.2 IDCANCEL</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/win32/msgbox.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">msgbox</font>
+<font color="#0000FF">public constant </font><font color="#330033">IDCANCEL</font>
+</pre>
+
+<p>  Le bouton Annuler a &eacute;t&eacute; choisi. </p>
+
+<p> 
+<a name="msgboxidignore"></a> </p>
+
+<!-- ..\include\std\win32\msgbox.e -->
+
+<a name="_6570_idignore"></a><a name="idignore"></a><h4>8.56.2.3 IDIGNORE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/win32/msgbox.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">msgbox</font>
+<font color="#0000FF">public constant </font><font color="#330033">IDIGNORE</font>
+</pre>
+
+<p>  Le bouton Ignorer a &eacute;t&eacute; choisi. </p>
+
+<p> 
+<a name="msgboxidno"></a> </p>
+
+<!-- ..\include\std\win32\msgbox.e -->
+
+<a name="_6572_idno"></a><a name="idno"></a><h4>8.56.2.4 IDNO</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/win32/msgbox.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">msgbox</font>
+<font color="#0000FF">public constant </font><font color="#330033">IDNO</font>
+</pre>
+
+<p>  Le bouton Non a &eacute;t&eacute; choisi. </p>
+
+<p> 
+<a name="msgboxidok"></a> </p>
+
+<!-- ..\include\std\win32\msgbox.e -->
+
+<a name="_6574_idok"></a><a name="idok"></a><h4>8.56.2.5 IDOK</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/win32/msgbox.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">msgbox</font>
+<font color="#0000FF">public constant </font><font color="#330033">IDOK</font>
+</pre>
+
+<p>  Le bouton OK a &eacute;t&eacute; choisi. </p>
+
+<p> 
+<a name="msgboxidretry"></a> </p>
+
+<!-- ..\include\std\win32\msgbox.e -->
+
+<a name="_6576_idretry"></a><a name="idretry"></a><h4>8.56.2.6 IDRETRY</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/win32/msgbox.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">msgbox</font>
+<font color="#0000FF">public constant </font><font color="#330033">IDRETRY</font>
+</pre>
+
+<p>  Le bouton R&eacute;essayer a &eacute;t&eacute; choisi. </p>
+
+<p> 
+<a name="msgboxidyes"></a> </p>
+
+<!-- ..\include\std\win32\msgbox.e -->
+
+<a name="_6578_idyes"></a><a name="idyes"></a><h4>8.56.2.7 IDYES</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/win32/msgbox.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">msgbox</font>
+<font color="#0000FF">public constant </font><font color="#330033">IDYES</font>
+</pre>
+
+<p>  Le bouton Oui a &eacute;t&eacute; choisi. </p>
+
+<!-- ..\include\std\win32\msgbox.e -->
+
+<a name="_6579_routines"></a><a name="routines"></a><h3>8.56.3 Routines</h3>
+<p> 
+<a name="msgboxmessage_box"></a><a name="box"></a> </p>
+
+<!-- ..\include\std\win32\msgbox.e -->
+
+<a name="_6581_message_box"></a><a name="message_box"></a><h4>8.56.3.1 message_box</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/win32/msgbox.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">msgbox</font>
+<font color="#0000FF">public function </font><font color="#330033">message_box</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">text, </font><font color="#0000FF">sequence </font><font color="#330033">title, </font><font color="#0000FF">object </font><font color="#330033">style</font><font color="#880033">)</font>
+</pre>
+
+<p>   Affiche une fen&ecirc;tre avec un titre, un message, des boutons et une ic&ocirc;ne, appel&eacute;e en g&eacute;n&eacute;ral bo&icirc;te de message.</p>
+
+<!-- ..\include\std\win32\msgbox.e -->
+
+<a name="_6582_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>text</tt>&nbsp;: une s&eacute;quence, le message &agrave; afficher
+</li><li><tt>title</tt>&nbsp;: une s&eacute;quence, le titre de la bo&icirc;te
+</li><li><tt>style</tt>&nbsp;: un objet d&eacute;finissant l'ic&ocirc;ne &eacute;ventuelle &agrave; afficher et les boutons propos&eacute;s.
+</li></ol>
+<!-- ..\include\std\win32\msgbox.e -->
+
+<a name="_6583_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>entier</strong>, le bouton cliqu&eacute; pour fermer la bo&icirc;te de message, ou 0 en cas d'&eacute;chec.</p>
+
+<!-- ..\include\std\win32\msgbox.e -->
+
+<a name="_6584_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Voir <a href="std_win32_msgbox.html#_6509_styleconstants">Constantes de style</a> ci-dessus pour toutes les valeurs possibles de <tt>style</tt>, et <a href="std_win32_msgbox.html#_6564_returnvalueconstants">Constantes de valeurs renvoy&eacute;es</a> pour le r&eacute;sultat. Si <tt>style</tt> est une s&eacute;quence, ses &eacute;l&eacute;ments sont combin&eacute;s par or.</p>
+
+<p> 
+<!-- ..\include\std\win32\sounds.e -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="euphoria_debug_debug.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Haut</a></td>
+									<td><a href="std_win32_sounds.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Outils fournis</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="euphoria_debug_debug.html">8.55 Outils de d&eacute;bogage</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="apiref.html">8 R&eacute;f&eacute;rence de l'API</a>
+									</td>
+									<td width="20%">
+										<a href="std_win32_sounds.html">8.57 Son sous Windows</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notes de version</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

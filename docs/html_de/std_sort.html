@@ -1,0 +1,540 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="de">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria-Handbuch</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			Suche nach dem Namen einer <b>Routine</b> oder <b>Konstante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_serialize.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Nach oben</a></td>
+									<td><a href="std_locale.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Mitgelieferte Werkzeuge</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_serialize.html">8.17 Serialisierung von Euphoria-Objekten</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="apiref.html">8 API-Referenz</a>
+									</td>
+									<td width="20%">
+										<a href="std_locale.html">8.19 Locale-Routinen</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Versionshinweise</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\include\std\sort.e -->
+
+<a name="_2884_sorting"></a><a name="sorting"></a><h2>8.18 Sortieren</h2>
+<p> <div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="std_sort.html#_2884_sorting">8.18 Sortieren</a></div>
+<div class="toc_3"><a href="std_sort.html#_2885_constants">8.18.1 Konstanten</a></div>
+<div class="toc_4"><a href="std_sort.html#_2887_ascending">8.18.1.1 ASCENDING</a></div>
+<div class="toc_4"><a href="std_sort.html#_2889_normal_order">8.18.1.2 NORMAL_ORDER</a></div>
+<div class="toc_4"><a href="std_sort.html#_2891_descending">8.18.1.3 DESCENDING</a></div>
+<div class="toc_4"><a href="std_sort.html#_2893_reverse_order">8.18.1.4 REVERSE_ORDER</a></div>
+<div class="toc_3"><a href="std_sort.html#_2894_routines">8.18.2 Routinen</a></div>
+<div class="toc_4"><a href="std_sort.html#_2896_sort">8.18.2.1 sort</a></div>
+<div class="toc_4"><a href="std_sort.html#_2903_custom_sort">8.18.2.2 custom_sort</a></div>
+<div class="toc_4"><a href="std_sort.html#_2912_sort_columns">8.18.2.3 sort_columns</a></div>
+<div class="toc_4"><a href="std_sort.html#_2919_merge">8.18.2.4 merge</a></div>
+<div class="toc_4"><a href="std_sort.html#_2926_insertion_sort">8.18.2.5 insertion_sort</a></div>
+</div>
+</div>
+</p>
+
+<!-- ..\include\std\sort.e -->
+
+<a name="_2885_constants"></a><a name="constants"></a><h3>8.18.1 Konstanten</h3>
+<p> 
+<a name="stdsortascending"></a> </p>
+
+<!-- ..\include\std\sort.e -->
+
+<a name="_2887_ascending"></a><a name="ascending"></a><h4>8.18.1.1 ASCENDING</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/sort.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">stdsort</font>
+<font color="#0000FF">public constant </font><font color="#330033">ASCENDING</font>
+</pre>
+
+<p>  Aufsteigende Sortierung, immer die Vorgabe.</p>
+
+<p> Wird eine Sequenz in der Reihenfolge <tt>ASCENDING</tt> sortiert, ist ihr erstes Element nach der Sortierreihenfolge das kleinste und ihr letztes das gr&ouml;&szlig;te</p>
+
+<p> 
+<a name="stdsortnormal_order"></a><a name="order"></a> </p>
+
+<!-- ..\include\std\sort.e -->
+
+<a name="_2889_normal_order"></a><a name="normal_order"></a><h4>8.18.1.2 NORMAL_ORDER</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/sort.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">stdsort</font>
+<font color="#0000FF">public constant </font><font color="#330033">NORMAL_ORDER</font>
+</pre>
+
+<p>  Die normale Sortierreihenfolge der benutzerdefinierten Vergleichsroutine. </p>
+
+<p> 
+<a name="stdsortdescending"></a> </p>
+
+<!-- ..\include\std\sort.e -->
+
+<a name="_2891_descending"></a><a name="descending"></a><h4>8.18.1.3 DESCENDING</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/sort.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">stdsort</font>
+<font color="#0000FF">public constant </font><font color="#330033">DESCENDING</font>
+</pre>
+
+<p>  Absteigende Sortierung, die Umkehrung von <tt>ASCENDING</tt>.</p>
+
+<p> 
+<a name="stdsortreverse_order"></a><a name="order"></a> </p>
+
+<!-- ..\include\std\sort.e -->
+
+<a name="_2893_reverse_order"></a><a name="reverse_order"></a><h4>8.18.1.4 REVERSE_ORDER</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/sort.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">stdsort</font>
+<font color="#0000FF">public constant </font><font color="#330033">REVERSE_ORDER</font>
+</pre>
+
+<p>  Kehrt die Reihenfolge um, die eine benutzerdefinierte Vergleichsroutine liefert. </p>
+
+<!-- ..\include\std\sort.e -->
+
+<a name="_2894_routines"></a><a name="routines"></a><h3>8.18.2 Routinen</h3>
+<p> 
+<a name="stdsortsort"></a> </p>
+
+<!-- ..\include\std\sort.e -->
+
+<a name="_2896_sort"></a><a name="sort"></a><h4>8.18.2.1 sort</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/sort.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">stdsort</font>
+<font color="#0000FF">public function </font><font color="#330033">sort</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">x, </font><font color="#0000FF">integer </font><font color="#330033">order = ASCENDING</font><font color="#880033">)</font>
+</pre>
+
+<p>   sortiert die Elemente einer Sequenz aufsteigend.</p>
+
+<!-- ..\include\std\sort.e -->
+
+<a name="_2897_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>x</tt> : Die zu sortierende Sequenz.
+</li><li><tt>order</tt> : die Sortierreihenfolge. Vorgabe ist <tt>ASCENDING</tt>.
+</li></ol>
+<!-- ..\include\std\sort.e -->
+
+<a name="_2898_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong>, eine aufsteigend sortierte Kopie der urspr&uuml;nglichen Sequenz</p>
+
+<!-- ..\include\std\sort.e -->
+
+<a name="_2899_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Die Elemente k&ouml;nnen Atome oder Sequenzen sein.</p>
+
+<p> Zum Vergleichen dient die Standardroutine <tt>compare</tt>. &bdquo;<tt>y</tt> ist gr&ouml;&szlig;er als <tt>x</tt>&ldquo; ist also definiert durch <tt>compare(y, x)=1</tt>.</p>
+
+<p> Diese Funktion verwendet den Shellsort-Algorithmus. Er ist nicht &bdquo;stabil&ldquo;, d. h. als gleich geltende Elemente k&ouml;nnen ihre Position zueinander &auml;ndern.</p>
+
+<!-- ..\include\std\sort.e -->
+
+<a name="_2900_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">constant </font><font color="#330033">student_ages = </font><font color="#880033">{</font><font color="#330033">18,21,16,23,17,16,20,20,19</font><font color="#880033">}</font>
+<font color="#0000FF">sequence </font><font color="#330033">sorted_ages </font>
+<font color="#330033">sorted_ages = sort</font><font color="#880033">( </font><font color="#330033">student_ages </font><font color="#880033">) </font>
+<font color="#FF0055">-- result is {16,16,17,18,19,20,20,21,23} </font>
+</pre>
+
+<!-- ..\include\std\sort.e -->
+
+<a name="_2901_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_search.html#_2274_compare">compare</a>, <a href="std_sort.html#_2903_custom_sort">custom_sort</a></p>
+
+<p> 
+<a name="stdsortcustom_sort"></a><a name="sort"></a> </p>
+
+<!-- ..\include\std\sort.e -->
+
+<a name="_2903_custom_sort"></a><a name="custom_sort"></a><h4>8.18.2.2 custom_sort</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/sort.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">stdsort</font>
+<font color="#0000FF">public function </font><font color="#330033">custom_sort</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">custom_compare, </font><font color="#0000FF">sequence </font><font color="#330033">x, </font><font color="#0000FF">object </font><font color="#330033">data = </font><font color="#993333">{}</font><font color="#330033">,</font>
+<font color="#0000FF">        integer </font><font color="#330033">order = NORMAL_ORDER</font><font color="#880033">)</font>
+</pre>
+
+<p>   sortiert die Elemente einer Sequenz nach einer benutzerdefinierten Reihenfolge.</p>
+
+<!-- ..\include\std\sort.e -->
+
+<a name="_2904_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>custom_compare</tt> : ein integer, die Routinen-ID der benutzerdefinierten Routine, die zwei Elemente der zu sortierenden Sequenz vergleicht.
+</li><li><tt>x</tt> : die Sequenz der zu sortierenden Elemente.
+</li><li><tt>data</tt> : ein Objekt: <tt>{}</tt> (keine eigenen Daten, Vorgabe), ein Atom oder eine nicht leere Sequenz.
+</li><li><tt>order</tt> : ein integer, entweder <tt>NORMAL_ORDER</tt> (Vorgabe) oder <tt>REVERSE_ORDER</tt>.
+</li></ol>
+<!-- ..\include\std\sort.e -->
+
+<a name="_2905_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong>, eine sortierte Kopie der urspr&uuml;nglichen Sequenz</p>
+
+<!-- ..\include\std\sort.e -->
+
+<a name="_2906_errors"></a><a name="errors"></a><h5>Fehler:</h5>
+<p> Entspricht der R&uuml;ckgabewert der benutzerdefinierten Routine nicht den Angaben im Abschnitt <em>Anmerkungen</em> unten, tritt ein Fehler auf.</p>
+
+<!-- ..\include\std\sort.e -->
+
+<a name="_2907_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5><ul><li>Benutzerdaten m&uuml;ssen entweder ein Atom oder eine Sequenz mit mindestens einem Element sein. <strong>HINWEIS</strong>: Nur das erste Element wird an die benutzerdefinierte Vergleichsroutine &uuml;bergeben, alle anderen werden ignoriert. Die Benutzerdaten werden ausschlie&szlig;lich weitergegeben und sonst weder verwendet noch gepr&uuml;ft.
+</li></ul><ul><li>Die benutzerdefinierte Routine muss als <em>Vergleichsergebnis</em> einen integer zur&uuml;ckgeben<ul><li>einen <strong>negativen</strong> Wert, wenn Objekt A vor Objekt B stehen muss
+</li><li>einen <strong>positiven</strong> Wert, wenn Objekt B vor Objekt A stehen muss
+</li><li>0 wenn die Reihenfolge keine Rolle spielt
+</li></ul>
+</li></ul>
+<p><div style="margin-left:2em"> <strong>HINWEIS:</strong> Bei <tt>order = REVERSE_ORDER</tt> kehrt sich die Bedeutung des R&uuml;ckgabewerts der benutzerdefinierten Routine um. Vorgabe ist <tt>order = NORMAL_ORDER</tt>; dann wird in der Reihenfolge sortiert, die die Vergleichsroutine liefert. </div></p>
+<ul><li>Ohne Benutzerdaten muss die benutzerdefinierte Routine zwei Objekte (A, B) akzeptieren und nur das <em>Vergleichsergebnis</em> zur&uuml;ckgeben.
+</li></ul><ul><li>Mit Benutzerdaten muss die benutzerdefinierte Routine drei Objekte (A, B , data) nehmen. Sie muss zur&uuml;ckgeben ...<ul><li>entweder einen integer, n&auml;mlich ein <em>Vergleichsergebnis</em>,
+</li><li>oder eine Sequenz mit zwei Elementen: einem <em>Vergleichsergebnis</em> und den aktualisierten Benutzerdaten f&uuml;r den n&auml;chsten Aufruf der benutzerdefinierten Routine.
+</li></ul>
+</li></ul><ul><li>Die Elemente von <tt>x</tt> k&ouml;nnen Atome oder Sequenzen sein. Jedes Mal, wenn beim Sortieren zwei Elemente verglichen werden m&uuml;ssen, wird die benutzerdefinierte Funktion aufgerufen, um die Reihenfolge zu bestimmen.
+</li></ul><ul><li>Diese Funktion verwendet den Shellsort-Algorithmus. Er ist nicht &bdquo;stabil&ldquo;, d. h. als gleich geltende Elemente k&ouml;nnen ihre Position zueinander &auml;ndern.
+</li></ul>
+<!-- ..\include\std\sort.e -->
+
+<a name="_2908_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">constant </font><font color="#330033">students = </font><font color="#880033">{</font><font color="#993333">{</font><font color="#330033">"Anne"</font><font color="#330033">,18</font><font color="#993333">}</font><font color="#330033">,   </font><font color="#993333">{</font><font color="#330033">"Bob"</font><font color="#330033">,21</font><font color="#993333">}</font><font color="#330033">,</font>
+<font color="#993333">                     {</font><font color="#330033">"Chris"</font><font color="#330033">,16</font><font color="#993333">}</font><font color="#330033">,  </font><font color="#993333">{</font><font color="#330033">"Diane"</font><font color="#330033">,23</font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#993333">                     {</font><font color="#330033">"Eddy"</font><font color="#330033">,17</font><font color="#993333">}</font><font color="#330033">,   </font><font color="#993333">{</font><font color="#330033">"Freya"</font><font color="#330033">,16</font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#993333">                     {</font><font color="#330033">"George"</font><font color="#330033">,20</font><font color="#993333">}</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">"Heidi"</font><font color="#330033">,20</font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#993333">                     {</font><font color="#330033">"Ian"</font><font color="#330033">,19</font><font color="#993333">}</font><font color="#880033">} </font>
+<font color="#0000FF">sequence </font><font color="#330033">sorted_byage </font>
+<font color="#0000FF">function </font><font color="#330033">byage</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">a, </font><font color="#0000FF">object </font><font color="#330033">b</font><font color="#880033">) </font>
+<font color="#FF0055"> ----- If the ages are the same, compare the names otherwise just compare ages. </font>
+<font color="#0000FF">    if equal</font><font color="#880033">(</font><font color="#330033">a</font><font color="#993333">[</font><font color="#330033">2</font><font color="#993333">]</font><font color="#330033">, b</font><font color="#993333">[</font><font color="#330033">2</font><font color="#993333">]</font><font color="#880033">) </font><font color="#0000FF">then </font>
+<font color="#0000FF">        return compare</font><font color="#880033">(</font><font color="#330033">upper</font><font color="#993333">(</font><font color="#330033">a</font><font color="#0000FF">[</font><font color="#330033">1</font><font color="#0000FF">]</font><font color="#993333">)</font><font color="#330033">, upper</font><font color="#993333">(</font><font color="#330033">b</font><font color="#0000FF">[</font><font color="#330033">1</font><font color="#0000FF">]</font><font color="#993333">)</font><font color="#880033">) </font>
+<font color="#0000FF">    end if </font>
+<font color="#0000FF">    return compare</font><font color="#880033">(</font><font color="#330033">a</font><font color="#993333">[</font><font color="#330033">2</font><font color="#993333">]</font><font color="#330033">, b</font><font color="#993333">[</font><font color="#330033">2</font><font color="#993333">]</font><font color="#880033">) </font>
+<font color="#0000FF">end function </font>
+
+<font color="#330033">sorted_byage = custom_sort</font><font color="#880033">( </font><font color="#0000FF">routine_id</font><font color="#993333">(</font><font color="#330033">"byage"</font><font color="#993333">)</font><font color="#330033">, students </font><font color="#880033">) </font>
+<font color="#FF0055">-- result is {{"Chris",16}, {"Freya",16}, </font>
+<font color="#FF0055">--            {"Eddy",17},  {"Anne",18}, </font>
+<font color="#FF0055">--            {"Ian",19},   {"George",20}, </font>
+<font color="#FF0055">--            {"Heidi",20}, {"Bob",21}, </font>
+<font color="#FF0055">--            {"Diane",23}} </font>
+
+<font color="#330033">sorted_byage = custom_sort</font><font color="#880033">( </font><font color="#0000FF">routine_id</font><font color="#993333">(</font><font color="#330033">"byage"</font><font color="#993333">)</font><font color="#330033">, students,, REVERSE_ORDER </font><font color="#880033">) </font>
+<font color="#FF0055">-- result is {{"Diane",23}, {"Bob",21}, </font>
+<font color="#FF0055">--            {"Heidi",20}, {"George",20}, </font>
+<font color="#FF0055">--            {"Ian",19},   {"Anne",18}, </font>
+<font color="#FF0055">--            {"Eddy",17},  {"Freya",16}, </font>
+<font color="#FF0055">--            {"Chris",16}} </font>
+<font color="#FF0055">-- </font>
+</pre>
+
+<!-- ..\include\std\sort.e -->
+
+<a name="_2909_example2"></a><a name="example2"></a><h5>Beispiel 2:</h5>
+<pre class="examplecode"><font color="#0000FF">constant </font><font color="#330033">students = </font><font color="#880033">{</font><font color="#993333">{</font><font color="#330033">"Anne"</font><font color="#330033">,</font><font color="#330033">"Baxter"</font><font color="#330033">,18</font><font color="#993333">}</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">"Bob"</font><font color="#330033">,</font><font color="#330033">"Palmer"</font><font color="#330033">,21</font><font color="#993333">}</font><font color="#330033">,</font>
+<font color="#993333">                     {</font><font color="#330033">"Chris"</font><font color="#330033">,</font><font color="#330033">"du Pont"</font><font color="#330033">,16</font><font color="#993333">}</font><font color="#330033">,</font><font color="#993333">{</font><font color="#330033">"Diane"</font><font color="#330033">,</font><font color="#330033">"Fry"</font><font color="#330033">,23</font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#993333">                     {</font><font color="#330033">"Eddy"</font><font color="#330033">,</font><font color="#330033">"Ammon"</font><font color="#330033">,17</font><font color="#993333">}</font><font color="#330033">,</font><font color="#993333">{</font><font color="#330033">"Freya"</font><font color="#330033">,</font><font color="#330033">"Brash"</font><font color="#330033">,16</font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#993333">                     {</font><font color="#330033">"George"</font><font color="#330033">,</font><font color="#330033">"Gungle"</font><font color="#330033">,20</font><font color="#993333">}</font><font color="#330033">,</font><font color="#993333">{</font><font color="#330033">"Heidi"</font><font color="#330033">,</font><font color="#330033">"Smith"</font><font color="#330033">,20</font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#993333">                     {</font><font color="#330033">"Ian"</font><font color="#330033">,</font><font color="#330033">"Sidebottom"</font><font color="#330033">,19</font><font color="#993333">}</font><font color="#880033">} </font>
+<font color="#0000FF">sequence </font><font color="#330033">sorted </font>
+<font color="#0000FF">function </font><font color="#330033">colsort</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">a, </font><font color="#0000FF">object </font><font color="#330033">b, </font><font color="#0000FF">sequence </font><font color="#330033">cols</font><font color="#880033">) </font>
+<font color="#0000FF">    integer </font><font color="#330033">sign </font>
+<font color="#0000FF">    for </font><font color="#330033">i = 1 </font><font color="#0000FF">to length</font><font color="#880033">(</font><font color="#330033">cols</font><font color="#880033">) </font><font color="#0000FF">do </font>
+<font color="#0000FF">        if </font><font color="#330033">cols</font><font color="#880033">[</font><font color="#330033">i</font><font color="#880033">] </font><font color="#330033">&lt; 0 </font><font color="#0000FF">then </font>
+<font color="#330033">            sign = -1 </font>
+<font color="#330033">            cols</font><font color="#880033">[</font><font color="#330033">i</font><font color="#880033">] </font><font color="#330033">= -cols</font><font color="#880033">[</font><font color="#330033">i</font><font color="#880033">] </font>
+<font color="#0000FF">        else </font>
+<font color="#330033">            sign = 1 </font>
+<font color="#0000FF">        end if </font>
+<font color="#0000FF">        if not equal</font><font color="#880033">(</font><font color="#330033">a</font><font color="#993333">[</font><font color="#330033">cols</font><font color="#0000FF">[</font><font color="#330033">i</font><font color="#0000FF">]</font><font color="#993333">]</font><font color="#330033">, b</font><font color="#993333">[</font><font color="#330033">cols</font><font color="#0000FF">[</font><font color="#330033">i</font><font color="#0000FF">]</font><font color="#993333">]</font><font color="#880033">) </font><font color="#0000FF">then </font>
+<font color="#0000FF">            return </font><font color="#330033">sign * </font><font color="#0000FF">compare</font><font color="#880033">(</font><font color="#330033">upper</font><font color="#993333">(</font><font color="#330033">a</font><font color="#0000FF">[</font><font color="#330033">cols</font><font color="#5500FF">[</font><font color="#330033">i</font><font color="#5500FF">]</font><font color="#0000FF">]</font><font color="#993333">)</font><font color="#330033">, upper</font><font color="#993333">(</font><font color="#330033">b</font><font color="#0000FF">[</font><font color="#330033">cols</font><font color="#5500FF">[</font><font color="#330033">i</font><font color="#5500FF">]</font><font color="#0000FF">]</font><font color="#993333">)</font><font color="#880033">) </font>
+<font color="#0000FF">        end if </font>
+<font color="#0000FF">    end for </font>
+
+<font color="#0000FF">    return </font><font color="#330033">0 </font>
+<font color="#0000FF">end function </font>
+
+<font color="#FF0055">-- Order is age:descending, Surname, Given Name </font>
+<font color="#0000FF">sequence </font><font color="#330033">column_order = </font><font color="#880033">{</font><font color="#330033">-3,2,1</font><font color="#880033">} </font>
+<font color="#330033">sorted = custom_sort</font><font color="#880033">( </font><font color="#0000FF">routine_id</font><font color="#993333">(</font><font color="#330033">"colsort"</font><font color="#993333">)</font><font color="#330033">, students, </font><font color="#993333">{</font><font color="#330033">column_order</font><font color="#993333">} </font><font color="#880033">) </font>
+<font color="#FF0055">-- result is </font>
+<font color="#880033">{ </font>
+<font color="#993333">    {</font><font color="#330033">"Diane"</font><font color="#330033">,</font><font color="#330033">"Fry"</font><font color="#330033">,23</font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#993333">    {</font><font color="#330033">"Bob"</font><font color="#330033">,</font><font color="#330033">"Palmer"</font><font color="#330033">,21</font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#993333">    {</font><font color="#330033">"George"</font><font color="#330033">,</font><font color="#330033">"Gungle"</font><font color="#330033">,20</font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#993333">    {</font><font color="#330033">"Heidi"</font><font color="#330033">,</font><font color="#330033">"Smith"</font><font color="#330033">,20</font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#993333">    {</font><font color="#330033">"Ian"</font><font color="#330033">,</font><font color="#330033">"Sidebottom"</font><font color="#330033">,19</font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#993333">    {</font><font color="#330033">"Anne"</font><font color="#330033">, </font><font color="#330033">"Baxter"</font><font color="#330033">, 18 </font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#993333">    {</font><font color="#330033">"Eddy"</font><font color="#330033">,</font><font color="#330033">"Ammon"</font><font color="#330033">,17</font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#993333">    {</font><font color="#330033">"Freya"</font><font color="#330033">,</font><font color="#330033">"Brash"</font><font color="#330033">,16</font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#993333">    {</font><font color="#330033">"Chris"</font><font color="#330033">,</font><font color="#330033">"du Pont"</font><font color="#330033">,16</font><font color="#993333">} </font>
+<font color="#880033">} </font>
+
+<font color="#330033">sorted = custom_sort</font><font color="#880033">( </font><font color="#0000FF">routine_id</font><font color="#993333">(</font><font color="#330033">"colsort"</font><font color="#993333">)</font><font color="#330033">, students, </font><font color="#993333">{</font><font color="#330033">column_order</font><font color="#993333">}</font><font color="#330033">, REVERSE_ORDER </font><font color="#880033">) </font>
+<font color="#FF0055">-- result is </font>
+<font color="#880033">{ </font>
+<font color="#993333">    {</font><font color="#330033">"Chris"</font><font color="#330033">,</font><font color="#330033">"du Pont"</font><font color="#330033">,16</font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#993333">    {</font><font color="#330033">"Freya"</font><font color="#330033">,</font><font color="#330033">"Brash"</font><font color="#330033">,16</font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#993333">    {</font><font color="#330033">"Eddy"</font><font color="#330033">,</font><font color="#330033">"Ammon"</font><font color="#330033">,17</font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#993333">    {</font><font color="#330033">"Anne"</font><font color="#330033">, </font><font color="#330033">"Baxter"</font><font color="#330033">, 18 </font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#993333">    {</font><font color="#330033">"Ian"</font><font color="#330033">,</font><font color="#330033">"Sidebottom"</font><font color="#330033">,19</font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#993333">    {</font><font color="#330033">"Heidi"</font><font color="#330033">,</font><font color="#330033">"Smith"</font><font color="#330033">,20</font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#993333">    {</font><font color="#330033">"George"</font><font color="#330033">,</font><font color="#330033">"Gungle"</font><font color="#330033">,20</font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#993333">    {</font><font color="#330033">"Bob"</font><font color="#330033">,</font><font color="#330033">"Palmer"</font><font color="#330033">,21</font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#993333">    {</font><font color="#330033">"Diane"</font><font color="#330033">,</font><font color="#330033">"Fry"</font><font color="#330033">,23</font><font color="#993333">} </font>
+<font color="#880033">} </font>
+</pre>
+
+<!-- ..\include\std\sort.e -->
+
+<a name="_2910_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_search.html#_2274_compare">compare</a>, <a href="std_sort.html#_2896_sort">sort</a></p>
+
+<p> 
+<a name="stdsortsort_columns"></a><a name="columns"></a> </p>
+
+<!-- ..\include\std\sort.e -->
+
+<a name="_2912_sort_columns"></a><a name="sort_columns"></a><h4>8.18.2.3 sort_columns</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/sort.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">stdsort</font>
+<font color="#0000FF">public function </font><font color="#330033">sort_columns</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">x, </font><font color="#0000FF">sequence </font><font color="#330033">column_list</font><font color="#880033">)</font>
+</pre>
+
+<p>   sortiert die Zeilen einer Sequenz nach einer benutzerdefinierten Spaltenreihenfolge.</p>
+
+<!-- ..\include\std\sort.e -->
+
+<a name="_2913_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>x</tt> : eine Sequenz mit den zu sortierenden Sequenzen.
+</li><li><tt>column_list</tt> : eine Liste von Spaltenindizes, nach denen <tt>x</tt> sortiert wird.
+</li></ol>
+<!-- ..\include\std\sort.e -->
+
+<a name="_2914_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong>, eine sortierte Kopie der urspr&uuml;nglichen Sequenz.</p>
+
+<!-- ..\include\std\sort.e -->
+
+<a name="_2915_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> <tt>x</tt> muss eine Sequenz von Sequenzen sein.</p>
+
+<p> Eine nicht vorhandene Spalte wird vor einer vorhandenen eingeordnet. So lassen sich auch Datens&auml;tze sortieren, die k&uuml;rzer sind als die Spaltenliste verlangt.</p>
+
+<p> Standardm&auml;&szlig;ig werden Spalten aufsteigend sortiert. F&uuml;r absteigende Sortierung machen Sie die Spaltennummer negativ.</p>
+
+<p> Diese Funktion verwendet den Shellsort-Algorithmus. Er ist nicht &bdquo;stabil&ldquo;, d. h. als gleich geltende Elemente k&ouml;nnen ihre Position zueinander &auml;ndern.</p>
+
+<!-- ..\include\std\sort.e -->
+
+<a name="_2916_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">sequence </font><font color="#330033">dirlist</font>
+<font color="#330033">dirlist = dir</font><font color="#880033">(</font><font color="#330033">"c:\\temp"</font><font color="#880033">) </font>
+<font color="#0000FF">sequence </font><font color="#330033">sorted </font>
+<font color="#FF0055">-- Order is Size:descending, Name </font>
+<font color="#330033">sorted = sort_columns</font><font color="#880033">( </font><font color="#330033">dirlist, </font><font color="#993333">{</font><font color="#330033">-D_SIZE, D_NAME</font><font color="#993333">} </font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\sort.e -->
+
+<a name="_2917_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_search.html#_2274_compare">compare</a>, <a href="std_sort.html#_2896_sort">sort</a></p>
+
+<p> 
+<a name="stdsortmerge"></a> </p>
+
+<!-- ..\include\std\sort.e -->
+
+<a name="_2919_merge"></a><a name="merge"></a><h4>8.18.2.4 merge</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/sort.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">stdsort</font>
+<font color="#0000FF">public function </font><font color="#330033">merge</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">a, </font><font color="#0000FF">sequence </font><font color="#330033">b, </font><font color="#0000FF">integer </font><font color="#330033">compfunc = - 1, </font><font color="#0000FF">object </font><font color="#330033">userdata = </font><font color="#330033">""</font><font color="#880033">)</font>
+</pre>
+
+<p>   mischt zwei vorsortierte Sequenzen zu einer einzigen.</p>
+
+<!-- ..\include\std\sort.e -->
+
+<a name="_2920_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>a</tt> : eine Sequenz mit vorsortierten Daten.
+</li><li><tt>b</tt> : eine Sequenz mit vorsortierten Daten.
+</li><li><tt>compfunc</tt> : ein integer, entweder -1 oder die Routinen-ID einer benutzerdefinierten Vergleichsfunktion.
+</li></ol>
+<!-- ..\include\std\sort.e -->
+
+<a name="_2921_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong> aus den gemischten Elementen von <tt>a</tt> und <tt>b</tt>.</p>
+
+<!-- ..\include\std\sort.e -->
+
+<a name="_2922_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5><ul><li>Ist <tt>a</tt> oder <tt>b</tt> nicht bereits sortiert, ist die Ergebnissequenz eventuell auch nicht sortiert.
+</li><li>Die Eingabesequenzen m&uuml;ssen nicht gleich gro&szlig; sein.
+</li><li>Die benutzerdefinierte Vergleichsfunktion muss zwei Objekte akzeptieren und einen integer zur&uuml;ckgeben: -1, wenn das erste vor dem zweiten stehen muss, 1, wenn es danach stehen muss, und 0, wenn die Reihenfolge keine Rolle spielt.
+</li></ul>
+<!-- ..\include\std\sort.e -->
+
+<a name="_2923_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">sequence </font><font color="#330033">X,Y</font>
+<font color="#330033">X = sort</font><font color="#880033">( </font><font color="#993333">{</font><font color="#330033">5,3,7,1,9,0</font><font color="#993333">} </font><font color="#880033">) </font><font color="#FF0055">--&gt; {0,1,3,5,7,9} </font>
+<font color="#330033">Y = sort</font><font color="#880033">( </font><font color="#993333">{</font><font color="#330033">6,8,10,2</font><font color="#993333">} </font><font color="#880033">) </font><font color="#FF0055">--&gt; {2,6,8,10} </font>
+<font color="#330033">? merge</font><font color="#880033">(</font><font color="#330033">X,Y</font><font color="#880033">) </font><font color="#FF0055">--&gt; {0,1,2,3,5,6,7,8,9,10} </font>
+</pre>
+
+<!-- ..\include\std\sort.e -->
+
+<a name="_2924_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_search.html#_2274_compare">compare</a>, <a href="std_sort.html#_2896_sort">sort</a></p>
+
+<p> 
+<a name="stdsortinsertion_sort"></a><a name="sort"></a> </p>
+
+<!-- ..\include\std\sort.e -->
+
+<a name="_2926_insertion_sort"></a><a name="insertion_sort"></a><h4>8.18.2.5 insertion_sort</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/sort.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">stdsort</font>
+<font color="#0000FF">public function </font><font color="#330033">insertion_sort</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">s, </font><font color="#0000FF">object </font><font color="#330033">e = </font><font color="#330033">""</font><font color="#330033">, </font><font color="#0000FF">integer </font><font color="#330033">compfunc = - 1,</font>
+<font color="#0000FF">        object </font><font color="#330033">userdata = </font><font color="#330033">""</font><font color="#880033">)</font>
+</pre>
+
+<p>   sortiert eine Sequenz und auf Wunsch ein weiteres Objekt zusammen.</p>
+
+<!-- ..\include\std\sort.e -->
+
+<a name="_2927_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>s</tt> : eine Sequenz mit den zu sortierenden Daten.
+</li><li><tt>e</tt> : ein Objekt. Ein Atom wird in <tt>s</tt> einsortiert. Bei einer nicht leeren Sequenz werden <tt>s</tt> und <tt>e</tt> unabh&auml;ngig voneinander mit <tt>insertion_sort</tt> sortiert, dann gemischt und zur&uuml;ckgegeben.
+</li><li><tt>compfunc</tt> : ein integer, entweder -1 oder die Routinen-ID einer benutzerdefinierten Vergleichsfunktion.
+</li></ol>
+<!-- ..\include\std\sort.e -->
+
+<a name="_2928_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong> aus den zusammen sortierten <tt>s</tt> und <tt>e</tt>.</p>
+
+<!-- ..\include\std\sort.e -->
+
+<a name="_2929_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5><ul><li>Diese Routine ist meist viel schneller als die Standardsortierung, wenn <tt>s</tt> und <tt>e</tt> bereits (weitgehend) sortiert sind. So k&ouml;nnen Sie zum Beispiel schnell etwas in eine sortierte Liste einf&uuml;gen.
+</li><li>Die Eingabesequenzen m&uuml;ssen nicht gleich gro&szlig; sein.
+</li><li>Die benutzerdefinierte Vergleichsfunktion muss zwei Objekte akzeptieren und einen integer zur&uuml;ckgeben: -1, wenn das erste vor dem zweiten stehen muss, 1, wenn es danach stehen muss, und 0, wenn die Reihenfolge keine Rolle spielt.
+</li></ul>
+<!-- ..\include\std\sort.e -->
+
+<a name="_2930_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">sequence </font><font color="#330033">X = </font><font color="#880033">{}</font>
+<font color="#0000FF">while </font><font color="#330033">true </font><font color="#0000FF">do </font>
+<font color="#330033">   newdata = get_data</font><font color="#880033">() </font>
+<font color="#0000FF">   if compare</font><font color="#880033">(</font><font color="#330033">-1, newdata</font><font color="#880033">) </font><font color="#0000FF">then </font>
+<font color="#0000FF">      exit </font>
+<font color="#0000FF">   end if </font>
+<font color="#330033">   X = insertion_sort</font><font color="#880033">(</font><font color="#330033">X, newdata</font><font color="#880033">) </font>
+<font color="#330033">   process</font><font color="#880033">(</font><font color="#330033">new_data</font><font color="#880033">) </font>
+<font color="#0000FF">end while </font>
+</pre>
+
+<!-- ..\include\std\sort.e -->
+
+<a name="_2931_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_search.html#_2274_compare">compare</a>, <a href="std_sort.html#_2896_sort">sort</a>, <a href="std_sort.html#_2919_merge">merge</a></p>
+
+<p> 
+<!-- ..\include\std\locale.e -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_serialize.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Nach oben</a></td>
+									<td><a href="std_locale.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Mitgelieferte Werkzeuge</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_serialize.html">8.17 Serialisierung von Euphoria-Objekten</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="apiref.html">8 API-Referenz</a>
+									</td>
+									<td width="20%">
+										<a href="std_locale.html">8.19 Locale-Routinen</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Versionshinweise</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="es">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria: el manual</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			b&uacute;squeda por nombre de <b>rutina</b> o de <b>constante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="eudoc.html"><img src="images/prev.png" /></a></td>
+									<td><a href="tools.html">Arriba</a></td>
+									<td><a href="dis.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Contenido</a></td>
+									<td><a href="key_index.html">&Iacute;ndice</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="miniguide.html">6 Minigu&iacute;as</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="eudoc.html">7.2 EuDOC: herramienta de documentaci&oacute;n de c&oacute;digo fuente</a>
+									</td>
+									<td width="20%">
+										Arriba: <a href="tools.html">7 Herramientas incluidas</a>
+									</td>
+									<td width="20%">
+										<a href="dis.html">7.4 EuDis: desensamblar c&oacute;digo de Euphoria</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="apiref.html">8 Referencia de la API</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\docs\edx.txt -->
+
+<a name="_651_edxdemonstrationcodeeditor"></a><a name="edxdemonstrationcodeeditor"></a><h2>7.3 Edx: editor de c&oacute;digo de demostraci&oacute;n</h2>
+<p> <div style="margin-left:2em"><div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="edx.html#_651_edxdemonstrationcodeeditor">7.3 Edx: editor de c&oacute;digo de demostraci&oacute;n</a></div>
+<div class="toc_3"><a href="edx.html#_652_introduction">7.3.1 Introducci&oacute;n</a></div>
+<div class="toc_3"><a href="edx.html#_653_summary">7.3.2 Resumen</a></div>
+<div class="toc_3"><a href="edx.html#_654_specialkeys">7.3.3 Teclas especiales</a></div>
+<div class="toc_3"><a href="edx.html#_655_escapecommands">7.3.4 &Oacute;rdenes de escape</a></div>
+<div class="toc_3"><a href="edx.html#_656_recallingpreviousstrings">7.3.5 Recuperar cadenas anteriores</a></div>
+<div class="toc_3"><a href="edx.html#_657_cuttingandpasting">7.3.6 Cortar y pegar</a></div>
+<div class="toc_3"><a href="edx.html#_658_usingtabs">7.3.7 Usar tabuladores</a></div>
+<div class="toc_3"><a href="edx.html#_659_longlines">7.3.8 L&iacute;neas largas</a></div>
+<div class="toc_3"><a href="edx.html#_660_maximumfilesize">7.3.9 Tama&ntilde;o m&aacute;ximo de archivo</a></div>
+<div class="toc_3"><a href="edx.html#_661_nontextfiles">7.3.10 Archivos que no son de texto</a></div>
+<div class="toc_3"><a href="edx.html#_662_lineterminator">7.3.11 Fin de l&iacute;nea</a></div>
+<div class="toc_3"><a href="edx.html#_663_sourcecode">7.3.12 C&oacute;digo fuente</a></div>
+</div>
+</div>
+</p>
+</div>
+<!-- ..\docs\edx.txt -->
+
+<a name="_652_introduction"></a><a name="introduction"></a><h3>7.3.1 Introducci&oacute;n</h3>
+<p> Euphoria incluye un pr&aacute;ctico editor en modo de texto, <strong><tt>edx</tt></strong>, escrito por completo en Euphoria. </p>
+
+<p> Aunque <tt>edx</tt> est&aacute; pensado como programa de demostraci&oacute;n, a muchas personas les resulta c&oacute;modo para editar y examinar programas peque&ntilde;os.</p>
+
+<!-- ..\docs\edx.txt -->
+
+<a name="_653_summary"></a><a name="summary"></a><h3>7.3.2 Resumen</h3>
+<p> Uso:</p>
+<ol><li><tt>edx nombre_de_archivo</tt>
+</li><li><tt>edx</tt>
+</li></ol>
+<p>Despu&eacute;s de cualquier error, basta con escribir <tt>edx</tt>: el editor se abre en la l&iacute;nea y columna donde se detect&oacute; el error. El mensaje de error aparece en la parte superior de la pantalla.</p>
+
+<p> Los archivos relacionados con Euphoria se muestran en color; los dem&aacute;s archivos de texto, en monocromo. Si el color no cambia como espera, sabr&aacute; que ha escrito algo mal. Las palabras clave son azules. Los nombres de las rutinas incorporadas en el int&eacute;rprete aparecen en magenta. Las cadenas son verdes, los comentarios rojos y casi todo el resto, negro. Los par&eacute;ntesis emparejados (en la misma l&iacute;nea) tienen el mismo color. Puede cambiar estos colores y varios otros par&aacute;metros de <strong>edx</strong>. V&eacute;anse los <em>par&aacute;metros modificables por el usuario</em> cerca del principio de <tt>edx.ex</tt>.</p>
+
+<p> Las teclas de flecha mueven el cursor a la izquierda, a la derecha, arriba o abajo. La mayor&iacute;a de los dem&aacute;s caracteres se insertan de inmediato en el archivo.</p>
+
+<p> En Windows puede <em>asociar</em> varios tipos de archivos a <tt>edx.bat</tt>. Entonces se abre <strong>edx</strong> al hacer <em>doble clic</em> en ellos, por ejemplo <tt>.e, .pro, .doc</tt>, etc. Los archivos principales de Euphoria que terminan en <tt>.ex</tt>, <tt>.exd</tt> o <tt>.exw</tt> conviene asociarlos mejor a <tt>eui.exe</tt>, <tt>euid.exe</tt> o <tt>euiw.exe</tt>, respectivamente.</p>
+
+<p> <strong>edx</strong> es un editor de texto con varios archivos y ventanas. <em>Esc c</em> divide la pantalla para que pueda ver y editar hasta diez archivos a la vez, y cortar y pegar entre ellos. Tambi&eacute;n puede usar varias ventanas para ver y editar distintas partes de un mismo archivo.</p>
+
+<!-- ..\docs\edx.txt -->
+
+<a name="_654_specialkeys"></a><a name="specialkeys"></a><h3>7.3.3 Teclas especiales</h3>
+<p> Algunas teclas del PC no funcionan en una consola de texto de Linux, FreeBSD o Windows, ni en Telnet, y otras no funcionan en un xterm bajo X windows. Se ofrecen teclas alternativas. En algunos casos quiz&aacute; deba editar <tt>edx.ex</tt> para asignar la tecla deseada a la funci&oacute;n deseada. Por ejemplo, quiz&aacute; tenga que usar <em>C-t</em> y <em>C-b</em> en lugar de <em>C-Home</em> y <em>C-End</em>.</p>
+<table><tr><td> Supr    </td>
+<td> Borra el car&aacute;cter actual, sobre el cursor </td>
+</tr>
+<tr><td> Retroceso </td>
+<td> Mueve el cursor a la izquierda y borra un car&aacute;cter </td>
+</tr>
+<tr><td> Ctrl-Supr  </td>
+<td> Borra la l&iacute;nea actual (no disponible en todas las plataformas) </td>
+</tr>
+<tr><td> C-d       </td>
+<td> Borra la l&iacute;nea actual (igual que C-Delete) </td>
+</tr>
+<tr><td> Insert    </td>
+<td> vuelve a insertar la serie anterior de borrados antes de la l&iacute;nea o el car&aacute;cter actual </td>
+</tr>
+<tr><td> Ctrl-Izquierda    </td>
+<td> Va al principio de la palabra anterior. En <em>Unix</em> use C-l </td>
+</tr>
+<tr><td> Ctrl-Derecha   </td>
+<td> Va al principio de la palabra siguiente. En <em>Unix</em> use C-r </td>
+</tr>
+<tr><td> Inicio      </td>
+<td> Va al principio de la l&iacute;nea actual </td>
+</tr>
+<tr><td> Fin       </td>
+<td> Va al final de la l&iacute;nea actual </td>
+</tr>
+<tr><td> Ctrl-Inicio    </td>
+<td> Va al principio del archivo (solo euid.exe; en los dem&aacute;s use C-t) </td>
+</tr>
+<tr><td> Ctrl-Fin     </td>
+<td> Va al final del archivo (solo euid.exe; en los dem&aacute;s use C-b) </td>
+</tr>
+<tr><td> Re P&aacute;g      </td>
+<td> Sube una pantalla. En <em>Unix</em> use C-u </td>
+</tr>
+<tr><td> Av P&aacute;g      </td>
+<td> Baja una pantalla. En <em>Unix</em> use C-p </td>
+</tr>
+<tr><td> F1..F10   </td>
+<td> Selecciona otra ventana. Las ventanas se numeran de arriba abajo; la superior es <em>F1</em> </td>
+</tr>
+<tr><td> F12       </td>
+<td> Tecla que puede definir el usuario (v&eacute;ase <tt>CUSTOM_KEYSTROKES</tt> cerca del principio de <tt>ed.ex</tt>). Por defecto inserta <tt>--</tt> para un comentario de Euphoria </td>
+</tr>
+</table>
+
+<!-- ..\docs\edx.txt -->
+
+<a name="_655_escapecommands"></a><a name="escapecommands"></a><h3>7.3.4 &Oacute;rdenes de escape</h3>
+<p> Pulse y suelte la tecla <em>Esc</em> y despu&eacute;s pulse una de las siguientes teclas:</p>
+<table><tr><td> h </td>
+<td> Muestra el texto de ayuda del editor o de Euphoria. La pantalla se divide para que pueda ver a la vez su programa y la ayuda. </td>
+</tr>
+<tr><td> c </td>
+<td> &laquo;Clona&raquo; la ventana actual, es decir, crea una nueva ventana que al principio muestra el mismo archivo en la misma posici&oacute;n. El tama&ntilde;o de todas las ventanas se ajusta para dejar sitio a la nueva. Quiz&aacute; quiera usar <strong>Esc l</strong> para tener m&aacute;s l&iacute;neas en pantalla. Cada ventana se desplaza de forma independiente y tiene su propia barra de men&uacute;. Los cambios que haga en un archivo solo aparecen al principio en la ventana actual. Cuando pulse una <strong>tecla F</strong> para seleccionar otra ventana, aparecer&aacute;n tambi&eacute;n en ella. Con <strong>Esc n</strong> puede abrir otro archivo en cualquier ventana. </td>
+</tr>
+<tr><td> q </td>
+<td> Cierra (borra) la ventana actual y sale del editor si no quedan m&aacute;s. Recibe un aviso si es la &uacute;ltima ventana en la que se edita un archivo modificado. Las ventanas restantes reciben m&aacute;s espacio. </td>
+</tr>
+<tr><td> s </td>
+<td> Guarda el archivo que se edita en la ventana actual y despu&eacute;s la cierra como <strong>Esc q</strong>. </td>
+</tr>
+<tr><td> w </td>
+<td> Guarda el archivo sin cerrar la ventana. </td>
+</tr>
+<tr><td> e </td>
+<td> Guarda el archivo y despu&eacute;s lo ejecuta con <tt>euid</tt>, <tt>euiw</tt> o <tt>eui</tt>. Cuando termina el programa se oye un pitido. Pulse <em>Entrar</em> para volver al editor. Puede no funcionar si queda muy poca memoria extendida. No se pueden pasar argumentos de l&iacute;nea de comandos al programa. </td>
+</tr>
+<tr><td> d </td>
+<td> Ejecuta una orden del sistema operativo. Despu&eacute;s del pitido, pulse <em>Entrar</em> para volver al editor. Tambi&eacute;n podr&iacute;a usar esta orden para editar otro archivo y volver, pero probablemente <em>Esc c</em> es m&aacute;s c&oacute;modo. </td>
+</tr>
+<tr><td> n </td>
+<td> Empieza a editar otro archivo en la ventana actual. Las l&iacute;neas y caracteres borrados y las cadenas de b&uacute;squeda est&aacute;n disponibles en &eacute;l. Debe escribir la ruta del archivo. Tambi&eacute;n puede arrastrar un nombre de archivo desde una ventana del administrador de archivos de Windows hasta la ventana de consola de <tt>edx</tt>; as&iacute; se escribe la ruta completa. </td>
+</tr>
+<tr><td> f </td>
+<td> Busca la siguiente aparici&oacute;n de una cadena en la ventana actual. Al escribir una cadena nueva se puede elegir si se distinguen may&uacute;sculas y min&uacute;sculas. Pulse <em>y</em> si deben coincidir. Siga pulsando <em>Entrar</em> para encontrar m&aacute;s apariciones. Cualquier otra tecla detiene la b&uacute;squeda. Para buscar desde el principio, pulse <em>C-Home</em> antes de <em>Esc f</em>. Si no escribe nada, se busca la cadena por defecto, que aparece entre comillas dobles. </td>
+</tr>
+<tr><td> r </td>
+<td> Sustituye globalmente una cadena por otra. Funciona como la orden <em>Esc f</em>. Siga pulsando <em>Entrar</em> para continuar sustituyendo. Tenga cuidado: <em>no se puede saltar una posible sustituci&oacute;n.</em> </td>
+</tr>
+<tr><td> l </td>
+<td> Cambia el n&uacute;mero de l&iacute;neas de la pantalla. Solo se permiten ciertos valores, seg&uacute;n su tarjeta de v&iacute;deo. Muchas permiten 25, 28, 43 y 50 l&iacute;neas. En una consola de texto de <em>Unix</em> solo dispone del n&uacute;mero de l&iacute;neas existente (normalmente 25). En una ventana de terminal xterm de <em>Unix</em>, <tt>edx</tt> usa el n&uacute;mero de l&iacute;neas disponible al iniciarse. Cambiar el tama&ntilde;o de la ventana despu&eacute;s de iniciar <tt>edx</tt> no tiene efecto. </td>
+</tr>
+<tr><td> m </td>
+<td> Muestra los cambios hechos hasta el momento. El b&uacute;fer de edici&oacute;n actual se guarda como <tt>editbuff.tmp</tt> y se compara con el archivo del disco mediante la orden <tt>fc</tt> de Windows o la orden <tt>diff</tt> de Linux/FreeBSD. <em>Esc m</em> es muy &uacute;til cuando quiere salir del editor y no recuerda qu&eacute; ha cambiado o si conviene guardarlo. Tambi&eacute;n sirve cuando ha cometido un error al editar y quiere ver el texto original. </td>
+</tr>
+<tr><td> <em>ddd</em> </td>
+<td> Va a la l&iacute;nea n&uacute;mero <em>ddd</em>. P. ej., <em>Esc 1023 Entrar</em> va a la l&iacute;nea 1023 del archivo.</td>
+</tr>
+<tr><td> CR </td>
+<td> <em>Esc retorno de carro</em>, es decir, <em>Esc Entrar</em>, indica el nombre del archivo actual, la l&iacute;nea y el car&aacute;cter donde est&aacute;, y si el archivo se ha modificado desde la &uacute;ltima vez que se guard&oacute;. Si pulsa <em>Esc</em> y cambia de idea, puede pulsar simplemente <em>Entrar</em>, sin consecuencias, para seguir editando. </td>
+</tr>
+</table>
+
+<!-- ..\docs\edx.txt -->
+
+<a name="_656_recallingpreviousstrings"></a><a name="recallingpreviousstrings"></a><h3>7.3.5 Recuperar cadenas anteriores</h3>
+<p> Las &oacute;rdenes <em>Esc n</em>, <em>Esc d</em>, <em>Esc r</em> y <em>Esc f</em> piden una cadena. Puede recuperar y editar esas cadenas como en la l&iacute;nea de comandos. Pulse la flecha hacia arriba o hacia abajo para recorrer las que escribi&oacute; antes para esa orden, y ed&iacute;telas con las flechas izquierda y derecha y la tecla Supr. Pulse Entrar para enviar la cadena.</p>
+
+<!-- ..\docs\edx.txt -->
+
+<a name="_657_cuttingandpasting"></a><a name="cuttingandpasting"></a><h3>7.3.6 Cortar y pegar</h3>
+<p> Cuando borra con <em>C-Delete</em> (o <em>C-d</em>) varias l&iacute;neas seguidas, o con <em>Delete</em> varios caracteres seguidos, crea un &laquo;b&uacute;fer de borrado&raquo; con lo que acaba de borrar. Puede volver a insertarlo moviendo el cursor y pulsando <em>Insert</em>.</p>
+
+<p> Cada vez que se mueve y empieza a borrar en otro lugar, se crea un nuevo b&uacute;fer de borrado y se pierde el anterior. Por ejemplo, corte varias <em>l&iacute;neas</em> con <em>C-Delete</em>. Despu&eacute;s mueva el cursor adonde quiera pegarlas y pulse <em>Insert</em>. Si quiere copiar las l&iacute;neas sin perder el texto original, b&oacute;rrelas primero con <em>C-Delete</em> y pulse de inmediato <em>Insert</em> para volver a insertarlas. Despu&eacute;s vaya a otro lugar y pulse <em>Insert</em> para insertarlas de nuevo, tantas veces como quiera. Tambi&eacute;n puede borrar con <em>Delete</em> varios <em>caracteres</em> sueltos, mover el cursor y pegarlos en otro lugar. Pulse <em>Insert</em> justo despu&eacute;s de borrar si quiere copiar sin quitar los caracteres originales.</p>
+
+<p> Cuando tenga un b&uacute;fer de borrado, puede abrir otro archivo con <em>Esc n</em> o pulsar una <em>tecla F</em> para seleccionar otra ventana de edici&oacute;n. All&iacute; puede insertar el b&uacute;fer.</p>
+
+<!-- ..\docs\edx.txt -->
+
+<a name="_658_usingtabs"></a><a name="usingtabs"></a><h3>7.3.7 Usar tabuladores</h3>
+<p> El ancho normal del <em>tabulador</em> es de 8 espacios. El editor supone tab=8 para la mayor&iacute;a de los archivos. Pero al editar un programa es m&aacute;s c&oacute;modo que un tabulador equivalga a la sangr&iacute;a que usted prefiera. Por eso los tabuladores son de cuatro espacios al editar archivos de Euphoria (o .c, .h o .bas). El editor convierte de tab=8 a tab=4 al leer su archivo de <em>programa</em> y de nuevo a tab=8 al guardarlo. As&iacute; el archivo sigue siendo compatible con el mundo de tab=8.</p>
+
+<p> Si prefiere otro n&uacute;mero de espacios de sangr&iacute;a, cambie la l&iacute;nea del principio de <tt>edx.ex</tt> que dice "<tt>constant PROG_INDENT = 4</tt>".</p>
+
+<!-- ..\docs\edx.txt -->
+
+<a name="_659_longlines"></a><a name="longlines"></a><h3>7.3.8 L&iacute;neas largas</h3>
+<p> Las l&iacute;neas que sobrepasan el borde derecho de la pantalla se marcan con un car&aacute;cter en <em>v&iacute;deo inverso</em> en la columna 80. Le avisa de que hay m&aacute;s texto que no se ve. Puede mover el cursor m&aacute;s all&aacute; de la columna 80. La pantalla se desplaza a la izquierda o a la derecha para que siempre se vea el cursor.</p>
+
+<!-- ..\docs\edx.txt -->
+
+<a name="_660_maximumfilesize"></a><a name="maximumfilesize"></a><h3>7.3.9 Tama&ntilde;o m&aacute;ximo de archivo</h3>
+<p> Como cualquier programa de Euphoria, <tt>edx</tt> puede usar toda la memoria de su m&aacute;quina. Puede editar archivos enormes y, salvo que haya intercambio con el disco, la mayor&iacute;a de las operaciones son muy r&aacute;pidas.</p>
+
+<!-- ..\docs\edx.txt -->
+
+<a name="_661_nontextfiles"></a><a name="nontextfiles"></a><h3>7.3.10 Archivos que no son de texto</h3>
+<p> <tt>edx</tt> est&aacute; pensado para editar archivos de texto puro, aunque puede usarlo para ver otros. Al leer un archivo, <tt>edx</tt> sustituye ciertos caracteres no imprimibles (menores que ASCII 14) por ASCII 254, un cuadradito. <em>Si intenta guardar un archivo que no es de texto, recibe un aviso.</em> Como <tt>edx</tt> abre todos los archivos como &laquo;texto&raquo;, un car&aacute;cter <em>control-z</em> (26) dentro de un archivo le parece el <em>final del archivo</em>.</p>
+
+<!-- ..\docs\edx.txt -->
+
+<a name="_662_lineterminator"></a><a name="lineterminator"></a><h3>7.3.11 Fin de l&iacute;nea</h3>
+<p> En <em>Unix</em>, el fin de l&iacute;nea es simplemente <tt>\n</tt>. En <em>Windows</em>, las l&iacute;neas de los archivos de texto terminan en <tt>\r\n</tt>. Si copia un archivo de <em>Windows</em> a <em>Unix</em> e intenta modificarlo, <strong>edx</strong> le deja elegir entre conservar los finales <tt>\r\n</tt> o guardar el archivo con finales <tt>\n</tt>.</p>
+
+<!-- ..\docs\edx.txt -->
+
+<a name="_663_sourcecode"></a><a name="sourcecode"></a><h3>7.3.12 C&oacute;digo fuente</h3>
+<p> El c&oacute;digo fuente completo de este editor est&aacute; en <tt>bin\edx.ex</tt> y <tt>bin\syncolor.e</tt> . Puede mejorarlo libremente. Al principio de <tt>edx.ex</tt> hay una secci&oacute;n con par&aacute;metros de configuraci&oacute;n <em>modificables por el usuario</em>. En algunos entornos quiz&aacute; haya que ajustar los colores y el tama&ntilde;o del cursor.</p>
+
+<p> 
+<!-- ..\docs\dis.txt -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="eudoc.html"><img src="images/prev.png" /></a></td>
+									<td><a href="tools.html">Arriba</a></td>
+									<td><a href="dis.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Contenido</a></td>
+									<td><a href="key_index.html">&Iacute;ndice</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="miniguide.html">6 Minigu&iacute;as</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="eudoc.html">7.2 EuDOC: herramienta de documentaci&oacute;n de c&oacute;digo fuente</a>
+									</td>
+									<td width="20%">
+										Arriba: <a href="tools.html">7 Herramientas incluidas</a>
+									</td>
+									<td width="20%">
+										<a href="dis.html">7.4 EuDis: desensamblar c&oacute;digo de Euphoria</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="apiref.html">8 Referencia de la API</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

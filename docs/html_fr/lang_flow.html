@@ -1,0 +1,465 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="fr">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria&nbsp;: le manuel</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			recherche par nom de <b>routine</b> ou de <b>constante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="lang_loop.html"><img src="images/prev.png" /></a></td>
+									<td><a href="langref_index.html">Haut</a></td>
+									<td><a href="lang_short_circuit.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="using.html">3 Utiliser Euphoria</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="lang_loop.html">4.5 Instructions de boucle</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="langref_index.html">4 R&eacute;f&eacute;rence du langage</a>
+									</td>
+									<td width="20%">
+										<a href="lang_short_circuit.html">4.7 &Eacute;valuation en court-circuit</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="syntax_toc.html">5 Syntaxe formelle</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							 </p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_165_flowcontrolstatements"></a><a name="flowcontrolstatements"></a><h2>4.6 Instructions de contr&ocirc;le de flux</h2>
+<p> <div style="margin-left:2em"><div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="lang_flow.html#_165_flowcontrolstatements">4.6 Instructions de contr&ocirc;le de flux</a></div>
+<div class="toc_3"><a href="lang_flow.html#_166_exitstatement">4.6.1 Instruction exit</a></div>
+<div class="toc_3"><a href="lang_flow.html#_167_breakstatement">4.6.2 Instruction break</a></div>
+<div class="toc_3"><a href="lang_flow.html#_168_continuestatement">4.6.3 Instruction continue</a></div>
+<div class="toc_3"><a href="lang_flow.html#_169_retrystatement">4.6.4 Instruction retry</a></div>
+<div class="toc_3"><a href="lang_flow.html#_171_withentrystatement">4.6.5 Instruction with entry</a></div>
+<div class="toc_3"><a href="lang_flow.html#_172_gotostatement">4.6.6 Instruction goto</a></div>
+<div class="toc_3"><a href="lang_flow.html#_173_headerlabels">4.6.7 &Eacute;tiquettes d'en-t&ecirc;te</a></div>
+</div>
+</div>
+</p>
+</div>
+<p> Le flux d'ex&eacute;cution d'un programme est l'ordre dans lequel ses instructions sont ex&eacute;cut&eacute;es. Par d&eacute;faut, l'instruction suivante &agrave; ex&eacute;cuter est celle qui suit <em>physiquement</em> l'instruction courante.<br />
+Exemple&nbsp;: </p>
+
+<pre class="examplecode"><font color="#330033">a = b + c</font>
+<font color="#0000FF">printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"The result of adding %d and %d is %d"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">b,c,a</font><font color="#993333">}</font><font color="#880033">)</font>
+</pre>
+
+<p> Dans cet exemple, <tt>b</tt> est ajout&eacute; &agrave; <tt>c</tt>, le r&eacute;sultat est affect&eacute; &agrave; <tt>a</tt>, puis l'information est affich&eacute;e &agrave; l'&eacute;cran avec l'instruction <tt>printf</tt>.</p>
+
+<p> Souvent, cependant, l'ordre d'ex&eacute;cution doit diff&eacute;rer de l'ordre par d&eacute;faut. Euphoria poss&egrave;de plusieurs <em>instructions de contr&ocirc;le de flux</em> pour organiser cet ordre.</p>
+
+<p> Un ensemble d'instructions ex&eacute;cut&eacute;es dans leur ordre d'apparition s'appelle un <em>bloc</em>. Les blocs organisent bien le code en morceaux facilement identifiables. Il peut toutefois &ecirc;tre souhaitable de quitter un bloc avant sa fin ou de modifier l&eacute;g&egrave;rement le d&eacute;roulement normal.<br />
+
+<p> Les mots-cl&eacute;s de contr&ocirc;le de flux suivants sont disponibles.</p>
+
+<pre class="examplecode"><font color="#0000FF">break retry entry exit continue return goto end</font>
+</pre>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_166_exitstatement"></a><a name="exitstatement"></a><h3>4.6.1 Instruction exit</h3>
+<p> On sort d'une boucle avec le mot-cl&eacute; <strong>exit</strong>. Le flux quitte imm&eacute;diatement la boucle courante et reprend &agrave; la premi&egrave;re instruction suivant la fin de la boucle. </p>
+
+<pre class="examplecode"><font color="#0000FF">for </font><font color="#330033">i = a </font><font color="#0000FF">to </font><font color="#330033">b </font><font color="#0000FF">do</font>
+<font color="#330033">    c = i</font>
+<font color="#0000FF">    if </font><font color="#330033">doSomething</font><font color="#880033">(</font><font color="#330033">i</font><font color="#880033">) </font><font color="#330033">= 0 </font><font color="#0000FF">then</font>
+<font color="#0000FF">        exit </font><font color="#FF0055">-- Stop executing code inside the 'for' block.</font>
+<font color="#0000FF">    end if</font>
+<font color="#0000FF">end for</font>
+
+<font color="#FF0055">-- Flow restarts here.</font>
+<font color="#0000FF">if </font><font color="#330033">c = a </font><font color="#0000FF">then </font><font color="#330033">...</font>
+</pre>
+
+<p> Parfois, il faut quitter un bloc qui englobe le bloc courant. Euphoria offre deux moyens. Le plus s&ucirc;r pour la maintenance future est de nommer le bloc &agrave; quitter et d'indiquer ce nom dans l'instruction exit. L'autre est d'indiquer un nombre dans l'instruction exit, correspondant &agrave; la profondeur dont on veut sortir.</p>
+
+<p> Le nom d'un bloc est toujours une cha&icirc;ne litt&eacute;rale et rien d'autre. On ne peut pas utiliser dans une instruction exit une variable contenant ce nom. Le nom suit le mot-cl&eacute; <tt>label</tt>, juste avant le mot-cl&eacute; <tt>do</tt>.<br />
+Exemple&nbsp;: </p>
+
+<pre class="examplecode"><font color="#0000FF">integer </font><font color="#330033">b</font>
+<font color="#330033">  b = 0</font>
+<font color="#0000FF">  for </font><font color="#330033">i = 1 </font><font color="#0000FF">to </font><font color="#330033">20 </font><font color="#0000FF">label </font><font color="#330033">"main" </font><font color="#0000FF">do</font>
+<font color="#0000FF">    for </font><font color="#330033">j = 1 </font><font color="#0000FF">to </font><font color="#330033">20 </font><font color="#0000FF">do</font>
+<font color="#330033">      b  += i + j</font>
+<font color="#330033">      ? </font><font color="#880033">{</font><font color="#330033">i, j, b</font><font color="#880033">}</font>
+<font color="#0000FF">      if </font><font color="#330033">b &gt; 50 </font><font color="#0000FF">then</font>
+<font color="#330033">        b  = 0</font>
+<font color="#0000FF">        exit </font><font color="#330033">"main"</font>
+<font color="#0000FF">      end if</font>
+<font color="#0000FF">    end for</font>
+<font color="#0000FF">  end for</font>
+<font color="#330033">  ? b</font>
+</pre>
+
+<p> La sortie est ...</p>
+
+<pre class="examplecode"><font color="#880033">{</font><font color="#330033">1, 1,  2</font><font color="#880033">}</font>
+<font color="#880033">{</font><font color="#330033">1, 2,  5</font><font color="#880033">}</font>
+<font color="#880033">{</font><font color="#330033">1, 3,  9</font><font color="#880033">}</font>
+<font color="#880033">{</font><font color="#330033">1, 4, 14</font><font color="#880033">}</font>
+<font color="#880033">{</font><font color="#330033">1, 5, 20</font><font color="#880033">}</font>
+<font color="#880033">{</font><font color="#330033">1, 6, 27</font><font color="#880033">}</font>
+<font color="#880033">{</font><font color="#330033">1, 7, 35</font><font color="#880033">}</font>
+<font color="#880033">{</font><font color="#330033">1, 8, 44</font><font color="#880033">}</font>
+<font color="#880033">{</font><font color="#330033">1, 9, 54</font><font color="#880033">}</font>
+<font color="#330033">0</font>
+</pre>
+
+<p> <strong>exit "main"</strong> fait quitter au flux d'ex&eacute;cution le bloc <strong>for</strong> nomm&eacute; <em>main</em>.</p>
+
+<p> On obtiendrait la m&ecirc;me chose avec la forme <strong>exit N</strong> ...</p>
+
+<pre class="examplecode"><font color="#0000FF">integer </font><font color="#330033">b</font>
+<font color="#330033">  b = 0</font>
+<font color="#0000FF">for </font><font color="#330033">i = 1 </font><font color="#0000FF">to </font><font color="#330033">20 </font><font color="#0000FF">do</font>
+<font color="#0000FF">    for </font><font color="#330033">j = 1 </font><font color="#0000FF">to </font><font color="#330033">20 </font><font color="#0000FF">do</font>
+<font color="#330033">        b  += i + j</font>
+<font color="#330033">        ? </font><font color="#880033">{</font><font color="#330033">i, j, b</font><font color="#880033">}</font>
+<font color="#0000FF">        if </font><font color="#330033">b &gt; 50 </font><font color="#0000FF">then</font>
+<font color="#330033">            b  = 0</font>
+<font color="#0000FF">            exit </font><font color="#330033">2 </font><font color="#FF0055">-- exit 2 levels of depth</font>
+<font color="#0000FF">        end if</font>
+<font color="#0000FF">    end for</font>
+<font color="#0000FF">end for</font>
+
+<font color="#330033">? b</font>
+</pre>
+
+<p> Mais cette fa&ccedil;on demande plus d'attention lors des modifications&nbsp;: si la profondeur change, il faut aussi changer l'instruction <em>exit</em>.</p>
+
+<p> <dl>
+<dt>Remarque&nbsp;:
+</dt>
+<dd><tt>exit 0</tt> est une forme sp&eacute;ciale de <strong>exit N</strong>. Elle quitte tous les niveaux de boucle, quelle que soit la profondeur. L'ex&eacute;cution se poursuit apr&egrave;s la boucle la plus externe. De m&ecirc;me, <tt>exit -1</tt> quitte la deuxi&egrave;me boucle la plus externe, et ainsi de suite.</dd>
+</dl>
+Pour une maintenance plus facile et plus s&ucirc;re, pr&eacute;f&eacute;rez la forme avec &eacute;tiquette explicite. Les autres formes sont plus ou moins sensibles aux r&eacute;organisations du programme. Elles peuvent cependant &ecirc;tre plus commodes dans de petits programmes &eacute;ph&eacute;m&egrave;res, et c'est surtout pour cela qu'elles existent.</p>
+
+<p> Pour associer une cha&icirc;ne &agrave; un bloc de code, voir la section <a href="lang_flow.html#_173_headerlabels">&Eacute;tiquettes d'en-t&ecirc;te</a>.</p>
+
+<p> Un <strong>exit</strong> sans &eacute;tiquette ni nombre dans une <a href="lang_loop.html#_160_whilestatement">instruction while</a> ou une <a href="lang_loop.html#_164_forstatement">instruction for</a> termine imm&eacute;diatement cette boucle&nbsp;; l'ex&eacute;cution passe &agrave; la premi&egrave;re instruction apr&egrave;s la boucle.<br />
+Exemple&nbsp;: </p>
+
+<pre class="examplecode"><font color="#0000FF">for </font><font color="#330033">i = 1 </font><font color="#0000FF">to </font><font color="#330033">100 </font><font color="#0000FF">do</font>
+<font color="#0000FF">    if </font><font color="#330033">a</font><font color="#880033">[</font><font color="#330033">i</font><font color="#880033">] </font><font color="#330033">= x </font><font color="#0000FF">then</font>
+<font color="#330033">        location = i</font>
+<font color="#0000FF">        exit</font>
+<font color="#0000FF">    end if</font>
+<font color="#0000FF">end for</font>
+</pre>
+
+<p> Il est aussi assez courant de voir ceci&nbsp;:</p>
+
+<pre class="examplecode"><font color="#0000FF">constant </font><font color="#330033">TRUE = 1</font>
+
+<font color="#0000FF">while </font><font color="#330033">TRUE </font><font color="#0000FF">do</font>
+<font color="#330033">    ...</font>
+<font color="#0000FF">    if </font><font color="#330033">some_condition </font><font color="#0000FF">then</font>
+<font color="#0000FF">        exit</font>
+<font color="#0000FF">    end if</font>
+<font color="#330033">    ...</font>
+<font color="#0000FF">end while</font>
+</pre>
+
+<p> c'est-&agrave;-dire une boucle while &laquo;&nbsp;infinie&nbsp;&raquo; qui se termine en fait par une <strong>instruction exit</strong> &agrave; un endroit quelconque du corps de la boucle.</p>
+
+<p> <dl>
+<dt><strong>Remarque sur les performances&nbsp;:</strong>
+</dt>
+<dd>Euphoria optimise ce type de boucle. &Agrave; l'ex&eacute;cution, aucun test n'a lieu en haut de la boucle. Il y a seulement un saut inconditionnel de <strong>end while</strong> vers la premi&egrave;re instruction de la boucle.</dd>
+</dl>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_167_breakstatement"></a><a name="breakstatement"></a><h3>4.6.2 Instruction break</h3>
+<p> Fonctionne exactement comme l'<strong>instruction exit</strong>, mais s'applique aux <strong>instructions if</strong> ou <strong>instructions switch</strong> et non aux boucles. Exemple&nbsp;:</p>
+
+<pre class="examplecode"><font color="#0000FF">if </font><font color="#330033">s</font><font color="#880033">[</font><font color="#330033">1</font><font color="#880033">] </font><font color="#330033">= </font><font color="#330033">'E' </font><font color="#0000FF">then</font>
+<font color="#330033">    a = 3</font>
+<font color="#0000FF">    if </font><font color="#330033">s</font><font color="#880033">[</font><font color="#330033">2</font><font color="#880033">] </font><font color="#330033">= </font><font color="#330033">'u' </font><font color="#0000FF">then</font>
+<font color="#330033">        b = 1</font>
+<font color="#0000FF">        if </font><font color="#330033">s</font><font color="#880033">[</font><font color="#330033">3</font><font color="#880033">] </font><font color="#330033">= </font><font color="#330033">'p' </font><font color="#0000FF">then</font>
+<font color="#0000FF">            break </font><font color="#330033">0 </font><font color="#FF0055">-- leave topmost if block</font>
+<font color="#0000FF">        end if</font>
+<font color="#330033">        a = 2</font>
+<font color="#0000FF">    else</font>
+<font color="#330033">        b = 4</font>
+<font color="#0000FF">    end if</font>
+<font color="#0000FF">else</font>
+<font color="#330033">    a = 0</font>
+<font color="#330033">    b = 0</font>
+<font color="#0000FF">end if</font>
+</pre>
+
+<p> Ce code donne&nbsp;:</p>
+<ul><li>"Dur" -&gt; a=0 b=0
+</li><li>"Exe" -&gt; a=3 b=4
+</li><li>"Eux" -&gt;  a=2 b=1
+</li><li>"Eup" -&gt;  a=3 b=1
+</li></ul>
+<p>Les m&ecirc;mes param&egrave;tres facultatifs peuvent &ecirc;tre utilis&eacute;s avec l'instruction <strong>break</strong> qu'avec l'instruction <strong>exit</strong>, mais bien s&ucirc;r pour les blocs if et switch seulement, et non pour les boucles.</p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_168_continuestatement"></a><a name="continuestatement"></a><h3>4.6.3 Instruction continue</h3>
+<p> De m&ecirc;me, un seul mot-cl&eacute;, <strong>continue</strong>, permet de sauter le reste d'une it&eacute;ration. L'<strong>instruction continue</strong> poursuit l'ex&eacute;cution de la boucle concern&eacute;e en passant imm&eacute;diatement &agrave; l'it&eacute;ration suivante, c'est-&agrave;-dire en testant une condition (pour <strong>while</strong> et <strong>loop</strong>), ou en changeant l'indice de la boucle <strong>for</strong> et en v&eacute;rifiant qu'il est encore dans les limites.</p>
+
+<pre class="examplecode"><font color="#0000FF">for </font><font color="#330033">i = 3 </font><font color="#0000FF">to </font><font color="#330033">6 </font><font color="#0000FF">do</font>
+<font color="#330033">    ? i</font>
+<font color="#0000FF">    if </font><font color="#330033">i = 4 </font><font color="#0000FF">then</font>
+<font color="#0000FF">        puts</font><font color="#880033">(</font><font color="#330033">1,</font><font color="#330033">"(2)\n"</font><font color="#880033">)</font>
+<font color="#0000FF">        continue</font>
+<font color="#0000FF">    end if</font>
+<font color="#330033">    ? i * i</font>
+<font color="#0000FF">end for</font>
+</pre>
+
+<p> Ceci affiche 3, 9, 4, (2), 5 25, 6 36.</p>
+
+<pre class="examplecode"><font color="#0000FF">integer </font><font color="#330033">b</font>
+<font color="#330033">  b = 0</font>
+<font color="#0000FF">for </font><font color="#330033">i = 1 </font><font color="#0000FF">to </font><font color="#330033">20 </font><font color="#0000FF">label </font><font color="#330033">"main" </font><font color="#0000FF">do</font>
+<font color="#0000FF">    for </font><font color="#330033">j = 1 </font><font color="#0000FF">to </font><font color="#330033">20 </font><font color="#0000FF">do</font>
+<font color="#330033">        b  += i + j</font>
+<font color="#0000FF">        if </font><font color="#330033">b &gt; 50 </font><font color="#0000FF">then</font>
+<font color="#0000FF">            printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"%d "</font><font color="#330033">, b</font><font color="#880033">)</font>
+<font color="#330033">            b  = 0</font>
+<font color="#0000FF">            continue </font><font color="#330033">"main"</font>
+<font color="#0000FF">        end if</font>
+<font color="#0000FF">    end for</font>
+<font color="#0000FF">end for</font>
+
+<font color="#330033">? b</font>
+</pre>
+
+<p> Les m&ecirc;mes param&egrave;tres facultatifs que pour l'instruction <strong>exit</strong> s'appliquent &agrave; l'instruction <strong>continue</strong>.</p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_169_retrystatement"></a><a name="retrystatement"></a><h3>4.6.4 Instruction retry</h3>
+<p> L'<strong>instruction retry</strong> recommence l'it&eacute;ration courante de la boucle concern&eacute;e. Elle saute &agrave; la premi&egrave;re instruction de la boucle d&eacute;sign&eacute;e, sans rien tester ni augmenter l'indice de la boucle for.</p>
+
+<p> Normalement, un sous-bloc contenant une <strong>instruction retry</strong> contient aussi un autre mot-cl&eacute; de contr&ocirc;le de flux, sans quoi l'it&eacute;ration serait ex&eacute;cut&eacute;e sans fin.</p>
+
+<pre class="examplecode"><font color="#330033">errors = 0</font>
+<font color="#0000FF">for </font><font color="#330033">i = 1 </font><font color="#0000FF">to length</font><font color="#880033">(</font><font color="#330033">files_to_open</font><font color="#880033">) </font><font color="#0000FF">do</font>
+<font color="#330033">    fh = </font><font color="#0000FF">open</font><font color="#880033">(</font><font color="#330033">files_to_open</font><font color="#993333">[</font><font color="#330033">i</font><font color="#993333">]</font><font color="#330033">, </font><font color="#330033">"rb"</font><font color="#880033">)</font>
+<font color="#0000FF">    if </font><font color="#330033">fh=-1 </font><font color="#0000FF">then</font>
+<font color="#0000FF">        if </font><font color="#330033">errors &gt; 5 </font><font color="#0000FF">then</font>
+<font color="#0000FF">            exit</font>
+<font color="#0000FF">        else</font>
+<font color="#330033">            errors += 1</font>
+<font color="#0000FF">            retry</font>
+<font color="#0000FF">        end if</font>
+<font color="#0000FF">    end if</font>
+<font color="#330033">    file_handles</font><font color="#880033">[</font><font color="#330033">i</font><font color="#880033">] </font><font color="#330033">= fh</font>
+<font color="#0000FF">end for</font>
+</pre>
+
+<p> Comme <strong>retry</strong> ne change pas la valeur de i et tente d'ouvrir &agrave; nouveau le m&ecirc;me fichier, il faut un moyen de sortir de la boucle&nbsp;; c'est l'<strong>instruction exit</strong> qui le fournit.</p>
+
+<p> Les m&ecirc;mes param&egrave;tres facultatifs que pour l'instruction <strong>exit</strong> s'appliquent &agrave; l'instruction <strong>retry</strong>.</p>
+
+<p> 
+<a name="entry"></a> </p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_171_withentrystatement"></a><a name="withentrystatement"></a><h3>4.6.5 Instruction with entry</h3>
+<p> La premi&egrave;re it&eacute;ration d'une boucle est souvent un peu particuli&egrave;re. Certaines choses doivent &ecirc;tre faites avant le d&eacute;but de la boucle, donc avant l'instruction qui la commence. Mais tout aussi souvent, d'autres ne doivent pas ou n'ont pas &agrave; &ecirc;tre faites &agrave; ce stade d'initialisation. Le <strong>mot-cl&eacute; entry</strong> &eacute;vite de poser sans cesse des indicateurs qu'on oublie de mettre &agrave; jour. Placez simplement le mot-cl&eacute; <strong>entry</strong> &agrave; l'endroit o&ugrave; la premi&egrave;re it&eacute;ration doit commencer.</p>
+
+<pre class="examplecode"><font color="#0000FF">public function </font><font color="#330033">find_all</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">x, </font><font color="#0000FF">sequence </font><font color="#330033">source, </font><font color="#0000FF">integer </font><font color="#330033">from</font><font color="#880033">)</font>
+<font color="#0000FF">    sequence </font><font color="#330033">ret = </font><font color="#880033">{}</font>
+
+<font color="#0000FF">    while </font><font color="#330033">from &gt; 0 </font><font color="#0000FF">with entry do</font>
+<font color="#330033">        ret &amp;= from</font>
+<font color="#330033">        from += 1</font>
+<font color="#0000FF">    entry</font>
+<font color="#330033">        from = find_from</font><font color="#880033">(</font><font color="#330033">x, source, from</font><font color="#880033">)</font>
+<font color="#0000FF">    end while</font>
+
+<font color="#0000FF">    return </font><font color="#330033">ret</font>
+<font color="#0000FF">end function</font>
+</pre>
+
+<p> Au lieu d'effectuer un test initial, qui pourrait planter parce que from n'a pas encore de valeur, la premi&egrave;re it&eacute;ration saute &agrave; l'endroit o&ugrave; from est calcul&eacute;. Les it&eacute;rations suivantes sont normales. Pour souligner que la premi&egrave;re ne l'est pas, la clause entry doit &ecirc;tre ajout&eacute;e &agrave; l'en-t&ecirc;te de la boucle, apr&egrave;s la condition.</p>
+
+<p> L'instruction entry n'est pas prise en charge pour les boucles <tt>for</tt>, dont la structure est plus rigide que celle des boucles while ou loop.</p>
+
+<p> <dl>
+<dt>Remarque sur les boucles infinies.
+</dt>
+<dd>Avec <strong>eui.exe</strong> ou <strong>eui</strong>, Ctrl-C arr&ecirc;te toujours imm&eacute;diatement votre programme. Avec un <tt>euiw.exe</tt> qui n'a produit aucune sortie en console, il faut utiliser le gestionnaire de processus de <em>Windows</em> pour terminer l'application.</dd>
+</dl>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_172_gotostatement"></a><a name="gotostatement"></a><h3>4.6.6 Instruction goto</h3>
+<p> <tt>goto</tt> indique &agrave; l'ordinateur de reprendre l'ex&eacute;cution &agrave; un endroit qui ne suit pas l'instruction. Cet endroit s'appelle la <em>cible</em> de l'instruction. Elle doit se trouver dans la routine courante, ou dans le fichier courant hors de toute routine.</p>
+
+<p> La syntaxe est&nbsp;: </p>
+
+<pre class="examplecode"><font color="#0000FF">goto </font><font color="#330033">"label string"</font>
+</pre>
+
+<p> La cible d'une instruction <tt>goto</tt> peut &ecirc;tre n'importe quelle instruction <tt>label</tt> accessible&nbsp;: </p>
+
+<pre class="examplecode"><font color="#0000FF">label </font><font color="#330033">"label string"</font>
+</pre>
+
+<p> Les noms d'&eacute;tiquettes doivent &ecirc;tre des cha&icirc;nes constantes entre guillemets doubles. Ils peuvent contenir des caract&egrave;res interdits dans un identificateur Euphoria, puisqu'il s'agit d'une cha&icirc;ne ordinaire.</p>
+
+<p> Les <a href="lang_flow.html#_173_headerlabels">&Eacute;tiquettes d'en-t&ecirc;te</a> ne peuvent pas servir de cibles de goto.</p>
+
+<p> N'utilisez <tt>goto</tt> dans du code de production que si toutes ces conditions sont r&eacute;unies&nbsp;: </p>
+<ul><li>vous voulez poursuivre avec une instruction qui n'est pas la suivante&nbsp;;
+</li><li>les diverses constructions structur&eacute;es ne conviennent pas, ou tr&egrave;s maladroitement&nbsp;;
+</li><li>vous attendez un gain notable de vitesse ou de fiabilit&eacute; de ce saut direct&nbsp;;
+</li><li>le d&eacute;roulement du code reste n&eacute;anmoins compr&eacute;hensible pour une personne ext&eacute;rieure.
+</li></ul>
+<p>Au d&eacute;but du d&eacute;veloppement, il peut &ecirc;tre commode tant que le code n'est pas bien structur&eacute;. Mais la plupart des <tt>goto</tt> devraient se fondre dans des constructions structur&eacute;es d&egrave;s que le code m&ucirc;rit. Vous constaterez sans doute qu'un programme contenant des goto est en g&eacute;n&eacute;ral plus d&eacute;licat &agrave; modifier.</p>
+
+<p> Voici des situations o&ugrave; <tt>goto</tt> peut aider&nbsp;: </p>
+<ul><li>Une routine a plusieurs instructions return, et un traitement est n&eacute;cessaire avant le retour, d'o&ugrave; qu'il ait lieu. Il peut &ecirc;tre plus clair de sauter par goto &agrave; un point de retour unique et d'y faire le traitement.
+</li><li>Une instruction exit dans une boucle correspond &agrave; une sortie anticip&eacute;e, et le traitement normal qui suit la boucle n'est pas pertinent. Remplacer une instruction exit suivie de divers tests d'indicateurs par un seul goto peut aider.
+</li></ul>
+<p>Des noms d'&eacute;tiquettes explicites aident &eacute;norm&eacute;ment la maintenance. Leur contenu n'est soumis &agrave; aucune limite.</p>
+
+<p> Un goto vers l'int&eacute;rieur d'une port&eacute;e (un bloc if, une boucle for, ...) fait exactement cela. Certaines variables peuvent n'&ecirc;tre d&eacute;finies que dans cette port&eacute;e et avoir ou non des valeurs sens&eacute;es. Il revient au programmeur d'en tenir compte.</p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_173_headerlabels"></a><a name="headerlabels"></a><h3>4.6.7 &Eacute;tiquettes d'en-t&ecirc;te</h3>
+<p> Comme montr&eacute; dans la section sur les instructions de contr&ocirc;le de flux, la plupart peuvent avoir leur propre &eacute;tiquette. Pour en donner une, placez une clause <tt>label</tt> juste avant le mot-cl&eacute; qui termine l'en-t&ecirc;te (<tt>then</tt> / <tt>do</tt>).</p>
+
+<p> Une clause <tt>label</tt> se compose du mot-cl&eacute; <strong><tt>label</tt></strong> suivi d'une cha&icirc;ne litt&eacute;rale. La cha&icirc;ne est le nom de l'&eacute;tiquette.</p>
+
+<p> Exemples&nbsp;: </p>
+
+<pre class="examplecode"><font color="#0000FF">if </font><font color="#330033">n=0 </font><font color="#0000FF">label </font><font color="#330033">"an_if_block" </font><font color="#0000FF">then</font>
+<font color="#330033">    ...</font>
+<font color="#0000FF">end if</font>
+
+<font color="#0000FF">while </font><font color="#330033">TRUE </font><font color="#0000FF">label </font><font color="#330033">"a_while_block" </font><font color="#0000FF">do</font>
+<font color="#330033">    ...</font>
+<font color="#0000FF">end while</font>
+
+<font color="#0000FF">loop label </font><font color="#330033">"a_loop_block" </font><font color="#0000FF">do</font>
+<font color="#330033">    ...</font>
+<font color="#0000FF">   until </font><font color="#330033">TRUE</font>
+<font color="#0000FF">end loop</font>
+
+<font color="#0000FF">switch </font><font color="#330033">x </font><font color="#0000FF">label </font><font color="#330033">"a_switch_block" </font><font color="#0000FF">do</font>
+<font color="#330033">   ...</font>
+<font color="#0000FF">end switch</font>
+</pre>
+
+<p> <strong>Remarque</strong>&nbsp;: si une instruction de contr&ocirc;le de flux a une clause <tt>entry</tt> et une clause <tt>label</tt>, la clause <tt>entry</tt> doit pr&eacute;c&eacute;der la clause <tt>label</tt>&nbsp;:</p>
+
+<pre class="examplecode"><font color="#0000FF">while </font><font color="#330033">1 </font><font color="#0000FF">label </font><font color="#330033">"top" </font><font color="#0000FF">with entry do </font><font color="#FF0055">-- WRONG</font>
+
+<font color="#0000FF">while </font><font color="#330033">1 </font><font color="#0000FF">with entry label </font><font color="#330033">"top" </font><font color="#0000FF">do </font><font color="#FF0055">-- CORRECT</font>
+</pre>
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="lang_loop.html"><img src="images/prev.png" /></a></td>
+									<td><a href="langref_index.html">Haut</a></td>
+									<td><a href="lang_short_circuit.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="using.html">3 Utiliser Euphoria</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="lang_loop.html">4.5 Instructions de boucle</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="langref_index.html">4 R&eacute;f&eacute;rence du langage</a>
+									</td>
+									<td width="20%">
+										<a href="lang_short_circuit.html">4.7 &Eacute;valuation en court-circuit</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="syntax_toc.html">5 Syntaxe formelle</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

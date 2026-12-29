@@ -1,0 +1,536 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="fr">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria&nbsp;: le manuel</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			recherche par nom de <b>routine</b> ou de <b>constante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="lang_toplevel.html"><img src="images/prev.png" /></a></td>
+									<td><a href="syntax_toc.html">Haut</a></td>
+									<td><a href="internals.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="langref_index.html">4 R&eacute;f&eacute;rence du langage</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="lang_toplevel.html">4.8 Instructions sp&eacute;ciales de premier niveau</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="syntax_toc.html">5 Syntaxe formelle</a>
+									</td>
+									<td width="20%">
+										<a href="internals.html">5.2 Fonctionnement interne d'Euphoria</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="miniguide.html">6 Petits guides</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\docs\syntax.txt -->
+
+<a name="_192_formalsyntax"></a><a name="formalsyntax"></a><h2>5.1 Syntaxe formelle</h2>
+<!-- ..\docs\syntax.txt -->
+
+<a name="_193_basics"></a><a name="basics"></a><h3>5.1.1 Notions de base</h3>
+<p> La syntaxe d'Euphoria est d&eacute;crite avec une forme de notation BNF.</p>
+
+<p> 
+<pre>ALPHA ==: ('a' - 'z') | ('A' - 'Z')
+DIGIT ==: ('0' - '9')
+USCORE ==: '_'
+EOL ==: new line character
+
+IDENTIFIER ==: ( ALPHA | USCORE ) [(AlPHA | DIGIT | USCORE) ... ]
+
+EXPRESSION ==: NUMEXPR | STREXPR | SEQEXPR | BOOLEXPR
+
+NUMEXPR ==: (an expression that evaluates to an atom)
+
+STREXPR ==: (an expression that evaluates to a string sequence)
+
+SEQEXPR ==: (an expression that evaluates to an sequence)
+
+BOOLEXPR ==: (an expression that evaluates to an atom in which zero represents 
+              falsehood and non-zero represents truth)
+              
+BINARYEXPR ==: [ EXPRESSION BINOP EXPRESSION ]
+
+BINOP ==: 'and' | 'or' | 'xor' | '+' | '-' | '*' | '/' 
+
+UNARYEXPR ==: [ UNARYOP EXPRESSION ]
+
+UNARYOP ==: 'not' | '-'
+
+STATEMENT ==: 
+
+STMTBLK ==: STATEMENT [STATEMENT ...]
+
+LABEL       ==:  'label' STRINGLIT
+
+LISTDELIM   ==:  ','
+
+STRINGLIT   ==: SIMPLESTRINGLIT | RAWSTRINGLIT
+
+SIMPLESTRINGLIT ==: SSLITSTART [ (CHAR | ESCCHAR) ... ] SSLITEND
+SSLITSTART  ==: '"'
+SSLITEND    ==: '"'
+CHAR        ==: (any byte value)
+ESCCHAR     ==: ESCLEAD ( 't' | 'n' | 'r' | '\' | '"' \ ''')
+ESCLEAD     ==: '\'
+
+RAWSTRINGLIT ==: DQRAWSTRING | BQRAWSTRING
+DQRAWSTRING ==: '"""' [ MARGINSTR ] [CHAR ...] '"""'
+BQRAWSTRING ==: '`' [ MARGINSTR ] [CHAR ...] '`'
+MARGINSTR  ==: '_' ...
+
+SCOPETYPE ==: 'global' | 'public' | 'export' | 'override'
+
+DATATYPE ==: 'atom' | 'integer' | 'sequence' | 'object' | IDENTIFER
+</pre>
+
+<!-- ..\docs\syntax.txt -->
+
+<a name="_194_statements"></a><a name="statements"></a><h3>5.1.2 Instructions</h3>
+<!-- ..\docs\syntax.txt -->
+
+<a name="_195_directives"></a><a name="directives"></a><h4>5.1.2.1 Directives</h4>
+<p> <a href="syntax.html#includestmt">INCLUDESTMT</a><br />
+<a href="syntax.html#withstmt">WITHSTMT</a><br />
+<a href="lang_decl.html#namespace">NAMESPACE</a><br />
+
+<!-- ..\docs\syntax.txt -->
+
+<a name="_196_variablesconstantsenums"></a><a name="variablesconstantsenums"></a><h4>5.1.2.2 Variables, constantes, enum</h4>
+<p> <a href="syntax.html#vardeclare">VARDECLARE</a><br />
+<a href="syntax.html#constdeclare">CONSTDECLARE</a><br />
+<a href="syntax.html#enumdeclare">ENUMDECLARE</a><br />
+<a href="syntax.html#slicing">SLICING</a><br />
+
+<!-- ..\docs\syntax.txt -->
+
+<a name="_197_flowcontrol"></a><a name="flowcontrol"></a><h4>5.1.2.3 Contr&ocirc;le de flux</h4>
+<p> <a href="syntax.html#ifstmt">IFSTMT</a><br />
+<a href="syntax.html#switchstmt">SWITCHSTMT</a><br />
+<a href="syntax.html#breakstmt">BREAKSTMT</a><br />
+<a href="syntax.html#continuestmt">CONTINUESTMT</a><br />
+<a href="syntax.html#retrystmt">RETRYSTMT</a><br />
+<a href="syntax.html#exitstmt">EXITSTMT</a><br />
+<a href="syntax.html#fallthrustmt">FALLTHRUSTMT</a><br />
+<a href="syntax.html#forstmt">FORSTMT</a><br />
+<a href="syntax.html#whilestmt">WHILESTMT</a><br />
+<a href="syntax.html#loopstmt">LOOPSTMT</a><br />
+<a href="syntax.html#gotostmt">GOTOSTMT</a><br />
+<a href="syntax.html#call">CALL</a><br />
+<a href="syntax.html#ifdefstmt">IFDEFSTMT</a><br />
+
+<!-- ..\docs\syntax.txt -->
+
+<a name="_198_routines"></a><a name="routines"></a><h4>5.1.2.4 Routines</h4>
+<p> <a href="syntax.html#procdeclare">PROCDECLARE</a><br />
+<a href="syntax.html#funcdeclare">FUNCDECLARE</a><br />
+<a href="syntax.html#typedeclare">TYPEDECLARE</a><br />
+<a href="syntax.html#return">RETURN</a><br />
+
+<!-- ..\docs\syntax.txt -->
+
+<a name="_199_include"></a><a name="include"></a><h4>5.1.2.5 include</h4>
+<p> 
+<a name="includestmt"></a>INCLUDESTMT 
+<pre> INCLUDESTMT  ==:  'include' FILEREF [ 'as' NAMESPACEID ] EOL
+ FILEREF  ==:  A file path that may be enclosed in double-quotes. 
+ NAMESPACEID ==: IDENTIFIER  
+</pre>
+<strong>REMARQUE</strong>&nbsp;: apr&egrave;s la r&eacute;f&eacute;rence de fichier, seuls sont permis le mot-cl&eacute; 'as' ou le d&eacute;but d'un commentaire. Rien d'autre n'est autoris&eacute; sur la m&ecirc;me ligne.</p>
+
+<p>     Voir aussi&nbsp;: <a href="lang_toplevel.html#_178_includestatement">Instruction include</a></p>
+
+<!-- ..\docs\syntax.txt -->
+
+<a name="_201_sequenceslice"></a><a name="sequenceslice"></a><h3>5.1.3 Tranche de s&eacute;quence</h3>
+<p> 
+<a name="slicing"></a>SLICING</p>
+
+<p> 
+<pre>SLICE      ==: SLICESTART INTEXPRESSION SLICEDELIM INTEXPRESSION SLICEEND
+SLICESTART ==: '['
+SLICEDELIM ==: '..'
+SLICEEND   ==: ']'
+</pre>
+    Voir aussi&nbsp;: <a href="lang_def.html#_96_slicingofsequences">Tranches de s&eacute;quences</a></p>
+
+<!-- ..\docs\syntax.txt -->
+
+<a name="_203_if"></a><a name="if"></a><h3>5.1.4 if</h3>
+<p> 
+<a name="ifstmt"></a>IFSTMT</p>
+
+<p> 
+<pre> IFSTMT  ==:  IFTEST [ ELSIF ...] [ELSE] ENDIF 
+ IFTEST  ==:  'if' ATOMEXPR [ LABEL ] 'then' [ STMTBLOCK ] 
+ ELSIF   ==:  'elsif' ATOMEXPR 'then' [ STMTBLOCK ] 
+ ELSE    ==:  'else' [ STMTBLOCK ] 
+ ENDIF   ==:  'end' 'if' 
+</pre>
+    Voir aussi&nbsp;: <a href="lang_branch.html#_146_ifstatement">Instruction if</a></p>
+
+<!-- ..\docs\syntax.txt -->
+
+<a name="_205_ifdef"></a><a name="ifdef"></a><h3>5.1.5 ifdef</h3>
+<p> 
+<a name="ifdefstmt"></a>IFDEFSTMT</p>
+
+<p> 
+<pre> IFDEFSTMT  ==:  IFDEFTEST [ ELSDEFIF ...] [ELSEDEF] ENDDEFIF 
+ IFDEFTEST  ==:  'ifdef' DEFEXPR 'then' [ STMTBLOCK ] 
+ ELSDEFIF   ==:  'elsifdef' DEFEXPR 'then' [ STMTBLOCK ] 
+ ELSEDEF    ==:  'elsedef' [ STMTBLOCK ] 
+ ENDDEFIF   ==:  'end' 'ifdef' 
+ DEFEXPR    ==:  DEFTERM [ DEFOP DEFTERM ]
+ DEFTERM    ==:  [ 'not' IDENTIFIER ]
+ DEFOP      ==:  'and' | 'or'
+</pre>
+    Voir aussi&nbsp;: <a href="lang_branch.html#_152_ifdefstatement">Instruction ifdef</a></p>
+
+<!-- ..\docs\syntax.txt -->
+
+<a name="_207_switch"></a><a name="switch"></a><h4>5.1.5.1 switch</h4>
+<p> 
+<a name="switchstmt"></a>SWITCHSTMT</p>
+
+<p> 
+<pre> SWITCHSTMT  ==:  SWITCHTEST CASE [ CASE ...] [ CASEELSE ] [ ENDSWITCH ]
+ SWITCHTEST  ==:  'switch' EXPRESSION [ WITHFALL ] [ LABEL ] 'do'
+ WITHFALL    ==:  ('with' | 'without') 'fallthru'
+ CASE        ==:  'case' CASELIST 'then' [ STMTBLOCK ]
+ CASELIST    ==:  EXPRESSION [(LISTDELIM EXPRESSION) ...]
+ CASEELSE    ==:  'case' 'else'
+ ENDSWITCH   ==:  'end' 'switch'
+</pre>
+    Voir aussi&nbsp;: <a href="lang_branch.html#_149_switchstatement">Instruction switch</a></p>
+
+<!-- ..\docs\syntax.txt -->
+
+<a name="_209_break"></a><a name="break"></a><h3>5.1.6 break</h3>
+<p> 
+<a name="breakstmt"></a>BREAKSTMT</p>
+
+<p> 
+<pre> BREAKSTMT       ==:  'break' [ STRINGLIT ]
+</pre>
+    Voir aussi&nbsp;: <a href="lang_flow.html#_167_breakstatement">Instruction break</a></p>
+
+<!-- ..\docs\syntax.txt -->
+
+<a name="_211_continue"></a><a name="continue"></a><h3>5.1.7 continue</h3>
+<p> 
+<a name="continuestmt"></a>CONTINUESTMT</p>
+
+<p> 
+<pre> CONTINUESTMT       ==:  'continue' [ STRINGLIT ]
+</pre>
+    Voir aussi&nbsp;: <a href="lang_flow.html#_168_continuestatement">Instruction continue</a></p>
+
+<!-- ..\docs\syntax.txt -->
+
+<a name="_213_retry"></a><a name="retry"></a><h3>5.1.8 retry</h3>
+<p> 
+<a name="retrystmt"></a>RETRYSTMT</p>
+
+<p> 
+<pre> RETRYSTMT       ==:  'retry' [ STRINGLIT ]
+</pre>
+    Voir aussi&nbsp;: <a href="lang_flow.html#_169_retrystatement">Instruction retry</a></p>
+
+<!-- ..\docs\syntax.txt -->
+
+<a name="_215_exit"></a><a name="exit"></a><h3>5.1.9 exit</h3>
+<p> 
+<a name="exitstmt"></a>EXITSTMT</p>
+
+<p> 
+<pre> EXITSTMT       ==:  'exit' [ STRINGLIT ]
+</pre>
+    Voir aussi&nbsp;: <a href="lang_flow.html#_166_exitstatement">Instruction exit</a></p>
+
+<!-- ..\docs\syntax.txt -->
+
+<a name="_217_fallthru"></a><a name="fallthru"></a><h3>5.1.10 fallthru</h3>
+<p> 
+<a name="fallthrustmt"></a>FALLTHRUSTMT</p>
+
+<p> 
+<pre> FALLTHRUSTMT       ==:  'fallthru'
+</pre>
+    Voir aussi&nbsp;: <a href="lang_branch.html#_149_switchstatement">Instruction switch</a></p>
+
+<!-- ..\docs\syntax.txt -->
+
+<a name="_219_for"></a><a name="for"></a><h3>5.1.11 for</h3>
+<p> 
+<a name="forstmt"></a>FORSTMT</p>
+
+<p> 
+<pre> FORSTMT ==: 'for' FORIDX [ LABEL ] 'do' [STMTBLK] 'end' 'for'
+ FORIDX  ==: IDENTIFIER '=' NUMEXPR 'to' NUMEXPR ['by' NUMEXPR]
+</pre>
+    Voir aussi&nbsp;: <a href="lang_loop.html#_164_forstatement">Instruction for</a></p>
+
+<!-- ..\docs\syntax.txt -->
+
+<a name="_221_while"></a><a name="while"></a><h3>5.1.12 while</h3>
+<p> 
+<a name="whilestmt"></a>WHILESTMT</p>
+
+<p> 
+<pre>WHILESTMT ==: 
+        'while' BOOLEXPR [WITHENTRY] [LABEL] 'do' STMTBLK [ENTRY] 'end' 'while'
+WITHENTRY ==: 'with' 'entry'
+ENTRY ==: 'entry' [STMTBLK]
+</pre>
+   Voir aussi&nbsp;: <a href="lang_loop.html#_160_whilestatement">Instruction while</a></p>
+
+<!-- ..\docs\syntax.txt -->
+
+<a name="_223_loop"></a><a name="loop"></a><h3>5.1.13 loop</h3>
+<p> 
+<a name="loopstmt"></a>LOOPSTMT</p>
+
+<p> 
+<pre>LOOPSTMT ==: 
+   'loop' [WITHENTRY] [LABEL] 'do' STMTBLK [ENTRY] 'until' BOOLEXPR 'end' 'loop'
+</pre>
+   Voir aussi&nbsp;: <a href="lang_loop.html#_161_loopuntilstatement">Instruction loop until</a></p>
+
+<!-- ..\docs\syntax.txt -->
+
+<a name="_225_goto"></a><a name="goto"></a><h3>5.1.14 goto</h3>
+<p> 
+<a name="gotostmt"></a>GOTOSTMT</p>
+
+<p> 
+<pre> GOTOSMT ==: 'goto' LABEL
+</pre>
+  Voir aussi&nbsp;: <a href="lang_flow.html#_172_gotostatement">Instruction goto</a></p>
+
+<!-- ..\docs\syntax.txt -->
+
+<a name="_227_declareavariable"></a><a name="declareavariable"></a><h3>5.1.15 d&eacute;clarer une variable</h3>
+<p> 
+<a name="vardeclare"></a>VARDECLARE 
+<pre>VARDECLARE ==: [SCOPETYPE] DATATYPE IDENTLIST
+IDENTLIST ==: IDENT [',' IDENTLIST]
+IDENT ==: IDENTIFIER [ '=' EXPRESSION ]
+</pre>
+Remarques&nbsp;: </p>
+<ul><li>Le type de <tt>EXPRESSION</tt> doit &ecirc;tre compatible avec <tt>DATATYPE</tt>.
+</li></ul>
+<!-- ..\docs\syntax.txt -->
+
+<a name="_229_declareaconstant"></a><a name="declareaconstant"></a><h3>5.1.16 d&eacute;clarer une constante</h3>
+<p> 
+<a name="constdeclare"></a>CONSTDECLARE 
+<pre>CONSTDECLARE ==: [SCOPETYPE] 'constant' IDENTLIST
+</pre>
+
+<!-- ..\docs\syntax.txt -->
+
+<a name="_231_declareanenumeratedvalue"></a><a name="declareanenumeratedvalue"></a><h3>5.1.17 d&eacute;clarer une valeur &eacute;num&eacute;r&eacute;e</h3>
+<p> 
+<a name="enumdeclare"></a>ENUMDECLARE 
+<pre>ENUMDECLARE ==: [SCOPETYPE] [ ENUMVAL | ENUMTYPE ]
+ENUMVAL ==: 'enum' ['by' ENUMDELTA ] IDENTLIST
+ENUMDELTA ==: [ '+' | '-' | '*' | '/' ] NUMEXPR
+ENUMTYPE ==: 'enum' 'type' ['by' ENUMDELTA ] IDENTLIST 'end' 'type'
+</pre>
+
+<!-- ..\docs\syntax.txt -->
+
+<a name="_233_callaprocedureorfunction"></a><a name="callaprocedureorfunction"></a><h3>5.1.18 appeler une proc&eacute;dure ou une fonction</h3>
+<p> 
+<a name="call"></a>CALL Sert &agrave; appeler (invoquer) une proc&eacute;dure ou une fonction. 
+<pre>CALL ==: IDENTIFIER '(' [ARGLIST] ')'
+ARGLIST ==: ARGUMENT [',' ARGLIST]
+</pre>
+  Voir aussi&nbsp;: <a href="lang_decl.html#_113_procedures">proc&eacute;dures</a> <a href="lang_decl.html#_114_functions">fonctions</a></p>
+
+<!-- ..\docs\syntax.txt -->
+
+<a name="_235_declareaprocedure"></a><a name="declareaprocedure"></a><h3>5.1.19 d&eacute;clarer une proc&eacute;dure</h3>
+<p> 
+<a name="procdeclare"></a>PROCDECLARE 
+<pre>PROCDECLARE ==: [SCOPETYPE] 'procedure' IDENTIFIER '(' [PARMLIST] ')' [STMTBLK] 'end' 'procedure'
+PARMLIST ==: PARAMETER [',' PARMLIST]
+PARAMETER ==: DATATYPE IDENTIFER
+</pre>
+Remarques&nbsp;: </p>
+<ul><li>Le bloc d'une <tt>procedure</tt> <strong>ne doit pas</strong> contenir d'instruction <tt>return</tt>.
+</li></ul>
+<p>  Voir aussi&nbsp;: <a href="lang_decl.html#_113_procedures">proc&eacute;dures</a></p>
+
+<!-- ..\docs\syntax.txt -->
+
+<a name="_237_declareafunction"></a><a name="declareafunction"></a><h3>5.1.20 d&eacute;clarer une fonction</h3>
+<p> 
+<a name="funcdeclare"></a>FUNCDECLARE 
+<pre>FUNCDECLARE ==: [SCOPETYPE] 'function' IDENTIFIER '(' [PARMLIST] ')' [STMTBLK] 'end' 'function'
+PARMLIST ==: PARAMETER [',' PARMLIST]
+PARAMETER ==: DATATYPE IDENTIFER
+</pre>
+Remarques&nbsp;: </p>
+<ul><li>Le bloc d'une <tt>function</tt> <strong>doit</strong> contenir une instruction <tt>return</tt>.
+</li></ul>
+<p>  Voir aussi&nbsp;: <a href="lang_decl.html#_114_functions">fonctions</a></p>
+
+<!-- ..\docs\syntax.txt -->
+
+<a name="_239_declareauserdefinedtype"></a><a name="declareauserdefinedtype"></a><h3>5.1.21 d&eacute;clarer un type d&eacute;fini par l'utilisateur</h3>
+<p> 
+<a name="typedeclare"></a>TYPEDECLARE 
+<pre>TYPEDECLARE ==: [SCOPETYPE] 'type' IDENTIFIER '(' PARAMETER ')' [STMTBLK] 'end' 'type'
+PARAMETER ==: DATATYPE IDENTIFER
+</pre>
+Remarques&nbsp;: </p>
+<ul><li>Le bloc d'un <tt>type</tt> <strong>doit</strong> contenir une instruction <tt>return</tt>.
+</li><li>Il doit renvoyer un entier&nbsp;; 0 signifie que l'argument fourni n'est pas du bon type.
+</li></ul>
+<p>  Voir aussi&nbsp;: <a href="lang_decl.html#_116_types">types</a></p>
+
+<!-- ..\docs\syntax.txt -->
+
+<a name="_241_returntheresultofafunction"></a><a name="returntheresultofafunction"></a><h3>5.1.22 renvoyer le r&eacute;sultat d'une fonction</h3>
+<p> 
+<a name="return"></a>RETURN 
+<pre>RETURN ==: 'return' EXPRESSION
+</pre>
+
+<p>   Voir aussi&nbsp;: <a href="lang_decl.html#_116_types">types</a></p>
+
+<!-- ..\docs\syntax.txt -->
+
+<a name="_243_defaultnamespace"></a><a name="defaultnamespace"></a><h3>5.1.23 espace de noms par d&eacute;faut</h3>
+<p> 
+<pre>NAMESPACE ==: 'namespace' IDENTIFIER EOL
+</pre>
+
+<p>   Voir aussi&nbsp;: <a href="lang_decl.html#_132_usingnamespaces">Utiliser les espaces de noms</a></p>
+
+<!-- ..\docs\syntax.txt -->
+
+<a name="_244_withoptions"></a><a name="withoptions"></a><h3>5.1.24 options with</h3>
+<p> 
+<a name="withstmt"></a>WITHSTMT 
+<pre>WITHSTMT ==: [ "with" | "without" ] WITHOPTION
+WITHOPTION ==: [ "profile" | "profile_time" | "trace" | "batch" |
+                 "type_check" | "indirect_includes" | "inline" | WITHWARNING ]
+WITHWARNING ==: "warning" [ WARNOPT]
+WARNOPT ==: SETWARN | ADDWARN | SAVEWARN | RESTOREWARN | STRICTWARN
+SETWARN ==: ['='] '{' WARNLIST '}'
+ADDWARN ==: ['+=' | '&amp;='] '{' WARNLIST '}'
+SAVEWARN ==: 'save'
+RESTOREWARN ==: 'restore'
+STRICTWARN ==: 'strict'
+</pre>
+
+<p>   Voir aussi&nbsp;: <a href="lang_toplevel.html#_180_withwithout">with / without</a></p>
+
+<p> 
+<!-- ..\docs\internals.txt -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="lang_toplevel.html"><img src="images/prev.png" /></a></td>
+									<td><a href="syntax_toc.html">Haut</a></td>
+									<td><a href="internals.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="langref_index.html">4 R&eacute;f&eacute;rence du langage</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="lang_toplevel.html">4.8 Instructions sp&eacute;ciales de premier niveau</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="syntax_toc.html">5 Syntaxe formelle</a>
+									</td>
+									<td width="20%">
+										<a href="internals.html">5.2 Fonctionnement interne d'Euphoria</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="miniguide.html">6 Petits guides</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

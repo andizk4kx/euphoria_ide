@@ -1,0 +1,2497 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="fr">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria&nbsp;: le manuel</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			recherche par nom de <b>routine</b> ou de <b>constante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_base64.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Haut</a></td>
+									<td><a href="std_mathcons.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Outils fournis</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_base64.html">8.24 Encodage et d&eacute;codage Base 64</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="apiref.html">8 R&eacute;f&eacute;rence de l'API</a>
+									</td>
+									<td width="20%">
+										<a href="std_mathcons.html">8.26 Constantes math&eacute;matiques</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notes de version</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3400_math"></a><a name="math"></a><h2>8.25 Math&eacute;matiques</h2>
+<p> <div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="std_math.html#_3400_math">8.25 Math&eacute;matiques</a></div>
+<div class="toc_3"><a href="std_math.html#_3401_signandcomparisons">8.25.1 Signe et comparaisons</a></div>
+<div class="toc_4"><a href="std_math.html#_3403_abs">8.25.1.1 abs</a></div>
+<div class="toc_4"><a href="std_math.html#_3410_sign">8.25.1.2 sign</a></div>
+<div class="toc_4"><a href="std_math.html#_3417_larger_of">8.25.1.3 larger_of</a></div>
+<div class="toc_4"><a href="std_math.html#_3424_smaller_of">8.25.1.4 smaller_of</a></div>
+<div class="toc_4"><a href="std_math.html#_3431_max">8.25.1.5 max</a></div>
+<div class="toc_4"><a href="std_math.html#_3438_min">8.25.1.6 min</a></div>
+<div class="toc_4"><a href="std_math.html#_3444_ensure_in_range">8.25.1.7 ensure_in_range</a></div>
+<div class="toc_4"><a href="std_math.html#_3449_ensure_in_list">8.25.1.8 ensure_in_list</a></div>
+<div class="toc_3"><a href="std_math.html#_3454_roundingsandremainders">8.25.2 Arrondis et restes</a></div>
+<div class="toc_4"><a href="std_math.html#_3456_remainder">8.25.2.1 remainder</a></div>
+<div class="toc_4"><a href="std_math.html#_3467_mod">8.25.2.2 mod</a></div>
+<div class="toc_4"><a href="std_math.html#_3477_trunc">8.25.2.3 trunc</a></div>
+<div class="toc_4"><a href="std_math.html#_3485_frac">8.25.2.4 frac</a></div>
+<div class="toc_4"><a href="std_math.html#_3493_intdiv">8.25.2.5 intdiv</a></div>
+<div class="toc_4"><a href="std_math.html#_3499_floor">8.25.2.6 floor</a></div>
+<div class="toc_4"><a href="std_math.html#_3506_ceil">8.25.2.7 ceil</a></div>
+<div class="toc_4"><a href="std_math.html#_3513_round">8.25.2.8 round</a></div>
+<div class="toc_3"><a href="std_math.html#_3519_trigonometry">8.25.3 Trigonom&eacute;trie</a></div>
+<div class="toc_4"><a href="std_math.html#_3521_arctan">8.25.3.1 arctan</a></div>
+<div class="toc_4"><a href="std_math.html#_3528_tan">8.25.3.2 tan</a></div>
+<div class="toc_4"><a href="std_math.html#_3536_cos">8.25.3.3 cos</a></div>
+<div class="toc_4"><a href="std_math.html#_3543_sin">8.25.3.4 sin</a></div>
+<div class="toc_4"><a href="std_math.html#_3550_arccos">8.25.3.5 arccos</a></div>
+<div class="toc_4"><a href="std_math.html#_3558_arcsin">8.25.3.6 arcsin</a></div>
+<div class="toc_4"><a href="std_math.html#_3566_atan2">8.25.3.7 atan2</a></div>
+<div class="toc_4"><a href="std_math.html#_3572_rad2deg">8.25.3.8 rad2deg</a></div>
+<div class="toc_4"><a href="std_math.html#_3579_deg2rad">8.25.3.9 deg2rad</a></div>
+<div class="toc_3"><a href="std_math.html#_3585_logarithmsandpowers">8.25.4 Logarithmes et puissances</a></div>
+<div class="toc_4"><a href="std_math.html#_3587_log">8.25.4.1 log</a></div>
+<div class="toc_4"><a href="std_math.html#_3595_log10">8.25.4.2 log10</a></div>
+<div class="toc_4"><a href="std_math.html#_3603_exp">8.25.4.3 exp</a></div>
+<div class="toc_4"><a href="std_math.html#_3610_power">8.25.4.4 power</a></div>
+<div class="toc_4"><a href="std_math.html#_3621_sqrt">8.25.4.5 sqrt</a></div>
+<div class="toc_4"><a href="std_math.html#_3629_fib">8.25.4.6 fib</a></div>
+<div class="toc_3"><a href="std_math.html#_3634_hyperbolictrigonometry">8.25.5 Trigonom&eacute;trie hyperbolique</a></div>
+<div class="toc_4"><a href="std_math.html#_3636_cosh">8.25.5.1 cosh</a></div>
+<div class="toc_4"><a href="std_math.html#_3643_sinh">8.25.5.2 sinh</a></div>
+<div class="toc_4"><a href="std_math.html#_3650_tanh">8.25.5.3 tanh</a></div>
+<div class="toc_4"><a href="std_math.html#_3657_arcsinh">8.25.5.4 arcsinh</a></div>
+<div class="toc_4"><a href="std_math.html#_3664_arccosh">8.25.5.5 arccosh</a></div>
+<div class="toc_4"><a href="std_math.html#_3672_arctanh">8.25.5.6 arctanh</a></div>
+<div class="toc_3"><a href="std_math.html#_3679_accumulation">8.25.6 Cumul</a></div>
+<div class="toc_4"><a href="std_math.html#_3681_sum">8.25.6.1 sum</a></div>
+<div class="toc_4"><a href="std_math.html#_3688_product">8.25.6.2 product</a></div>
+<div class="toc_4"><a href="std_math.html#_3695_or_all">8.25.6.3 or_all</a></div>
+<div class="toc_3"><a href="std_math.html#_3701_bitwiseoperations">8.25.7 Op&eacute;rations bit &agrave; bit</a></div>
+<div class="toc_4"><a href="std_math.html#_3703_and_bits">8.25.7.1 and_bits</a></div>
+<div class="toc_4"><a href="std_math.html#_3712_xor_bits">8.25.7.2 xor_bits</a></div>
+<div class="toc_4"><a href="std_math.html#_3719_or_bits">8.25.7.3 or_bits</a></div>
+<div class="toc_4"><a href="std_math.html#_3727_not_bits">8.25.7.4 not_bits</a></div>
+<div class="toc_4"><a href="std_math.html#_3734_shift_bits">8.25.7.5 shift_bits</a></div>
+<div class="toc_4"><a href="std_math.html#_3741_rotate_bits">8.25.7.6 rotate_bits</a></div>
+<div class="toc_4"><a href="std_math.html#_3748_gcd">8.25.7.7 gcd</a></div>
+<div class="toc_4"><a href="std_math.html#_3754_approx">8.25.7.8 approx</a></div>
+<div class="toc_4"><a href="std_math.html#_3760_powof2">8.25.7.9 powof2</a></div>
+<div class="toc_4"><a href="std_math.html#_3765_is_even">8.25.7.10 is_even</a></div>
+<div class="toc_4"><a href="std_math.html#_3770_is_even_obj">8.25.7.11 is_even_obj</a></div>
+</div>
+</div>
+</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3401_signandcomparisons"></a><a name="signandcomparisons"></a><h3>8.25.1 Signe et comparaisons</h3>
+<p> 
+<a name="mathabs"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3403_abs"></a><a name="abs"></a><h4>8.25.1.1 abs</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/math.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">math</font>
+<font color="#0000FF">public function </font><font color="#330033">abs</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">a</font><font color="#880033">)</font>
+</pre>
+
+<p>   renvoie la valeur absolue de nombres.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3404_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>value</tt>&nbsp;: un objet&nbsp;; chaque atome est trait&eacute;, quelle que soit sa profondeur d'imbrication.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3405_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>objet</strong> de m&ecirc;me forme que <tt>value</tt>. Si <tt>value</tt> est un atome, le r&eacute;sultat est le m&ecirc;me s'il n'est pas inf&eacute;rieur &agrave; z&eacute;ro, sinon son oppos&eacute;.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3406_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Cette fonction s'applique &agrave; un atome ou &agrave; tous les &eacute;l&eacute;ments d'une s&eacute;quence.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3407_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">x = abs</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">10.5, -12, 3</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#FF0055">-- x is {10.5, 12, 3} </font>
+
+<font color="#330033">i = abs</font><font color="#880033">(</font><font color="#330033">-4</font><font color="#880033">) </font>
+<font color="#FF0055">-- i is 4 </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3408_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_math.html#_3410_sign">sign</a></p>
+
+<p> 
+<a name="mathsign"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3410_sign"></a><a name="sign"></a><h4>8.25.1.2 sign</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/math.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">math</font>
+<font color="#0000FF">public function </font><font color="#330033">sign</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">a</font><font color="#880033">)</font>
+</pre>
+
+<p>   renvoie -1, 0 ou 1 pour chaque &eacute;l&eacute;ment selon qu'il est n&eacute;gatif, nul ou positif.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3411_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>value</tt>&nbsp;: un objet dont chaque atome est trait&eacute;, quelle que soit sa profondeur d'imbrication.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3412_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>objet</strong> de m&ecirc;me forme que <tt>value</tt>. Si <tt>value</tt> est un atome, le r&eacute;sultat est -1 si <tt>value</tt> est inf&eacute;rieur &agrave; z&eacute;ro, 1 s'il est sup&eacute;rieur, 0 s'il est &eacute;gal.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3413_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Cette fonction s'applique &agrave; un atome ou &agrave; tous les &eacute;l&eacute;ments d'une s&eacute;quence.</p>
+
+<p> Pour un atome, <tt>sign(x)</tt> &eacute;quivaut &agrave; <a href="std_search.html#_2274_compare">compare</a>(x,0).</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3414_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">i = sign</font><font color="#880033">(</font><font color="#330033">5</font><font color="#880033">)</font>
+<font color="#330033">i is 1 </font>
+
+<font color="#330033">i = sign</font><font color="#880033">(</font><font color="#330033">0</font><font color="#880033">) </font>
+<font color="#FF0055">-- i is 0 </font>
+
+<font color="#330033">i = sign</font><font color="#880033">(</font><font color="#330033">-2</font><font color="#880033">) </font>
+<font color="#FF0055">-- i is -1 </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3415_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_search.html#_2274_compare">compare</a></p>
+
+<p> 
+<a name="mathlarger_of"></a><a name="of"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3417_larger_of"></a><a name="larger_of"></a><h4>8.25.1.3 larger_of</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/math.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">math</font>
+<font color="#0000FF">public function </font><font color="#330033">larger_of</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">objA, </font><font color="#0000FF">object </font><font color="#330033">objB</font><font color="#880033">)</font>
+</pre>
+
+<p>   renvoie le plus grand de deux objets.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3418_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>objA</tt>&nbsp;: un objet.
+</li><li><tt>objB</tt>&nbsp;: un objet.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3419_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Le plus grand de <tt>objA</tt> et <tt>objB</tt>.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3420_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Introduit en v4.0.3</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3421_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">? larger_of</font><font color="#880033">(</font><font color="#330033">10, 15.4</font><font color="#880033">) </font><font color="#FF0055">-- returns 15.4</font>
+<font color="#330033">? larger_of</font><font color="#880033">(</font><font color="#330033">"cat"</font><font color="#330033">, </font><font color="#330033">"dog"</font><font color="#880033">) </font><font color="#FF0055">-- returns "dog" </font>
+<font color="#330033">? larger_of</font><font color="#880033">(</font><font color="#330033">"apple"</font><font color="#330033">, </font><font color="#330033">"apes"</font><font color="#880033">) </font><font color="#FF0055">-- returns "apple" </font>
+<font color="#330033">? larger_of</font><font color="#880033">(</font><font color="#330033">10, 10</font><font color="#880033">) </font><font color="#FF0055">-- returns 10 </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3422_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_math.html#_3431_max">max</a>, <a href="std_search.html#_2274_compare">compare</a>, <a href="std_math.html#_3424_smaller_of">smaller_of</a></p>
+
+<p> 
+<a name="mathsmaller_of"></a><a name="of"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3424_smaller_of"></a><a name="smaller_of"></a><h4>8.25.1.4 smaller_of</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/math.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">math</font>
+<font color="#0000FF">public function </font><font color="#330033">smaller_of</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">objA, </font><font color="#0000FF">object </font><font color="#330033">objB</font><font color="#880033">)</font>
+</pre>
+
+<p>   renvoie le plus petit de deux objets.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3425_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>objA</tt>&nbsp;: un objet.
+</li><li><tt>objB</tt>&nbsp;: un objet.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3426_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Le plus petit de <tt>objA</tt> et <tt>objB</tt>.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3427_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Introduit en v4.0.3</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3428_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">? smaller_of</font><font color="#880033">(</font><font color="#330033">10, 15.4</font><font color="#880033">) </font><font color="#FF0055">-- returns 10</font>
+<font color="#330033">? smaller_of</font><font color="#880033">(</font><font color="#330033">"cat"</font><font color="#330033">, </font><font color="#330033">"dog"</font><font color="#880033">) </font><font color="#FF0055">-- returns "cat" </font>
+<font color="#330033">? smaller_of</font><font color="#880033">(</font><font color="#330033">"apple"</font><font color="#330033">, </font><font color="#330033">"apes"</font><font color="#880033">) </font><font color="#FF0055">-- returns "apes" </font>
+<font color="#330033">? smaller_of</font><font color="#880033">(</font><font color="#330033">10, 10</font><font color="#880033">) </font><font color="#FF0055">-- returns 10 </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3429_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_math.html#_3438_min">min</a>, <a href="std_search.html#_2274_compare">compare</a>, <a href="std_math.html#_3417_larger_of">larger_of</a></p>
+
+<p> 
+<a name="mathmax"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3431_max"></a><a name="max"></a><h4>8.25.1.5 max</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/math.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">math</font>
+<font color="#0000FF">public function </font><font color="#330033">max</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">a</font><font color="#880033">)</font>
+</pre>
+
+<p>   calcule la valeur maximale parmi tous les &eacute;l&eacute;ments de l'argument.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3432_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>values</tt>&nbsp;: un objet dont tous les atomes sont examin&eacute;s, quelle que soit leur profondeur d'imbrication.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3433_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>atome</strong>, le maximum de tous les atomes de <a href="std_sequence.html#_2775_flatten">flatten</a>(<tt>values</tt>).</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3434_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Cette fonction s'applique &agrave; un atome ou &agrave; une s&eacute;quence de forme quelconque.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3435_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">a = max</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">10,15.4,3</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#FF0055">-- a is 15.4 </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3436_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_math.html#_3438_min">min</a>, <a href="std_search.html#_2274_compare">compare</a>, <a href="std_sequence.html#_2775_flatten">flatten</a></p>
+
+<p> 
+<a name="mathmin"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3438_min"></a><a name="min"></a><h4>8.25.1.6 min</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/math.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">math</font>
+<font color="#0000FF">public function </font><font color="#330033">min</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">a</font><font color="#880033">)</font>
+</pre>
+
+<p>   calcule la valeur minimale parmi tous les &eacute;l&eacute;ments de l'argument.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3439_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>values</tt>&nbsp;: un objet dont tous les atomes sont examin&eacute;s, quelle que soit leur profondeur d'imbrication.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3440_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>atome</strong>, le minimum de tous les atomes de <a href="std_sequence.html#_2775_flatten">flatten</a>(<tt>values</tt>).</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3441_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Cette fonction s'applique &agrave; un atome ou &agrave; une s&eacute;quence de forme quelconque.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3442_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">a = min</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">10,15.4,3</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#FF0055">-- a is 3 </font>
+</pre>
+
+<p> 
+<a name="mathensure_in_range"></a><a name="in_range"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3444_ensure_in_range"></a><a name="ensure_in_range"></a><h4>8.25.1.7 ensure_in_range</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/math.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">math</font>
+<font color="#0000FF">public function </font><font color="#330033">ensure_in_range</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">item, </font><font color="#0000FF">sequence </font><font color="#330033">range_limits</font><font color="#880033">)</font>
+</pre>
+
+<p>   garantit que <tt>item</tt> est dans l'intervalle de valeurs donn&eacute; par <tt>range_limits</tt>, limites incluses.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3445_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>item</tt>&nbsp;: l'objet &agrave; tester.
+</li><li><tt>range_limits</tt>&nbsp;: une s&eacute;quence de deux &eacute;l&eacute;ments ou plus. Le premier est cens&eacute; &ecirc;tre la plus petite valeur, le dernier la plus grande.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3446_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>objet</strong>. Si <tt>item</tt> est inf&eacute;rieur au premier &eacute;l&eacute;ment de <tt>range_limits</tt>, ce premier &eacute;l&eacute;ment est renvoy&eacute;. Si <tt>item</tt> est sup&eacute;rieur au dernier &eacute;l&eacute;ment de <tt>range_limits</tt>, ce dernier est renvoy&eacute;. Sinon, <tt>item</tt> est renvoy&eacute;.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3447_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">object </font><font color="#330033">valid_data = ensure_in_range</font><font color="#880033">(</font><font color="#330033">user_data, </font><font color="#993333">{</font><font color="#330033">2, 75</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#0000FF">if not equal</font><font color="#880033">(</font><font color="#330033">valid_data, user_data</font><font color="#880033">) </font><font color="#0000FF">then </font>
+<font color="#330033">    errmsg</font><font color="#880033">(</font><font color="#330033">"Invalid input supplied. Using %d instead."</font><font color="#330033">, valid_data</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+<font color="#330033">procA</font><font color="#880033">(</font><font color="#330033">valid_data</font><font color="#880033">) </font>
+</pre>
+
+<p> 
+<a name="mathensure_in_list"></a><a name="in_list"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3449_ensure_in_list"></a><a name="ensure_in_list"></a><h4>8.25.1.8 ensure_in_list</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/math.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">math</font>
+<font color="#0000FF">public function </font><font color="#330033">ensure_in_list</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">item, </font><font color="#0000FF">sequence </font><font color="#330033">list, </font><font color="#0000FF">integer </font><font color="#330033">default = 1</font><font color="#880033">)</font>
+</pre>
+
+<p>   garantit que <tt>item</tt> est dans la liste de valeurs donn&eacute;e par <tt>list</tt>.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3450_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>item</tt>&nbsp;: l'objet &agrave; tester.
+</li><li><tt>list</tt>&nbsp;: une s&eacute;quence d'&eacute;l&eacute;ments dont <tt>item</tt> devrait faire partie.
+</li><li><tt>default</tt>&nbsp;: un entier, l'indice de l'&eacute;l&eacute;ment de liste &agrave; renvoyer si <tt>item</tt> est introuvable. 1 par d&eacute;faut.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3451_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>objet</strong>&nbsp;: si <tt>item</tt> n'est pas dans la liste, l'&eacute;l&eacute;ment d'indice <tt>default</tt>, sinon <tt>item</tt>.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3452_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Si <tt>default</tt> est un indice invalide, le premier &eacute;l&eacute;ment de la liste est renvoy&eacute; lorsque <tt>item</tt> n'y est pas.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3453_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">object </font><font color="#330033">valid_data = ensure_in_list</font><font color="#880033">(</font><font color="#330033">user_data, </font><font color="#993333">{</font><font color="#330033">100, 45, 2, 75, 121</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#0000FF">if not equal</font><font color="#880033">(</font><font color="#330033">valid_data, user_data</font><font color="#880033">) </font><font color="#0000FF">then </font>
+<font color="#330033">    errmsg</font><font color="#880033">(</font><font color="#330033">"Invalid input supplied. Using %d instead."</font><font color="#330033">, valid_data</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+<font color="#330033">procA</font><font color="#880033">(</font><font color="#330033">valid_data</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3454_roundingsandremainders"></a><a name="roundingsandremainders"></a><h3>8.25.2 Arrondis et restes</h3>
+<p> 
+<a name="euremainder"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3456_remainder"></a><a name="remainder"></a><h4>8.25.2.1 remainder</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function remainder</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">dividend, </font><font color="#0000FF">object </font><font color="#330033">divisor</font><font color="#880033">)</font>
+</pre>
+
+<p> calcule le reste de la division tronqu&eacute;e de deux objets.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3457_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>dividend</tt>&nbsp;: un objet Euphoria quelconque.
+</li><li><tt>divisor</tt>&nbsp;: un objet Euphoria quelconque.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3458_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>objet</strong> dont la forme d&eacute;pend de <tt>dividend</tt> et de <tt>divisor</tt>. Pour deux atomes, c'est le reste de la division de <tt>dividend</tt> par <tt>divisor</tt>, avec le signe de <tt>dividend</tt>.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3459_errors"></a><a name="errors"></a><h5>Erreurs&nbsp;:</h5><ol><li>Si un atome de <tt>divisor</tt> vaut 0, c'est une erreur, une tentative de division par z&eacute;ro.
+</li><li>Si <tt>dividend</tt> et <tt>divisor</tt> sont tous deux des s&eacute;quences, elles doivent &ecirc;tre de m&ecirc;me longueur.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3460_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5><ul><li>Il existe un entier <tt>N</tt> tel que <tt>dividend</tt> = <tt>N</tt> * <tt>divisor</tt> + r&eacute;sultat.
+</li><li>Le r&eacute;sultat a le signe de <tt>dividend</tt> et une valeur absolue inf&eacute;rieure &agrave; celle de <tt>divisor</tt>.
+</li><li>Le r&eacute;sultat a le m&ecirc;me signe que le dividende.
+</li><li>&Agrave; la diff&eacute;rence de <a href="std_math.html#_3467_mod">mod</a>, lorsque les signes des op&eacute;randes diff&egrave;rent, cette fonction arrondit <tt>dividend/divisior</tt> vers z&eacute;ro, tandis que <tt>mod</tt> s'en &eacute;loigne.
+</li></ul>
+<p>Les arguments peuvent &ecirc;tre des atomes ou des s&eacute;quences. Les r&egrave;gles des <a href="lang_def.html#_94_operationsonsequences">op&eacute;rations sur les s&eacute;quences</a> s'appliquent et d&eacute;terminent la forme du r&eacute;sultat.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3461_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">a = </font><font color="#0000FF">remainder</font><font color="#880033">(</font><font color="#330033">9, 4</font><font color="#880033">)</font>
+<font color="#FF0055">-- a is 1 </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3462_example2"></a><a name="example2"></a><h5>Exemple 2&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">s = </font><font color="#0000FF">remainder</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">81, -3.5, -9, 5.5</font><font color="#993333">}</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">8, -1.7, 2, -4</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#FF0055">-- s is {1, -0.1, -1, 1.5} </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3463_example3"></a><a name="example3"></a><h5>Exemple 3&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">s = </font><font color="#0000FF">remainder</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">17, 12, 34</font><font color="#993333">}</font><font color="#330033">, 16</font><font color="#880033">)</font>
+<font color="#FF0055">-- s is {1, 12, 2} </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3464_example4"></a><a name="example4"></a><h5>Exemple 4&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">s = </font><font color="#0000FF">remainder</font><font color="#880033">(</font><font color="#330033">16, </font><font color="#993333">{</font><font color="#330033">2, 3, 5</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#FF0055">-- s is {0, 1, 1} </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3465_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_math.html#_3467_mod">mod</a>, <a href="lang_def.html#_91_relationaloperators">Op&eacute;rateurs relationnels</a>, <a href="lang_def.html#_94_operationsonsequences">Op&eacute;rations sur les s&eacute;quences</a></p>
+
+<p> 
+<a name="mathmod"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3467_mod"></a><a name="mod"></a><h4>8.25.2.2 mod</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/math.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">math</font>
+<font color="#0000FF">public function </font><font color="#330033">mod</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">x, </font><font color="#0000FF">object </font><font color="#330033">y</font><font color="#880033">)</font>
+</pre>
+
+<p>   calcule le reste de la division de deux objets, arrondie &agrave; l'entier inf&eacute;rieur.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3468_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>dividend</tt>&nbsp;: un objet Euphoria quelconque.
+</li><li><tt>divisor</tt>&nbsp;: un objet Euphoria quelconque.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3469_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>objet</strong> dont la forme d&eacute;pend de <tt>dividend</tt> et de <tt>divisor</tt>. Pour deux atomes, c'est le reste de la division de <tt>dividend</tt> par <tt>divisor</tt>, avec le signe de <tt>divisor</tt>.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3470_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5><ul><li>Il existe un entier <tt>N</tt> tel que <tt>dividend</tt> = N * <tt>divisor</tt> + r&eacute;sultat.
+</li><li>Le r&eacute;sultat n'est pas n&eacute;gatif et sa valeur absolue est inf&eacute;rieure &agrave; celle de <tt>divisor</tt>. n ne tient pas forc&eacute;ment dans un entier Euphoria.
+</li><li>Le r&eacute;sultat a le m&ecirc;me signe que le dividende.
+</li><li>Les arguments peuvent &ecirc;tre des atomes ou des s&eacute;quences. Les r&egrave;gles des <a href="lang_def.html#_94_operationsonsequences">op&eacute;rations sur les s&eacute;quences</a> s'appliquent et d&eacute;terminent la forme du r&eacute;sultat.
+</li><li>Lorsque les deux arguments ont le m&ecirc;me signe, mod() et <a href="std_math.html#_3456_remainder">remainder</a> donnent le m&ecirc;me r&eacute;sultat.
+</li><li>&Agrave; la diff&eacute;rence de <a href="std_math.html#_3456_remainder">remainder</a>, lorsque les signes des op&eacute;randes diff&egrave;rent, cette fonction arrondit <tt>dividend/divisior</tt> en s'&eacute;loignant de z&eacute;ro, tandis que <tt>remainder</tt> arrondit vers z&eacute;ro.
+</li></ul>
+<!-- ..\include\std\math.e -->
+
+<a name="_3471_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">a = mod</font><font color="#880033">(</font><font color="#330033">9, 4</font><font color="#880033">)</font>
+<font color="#FF0055">-- a is 1 </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3472_example2"></a><a name="example2"></a><h5>Exemple 2&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">s = mod</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">81, -3.5, -9, 5.5</font><font color="#993333">}</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">8, -1.7, 2, -4</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#FF0055">-- s is {1,-0.1,1,-2.5} </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3473_example3"></a><a name="example3"></a><h5>Exemple 3&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">s = mod</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">17, 12, 34</font><font color="#993333">}</font><font color="#330033">, 16</font><font color="#880033">)</font>
+<font color="#FF0055">-- s is {1, 12, 2} </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3474_example4"></a><a name="example4"></a><h5>Exemple 4&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">s = mod</font><font color="#880033">(</font><font color="#330033">16, </font><font color="#993333">{</font><font color="#330033">2, 3, 5</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#FF0055">-- s is {0, 1, 1} </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3475_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_math.html#_3456_remainder">remainder</a>, <a href="lang_def.html#_91_relationaloperators">Op&eacute;rateurs relationnels</a>, <a href="lang_def.html#_94_operationsonsequences">Op&eacute;rations sur les s&eacute;quences</a></p>
+
+<p> 
+<a name="mathtrunc"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3477_trunc"></a><a name="trunc"></a><h4>8.25.2.3 trunc</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/math.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">math</font>
+<font color="#0000FF">public function </font><font color="#330033">trunc</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">x</font><font color="#880033">)</font>
+</pre>
+
+<p>   renvoie la partie enti&egrave;re d'un nombre.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3478_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>value</tt>&nbsp;: un objet Euphoria quelconque.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3479_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>objet</strong> dont la forme d&eacute;pend de <tt>values</tt>. Chacun de ses &eacute;l&eacute;ments est un entier, l'&eacute;l&eacute;ment correspondant de <tt>value</tt> sans sa partie fractionnaire.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3480_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5><ul><li>Cela revient &agrave; toujours arrondir vers z&eacute;ro. La fonction <a href="std_math.html#_3499_floor">floor</a> arrondit vers moins l'infini, donc vers z&eacute;ro pour les valeurs positives et en s'&eacute;loignant de z&eacute;ro pour les n&eacute;gatives.
+</li><li>Notez que <tt>trunc(x) + frac(x) = x</tt>
+</li></ul>
+<!-- ..\include\std\math.e -->
+
+<a name="_3481_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">a = trunc</font><font color="#880033">(</font><font color="#330033">9.4</font><font color="#880033">)</font>
+<font color="#FF0055">-- a is 9 </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3482_example2"></a><a name="example2"></a><h5>Exemple 2&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">s = trunc</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">81, -3.5, -9.999, 5.5</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#FF0055">-- s is {81,-3, -9, 5} </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3483_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_math.html#_3499_floor">floor</a> <a href="std_math.html#_3485_frac">frac</a></p>
+
+<p> 
+<a name="mathfrac"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3485_frac"></a><a name="frac"></a><h4>8.25.2.4 frac</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/math.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">math</font>
+<font color="#0000FF">public function </font><font color="#330033">frac</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">x</font><font color="#880033">)</font>
+</pre>
+
+<p>   renvoie la partie fractionnaire d'un nombre.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3486_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>value</tt>&nbsp;: un objet Euphoria quelconque.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3487_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>objet</strong> dont la forme d&eacute;pend de <tt>values</tt>. Chacun de ses &eacute;l&eacute;ments est l'&eacute;l&eacute;ment correspondant de <tt>value</tt> sans sa partie enti&egrave;re.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3488_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Notez que <tt>trunc(x) + frac(x) = x</tt></p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3489_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">a = frac</font><font color="#880033">(</font><font color="#330033">9.4</font><font color="#880033">)</font>
+<font color="#FF0055">-- a is 0.4 </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3490_example2"></a><a name="example2"></a><h5>Exemple 2&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">s = frac</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">81, -3.5, -9.999, 5.5</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#FF0055">-- s is {0, -0.5, -0.999, 0.5} </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3491_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_math.html#_3477_trunc">trunc</a></p>
+
+<p> 
+<a name="mathintdiv"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3493_intdiv"></a><a name="intdiv"></a><h4>8.25.2.5 intdiv</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/math.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">math</font>
+<font color="#0000FF">public function </font><font color="#330033">intdiv</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">a, </font><font color="#0000FF">object </font><font color="#330033">b</font><font color="#880033">)</font>
+</pre>
+
+<p>   renvoie la division enti&egrave;re de deux objets.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3494_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>divided</tt>&nbsp;: un objet Euphoria quelconque.
+</li><li><tt>divisor</tt>&nbsp;: un objet Euphoria quelconque.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3495_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>objet</strong>, une s&eacute;quence si <tt>dividend</tt> ou <tt>divisor</tt> en est une.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3496_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5><ul><li>Calcule le nombre d'ensembles non vides obtenus en divisant <tt>dividend</tt> par <tt>divisor</tt>.
+</li><li>Le r&eacute;sultat a le signe de <tt>dividend</tt>.
+</li></ul>
+<!-- ..\include\std\math.e -->
+
+<a name="_3497_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">object </font><font color="#330033">Tokens = 101</font>
+<font color="#0000FF">object </font><font color="#330033">MaxPerEnvelope = 5 </font>
+<font color="#0000FF">integer </font><font color="#330033">Envelopes = intdiv</font><font color="#880033">( </font><font color="#330033">Tokens, MaxPerEnvelope</font><font color="#880033">) </font><font color="#FF0055">--&gt; 21 </font>
+</pre>
+
+<p> 
+<a name="eufloor"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3499_floor"></a><a name="floor"></a><h4>8.25.2.6 floor</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function floor</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">value</font><font color="#880033">)</font>
+</pre>
+
+<p> Arrondit <tt>value</tt> &agrave; l'entier imm&eacute;diatement inf&eacute;rieur ou &eacute;gal &agrave; <tt>value</tt>.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3500_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>value</tt>&nbsp;: un objet Euphoria quelconque&nbsp;; chaque atome de <tt>value</tt> est trait&eacute;.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3501_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> La partie fractionnaire n'est pas simplement tronqu&eacute;e&nbsp;: l'arrondi se fait vers moins l'infini.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3502_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>objet</strong> de m&ecirc;me forme que <tt>value</tt>, dont chaque &eacute;l&eacute;ment est &agrave; coup s&ucirc;r un entier inf&eacute;rieur ou &eacute;gal &agrave; l'&eacute;l&eacute;ment correspondant de <tt>value</tt>.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3503_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">y = </font><font color="#0000FF">floor</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">0.5, -1.6, 9.99, 100</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#FF0055">-- y is {0, -2, 9, 100} </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3504_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_math.html#_3506_ceil">ceil</a>, <a href="std_math.html#_3513_round">round</a></p>
+
+<p> 
+<a name="mathceil"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3506_ceil"></a><a name="ceil"></a><h4>8.25.2.7 ceil</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/math.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">math</font>
+<font color="#0000FF">public function </font><font color="#330033">ceil</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">a</font><font color="#880033">)</font>
+</pre>
+
+<p>   calcule l'entier imm&eacute;diatement sup&eacute;rieur ou &eacute;gal &agrave; l'argument.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3507_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>value</tt>&nbsp;: un objet dont chaque atome est trait&eacute;, quelle que soit sa profondeur d'imbrication.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3508_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>objet</strong> de m&ecirc;me forme que <tt>value</tt>. Pour chaque atome de <tt>value</tt>, c'est le plus petit entier sup&eacute;rieur ou &eacute;gal &agrave; l'atome correspondant de <tt>value</tt>.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3509_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Cette fonction s'applique &agrave; un atome ou &agrave; tous les &eacute;l&eacute;ments d'une s&eacute;quence.</p>
+
+<p> <tt>ceil(X)</tt> vaut 1 de plus que <tt>floor(X)</tt> pour les non-entiers. Pour les entiers, <tt>X = floor(X) = ceil(X)</tt>.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3510_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">sequence </font><font color="#330033">nums</font>
+<font color="#330033">nums = </font><font color="#880033">{</font><font color="#330033">8, -5, 3.14, 4.89, -7.62, -4.3</font><font color="#880033">} </font>
+<font color="#330033">nums = ceil</font><font color="#880033">(</font><font color="#330033">nums</font><font color="#880033">) </font><font color="#FF0055">-- {8, -5, 4, 5, -7, -4} </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3511_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_math.html#_3499_floor">floor</a>, <a href="std_math.html#_3513_round">round</a></p>
+
+<p> 
+<a name="mathround"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3513_round"></a><a name="round"></a><h4>8.25.2.8 round</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/math.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">math</font>
+<font color="#0000FF">public function </font><font color="#330033">round</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">a, </font><font color="#0000FF">object </font><font color="#330033">precision = 1</font><font color="#880033">)</font>
+</pre>
+
+<p>   renvoie les &eacute;l&eacute;ments de l'argument arrondis &agrave; une certaine pr&eacute;cision.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3514_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>value</tt>&nbsp;: un objet dont chaque atome est trait&eacute;, quelle que soit sa profondeur d'imbrication.
+</li><li><tt>precision</tt>&nbsp;: un objet, la ou les pr&eacute;cisions d'arrondi. 1 par d&eacute;faut.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3515_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>objet</strong> de m&ecirc;me forme que <tt>value</tt>. Si <tt>value</tt> est un atome, le r&eacute;sultat est cet atome arrondi au multiple entier le plus proche de 1/<tt>precision</tt>.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3516_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Cette fonction s'applique &agrave; un atome ou &agrave; tous les &eacute;l&eacute;ments d'une s&eacute;quence.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3517_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">round</font><font color="#880033">(</font><font color="#330033">5.2</font><font color="#880033">) </font><font color="#FF0055">-- 5</font>
+<font color="#330033">round</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">4.12, 4.67, -5.8, -5.21</font><font color="#993333">}</font><font color="#330033">, 10</font><font color="#880033">) </font><font color="#FF0055">-- {4.1, 4.7, -5.8, -5.2} </font>
+<font color="#330033">round</font><font color="#880033">(</font><font color="#330033">12.2512, 100</font><font color="#880033">) </font><font color="#FF0055">-- 12.25 </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3518_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_math.html#_3499_floor">floor</a>, <a href="std_math.html#_3506_ceil">ceil</a></p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3519_trigonometry"></a><a name="trigonometry"></a><h3>8.25.3 Trigonom&eacute;trie</h3>
+<p> 
+<a name="euarctan"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3521_arctan"></a><a name="arctan"></a><h4>8.25.3.1 arctan</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function arctan</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">tangent</font><font color="#880033">)</font>
+</pre>
+
+<p> renvoie un angle de tangente donn&eacute;e.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3522_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>tangent</tt>&nbsp;: un objet dont chaque atome est converti, quelle que soit sa profondeur d'imbrication.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3523_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>objet</strong> de m&ecirc;me forme que <tt>tangent</tt>. Pour chaque atome de <tt>flatten(tangent)</tt>, c'est le plus petit angle en valeur absolue ayant cet atome pour tangente.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3524_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Tous les atomes renvoy&eacute;s sont compris entre <tt>-PI/2</tt> et <tt>PI/2</tt>, limites exclues.</p>
+
+<p> Cette fonction s'applique &agrave; un atome ou &agrave; tous les &eacute;l&eacute;ments d'une s&eacute;quence (de s&eacute;quences (...)).</p>
+
+<p> <tt>arctan</tt> est plus rapide que <tt><a href="std_math.html#_3558_arcsin">arcsin</a></tt> ou <tt><a href="std_math.html#_3550_arccos">arccos</a></tt>.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3525_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">s = </font><font color="#0000FF">arctan</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1,2,3</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#FF0055">-- s is {0.785398, 1.10715, 1.24905} </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3526_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_math.html#_3558_arcsin">arcsin</a>, <a href="std_math.html#_3550_arccos">arccos</a>, <a href="std_math.html#_3528_tan">tan</a>, <a href="std_sequence.html#_2775_flatten">flatten</a></p>
+
+<p> 
+<a name="eutan"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3528_tan"></a><a name="tan"></a><h4>8.25.3.2 tan</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function tan</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">angle</font><font color="#880033">)</font>
+</pre>
+
+<p> renvoie la tangente d'un angle ou d'une s&eacute;quence d'angles.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3529_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>angle</tt>&nbsp;: un objet dont chaque atome est converti, quelle que soit sa profondeur d'imbrication.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3530_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>objet</strong> de m&ecirc;me forme que <tt>angle</tt>. Chaque atome de <tt>angle</tt> aplati est remplac&eacute; par sa tangente.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3531_errors"></a><a name="errors"></a><h5>Erreurs&nbsp;:</h5>
+<p> Si un atome de <tt>angle</tt> est un multiple impair de PI/2, une erreur se produit, car sa tangente serait infinie.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3532_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Cette fonction s'applique &agrave; un atome ou, r&eacute;cursivement, &agrave; tous les &eacute;l&eacute;ments d'une s&eacute;quence de forme quelconque.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3533_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">t = </font><font color="#0000FF">tan</font><font color="#880033">(</font><font color="#330033">1.0</font><font color="#880033">)</font>
+<font color="#FF0055">-- t is 1.55741 </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3534_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_math.html#_3543_sin">sin</a>, <a href="std_math.html#_3536_cos">cos</a>, <a href="std_math.html#_3521_arctan">arctan</a></p>
+
+<p> 
+<a name="eucos"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3536_cos"></a><a name="cos"></a><h4>8.25.3.3 cos</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function cos</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">angle</font><font color="#880033">)</font>
+</pre>
+
+<p> renvoie le cosinus d'un angle exprim&eacute; en radians.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3537_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>angle</tt>&nbsp;: un objet dont chaque atome est converti, quelle que soit sa profondeur d'imbrication.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3538_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>objet</strong> de m&ecirc;me forme que <tt>angle</tt>. Chaque atome de <tt>angle</tt> devient son cosinus.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3539_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Cette fonction s'applique &agrave; un atome ou &agrave; tous les &eacute;l&eacute;ments d'une s&eacute;quence.</p>
+
+<p> Le cosinus d'un angle est un atome compris entre -1 et 1 inclus. 0.0 n'est atteint que pour les multiples impairs de <tt>PI/2</tt>.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3540_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">x = </font><font color="#0000FF">cos</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">.5, .6, .7</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#FF0055">-- x is {0.8775826, 0.8253356, 0.7648422} </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3541_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_math.html#_3543_sin">sin</a>, <a href="std_math.html#_3528_tan">tan</a>, <a href="std_math.html#_3550_arccos">arccos</a>, <a href="std_mathcons.html#_3780_pi">PI</a>, <a href="std_math.html#_3579_deg2rad">deg2rad</a></p>
+
+<p> 
+<a name="eusin"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3543_sin"></a><a name="sin"></a><h4>8.25.3.4 sin</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function sin</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">angle</font><font color="#880033">)</font>
+</pre>
+
+<p> renvoie le sinus d'un angle exprim&eacute; en radians.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3544_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>angle</tt>&nbsp;: un objet dont chaque atome est trait&eacute;.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3545_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>objet</strong> de m&ecirc;me forme que <tt>angle</tt>. Si <tt>angle</tt> est un atome, le r&eacute;sultat est le sinus de <tt>angle</tt>.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3546_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Cette fonction s'applique &agrave; un atome ou &agrave; tous les &eacute;l&eacute;ments d'une s&eacute;quence.</p>
+
+<p> Le sinus d'un angle est un atome compris entre -1 et 1 inclus. 0.0 n'est atteint que pour les multiples entiers de <tt>PI</tt>.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3547_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">sin_x = </font><font color="#0000FF">sin</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">.5, .9, .11</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#FF0055">-- sin_x is {.479, .783, .110} </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3548_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_math.html#_3536_cos">cos</a>, <a href="std_math.html#_3558_arcsin">arcsin</a>, <a href="std_mathcons.html#_3780_pi">PI</a>, <a href="std_math.html#_3579_deg2rad">deg2rad</a></p>
+
+<p> 
+<a name="matharccos"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3550_arccos"></a><a name="arccos"></a><h4>8.25.3.5 arccos</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/math.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">math</font>
+<font color="#0000FF">public function </font><font color="#330033">arccos</font><font color="#880033">(</font><font color="#330033">trig_range x</font><font color="#880033">)</font>
+</pre>
+
+<p>   renvoie un angle &agrave; partir de son cosinus.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3551_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>value</tt>&nbsp;: un objet dont chaque atome est trait&eacute;.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3552_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>objet</strong> de m&ecirc;me forme que <tt>value</tt>. Si <tt>value</tt> est un atome, le r&eacute;sultat est un atome, un angle dont le cosinus est <tt>value</tt>.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3553_errors"></a><a name="errors"></a><h5>Erreurs&nbsp;:</h5>
+<p> Si un atome de <tt>value</tt> n'est pas dans l'intervalle -1..1, ce ne peut &ecirc;tre le cosinus d'un nombre r&eacute;el, et une erreur se produit.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3554_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Une valeur comprise entre 0 et <a href="std_mathcons.html#_3780_pi">PI</a> radians est renvoy&eacute;e.</p>
+
+<p> Cette fonction s'applique &agrave; un atome ou &agrave; tous les &eacute;l&eacute;ments d'une s&eacute;quence.</p>
+
+<p> <tt>arccos</tt> n'est pas aussi rapide que <a href="std_math.html#_3521_arctan">arctan</a>.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3555_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">s = arccos</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">-1,0,1</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#FF0055">-- s is {3.141592654, 1.570796327, 0} </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3556_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_math.html#_3536_cos">cos</a>, <a href="std_mathcons.html#_3780_pi">PI</a>, <a href="std_math.html#_3521_arctan">arctan</a></p>
+
+<p> 
+<a name="matharcsin"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3558_arcsin"></a><a name="arcsin"></a><h4>8.25.3.6 arcsin</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/math.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">math</font>
+<font color="#0000FF">public function </font><font color="#330033">arcsin</font><font color="#880033">(</font><font color="#330033">trig_range x</font><font color="#880033">)</font>
+</pre>
+
+<p>   renvoie un angle &agrave; partir de son sinus.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3559_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>value</tt>&nbsp;: un objet dont chaque atome est trait&eacute;.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3560_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>objet</strong> de m&ecirc;me forme que <tt>value</tt>. Si <tt>value</tt> est un atome, le r&eacute;sultat est un atome, un angle dont le sinus est <tt>value</tt>.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3561_errors"></a><a name="errors"></a><h5>Erreurs&nbsp;:</h5>
+<p> Si un atome de <tt>value</tt> n'est pas dans l'intervalle -1..1, ce ne peut &ecirc;tre le sinus d'un nombre r&eacute;el, et une erreur se produit.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3562_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Une valeur comprise entre <tt>-PI/2</tt> et <tt>+PI/2</tt> (radians) inclus est renvoy&eacute;e.</p>
+
+<p> Cette fonction s'applique &agrave; un atome ou &agrave; tous les &eacute;l&eacute;ments d'une s&eacute;quence.</p>
+
+<p> <tt>arcsin</tt> n'est pas aussi rapide que <a href="std_math.html#_3521_arctan">arctan</a>.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3563_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">s = arcsin</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">-1,0,1</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#330033">s is </font><font color="#880033">{</font><font color="#330033">-1.570796327, 0, 1.570796327</font><font color="#880033">} </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3564_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_math.html#_3550_arccos">arccos</a>, <a href="std_math.html#_3550_arccos">arccos</a>, <a href="std_math.html#_3543_sin">sin</a></p>
+
+<p> 
+<a name="mathatan2"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3566_atan2"></a><a name="atan2"></a><h4>8.25.3.7 atan2</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/math.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">math</font>
+<font color="#0000FF">public function </font><font color="#330033">atan2</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">y, </font><font color="#0000FF">atom </font><font color="#330033">x</font><font color="#880033">)</font>
+</pre>
+
+<p>   calcule l'arc tangente d'un rapport.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3567_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>y</tt>&nbsp;: un atome, le num&eacute;rateur du rapport
+</li><li><tt>x</tt>&nbsp;: un atome, le d&eacute;nominateur du rapport
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3568_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>atome</strong> &eacute;gal &agrave; <a href="std_math.html#_3521_arctan">arctan</a>(<tt>y</tt>/<tt>x</tt>), mais un d&eacute;nominateur nul est permis et le r&eacute;sultat est plus pr&eacute;cis.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3569_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">a = atan2</font><font color="#880033">(</font><font color="#330033">10.5, 3.1</font><font color="#880033">)</font>
+<font color="#FF0055">-- a is 1.283713958 </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3570_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_math.html#_3521_arctan">arctan</a></p>
+
+<p> 
+<a name="mathrad2deg"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3572_rad2deg"></a><a name="rad2deg"></a><h4>8.25.3.8 rad2deg</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/math.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">math</font>
+<font color="#0000FF">public function </font><font color="#330033">rad2deg</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">x</font><font color="#880033">)</font>
+</pre>
+
+<p>   convertit un angle mesur&eacute; en radians en un angle mesur&eacute; en degr&eacute;s.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3573_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>angle</tt>&nbsp;: un objet dont tous les atomes sont convertis, quelle que soit leur profondeur d'imbrication.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3574_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>objet</strong> de m&ecirc;me forme que <tt>angle</tt>, dont tous les atomes ont &eacute;t&eacute; multipli&eacute;s par <tt>180/PI</tt>.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3575_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Cette fonction s'applique &agrave; un atome ou &agrave; une s&eacute;quence. Un angle plat vaut <tt>PI</tt> radians, soit 180 degr&eacute;s.</p>
+
+<p> <a href="std_math.html#_3558_arcsin">arcsin</a>, <a href="std_math.html#_3550_arccos">arccos</a> et <a href="std_math.html#_3521_arctan">arctan</a> renvoient des angles en radians.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3576_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">x = rad2deg</font><font color="#880033">(</font><font color="#330033">3.385938749</font><font color="#880033">)</font>
+<font color="#FF0055">-- x is 194 </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3577_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_math.html#_3579_deg2rad">deg2rad</a></p>
+
+<p> 
+<a name="mathdeg2rad"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3579_deg2rad"></a><a name="deg2rad"></a><h4>8.25.3.9 deg2rad</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/math.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">math</font>
+<font color="#0000FF">public function </font><font color="#330033">deg2rad</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">x</font><font color="#880033">)</font>
+</pre>
+
+<p>   convertit un angle mesur&eacute; en degr&eacute;s en un angle mesur&eacute; en radians.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3580_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>angle</tt>&nbsp;: un objet dont tous les atomes sont convertis, quelle que soit leur profondeur d'imbrication.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3581_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>objet</strong> de m&ecirc;me forme que <tt>angle</tt>, dont tous les atomes ont &eacute;t&eacute; multipli&eacute;s par <tt>PI/180</tt>.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3582_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Cette fonction s'applique &agrave; un atome ou &agrave; une s&eacute;quence. Un angle plat vaut <tt>PI</tt> radians, soit 180 degr&eacute;s. <a href="std_math.html#_3543_sin">sin</a>, <a href="std_math.html#_3536_cos">cos</a> et <a href="std_math.html#_3528_tan">tan</a> attendent des angles en radians.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3583_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">x = deg2rad</font><font color="#880033">(</font><font color="#330033">194</font><font color="#880033">)</font>
+<font color="#FF0055">-- x is 3.385938749 </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3584_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_math.html#_3572_rad2deg">rad2deg</a></p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3585_logarithmsandpowers"></a><a name="logarithmsandpowers"></a><h3>8.25.4 Logarithmes et puissances</h3>
+<p> 
+<a name="eulog"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3587_log"></a><a name="log"></a><h4>8.25.4.1 log</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function log</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">value</font><font color="#880033">)</font>
+</pre>
+
+<p> renvoie le logarithme naturel d'un nombre positif.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3588_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>value</tt>&nbsp;: un objet dont chaque atome est trait&eacute; par <tt>log</tt>.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3589_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>objet</strong> de m&ecirc;me forme que <tt>value</tt>. Pour un atome, c'est son logarithme de base E.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3590_errors"></a><a name="errors"></a><h5>Erreurs&nbsp;:</h5>
+<p> Si un atome de <tt>value</tt> n'est pas sup&eacute;rieur &agrave; z&eacute;ro, une erreur se produit, car son logarithme n'est pas d&eacute;fini.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3591_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Cette fonction s'applique &agrave; un atome ou &agrave; tous les &eacute;l&eacute;ments d'une s&eacute;quence.</p>
+
+<p> Pour l'op&eacute;ration inverse, utilisez <tt>power(E, x)</tt>, o&ugrave; E vaut 2.7182818284590452, ou de fa&ccedil;on &eacute;quivalente <a href="std_math.html#_3603_exp">exp</a>(x). Le logarithme cro&icirc;t tr&egrave;s lentement avec x&nbsp;; <a href="std_math.html#_3603_exp">exp</a> cro&icirc;t donc tr&egrave;s vite.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3592_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">a = </font><font color="#0000FF">log</font><font color="#880033">(</font><font color="#330033">100</font><font color="#880033">)</font>
+<font color="#FF0055">-- a is 4.60517 </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3593_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_mathcons.html#_3794_e">E</a>, <a href="std_math.html#_3603_exp">exp</a>, <a href="std_math.html#_3595_log10">log10</a></p>
+
+<p> 
+<a name="mathlog10"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3595_log10"></a><a name="log10"></a><h4>8.25.4.2 log10</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/math.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">math</font>
+<font color="#0000FF">public function </font><font color="#330033">log10</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">x1</font><font color="#880033">)</font>
+</pre>
+
+<p>   renvoie le logarithme d&eacute;cimal d'un nombre.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3596_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>value</tt>&nbsp;: un objet dont chaque atome est converti, quelle que soit sa profondeur d'imbrication.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3597_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>objet</strong> de m&ecirc;me forme que <tt>value</tt>. Si <tt>value</tt> est un atome, 10 &eacute;lev&eacute; &agrave; la puissance de l'atome renvoy&eacute; redonne <tt>value</tt>.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3598_errors"></a><a name="errors"></a><h5>Erreurs&nbsp;:</h5>
+<p> Si un atome de <tt>value</tt> n'est pas sup&eacute;rieur &agrave; z&eacute;ro, son logarithme n'est pas un nombre r&eacute;el et une erreur se produit.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3599_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Cette fonction s'applique &agrave; un atome ou &agrave; tous les &eacute;l&eacute;ments d'une s&eacute;quence.</p>
+
+<p> <tt>log10</tt> est proportionnel &agrave; <tt>log</tt>, avec un facteur de <tt>1/log(10)</tt>, soit environ <tt>0.435</tt> .</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3600_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">a = log10</font><font color="#880033">(</font><font color="#330033">12</font><font color="#880033">)</font>
+<font color="#FF0055">-- a is 2.48490665 </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3601_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_math.html#_3587_log">log</a></p>
+
+<p> 
+<a name="mathexp"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3603_exp"></a><a name="exp"></a><h4>8.25.4.3 exp</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/math.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">math</font>
+<font color="#0000FF">public function </font><font color="#330033">exp</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">x</font><font color="#880033">)</font>
+</pre>
+
+<p>   calcule une puissance de E.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3604_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>value</tt>&nbsp;: un objet dont tous les atomes sont trait&eacute;s, quelle que soit leur profondeur d'imbrication.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3605_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>objet</strong> de m&ecirc;me forme que <tt>value</tt>. Si <tt>value</tt> est un atome, son exponentielle est renvoy&eacute;e.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3606_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Cette fonction s'applique &agrave; un seul atome ou &agrave; une s&eacute;quence de forme quelconque.</p>
+
+<p> &Agrave; cause de la croissance rapide, les valeurs renvoy&eacute;es perdent en pr&eacute;cision d&egrave;s que l'argument d&eacute;passe 10. Au-del&agrave; de 710, un d&eacute;passement mat&eacute;riel se produit.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3607_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">x = exp</font><font color="#880033">(</font><font color="#330033">5.4</font><font color="#880033">)</font>
+<font color="#FF0055">-- x is 221.4064162 </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3608_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_math.html#_3587_log">log</a></p>
+
+<p> 
+<a name="eupower"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3610_power"></a><a name="power"></a><h4>8.25.4.4 power</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function power</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">base, </font><font color="#0000FF">object </font><font color="#330033">exponent</font><font color="#880033">)</font>
+</pre>
+
+<p> &eacute;l&egrave;ve une base &agrave; une puissance.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3611_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>base</tt>&nbsp;: un objet, la ou les valeurs &agrave; &eacute;lever &agrave; une puissance.
+</li><li><tt>exponent</tt>&nbsp;: un objet, le ou les exposants &agrave; appliquer &agrave; <tt>base</tt>.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3612_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>objet</strong> dont la forme d&eacute;pend de <tt>base</tt> et de <tt>exponent</tt>. Pour deux atomes, c'est <tt>base</tt> &eacute;lev&eacute; &agrave; la puissance <tt>exponent</tt>.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3613_errors"></a><a name="errors"></a><h5>Erreurs&nbsp;:</h5>
+<p> Si un atome de <tt>base</tt> est n&eacute;gatif et &eacute;lev&eacute; &agrave; un exposant non entier, une erreur se produit, car le r&eacute;sultat est ind&eacute;fini.</p>
+
+<p> &Eacute;lever 0 &agrave; une puissance n&eacute;gative revient &agrave; diviser par z&eacute;ro et cause une erreur.</p>
+
+<p> <tt>power(0,0)</tt> est interdit, car aucune valeur unique ne peut lui &ecirc;tre attribu&eacute;e.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3614_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Les arguments peuvent &ecirc;tre des atomes ou des s&eacute;quences. Les r&egrave;gles des <a href="lang_def.html#_94_operationsonsequences">op&eacute;rations sur les s&eacute;quences</a> s'appliquent.</p>
+
+<p> Les puissances de 2 sont calcul&eacute;es tr&egrave;s efficacement.</p>
+
+<p> D'autres langages ont pour cela un op&eacute;rateur <tt>**</tt> ou <tt>^</tt>. Mais ils n'ont pas de s&eacute;quences.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3615_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">? </font><font color="#0000FF">power</font><font color="#880033">(</font><font color="#330033">5, 2</font><font color="#880033">)</font>
+<font color="#FF0055">-- 25 is printed </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3616_example2"></a><a name="example2"></a><h5>Exemple 2&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">? </font><font color="#0000FF">power</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">5, 4, 3.5</font><font color="#993333">}</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">2, 1, -0.5</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#FF0055">-- {25, 4, 0.534522} is printed </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3617_example3"></a><a name="example3"></a><h5>Exemple 3&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">? </font><font color="#0000FF">power</font><font color="#880033">(</font><font color="#330033">2, </font><font color="#993333">{</font><font color="#330033">1, 2, 3, 4</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#FF0055">-- {2, 4, 8, 16} </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3618_example4"></a><a name="example4"></a><h5>Exemple 4&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">? </font><font color="#0000FF">power</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1, 2, 3, 4</font><font color="#993333">}</font><font color="#330033">, 2</font><font color="#880033">)</font>
+<font color="#FF0055">-- {1, 4, 9, 16} </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3619_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_math.html#_3587_log">log</a>, <a href="lang_def.html#_94_operationsonsequences">Op&eacute;rations sur les s&eacute;quences</a></p>
+
+<p> 
+<a name="eusqrt"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3621_sqrt"></a><a name="sqrt"></a><h4>8.25.4.5 sqrt</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function sqrt</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">value</font><font color="#880033">)</font>
+</pre>
+
+<p> calcule la racine carr&eacute;e d'un nombre.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3622_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>value</tt>&nbsp;: un objet dont chaque atome est trait&eacute;.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3623_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>objet</strong> de m&ecirc;me forme que <tt>value</tt>. Si <tt>value</tt> est un atome, le r&eacute;sultat est l'atome positif dont le carr&eacute; est <tt>value</tt>.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3624_errors"></a><a name="errors"></a><h5>Erreurs&nbsp;:</h5>
+<p> Si un atome de <tt>value</tt> est inf&eacute;rieur &agrave; z&eacute;ro, une erreur se produit, car le carr&eacute; d'un r&eacute;el ne peut pas &ecirc;tre n&eacute;gatif.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3625_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Cette fonction s'applique &agrave; un atome ou &agrave; tous les &eacute;l&eacute;ments d'une s&eacute;quence.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3626_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">r = </font><font color="#0000FF">sqrt</font><font color="#880033">(</font><font color="#330033">16</font><font color="#880033">)</font>
+<font color="#FF0055">-- r is 4 </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3627_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_math.html#_3610_power">power</a>, <a href="lang_def.html#_94_operationsonsequences">Op&eacute;rations sur les s&eacute;quences</a></p>
+
+<p> 
+<a name="mathfib"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3629_fib"></a><a name="fib"></a><h4>8.25.4.6 fib</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/math.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">math</font>
+<font color="#0000FF">public function </font><font color="#330033">fib</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">i</font><font color="#880033">)</font>
+</pre>
+
+<p>   calcule le n-i&egrave;me nombre de Fibonacci.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3630_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>value</tt>&nbsp;: un entier, la valeur &agrave; partir de laquelle calculer un nombre de Fibonacci.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3631_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>atome</strong>&nbsp;: </p>
+<ul><li>Le nombre de Fibonacci indiqu&eacute; par value.
+</li></ul>
+<!-- ..\include\std\math.e -->
+
+<a name="_3632_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5><ul><li>&Agrave; cause des limites de la virgule flottante, seules les valeurs de &laquo;&nbsp;i&nbsp;&raquo; inf&eacute;rieures &agrave; 76 sont exactes sous <em>Windows</em>, et 69 sur les autres plateformes (diff&eacute;rences d'arrondi des biblioth&egrave;ques d'ex&eacute;cution C natives).
+</li></ul>
+<!-- ..\include\std\math.e -->
+
+<a name="_3633_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">? fib</font><font color="#880033">(</font><font color="#330033">6</font><font color="#880033">)</font>
+<font color="#FF0055">-- output ...  </font>
+<font color="#FF0055">-- 8 </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3634_hyperbolictrigonometry"></a><a name="hyperbolictrigonometry"></a><h3>8.25.5 Trigonom&eacute;trie hyperbolique</h3>
+<p> 
+<a name="mathcosh"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3636_cosh"></a><a name="cosh"></a><h4>8.25.5.1 cosh</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/math.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">math</font>
+<font color="#0000FF">public function </font><font color="#330033">cosh</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">a</font><font color="#880033">)</font>
+</pre>
+
+<p>   calcule le cosinus hyperbolique d'un objet.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3637_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>x</tt>&nbsp;: l'objet &agrave; traiter.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3638_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>objet</strong> de m&ecirc;me forme que <tt>x</tt>, dont chaque atome a &eacute;t&eacute; trait&eacute;.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3639_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Le cosinus hyperbolique cro&icirc;t comme la fonction exponentielle.</p>
+
+<p> Pour tout r&eacute;el, <tt>power(cosh(x), 2) - power(sinh(x), 2) = 1</tt>. Comparez avec la trigonom&eacute;trie ordinaire.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3640_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">? cosh</font><font color="#880033">(</font><font color="#330033">LN2</font><font color="#880033">) </font><font color="#FF0055">-- prints out 1.25</font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3641_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_math.html#_3536_cos">cos</a>, <a href="std_math.html#_3643_sinh">sinh</a>, <a href="std_math.html#_3664_arccosh">arccosh</a></p>
+
+<p> 
+<a name="mathsinh"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3643_sinh"></a><a name="sinh"></a><h4>8.25.5.2 sinh</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/math.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">math</font>
+<font color="#0000FF">public function </font><font color="#330033">sinh</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">a</font><font color="#880033">)</font>
+</pre>
+
+<p>   calcule le sinus hyperbolique d'un objet.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3644_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>x</tt>&nbsp;: l'objet &agrave; traiter.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3645_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>objet</strong> de m&ecirc;me forme que <tt>x</tt>, dont chaque atome a &eacute;t&eacute; trait&eacute;.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3646_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Le sinus hyperbolique cro&icirc;t comme la fonction exponentielle.</p>
+
+<p> Pour tout r&eacute;el, <tt>power(cosh(x), 2) - power(sinh(x), 2) = 1</tt>. Comparez avec la trigonom&eacute;trie ordinaire.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3647_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">? sinh</font><font color="#880033">(</font><font color="#330033">LN2</font><font color="#880033">) </font><font color="#FF0055">-- prints out 0.75</font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3648_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_math.html#_3636_cosh">cosh</a>, <a href="std_math.html#_3543_sin">sin</a>, <a href="std_math.html#_3657_arcsinh">arcsinh</a></p>
+
+<p> 
+<a name="mathtanh"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3650_tanh"></a><a name="tanh"></a><h4>8.25.5.3 tanh</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/math.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">math</font>
+<font color="#0000FF">public function </font><font color="#330033">tanh</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">a</font><font color="#880033">)</font>
+</pre>
+
+<p>   calcule la tangente hyperbolique d'un objet.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3651_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>x</tt>&nbsp;: l'objet &agrave; traiter.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3652_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>objet</strong> de m&ecirc;me forme que <tt>x</tt>, dont chaque atome a &eacute;t&eacute; trait&eacute;.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3653_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> La tangente hyperbolique prend des valeurs de -1 &agrave; +1.</p>
+
+<p> <tt>tanh</tt> est le rapport <tt>sinh / cosh</tt>. Comparez avec la trigonom&eacute;trie ordinaire.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3654_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">? tanh</font><font color="#880033">(</font><font color="#330033">LN2</font><font color="#880033">) </font><font color="#FF0055">-- prints out 0.6</font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3655_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_math.html#_3636_cosh">cosh</a>, <a href="std_math.html#_3643_sinh">sinh</a>, <a href="std_math.html#_3528_tan">tan</a>, <a href="std_math.html#_3672_arctanh">arctanh</a></p>
+
+<p> 
+<a name="matharcsinh"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3657_arcsinh"></a><a name="arcsinh"></a><h4>8.25.5.4 arcsinh</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/math.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">math</font>
+<font color="#0000FF">public function </font><font color="#330033">arcsinh</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">a</font><font color="#880033">)</font>
+</pre>
+
+<p>   calcule le sinus hyperbolique inverse d'un objet.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3658_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>x</tt>&nbsp;: l'objet &agrave; traiter.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3659_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>objet</strong> de m&ecirc;me forme que <tt>x</tt>, dont chaque atome a &eacute;t&eacute; trait&eacute;.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3660_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Le sinus hyperbolique inverse cro&icirc;t comme la fonction logarithme.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3661_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">? arcsinh</font><font color="#880033">(</font><font color="#330033">1</font><font color="#880033">) </font><font color="#FF0055">-- prints out 0,4812118250596034</font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3662_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_math.html#_3664_arccosh">arccosh</a>, <a href="std_math.html#_3558_arcsin">arcsin</a>, <a href="std_math.html#_3643_sinh">sinh</a></p>
+
+<p> 
+<a name="matharccosh"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3664_arccosh"></a><a name="arccosh"></a><h4>8.25.5.5 arccosh</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/math.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">math</font>
+<font color="#0000FF">public function </font><font color="#330033">arccosh</font><font color="#880033">(</font><font color="#330033">not_below_1 a</font><font color="#880033">)</font>
+</pre>
+
+<p>   calcule le cosinus hyperbolique inverse d'un objet.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3665_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>x</tt>&nbsp;: l'objet &agrave; traiter.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3666_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>objet</strong> de m&ecirc;me forme que <tt>x</tt>, dont chaque atome a &eacute;t&eacute; trait&eacute;.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3667_errors"></a><a name="errors"></a><h5>Erreurs&nbsp;:</h5>
+<p> Comme <a href="std_math.html#_3636_cosh">cosh</a> ne prend pas de valeurs inf&eacute;rieures &agrave; 1, un argument inf&eacute;rieur &agrave; 1 cause une erreur.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3668_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Le cosinus hyperbolique inverse cro&icirc;t comme la fonction logarithme.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3669_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">? arccosh</font><font color="#880033">(</font><font color="#330033">1</font><font color="#880033">) </font><font color="#FF0055">-- prints out 0</font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3670_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_math.html#_3550_arccos">arccos</a>, <a href="std_math.html#_3657_arcsinh">arcsinh</a>, <a href="std_math.html#_3636_cosh">cosh</a></p>
+
+<p> 
+<a name="matharctanh"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3672_arctanh"></a><a name="arctanh"></a><h4>8.25.5.6 arctanh</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/math.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">math</font>
+<font color="#0000FF">public function </font><font color="#330033">arctanh</font><font color="#880033">(</font><font color="#330033">abs_below_1 a</font><font color="#880033">)</font>
+</pre>
+
+<p>   calcule la tangente hyperbolique inverse d'un objet.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3673_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>x</tt>&nbsp;: l'objet &agrave; traiter.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3674_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>objet</strong> de m&ecirc;me forme que <tt>x</tt>, dont chaque atome a &eacute;t&eacute; trait&eacute;.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3675_errors"></a><a name="errors"></a><h5>Erreurs&nbsp;:</h5>
+<p> Comme <a href="std_math.html#_3650_tanh">tanh</a> ne prend que des valeurs entre -1 et +1 exclus, un argument hors de cet intervalle cause une erreur.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3676_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Le cosinus hyperbolique inverse cro&icirc;t comme la fonction logarithme.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3677_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">? arctanh</font><font color="#880033">(</font><font color="#330033">1/2</font><font color="#880033">) </font><font color="#FF0055">-- prints out 0,5493061443340548456976</font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3678_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_math.html#_3550_arccos">arccos</a>, <a href="std_math.html#_3657_arcsinh">arcsinh</a>, <a href="std_math.html#_3636_cosh">cosh</a></p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3679_accumulation"></a><a name="accumulation"></a><h3>8.25.6 Cumul</h3>
+<p> 
+<a name="mathsum"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3681_sum"></a><a name="sum"></a><h4>8.25.6.1 sum</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/math.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">math</font>
+<font color="#0000FF">public function </font><font color="#330033">sum</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">a</font><font color="#880033">)</font>
+</pre>
+
+<p>   calcule la somme de tous les atomes de l'argument, quelle que soit leur profondeur d'imbrication.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3682_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>values</tt>&nbsp;: un objet dont tous les atomes sont additionn&eacute;s, quelle que soit leur profondeur d'imbrication.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3683_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>atome</strong>, la somme de tous les atomes de <a href="std_sequence.html#_2775_flatten">flatten</a>(<tt>values</tt>).</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3684_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Cette fonction s'applique &agrave; un atome ou &agrave; tous les &eacute;l&eacute;ments d'une s&eacute;quence.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3685_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">a = sum</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">10, 20, 30</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#FF0055">-- a is 60 </font>
+
+<font color="#330033">a = sum</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">10.5, </font><font color="#0000FF">{</font><font color="#330033">11.2</font><font color="#0000FF">} </font><font color="#330033">, 8.1</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#FF0055">-- a is 29.8 </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3686_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_math.html#_3688_product">product</a>, <a href="std_math.html#_3695_or_all">or_all</a></p>
+
+<p> 
+<a name="mathproduct"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3688_product"></a><a name="product"></a><h4>8.25.6.2 product</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/math.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">math</font>
+<font color="#0000FF">public function </font><font color="#330033">product</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">a</font><font color="#880033">)</font>
+</pre>
+
+<p>   calcule le produit de tous les atomes de l'argument, quelle que soit leur profondeur d'imbrication.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3689_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>values</tt>&nbsp;: un objet dont tous les atomes sont multipli&eacute;s, quelle que soit leur profondeur d'imbrication.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3690_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>atome</strong>, le produit de tous les atomes de <a href="std_sequence.html#_2775_flatten">flatten</a>(<tt>values</tt>).</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3691_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Cette fonction s'applique &agrave; un atome ou &agrave; tous les &eacute;l&eacute;ments d'une s&eacute;quence</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3692_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">a = product</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">10, 20, 30</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#FF0055">-- a is 6000 </font>
+
+<font color="#330033">a = product</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">10.5, </font><font color="#0000FF">{</font><font color="#330033">11.2</font><font color="#0000FF">} </font><font color="#330033">, 8.1</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#FF0055">-- a is 952.56 </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3693_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_math.html#_3681_sum">sum</a>, <a href="std_math.html#_3695_or_all">or_all</a></p>
+
+<p> 
+<a name="mathor_all"></a><a name="all"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3695_or_all"></a><a name="or_all"></a><h4>8.25.6.3 or_all</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/math.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">math</font>
+<font color="#0000FF">public function </font><font color="#330033">or_all</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">a</font><font color="#880033">)</font>
+</pre>
+
+<p>   combine par or tous les atomes de l'argument, quelle que soit leur profondeur d'imbrication.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3696_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>values</tt>&nbsp;: un objet dont tous les atomes sont additionn&eacute;s, quelle que soit leur profondeur d'imbrication.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3697_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>atome</strong>, le r&eacute;sultat du or bit &agrave; bit de tous les atomes de <a href="std_sequence.html#_2775_flatten">flatten</a>(<tt>values</tt>).</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3698_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Cette fonction s'applique &agrave; un atome ou &agrave; tous les &eacute;l&eacute;ments d'une s&eacute;quence. Elle effectue des op&eacute;rations <a href="std_math.html#_3719_or_bits">or_bits</a> r&eacute;p&eacute;t&eacute;es.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3699_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">a = or_all</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">10, 7, 35</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#FF0055">-- a is 47  </font>
+<font color="#FF0055">-- To see why notice: </font>
+<font color="#FF0055">-- 10=0b1010, 7=0b111 and 35=0b100011. </font>
+<font color="#FF0055">-- combining these gives: </font>
+<font color="#FF0055">--               0b001010 </font>
+<font color="#FF0055">--      (or_bits)0b000111 </font>
+<font color="#FF0055">--               0b100011 </font>
+<font color="#FF0055">--               -------- </font>
+<font color="#FF0055">--               0b101111 = 47 </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3700_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_math.html#_3681_sum">sum</a>, <a href="std_math.html#_3688_product">product</a>, <a href="std_math.html#_3719_or_bits">or_bits</a></p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3701_bitwiseoperations"></a><a name="bitwiseoperations"></a><h3>8.25.7 Op&eacute;rations bit &agrave; bit</h3>
+<p> Les arguments des op&eacute;rations bit &agrave; bit sont interpr&eacute;t&eacute;s comme des s&eacute;quences de bits&nbsp;; le r&eacute;sultat, une autre s&eacute;quence de bits, est renvoy&eacute; comme un nombre. Sur les architectures ix86 et ARM, les nombres transmis ne doivent pas d&eacute;passer 32 bits ni avoir de partie fractionnaire. Ce sont les nombres de -2_147_483_648 &agrave; 4_294_967_295. Les autres ne donnent pas les r&eacute;sultats d'une calculatrice utilisant plus de bits.</p>
+
+<p> 
+<a name="euand_bits"></a><a name="bits"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3703_and_bits"></a><a name="and_bits"></a><h4>8.25.7.1 and_bits</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function and_bits</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">a, </font><font color="#0000FF">object </font><font color="#330033">b</font><font color="#880033">)</font>
+</pre>
+
+<p> effectue l'op&eacute;ration AND bit &agrave; bit sur les bits correspondants de deux objets. Un bit du r&eacute;sultat vaut 1 seulement si les bits correspondants des deux arguments valent 1.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3704_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>a</tt>&nbsp;: l'un des objets concern&eacute;s
+</li><li><tt>b</tt>&nbsp;: le second objet
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3705_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>objet</strong> dont la forme d&eacute;pend de celle des deux arguments. Chaque atome s'obtient par AND bit &agrave; bit entre les atomes des deux objets.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3706_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Les arguments peuvent &ecirc;tre des atomes ou des s&eacute;quences. Les r&egrave;gles des op&eacute;rations sur les s&eacute;quences s'appliquent. Les atomes des arguments doivent &ecirc;tre repr&eacute;sentables sur 32 bits, sign&eacute;s ou non.</p>
+
+<p> Pour manipuler des valeurs de 32 bits compl&egrave;tes, d&eacute;clarez vos variables comme atom et non integer. Le type entier d'Euphoria est limit&eacute; &agrave; 31 bits.</p>
+
+<p> Les r&eacute;sultats sont trait&eacute;s comme des nombres non sign&eacute;s. Ils ne sont jamais n&eacute;gatifs.</p>
+
+<p> Pour comprendre la repr&eacute;sentation binaire d'un nombre, affichez-le en hexad&eacute;cimal avec le format %x de <a href="std_io.html#_1468_printf">printf</a>. <a href="std_convert.html#_2154_int_to_bits">int_to_bits</a> est encore plus direct.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3707_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">a = </font><font color="#0000FF">and_bits</font><font color="#880033">(</font><font color="#330033">#0F0F0000, #12345678</font><font color="#880033">)</font>
+<font color="#FF0055">-- a is #02040000 </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3708_example2"></a><a name="example2"></a><h5>Exemple 2&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">a = </font><font color="#0000FF">and_bits</font><font color="#880033">(</font><font color="#330033">#FF, </font><font color="#993333">{</font><font color="#330033">#123456, #876543, #2211</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#FF0055">-- a is {#56, #43, #11} </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3709_example3"></a><a name="example3"></a><h5>Exemple 3&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">a = </font><font color="#0000FF">and_bits</font><font color="#880033">(</font><font color="#330033">#FFFFFFFF, #FFFFFFFF</font><font color="#880033">)</font>
+<font color="#FF0055"> -- a is #FFFFFFFF </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3710_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_math.html#_3719_or_bits">or_bits</a>, <a href="std_math.html#_3712_xor_bits">xor_bits</a>, <a href="std_math.html#_3727_not_bits">not_bits</a>, <a href="std_convert.html#_2154_int_to_bits">int_to_bits</a></p>
+
+<p> 
+<a name="euxor_bits"></a><a name="bits"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3712_xor_bits"></a><a name="xor_bits"></a><h4>8.25.7.2 xor_bits</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function xor_bits</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">a, </font><font color="#0000FF">object </font><font color="#330033">b</font><font color="#880033">)</font>
+</pre>
+
+<p> effectue l'op&eacute;ration XOR bit &agrave; bit sur les bits correspondants de deux objets. Un bit du r&eacute;sultat vaut 1 seulement si les bits correspondants des deux arguments diff&egrave;rent.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3713_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>a</tt>&nbsp;: l'un des objets concern&eacute;s
+</li><li><tt>b</tt>&nbsp;: le second objet
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3714_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>objet</strong> dont la forme d&eacute;pend de celle des deux arguments. Chaque atome s'obtient par XOR bit &agrave; bit entre les atomes des deux objets.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3715_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Les arguments doivent &ecirc;tre repr&eacute;sentables sur 32 bits, sign&eacute;s ou non.</p>
+
+<p> Pour manipuler des valeurs de 32 bits compl&egrave;tes, d&eacute;clarez vos variables comme atom et non integer. Le type entier d'Euphoria est limit&eacute; &agrave; 31 bits.</p>
+
+<p> Les r&eacute;sultats sont trait&eacute;s comme des nombres non sign&eacute;s. Ils ne sont jamais n&eacute;gatifs.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3716_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">a = </font><font color="#0000FF">xor_bits</font><font color="#880033">(</font><font color="#330033">#0110, #1010</font><font color="#880033">)</font>
+<font color="#FF0055">-- a is #1100 </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3717_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_math.html#_3703_and_bits">and_bits</a>, <a href="std_math.html#_3719_or_bits">or_bits</a>, <a href="std_math.html#_3727_not_bits">not_bits</a>, <a href="std_convert.html#_2154_int_to_bits">int_to_bits</a></p>
+
+<p> 
+<a name="euor_bits"></a><a name="bits"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3719_or_bits"></a><a name="or_bits"></a><h4>8.25.7.3 or_bits</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function or_bits</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">a, </font><font color="#0000FF">object </font><font color="#330033">b</font><font color="#880033">)</font>
+</pre>
+
+<p> effectue l'op&eacute;ration OR bit &agrave; bit sur les bits correspondants de deux objets. Un bit du r&eacute;sultat vaut 0 seulement si les bits correspondants des deux arguments valent tous deux 0.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3720_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>a</tt>&nbsp;: l'un des objets concern&eacute;s
+</li><li><tt>b</tt>&nbsp;: le second objet
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3721_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>objet</strong> dont la forme d&eacute;pend de celle des deux arguments. Chaque atome s'obtient par OR bit &agrave; bit entre les atomes des deux objets.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3722_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Les arguments doivent &ecirc;tre repr&eacute;sentables sur 32 bits, sign&eacute;s ou non.</p>
+
+<p> Pour manipuler des valeurs de 32 bits compl&egrave;tes, d&eacute;clarez vos variables comme atom et non integer. Le type entier d'Euphoria est limit&eacute; &agrave; 31 bits.</p>
+
+<p> Les r&eacute;sultats sont trait&eacute;s comme des nombres non sign&eacute;s. Ils ne sont jamais n&eacute;gatifs.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3723_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">a = </font><font color="#0000FF">or_bits</font><font color="#880033">(</font><font color="#330033">#0F0F0000, #12345678</font><font color="#880033">)</font>
+<font color="#FF0055">-- a is #1F3F5678 </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3724_example2"></a><a name="example2"></a><h5>Exemple 2&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">a = </font><font color="#0000FF">or_bits</font><font color="#880033">(</font><font color="#330033">#FF, </font><font color="#993333">{</font><font color="#330033">#123456, #876543, #2211</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#FF0055">-- a is {#1234FF, #8765FF, #22FF} </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3725_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_math.html#_3703_and_bits">and_bits</a>, <a href="std_math.html#_3712_xor_bits">xor_bits</a>, <a href="std_math.html#_3727_not_bits">not_bits</a>, <a href="std_convert.html#_2154_int_to_bits">int_to_bits</a></p>
+
+<p> 
+<a name="eunot_bits"></a><a name="bits"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3727_not_bits"></a><a name="not_bits"></a><h4>8.25.7.4 not_bits</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function not_bits</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">a</font><font color="#880033">)</font>
+</pre>
+
+<p> effectue l'op&eacute;ration NOT bit &agrave; bit sur chaque bit d'un objet. Un bit du r&eacute;sultat vaut 1 si le bit correspondant de x1 vaut 0, et 0 s'il vaut 1.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3728_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>a</tt>&nbsp;: l'objet dont inverser les bits.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3729_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>objet</strong> de m&ecirc;me forme que <tt>a</tt>. Chaque bit d'un atome du r&eacute;sultat est l'inverse du bit correspondant de <tt>a</tt>.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3730_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> L'argument peut &ecirc;tre un atome ou une s&eacute;quence.</p>
+
+<p> L'argument doit &ecirc;tre repr&eacute;sentable sur 32 bits, sign&eacute; ou non.</p>
+
+<p> Pour manipuler des valeurs de 32 bits compl&egrave;tes, d&eacute;clarez vos variables comme atom et non integer. Le type entier d'Euphoria est limit&eacute; &agrave; 31 bits.</p>
+
+<p> Les r&eacute;sultats sont trait&eacute;s comme des nombres non sign&eacute;s. Ils ne sont jamais n&eacute;gatifs.</p>
+
+<p> Une &eacute;galit&eacute; simple vaut pour un atome <tt>a</tt>&nbsp;: <tt>a + not_bits(a) + 1 = power(2,32)</tt>.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3731_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">a = </font><font color="#0000FF">not_bits</font><font color="#880033">(</font><font color="#330033">#000000F7</font><font color="#880033">)</font>
+<font color="#FF0055">-- a is #FFFFFF08 (interpreted as a positive number) </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3732_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_math.html#_3703_and_bits">and_bits</a>, <a href="std_math.html#_3719_or_bits">or_bits</a>, <a href="std_math.html#_3712_xor_bits">xor_bits</a>, <a href="std_convert.html#_2154_int_to_bits">int_to_bits</a></p>
+
+<p> 
+<a name="mathshift_bits"></a><a name="bits"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3734_shift_bits"></a><a name="shift_bits"></a><h4>8.25.7.5 shift_bits</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/math.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">math</font>
+<font color="#0000FF">public function </font><font color="#330033">shift_bits</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">source_number, </font><font color="#0000FF">integer </font><font color="#330033">shift_distance</font><font color="#880033">)</font>
+</pre>
+
+<p>   d&eacute;cale les bits de la valeur d'entr&eacute;e de la distance indiqu&eacute;e.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3735_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>source_number</tt>&nbsp;: objet, la ou les valeurs dont d&eacute;caler les bits.
+</li><li><tt>shift_distance</tt>&nbsp;: entier, nombre de positions de d&eacute;calage.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3736_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5><ul><li>Si <tt>source_number</tt> est une s&eacute;quence, chaque &eacute;l&eacute;ment est d&eacute;cal&eacute;.
+</li><li>La ou les valeurs de <tt>source_number</tt> sont d'abord tronqu&eacute;es &agrave; un entier de 32 bits.
+</li><li>Le r&eacute;sultat est tronqu&eacute; &agrave; un entier de 32 bits.
+</li><li>Les bits lib&eacute;r&eacute;s sont remplac&eacute;s par z&eacute;ro.
+</li><li>Si <tt>shift_distance</tt> est n&eacute;gatif, les bits de <tt>source_number</tt> sont d&eacute;cal&eacute;s vers la gauche.
+</li><li>Si <tt>shift_distance</tt> est positif, les bits de <tt>source_number</tt> sont d&eacute;cal&eacute;s vers la droite.
+</li><li>Si <tt>shift_distance</tt> est z&eacute;ro, les bits de <tt>source_number</tt> ne sont pas d&eacute;cal&eacute;s.
+</li></ul>
+<!-- ..\include\std\math.e -->
+
+<a name="_3737_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un ou plusieurs atomes contenant un entier de 32 bits. Pour un seul atome dans <tt>source_number</tt>, c'est un atome, sinon une s&eacute;quence de m&ecirc;me forme que <tt>source_number</tt> contenant des entiers de 32 bits.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3738_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">? shift_bits</font><font color="#880033">(</font><font color="#330033">7, -3</font><font color="#880033">) </font><font color="#FF0055">--&gt; shift_bits(0b111, -3) -&gt; 0b111000 (which is 56)</font>
+<font color="#330033">? shift_bits</font><font color="#880033">(</font><font color="#330033">0, -9</font><font color="#880033">) </font><font color="#FF0055">--&gt; shift_bits(0b0, -9) -&gt; 0b0000000000 -&gt; 0 </font>
+<font color="#330033">? shift_bits</font><font color="#880033">(</font><font color="#330033">4, -7</font><font color="#880033">) </font><font color="#FF0055">--&gt; shift_bits(0b100, -7) -&gt; 0b1000000000 (which is 512)  </font>
+<font color="#330033">? shift_bits</font><font color="#880033">(</font><font color="#330033">8, -4</font><font color="#880033">) </font><font color="#FF0055">--&gt; shift_bits(0b1000, -4) -&gt; 0b1000_0000 (which is 128) </font>
+<font color="#330033">? shift_bits</font><font color="#880033">(</font><font color="#330033">0xFE427AAC, -7</font><font color="#880033">) </font><font color="#FF0055">--&gt; shift_bits(0b11111110010000100111101010101100, -7) </font>
+<font color="#FF0055">                             --&gt;            0b00100001001111010101011000000000  </font>
+<font color="#FF0055">                             --             (which is 557_667_840) </font>
+<font color="#330033">? shift_bits</font><font color="#880033">(</font><font color="#330033">-7, -3</font><font color="#880033">) </font><font color="#FF0055">--&gt;  </font>
+<font color="#FF0055"> --&gt;  shift_bits(0b11111111111111111111111111111001, -3) </font>
+<font color="#FF0055">            --&gt;  0b11111111111111111111111111001000 ( which is 4_294_967_240) </font>
+<font color="#330033">? shift_bits</font><font color="#880033">(</font><font color="#330033">131, 0</font><font color="#880033">) </font><font color="#FF0055">--&gt; 131 </font>
+<font color="#330033">? shift_bits</font><font color="#880033">(</font><font color="#330033">184.464, 0</font><font color="#880033">) </font><font color="#FF0055">--&gt; 184 </font>
+<font color="#330033">? shift_bits</font><font color="#880033">(</font><font color="#330033">999_999_999_999_999, 0</font><font color="#880033">) </font><font color="#FF0055">--&gt; 0xA4C67FFF </font>
+<font color="#330033">? shift_bits</font><font color="#880033">(</font><font color="#330033">184, 3</font><font color="#880033">) </font><font color="#FF0055">-- 23 </font>
+<font color="#330033">? shift_bits</font><font color="#880033">(</font><font color="#330033">48, 2</font><font color="#880033">) </font><font color="#FF0055">--&gt; 12 </font>
+<font color="#330033">? shift_bits</font><font color="#880033">(</font><font color="#330033">121, 3</font><font color="#880033">) </font><font color="#FF0055">--&gt; 15 </font>
+<font color="#330033">? shift_bits</font><font color="#880033">(</font><font color="#330033">0xFE427AAC, 7</font><font color="#880033">) </font><font color="#FF0055">--&gt;  0x01FC84F5 </font>
+<font color="#330033">? shift_bits</font><font color="#880033">(</font><font color="#330033">-7, 3</font><font color="#880033">) </font><font color="#FF0055">--&gt; 0x1FFFFFFF (which is 536_870_911) </font>
+<font color="#FF0055">--&gt;  shift_bits(0b11111111111111111111111111111001, 3) </font>
+<font color="#FF0055">           --&gt;  0b00011111111111111111111111111111 ( which is 536_870_911) </font>
+<font color="#330033">? shift_bits</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">48, 121</font><font color="#993333">}</font><font color="#330033">, 2</font><font color="#880033">) </font><font color="#FF0055">--&gt; {12, 30} </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3739_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_math.html#_3741_rotate_bits">rotate_bits</a></p>
+
+<p> 
+<a name="mathrotate_bits"></a><a name="bits"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3741_rotate_bits"></a><a name="rotate_bits"></a><h4>8.25.7.6 rotate_bits</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/math.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">math</font>
+<font color="#0000FF">public function </font><font color="#330033">rotate_bits</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">source_number, </font><font color="#0000FF">integer </font><font color="#330033">shift_distance</font><font color="#880033">)</font>
+</pre>
+
+<p>   fait tourner les bits de la valeur d'entr&eacute;e de la distance indiqu&eacute;e.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3742_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>source_number</tt>&nbsp;: objet, la ou les valeurs dont faire tourner les bits.
+</li><li><tt>shift_distance</tt>&nbsp;: entier, nombre de positions de d&eacute;calage.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3743_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5><ul><li>Si <tt>source_number</tt> est une s&eacute;quence, la rotation s'applique &agrave; chaque &eacute;l&eacute;ment.
+</li><li>La ou les valeurs de <tt>source_number</tt> sont d'abord tronqu&eacute;es &agrave; un entier de 32 bits.
+</li><li>Le r&eacute;sultat est tronqu&eacute; &agrave; un entier de 32 bits.
+</li><li>Si <tt>shift_distance</tt> est n&eacute;gatif, les bits de <tt>source_number</tt> tournent vers la gauche.
+</li><li>Si <tt>shift_distance</tt> est positif, les bits de <tt>source_number</tt> tournent vers la droite.
+</li><li>Si <tt>shift_distance</tt> est z&eacute;ro, les bits de <tt>source_number</tt> ne tournent pas.
+</li></ul>
+<!-- ..\include\std\math.e -->
+
+<a name="_3744_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un ou plusieurs atomes contenant un entier de 32 bits. Pour un seul atome dans <tt>source_number</tt>, c'est un atome, sinon une s&eacute;quence de m&ecirc;me forme que <tt>source_number</tt> contenant des entiers de 32 bits.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3745_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">? rotate_bits</font><font color="#880033">(</font><font color="#330033">7, -3</font><font color="#880033">) </font><font color="#FF0055">--&gt; 56</font>
+<font color="#330033">? rotate_bits</font><font color="#880033">(</font><font color="#330033">0, -9</font><font color="#880033">) </font><font color="#FF0055">--&gt; 0 </font>
+<font color="#330033">? rotate_bits</font><font color="#880033">(</font><font color="#330033">4, -7</font><font color="#880033">) </font><font color="#FF0055">--&gt; 512 </font>
+<font color="#330033">? rotate_bits</font><font color="#880033">(</font><font color="#330033">8, -4</font><font color="#880033">) </font><font color="#FF0055">--&gt; 128 </font>
+<font color="#330033">? rotate_bits</font><font color="#880033">(</font><font color="#330033">0xFE427AAC, -7</font><font color="#880033">) </font><font color="#FF0055">--&gt; 0x213D567F </font>
+<font color="#330033">? rotate_bits</font><font color="#880033">(</font><font color="#330033">-7, -3</font><font color="#880033">) </font><font color="#FF0055">--&gt; 4_294_967_247  which is 0xFFFFFFCF  </font>
+<font color="#330033">? rotate_bits</font><font color="#880033">(</font><font color="#330033">131, 0</font><font color="#880033">) </font><font color="#FF0055">--&gt; 131 </font>
+<font color="#330033">? rotate_bits</font><font color="#880033">(</font><font color="#330033">184.464, 0</font><font color="#880033">) </font><font color="#FF0055">--&gt; 184 </font>
+<font color="#330033">? rotate_bits</font><font color="#880033">(</font><font color="#330033">999_999_999_999_999, 0</font><font color="#880033">) </font><font color="#FF0055">--&gt; 2_764_472_319 which is 0xA4C67FFF </font>
+<font color="#330033">? rotate_bits</font><font color="#880033">(</font><font color="#330033">184, 3</font><font color="#880033">) </font><font color="#FF0055">-- 23 </font>
+<font color="#330033">? rotate_bits</font><font color="#880033">(</font><font color="#330033">48, 2</font><font color="#880033">) </font><font color="#FF0055">--&gt; 12 </font>
+<font color="#330033">? rotate_bits</font><font color="#880033">(</font><font color="#330033">121, 3</font><font color="#880033">) </font><font color="#FF0055">--&gt; 536_870_927 </font>
+<font color="#330033">? rotate_bits</font><font color="#880033">(</font><font color="#330033">0xFE427AAC, 7</font><font color="#880033">) </font><font color="#FF0055">--&gt;  0x59FC84F5 </font>
+<font color="#330033">? rotate_bits</font><font color="#880033">(</font><font color="#330033">-7, 3</font><font color="#880033">) </font><font color="#FF0055">--&gt; 0x3FFFFFFF </font>
+<font color="#330033">? rotate_bits</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">48, 121</font><font color="#993333">}</font><font color="#330033">, 2</font><font color="#880033">) </font><font color="#FF0055">--&gt; {12, 1073741854} </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3746_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_math.html#_3734_shift_bits">shift_bits</a></p>
+
+<p> Arithm&eacute;tique</p>
+
+<p> 
+<a name="mathgcd"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3748_gcd"></a><a name="gcd"></a><h4>8.25.7.7 gcd</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/math.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">math</font>
+<font color="#0000FF">public function </font><font color="#330033">gcd</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">p, </font><font color="#0000FF">atom </font><font color="#330033">q</font><font color="#880033">)</font>
+</pre>
+
+<p>   Renvoie le plus grand commun diviseur de deux atomes</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3749_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>p</tt>&nbsp;: l'un des atomes
+</li><li><tt>q</tt>&nbsp;: l'autre atome.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3750_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>entier</strong> positif, la plus grande valeur qui divise exactement les deux param&egrave;tres.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3751_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5><ul><li>Les signes sont ignor&eacute;s. Les atomes sont arrondis &agrave; l'entier inf&eacute;rieur.
+</li><li>Si les deux param&egrave;tres sont nuls, 0 est renvoy&eacute;.
+</li><li>Si un param&egrave;tre est nul, l'autre est renvoy&eacute;.
+</li></ul>
+<p>Les param&egrave;tres et la valeur renvoy&eacute;e sont des atomes, afin de permettre des entiers math&eacute;matiques jusqu'&agrave; <tt>power(2,53)</tt>.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3752_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">? gcd</font><font color="#880033">(</font><font color="#330033">76.3, -114</font><font color="#880033">) </font><font color="#FF0055">--&gt; 38</font>
+<font color="#330033">? gcd</font><font color="#880033">(</font><font color="#330033">0, -114</font><font color="#880033">) </font><font color="#FF0055">--&gt; 114 </font>
+<font color="#330033">? gcd</font><font color="#880033">(</font><font color="#330033">0, 0</font><font color="#880033">) </font><font color="#FF0055">--&gt; 0 (This is often regarded as an error condition) </font>
+</pre>
+
+<p> Virgule flottante</p>
+
+<p> 
+<a name="mathapprox"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3754_approx"></a><a name="approx"></a><h4>8.25.7.8 approx</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/math.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">math</font>
+<font color="#0000FF">public function </font><font color="#330033">approx</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">p, </font><font color="#0000FF">object </font><font color="#330033">q, </font><font color="#0000FF">atom </font><font color="#330033">epsilon = 0.005</font><font color="#880033">)</font>
+</pre>
+
+<p>   compare deux (ensembles de) nombres selon une &eacute;galit&eacute; approximative.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3755_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>p</tt>&nbsp;: un objet, l'un des ensembles
+</li><li><tt>q</tt>&nbsp;: un objet, l'autre ensemble.
+</li><li><tt>epsilon</tt>&nbsp;: un atome d&eacute;finissant l'&eacute;cart permis. Il doit &ecirc;tre positif. 0.005 par d&eacute;faut
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3756_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>entier</strong>&nbsp;: </p>
+<ul><li>1 si p &gt; (q + epsilon)&nbsp;: p est nettement sup&eacute;rieur &agrave; q.
+</li><li>-1 si p &lt; (q - epsilon)&nbsp;: p est nettement inf&eacute;rieur &agrave; q.
+</li><li>0 si p &gt;= (q - epsilon) et p &lt;= (q + epsilon)&nbsp;: p et q sont approximativement &eacute;gaux.
+</li></ul>
+<!-- ..\include\std\math.e -->
+
+<a name="_3757_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Permet de voir si deux nombres sont assez proches l'un de l'autre.</p>
+
+<p> En outre, &agrave; cause du stockage des nombres &agrave; virgule flottante, tous les nombres r&eacute;els ne peuvent pas &ecirc;tre exprim&eacute;s exactement, surtout apr&egrave;s une suite d'op&eacute;rations arithm&eacute;tiques. <tt>approx</tt> permet de voir si deux nombres &agrave; virgule flottante sont presque &eacute;gaux.</p>
+
+<p> Si <tt>p</tt> et <tt>q</tt> sont toutes deux des s&eacute;quences, elles doivent &ecirc;tre de m&ecirc;me longueur.</p>
+
+<p> Si <tt>p</tt> ou <tt>q</tt> est une s&eacute;quence et l'autre non, le r&eacute;sultat est une s&eacute;quence de r&eacute;sultats de m&ecirc;me longueur que l'argument s&eacute;quence.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3758_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">? approx</font><font color="#880033">(</font><font color="#330033">10, 33.33 * 30.01 / 100</font><font color="#880033">)</font>
+<font color="#FF0055">          --&gt; 0 because 10 and 10.002333 are within 0.005 of each other </font>
+<font color="#330033">? approx</font><font color="#880033">(</font><font color="#330033">10, 10.001</font><font color="#880033">)  </font>
+<font color="#FF0055">          --&gt; 0 because 10 and 10.001 are within 0.005 of each other </font>
+<font color="#330033">? approx</font><font color="#880033">(</font><font color="#330033">10, </font><font color="#993333">{</font><font color="#330033">10.001,9.999, 9.98, 10.04</font><font color="#993333">}</font><font color="#880033">)  </font>
+<font color="#FF0055">          --&gt; {0,0,1,-1} </font>
+<font color="#330033">? approx</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">10.001,9.999, 9.98, 10.04</font><font color="#993333">}</font><font color="#330033">, 10</font><font color="#880033">)  </font>
+<font color="#FF0055">          --&gt; {0,0,-1,1} </font>
+<font color="#330033">? approx</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">10.001,</font><font color="#0000FF">{</font><font color="#330033">9.999, 10.01</font><font color="#0000FF">}</font><font color="#330033">, 9.98, 10.04</font><font color="#993333">}</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">10.01,9.99, 9.8, 10.4</font><font color="#993333">}</font><font color="#880033">)  </font>
+<font color="#FF0055">          --&gt; {-1,{1,1},1,-1} </font>
+<font color="#330033">? approx</font><font color="#880033">(</font><font color="#330033">23,32, 10</font><font color="#880033">)  </font>
+<font color="#FF0055">          --&gt; 0 because 23 and 32 are within 10 of each other. </font>
+</pre>
+
+<p> 
+<a name="mathpowof2"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3760_powof2"></a><a name="powof2"></a><h4>8.25.7.9 powof2</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/math.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">math</font>
+<font color="#0000FF">public function </font><font color="#330033">powof2</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">p</font><font color="#880033">)</font>
+</pre>
+
+<p>   teste les puissances de 2.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3761_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>p</tt>&nbsp;: un objet, l'&eacute;l&eacute;ment &agrave; tester, entier, atome ou s&eacute;quence.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3762_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>entier</strong>&nbsp;: </p>
+<ul><li>1 pour chaque &eacute;l&eacute;ment de <tt>p</tt> qui est une puissance de deux (comme <tt> 2,4,8,16,32, ...</tt>)
+</li><li>0 pour chaque &eacute;l&eacute;ment de <tt>p</tt> qui n'est <strong>pas</strong> une puissance de deux (comme <tt>3, 54.322, -2</tt>)
+</li></ul>
+<!-- ..\include\std\math.e -->
+
+<a name="_3763_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">for </font><font color="#330033">i = 1 </font><font color="#0000FF">to </font><font color="#330033">10 </font><font color="#0000FF">do</font>
+<font color="#330033">  ? </font><font color="#880033">{</font><font color="#330033">i, powof2</font><font color="#993333">(</font><font color="#330033">i</font><font color="#993333">)</font><font color="#880033">} </font>
+<font color="#0000FF">end for </font>
+<font color="#FF0055">-- output ...  </font>
+<font color="#FF0055">-- {1,1} </font>
+<font color="#FF0055">-- {2,1} </font>
+<font color="#FF0055">-- {3,0} </font>
+<font color="#FF0055">-- {4,1} </font>
+<font color="#FF0055">-- {5,0} </font>
+<font color="#FF0055">-- {6,0} </font>
+<font color="#FF0055">-- {7,0} </font>
+<font color="#FF0055">-- {8,1} </font>
+<font color="#FF0055">-- {9,0} </font>
+<font color="#FF0055">-- {10,0} </font>
+</pre>
+
+<p> 
+<a name="mathis_even"></a><a name="even"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3765_is_even"></a><a name="is_even"></a><h4>8.25.7.10 is_even</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/math.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">math</font>
+<font color="#0000FF">public function </font><font color="#330033">is_even</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">test_integer</font><font color="#880033">)</font>
+</pre>
+
+<p>   teste si l'entier fourni est pair ou impair.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3766_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>test_integer</tt>&nbsp;: un entier, l'&eacute;l&eacute;ment &agrave; tester.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3767_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>entier</strong>&nbsp;: </p>
+<ul><li>1 s'il est pair.
+</li><li>0 s'il est impair.
+</li></ul>
+<!-- ..\include\std\math.e -->
+
+<a name="_3768_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">for </font><font color="#330033">i = 1 </font><font color="#0000FF">to </font><font color="#330033">10 </font><font color="#0000FF">do</font>
+<font color="#330033">  ? </font><font color="#880033">{</font><font color="#330033">i, is_even</font><font color="#993333">(</font><font color="#330033">i</font><font color="#993333">)</font><font color="#880033">} </font>
+<font color="#0000FF">end for </font>
+<font color="#FF0055">-- output ...  </font>
+<font color="#FF0055">-- {1,0} </font>
+<font color="#FF0055">-- {2,1} </font>
+<font color="#FF0055">-- {3,0} </font>
+<font color="#FF0055">-- {4,1} </font>
+<font color="#FF0055">-- {5,0} </font>
+<font color="#FF0055">-- {6,1} </font>
+<font color="#FF0055">-- {7,0} </font>
+<font color="#FF0055">-- {8,1} </font>
+<font color="#FF0055">-- {9,0} </font>
+<font color="#FF0055">-- {10,1} </font>
+</pre>
+
+<p> 
+<a name="mathis_even_obj"></a><a name="even_obj"></a> </p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3770_is_even_obj"></a><a name="is_even_obj"></a><h4>8.25.7.11 is_even_obj</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/math.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">math</font>
+<font color="#0000FF">public function </font><font color="#330033">is_even_obj</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">test_object</font><font color="#880033">)</font>
+</pre>
+
+<p>   teste si l'objet Euphoria fourni est pair ou impair.</p>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3771_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>test_object</tt>&nbsp;: un objet Euphoria quelconque, l'&eacute;l&eacute;ment &agrave; tester.
+</li></ol>
+<!-- ..\include\std\math.e -->
+
+<a name="_3772_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>objet</strong>&nbsp;: </p>
+<ul><li>Si <tt>test_object</tt> est un entier...<ul><li>1 s'il est pair.
+</li><li>0 s'il est impair.
+</li></ul>
+</li><li>Sinon, si <tt>test_object</tt> est un atome, 0 est toujours renvoy&eacute;
+</li><li>sinon, si <tt>test_object</tt> est une s&eacute;quence, chaque &eacute;l&eacute;ment est test&eacute; r&eacute;cursivement et une s&eacute;quence de m&ecirc;me structure est renvoy&eacute;e. 1 signifie que l'&eacute;l&eacute;ment &agrave; cette position est pair, 0 qu'il est impair.
+</li></ul>
+<!-- ..\include\std\math.e -->
+
+<a name="_3773_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">for </font><font color="#330033">i = 1 </font><font color="#0000FF">to </font><font color="#330033">5 </font><font color="#0000FF">do</font>
+<font color="#330033">  ? </font><font color="#880033">{</font><font color="#330033">i, is_even_obj</font><font color="#993333">(</font><font color="#330033">i</font><font color="#993333">)</font><font color="#880033">} </font>
+<font color="#0000FF">end for </font>
+<font color="#FF0055">-- output ...  </font>
+<font color="#FF0055">-- {1,0} </font>
+<font color="#FF0055">-- {2,1} </font>
+<font color="#FF0055">-- {3,0} </font>
+<font color="#FF0055">-- {4,1} </font>
+<font color="#FF0055">-- {5,0} </font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3774_example2"></a><a name="example2"></a><h5>Exemple 2&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">? is_even_obj</font><font color="#880033">(</font><font color="#330033">3.4</font><font color="#880033">) </font><font color="#FF0055">--&gt; 0</font>
+</pre>
+
+<!-- ..\include\std\math.e -->
+
+<a name="_3775_example3"></a><a name="example3"></a><h5>Exemple 3&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">? is_even_obj</font><font color="#880033">(</font><font color="#993333">{</font><font color="#0000FF">{</font><font color="#330033">1,2,3</font><font color="#0000FF">}</font><font color="#330033">, </font><font color="#0000FF">{</font><font color="#5500FF">{</font><font color="#330033">4,5</font><font color="#5500FF">}</font><font color="#330033">,6,</font><font color="#5500FF">{</font><font color="#330033">7,8</font><font color="#5500FF">}</font><font color="#0000FF">}</font><font color="#330033">,9</font><font color="#993333">}</font><font color="#880033">) </font><font color="#FF0055">--&gt; {{0,1,0},{{1,0},1,{0,1}},0}</font>
+</pre>
+
+<p> 
+<!-- ..\include\std\mathcons.e -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_base64.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Haut</a></td>
+									<td><a href="std_mathcons.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Outils fournis</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_base64.html">8.24 Encodage et d&eacute;codage Base 64</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="apiref.html">8 R&eacute;f&eacute;rence de l'API</a>
+									</td>
+									<td width="20%">
+										<a href="std_mathcons.html">8.26 Constantes math&eacute;matiques</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notes de version</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

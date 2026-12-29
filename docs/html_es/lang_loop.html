@@ -1,0 +1,275 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="es">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria: el manual</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			b&uacute;squeda por nombre de <b>rutina</b> o de <b>constante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="lang_branch.html"><img src="images/prev.png" /></a></td>
+									<td><a href="langref_index.html">Arriba</a></td>
+									<td><a href="lang_flow.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Contenido</a></td>
+									<td><a href="key_index.html">&Iacute;ndice</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="using.html">3 Usar Euphoria</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="lang_branch.html">4.4 Sentencias de bifurcaci&oacute;n</a>
+									</td>
+									<td width="20%">
+										Arriba: <a href="langref_index.html">4 Referencia del lenguaje</a>
+									</td>
+									<td width="20%">
+										<a href="lang_flow.html">4.6 Sentencias de control de flujo</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="syntax_toc.html">5 Sintaxis formal</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							 </p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_159_loopstatements"></a><a name="loopstatements"></a><h2>4.5 Sentencias de bucle</h2>
+<p> <div style="margin-left:2em"><div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="lang_loop.html#_159_loopstatements">4.5 Sentencias de bucle</a></div>
+<div class="toc_3"><a href="lang_loop.html#_160_whilestatement">4.5.1 sentencia while</a></div>
+<div class="toc_3"><a href="lang_loop.html#_161_loopuntilstatement">4.5.2 sentencia loop until</a></div>
+<div class="toc_3"><a href="lang_loop.html#_164_forstatement">4.5.3 sentencia for</a></div>
+</div>
+</div>
+</p>
+</div>
+<p> Un bloque de c&oacute;digo iterativo repite su propia ejecuci&oacute;n cero, una o m&aacute;s veces. Hay varias formas de indicar cu&aacute;nto debe durar el proceso y c&oacute;mo detenerlo o modificarlo. Un bloque iterativo se llama informalmente bucle, y cada ejecuci&oacute;n del c&oacute;digo de un bucle, una iteraci&oacute;n.</p>
+
+<p> Euphoria tiene tres clases de bucles. Todos pueden llevar <a href="lang_flow.html#_173_headerlabels">Etiquetas de cabecera</a> para salir de ellos o continuarlos con m&aacute;s flexibilidad.</p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_160_whilestatement"></a><a name="whilestatement"></a><h3>4.5.1 sentencia while</h3>
+<p> Una <strong>sentencia while</strong> comprueba si una condici&oacute;n es distinta de cero (verdadera) y, si lo es, ejecuta un cuerpo de sentencias. Despu&eacute;s de ejecutarlas se vuelve a comprobar la condici&oacute;n; si sigue siendo verdadera, se ejecutan otra vez, y as&iacute; sucesivamente.</p>
+
+<p> Formato de la sintaxis: <div style="margin-left:2em"><tt><strong>while</strong> <em>expr</em> <em>[</em><strong>with entry</strong><em>]</em> <em>[</em><strong>label</strong> <em>"name"</em> <em>]</em> <strong>do</strong></tt> <div style="margin-left:2em"><tt><em>statements</em></tt> </div><tt><em>[</em><strong>entry</strong><em>]</em></tt> <div style="margin-left:2em"><tt><em>statements</em></tt> </div><tt><strong>end while</strong></tt></p>
+</div>
+<p> Ejemplo 1 </p>
+
+<pre class="examplecode"><font color="#0000FF">while </font><font color="#330033">x &gt; 0 </font><font color="#0000FF">do</font>
+<font color="#330033">    a = a * 2</font>
+<font color="#330033">    x = x - 1</font>
+<font color="#0000FF">end while</font>
+</pre>
+
+<p> Ejemplo 2 </p>
+
+<pre class="examplecode"><font color="#0000FF">while sequence</font><font color="#880033">(</font><font color="#330033">Line</font><font color="#880033">) </font><font color="#0000FF">with entry do</font>
+<font color="#330033">    proc</font><font color="#880033">(</font><font color="#330033">Line</font><font color="#880033">)</font>
+<font color="#0000FF">entry</font>
+<font color="#330033">    Line = </font><font color="#0000FF">gets</font><font color="#880033">(</font><font color="#330033">handle</font><font color="#880033">)</font>
+<font color="#0000FF">end while</font>
+</pre>
+
+<p> Ejemplo 3 </p>
+
+<pre class="examplecode"><font color="#0000FF">while </font><font color="#330033">true </font><font color="#0000FF">label </font><font color="#330033">"main" </font><font color="#0000FF">do</font>
+<font color="#330033">   res = funcA</font><font color="#880033">()</font>
+<font color="#0000FF">   if </font><font color="#330033">res &gt; 5 </font><font color="#0000FF">then</font>
+<font color="#0000FF">       if </font><font color="#330033">funcB</font><font color="#880033">() </font><font color="#330033">&gt; some_value </font><font color="#0000FF">then</font>
+<font color="#0000FF">          continue </font><font color="#330033">"main" </font><font color="#FF0055">-- go to start of loop</font>
+<font color="#0000FF">       end if</font>
+<font color="#330033">       procC</font><font color="#880033">()</font>
+<font color="#0000FF">   end if</font>
+<font color="#330033">   procD</font><font color="#880033">(</font><font color="#330033">res</font><font color="#880033">)</font>
+<font color="#0000FF">   for </font><font color="#330033">i = 1 </font><font color="#0000FF">to </font><font color="#330033">res </font><font color="#0000FF">do</font>
+<font color="#0000FF">       if </font><font color="#330033">i &gt; some_value </font><font color="#0000FF">then</font>
+<font color="#0000FF">          exit </font><font color="#330033">"main" </font><font color="#FF0055">-- exit the "main" loop, not just this 'for' loop.</font>
+<font color="#0000FF">       end if</font>
+<font color="#330033">       procF</font><font color="#880033">(</font><font color="#330033">i,res</font><font color="#880033">)</font>
+<font color="#0000FF">   end if</font>
+
+<font color="#330033">   res = funcE</font><font color="#880033">(</font><font color="#330033">res, some_value</font><font color="#880033">)</font>
+<font color="#0000FF">end while</font>
+</pre>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_161_loopuntilstatement"></a><a name="loopuntilstatement"></a><h3>4.5.2 sentencia loop until</h3>
+<p> Una sentencia <strong>loop</strong> comprueba si una condici&oacute;n es distinta de cero (verdadera) y ejecuta un bucle hasta que lo sea.</p>
+
+<p> Formato de la sintaxis: <div style="margin-left:2em"><tt><strong>loop</strong> <em>[</em><strong>with entry</strong><em>]</em> <em>[</em><strong>label</strong> <em>"name"</em> <em>]</em> <strong>do</strong></tt> <div style="margin-left:2em"><tt><em>statements</em></tt> <br />
+<tt><strong>until</strong> <em>expr</em></tt> </div><tt>end loop</tt></p>
+</div>
+<pre class="examplecode"><font color="#0000FF">loop do</font>
+<font color="#330033">    a = a * 2</font>
+<font color="#330033">    x = x - 1</font>
+<font color="#0000FF">    until </font><font color="#330033">x&lt;=0</font>
+<font color="#0000FF">end loop</font>
+</pre>
+
+<pre class="examplecode"><font color="#0000FF">loop with entry do</font>
+<font color="#330033">    a = a * 2</font>
+<font color="#0000FF">  entry</font>
+<font color="#330033">    x = x - 1</font>
+<font color="#0000FF">    until </font><font color="#330033">x&lt;=0</font>
+<font color="#0000FF">end loop</font>
+</pre>
+
+<pre class="examplecode"><font color="#0000FF">loop label </font><font color="#330033">"GONEXT" </font><font color="#0000FF">do</font>
+<font color="#330033">    a = a * 2</font>
+<font color="#330033">    y += 1</font>
+<font color="#0000FF">    if </font><font color="#330033">y = 7 </font><font color="#0000FF">then continue </font><font color="#330033">"GONEXT" </font><font color="#0000FF">end if</font>
+<font color="#330033">    x = x - 1</font>
+<font color="#0000FF">    until </font><font color="#330033">x&lt;=0</font>
+<font color="#0000FF">end loop</font>
+</pre>
+
+<p> Una sentencia <tt>while</tt> se diferencia de una sentencia <tt>loop</tt> en que el cuerpo de un loop se ejecuta al menos una vez, porque la comprobaci&oacute;n se hace <strong>despu&eacute;s</strong> del cuerpo. En una sentencia <tt>while</tt>, en cambio, se hace <strong>antes</strong> de ejecutar el cuerpo.</p>
+
+<p> 
+<a name="to"></a> 
+<a name="by"></a> </p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_164_forstatement"></a><a name="forstatement"></a><h3>4.5.3 sentencia for</h3>
+<p> Formato de la sintaxis: <div style="margin-left:2em"><tt><strong>for</strong> <strong>loopvar</strong> = <strong>startexpr</strong> to <strong>endexpr</strong> <em>[</em><strong>by delta</strong><em>]</em> <strong>do</strong></tt> <div style="margin-left:2em"><tt><em>statements</em></tt> </div><tt>end for</tt></p>
+</div>
+<p> Una sentencia <strong>for</strong> crea un bucle especial con su propia <strong>variable de bucle</strong>. La <strong>variable de bucle</strong> empieza en el valor inicial indicado y aumenta o disminuye hasta el valor final indicado. La sentencia <strong>for</strong> se usa cuando hay que repetir un conjunto de sentencias un n&uacute;mero concreto de veces.<br />
+Ejemplo: </p>
+
+<pre class="examplecode"><font color="#FF0055">-- Display the numbers 1 to 6 on the screen.</font>
+<font color="#0000FF">puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"1\n"</font><font color="#880033">)</font>
+<font color="#0000FF">puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"2\n"</font><font color="#880033">)</font>
+<font color="#0000FF">puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"3\n"</font><font color="#880033">)</font>
+<font color="#0000FF">puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"4\n"</font><font color="#880033">)</font>
+<font color="#0000FF">puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"5\n"</font><font color="#880033">)</font>
+<font color="#0000FF">puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"6\n"</font><font color="#880033">)</font>
+</pre>
+
+<p> Este bloque de c&oacute;digo empieza en la primera l&iacute;nea y ejecuta una tras otra. Pero se podr&iacute;a escribir de forma m&aacute;s sencilla y flexible con una sentencia <strong>for</strong>.</p>
+
+<pre class="examplecode"><font color="#0000FF">for </font><font color="#330033">i = 1 </font><font color="#0000FF">to </font><font color="#330033">6 </font><font color="#0000FF">do</font>
+<font color="#0000FF">    printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"%d\n"</font><font color="#330033">, i</font><font color="#880033">)</font>
+<font color="#0000FF">end for</font>
+</pre>
+
+<p> Ahora son solo tres l&iacute;neas de c&oacute;digo en lugar de seis. Y, sobre todo, si hubiera que cambiar el programa para escribir los n&uacute;meros del 1 al 100, bastar&iacute;a con cambiar una l&iacute;nea en lugar de a&ntilde;adir 94.</p>
+
+<pre class="examplecode"><font color="#0000FF">for </font><font color="#330033">i = 1 </font><font color="#0000FF">to </font><font color="#330033">100 </font><font color="#0000FF">do </font><font color="#FF0055">-- One line change.</font>
+<font color="#0000FF">    printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"%d\n"</font><font color="#330033">, i</font><font color="#880033">)</font>
+<font color="#0000FF">end for</font>
+</pre>
+
+<p> O de otra manera ...</p>
+
+<pre class="examplecode"><font color="#0000FF">for </font><font color="#330033">i = 1 </font><font color="#0000FF">to </font><font color="#330033">10 </font><font color="#0000FF">do</font>
+<font color="#330033">    ? i   </font><font color="#FF0055">-- ? is a short form for print()</font>
+<font color="#0000FF">end for</font>
+
+<font color="#FF0055">-- fractional numbers allowed too</font>
+<font color="#0000FF">for </font><font color="#330033">i = 10.0 </font><font color="#0000FF">to </font><font color="#330033">20.5 </font><font color="#0000FF">by </font><font color="#330033">0.3 </font><font color="#0000FF">do</font>
+<font color="#0000FF">    for </font><font color="#330033">j = 20 </font><font color="#0000FF">to </font><font color="#330033">10 </font><font color="#0000FF">by </font><font color="#330033">-2 </font><font color="#0000FF">do    </font><font color="#FF0055">-- counting down</font>
+<font color="#330033">        ? </font><font color="#880033">{</font><font color="#330033">i, j</font><font color="#880033">}</font>
+<font color="#0000FF">    end for</font>
+<font color="#0000FF">end for</font>
+</pre>
+
+<p> Sin embargo, sumar n&uacute;meros de coma flotante que no son el cociente de un entero y una potencia de 2 (<em> 0.3 no lo es</em>) introduce cierta &laquo;imprecisi&oacute;n&raquo; en el valor del &iacute;ndice. En algunos casos puede dar resultados inesperados, debido a una limitaci&oacute;n habitual del hardware. Por ejemplo, <tt>floor(10*0.1)</tt> es <tt>1</tt>, como se esperaba, pero <tt>floor(0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1)</tt> es <tt>0</tt>.</p>
+
+<p> La <strong>variable de bucle</strong> se declara autom&aacute;ticamente y existe hasta el final del bucle. Fuera de &eacute;l no tiene valor y ni siquiera est&aacute; declarada. Si necesita su valor final, c&oacute;pielo en otra variable antes de salir. El compilador no permite asignar nada a una variable de bucle. El valor inicial, el l&iacute;mite y el incremento deben ser &aacute;tomos. Si no se indica incremento, se supone +1. El l&iacute;mite y el incremento se fijan solo al entrar en el bucle y no les afecta nada de lo que ocurra durante su ejecuci&oacute;n.</p>
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="lang_branch.html"><img src="images/prev.png" /></a></td>
+									<td><a href="langref_index.html">Arriba</a></td>
+									<td><a href="lang_flow.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Contenido</a></td>
+									<td><a href="key_index.html">&Iacute;ndice</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="using.html">3 Usar Euphoria</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="lang_branch.html">4.4 Sentencias de bifurcaci&oacute;n</a>
+									</td>
+									<td width="20%">
+										Arriba: <a href="langref_index.html">4 Referencia del lenguaje</a>
+									</td>
+									<td width="20%">
+										<a href="lang_flow.html">4.6 Sentencias de control de flujo</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="syntax_toc.html">5 Sintaxis formal</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

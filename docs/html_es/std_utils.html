@@ -1,0 +1,208 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="es">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria: el manual</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			b&uacute;squeda por nombre de <b>rutina</b> o de <b>constante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_types.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Arriba</a></td>
+									<td><a href="std_convert.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Contenido</a></td>
+									<td><a href="key_index.html">&Iacute;ndice</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Herramientas incluidas</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_types.html">8.11 Tipos ampliados</a>
+									</td>
+									<td width="20%">
+										Arriba: <a href="apiref.html">8 Referencia de la API</a>
+									</td>
+									<td width="20%">
+										<a href="std_convert.html">8.13 Conversi&oacute;n de tipos de datos</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notas de la versi&oacute;n</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\include\std\utils.e -->
+
+<a name="_2124_utilities"></a><a name="utilities"></a><h2>8.12 Utilidades</h2>
+<p> <div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="std_utils.html#_2124_utilities">8.12 Utilidades</a></div>
+<div class="toc_3"><a href="std_utils.html#_2125_routines">8.12.1 Rutinas</a></div>
+<div class="toc_4"><a href="std_utils.html#_2127_iif">8.12.1.1 iif</a></div>
+<div class="toc_4"><a href="std_utils.html#_2132_assign">8.12.1.2 assign</a></div>
+</div>
+</div>
+</p>
+
+<!-- ..\include\std\utils.e -->
+
+<a name="_2125_routines"></a><a name="routines"></a><h3>8.12.1 Rutinas</h3>
+<p> 
+<a name="utilsiif"></a> </p>
+
+<!-- ..\include\std\utils.e -->
+
+<a name="_2127_iif"></a><a name="iif"></a><h4>8.12.1.1 iif</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/utils.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">utils</font>
+<font color="#0000FF">public function </font><font color="#330033">iif</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">test, </font><font color="#0000FF">object </font><font color="#330033">ifTrue, </font><font color="#0000FF">object </font><font color="#330033">ifFalse</font><font color="#880033">)</font>
+</pre>
+
+<p>   Sirve para incluir una comprobaci&oacute;n &laquo;if&raquo; en una expresi&oacute;n. <tt>iif</tt> significa &laquo;inline if&raquo; o &laquo;immediate if&raquo;.</p>
+
+<!-- ..\include\std\utils.e -->
+
+<a name="_2128_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>test</tt>: un &aacute;tomo, el resultado de una expresi&oacute;n booleana
+</li><li><tt>ifTrue</tt>: un objeto, que se devuelve si <tt>test</tt> es <strong>distinto de cero </strong>
+</li><li><tt>ifFalse</tt>: un objeto, que se devuelve si <tt>test</tt> es cero
+</li></ol>
+<!-- ..\include\std\utils.e -->
+
+<a name="_2129_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un objeto: <tt>ifTrue</tt> o <tt>ifFalse</tt> seg&uacute;n el valor de <tt>test</tt>.</p>
+
+<p> Advertencia:<br />
+Tenga cuidado con esta funci&oacute;n: como todas las rutinas de Euphoria, no hace <em>evaluaci&oacute;n perezosa</em>. Todas las expresiones de los par&aacute;metros se eval&uacute;an <strong>antes</strong> de llamar a la funci&oacute;n; por eso no se puede usar si la evaluaci&oacute;n de alguna puede fallar. Por ejemplo, este es un uso <strong>incorrecto</strong> de <tt>iif</tt>: </p>
+
+<pre class="examplecode"><font color="#330033">first = iif</font><font color="#880033">(</font><font color="#0000FF">sequence</font><font color="#993333">(</font><font color="#330033">var</font><font color="#993333">)</font><font color="#330033">, var</font><font color="#993333">[</font><font color="#330033">1</font><font color="#993333">]</font><font color="#330033">, var</font><font color="#880033">)</font>
+</pre>
+
+<p> La raz&oacute;n es que se eval&uacute;an tanto <tt>var[1]</tt> como <tt>var</tt>. Si <tt>var</tt> resulta ser un &aacute;tomo, <tt>var[1]</tt> falla. <br />
+En casos as&iacute; es mejor usar la forma <em>larga</em>. </p>
+
+<pre class="examplecode"><font color="#0000FF">if sequence</font><font color="#880033">(</font><font color="#330033">var</font><font color="#880033">) </font><font color="#0000FF">then</font>
+<font color="#330033">     first = var</font><font color="#880033">[</font><font color="#330033">1</font><font color="#880033">] </font>
+<font color="#0000FF">  else </font>
+<font color="#330033">     first = var </font>
+<font color="#0000FF">  end if </font>
+</pre>
+
+<!-- ..\include\std\utils.e -->
+
+<a name="_2130_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">msg = </font><font color="#0000FF">sprintf</font><font color="#880033">(</font><font color="#330033">"%s: %s"</font><font color="#330033">, </font><font color="#993333">{</font>
+<font color="#330033">    iif</font><font color="#0000FF">(</font><font color="#330033">ErrType = </font><font color="#330033">'E'</font><font color="#330033">, </font><font color="#330033">"Fatal error"</font><font color="#330033">, </font><font color="#330033">"Warning"</font><font color="#0000FF">)</font><font color="#330033">,  </font>
+<font color="#330033">    errortext  </font>
+<font color="#993333">}</font><font color="#880033">) </font>
+</pre>
+
+<p> 
+<a name="utilsassign"></a> </p>
+
+<!-- ..\include\std\utils.e -->
+
+<a name="_2132_assign"></a><a name="assign"></a><h4>8.12.1.2 assign</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/utils.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">utils</font>
+<font color="#0000FF">public function </font><font color="#330033">assign</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">i1, </font><font color="#0000FF">object </font><font color="#330033">val1, </font><font color="#0000FF">integer </font><font color="#330033">i2 = 0, </font><font color="#0000FF">object </font><font color="#330033">val2 = 0,</font>
+<font color="#0000FF">        integer </font><font color="#330033">i3 = 0, </font><font color="#0000FF">object </font><font color="#330033">val3 = 0, </font><font color="#0000FF">integer </font><font color="#330033">i4 = 0, </font><font color="#0000FF">object </font><font color="#330033">val4 = 0,</font>
+<font color="#0000FF">        integer </font><font color="#330033">i5 = 0, </font><font color="#0000FF">object </font><font color="#330033">val5 = 0, </font><font color="#0000FF">integer </font><font color="#330033">i6 = 0, </font><font color="#0000FF">object </font><font color="#330033">val6 = 0,</font>
+<font color="#0000FF">        integer </font><font color="#330033">i7 = 0, </font><font color="#0000FF">object </font><font color="#330033">val7 = 0, </font><font color="#0000FF">integer </font><font color="#330033">i8 = 0, </font><font color="#0000FF">object </font><font color="#330033">val8 = 0,</font>
+<font color="#0000FF">        integer </font><font color="#330033">i9 = 0, </font><font color="#0000FF">object </font><font color="#330033">val9 = 0, </font><font color="#0000FF">integer </font><font color="#330033">i10 = 0, </font><font color="#0000FF">object </font><font color="#330033">val10 = 0</font><font color="#880033">)</font>
+</pre>
+
+<p> 
+<!-- ..\include\std\convert.e -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_types.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Arriba</a></td>
+									<td><a href="std_convert.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Contenido</a></td>
+									<td><a href="key_index.html">&Iacute;ndice</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Herramientas incluidas</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_types.html">8.11 Tipos ampliados</a>
+									</td>
+									<td width="20%">
+										Arriba: <a href="apiref.html">8 Referencia de la API</a>
+									</td>
+									<td width="20%">
+										<a href="std_convert.html">8.13 Conversi&oacute;n de tipos de datos</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notas de la versi&oacute;n</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

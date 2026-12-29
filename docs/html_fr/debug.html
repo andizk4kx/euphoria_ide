@@ -1,0 +1,313 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="fr">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria&nbsp;: le manuel</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			recherche par nom de <b>routine</b> ou de <b>constante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="demos.html"><img src="images/prev.png" /></a></td>
+									<td><a href="miniguide.html">Haut</a></td>
+									<td><a href="bind.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="syntax_toc.html">5 Syntaxe formelle</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="demos.html">6.1 D&eacute;mos fournies</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="miniguide.html">6 Petits guides</a>
+									</td>
+									<td width="20%">
+										<a href="bind.html">6.3 Masquage (shrouding) et liaison</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="tools.html">7 Outils fournis</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\docs\debug.txt -->
+
+<a name="_469_debuggingandprofiling"></a><a name="debuggingandprofiling"></a><h2>6.2 D&eacute;bogage et profilage</h2>
+<p> <div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="debug.html#_469_debuggingandprofiling">6.2 D&eacute;bogage et profilage</a></div>
+<div class="toc_3"><a href="debug.html#_470_debugging">6.2.1 D&eacute;bogage</a></div>
+<div class="toc_4"><a href="debug.html#_472_tracedirectiveswithwithout">6.2.1.1 Directives de trace&nbsp;: with, without</a></div>
+<div class="toc_3"><a href="debug.html#_473_tracescreen">6.2.2 &Eacute;cran de trace</a></div>
+<div class="toc_3"><a href="debug.html#_474_tracefile">6.2.3 Fichier de trace</a></div>
+<div class="toc_3"><a href="debug.html#_475_profiling">6.2.4 Profilage</a></div>
+<div class="toc_3"><a href="debug.html#_477_timeprofiling">6.2.5 Profilage temporel</a></div>
+</div>
+</div>
+</p>
+
+<!-- ..\docs\debug.txt -->
+
+<a name="_470_debugging"></a><a name="debugging"></a><h3>6.2.1 D&eacute;bogage</h3>
+<p> Les contr&ocirc;les approfondis de l'interpr&eacute;teur Euphoria &agrave; l'ex&eacute;cution d&eacute;tectent de nombreuses erreurs qui, dans d'autres langages, pourraient vous co&ucirc;ter des heures. Lorsque l'interpr&eacute;teur d&eacute;tecte une erreur, vous obtenez toujours un bref rapport &agrave; l'&eacute;cran et un rapport d&eacute;taill&eacute; dans un fichier nomm&eacute; <tt>ex.err</tt>. Ces rapports comprennent une description compl&egrave;te en anglais de ce qui s'est pass&eacute;, avec une trace de la pile d'appels. Le fichier <tt>ex.err</tt> contient aussi les valeurs de toutes les variables et, facultativement, la liste des derni&egrave;res instructions ex&eacute;cut&eacute;es. Pour les s&eacute;quences extr&ecirc;mement longues, seule une partie est affich&eacute;e. Si le nom <tt>ex.err</tt> ne convient pas ou s'il faut un autre chemin, vous pouvez choisir un autre nom de fichier, n'importe o&ugrave; sur votre syst&egrave;me, en appelant <a href="std_error.html#_5471_crash_file">crash_file</a>.</p>
+
+<p> De plus, vous pouvez cr&eacute;er des <a href="lang_decl.html#udt">types d&eacute;finis par l'utilisateur</a> qui d&eacute;terminent pr&eacute;cis&eacute;ment l'ensemble des valeurs l&eacute;gales de chacune de vos variables. Un rapport d'erreur est produit d&egrave;s qu'une variable re&ccedil;oit une valeur ill&eacute;gale.</p>
+
+<p> Parfois, un programme se comporte mal sans &eacute;chouer &agrave; aucun contr&ocirc;le d'ex&eacute;cution. Dans tout langage, il peut &ecirc;tre bon d'&eacute;tudier simplement le code source et de repenser l'algorithme. Il peut aussi &ecirc;tre utile d'ins&eacute;rer des instructions print &agrave; des endroits strat&eacute;giques pour suivre la logique interne. C'est particuli&egrave;rement commode dans un langage interpr&eacute;t&eacute; comme Euphoria, puisqu'il suffit de modifier le source et de relancer le programme sans attendre une recompilation. 
+<a name="trace"></a></p>
+
+<!-- ..\docs\debug.txt -->
+
+<a name="_472_tracedirectiveswithwithout"></a><a name="tracedirectiveswithwithout"></a><h4>6.2.1.1 Directives de trace&nbsp;: with, without</h4>
+<p> L'interpr&eacute;teur offre d'autres outils puissants de d&eacute;bogage. Avec <tt>trace(1)</tt>, vous pouvez <strong><em>suivre</em></strong> l'ex&eacute;cution de votre programme sur un &eacute;cran tout en observant sa sortie sur un autre. <tt>trace(2)</tt> fait de m&ecirc;me, mais l'&eacute;cran de trace est monochrome. Enfin, <tt>trace(3)</tt> enregistre toutes les instructions ex&eacute;cut&eacute;es dans un fichier nomm&eacute; <tt>ctrace.out</tt>.</p>
+
+<p> Les instructions sp&eacute;ciales <strong>with/without trace</strong> choisissent les parties de votre programme disponibles pour la trace. Souvent, il suffit de placer une instruction with trace tout au d&eacute;but du code source pour le rendre enti&egrave;rement tra&ccedil;able. Parfois, mieux vaut placer le premier with trace apr&egrave;s tous vos <a href="lang_decl.html#udt">types d&eacute;finis par l'utilisateur</a>, pour ne pas y entrer apr&egrave;s chaque affectation. D'autres fois, vous savez exactement quelles routines vous int&eacute;ressent et ne choisissez que celles-ci. Une fois dans la fen&ecirc;tre de trace, vous pouvez &eacute;viter de suivre une routine en appuyant sur la fl&egrave;che vers le bas au lieu d'Entr&eacute;e. Mais une fois dans une routine, il faut avancer jusqu'&agrave; son retour, m&ecirc;me si vous y &ecirc;tes entr&eacute; par erreur.</p>
+
+<p> Seules les lignes tra&ccedil;ables peuvent appara&icirc;tre dans <tt>ctrace.out</tt> ou, en cas d'erreur d'ex&eacute;cution, dans <tt>ex.err</tt> sous &laquo;&nbsp;Traced lines leading up to the failure&nbsp;&raquo;. Si vous voulez cette information et ne l'avez pas obtenue, ins&eacute;rez un with trace et relancez votre programme. L'ex&eacute;cution est plus lente pour les lignes compil&eacute;es avec trace, surtout avec <tt>trace(3)</tt>.</p>
+
+<p> Apr&egrave;s avoir d&eacute;termin&eacute; les lignes tra&ccedil;ables, votre programme doit activer dynamiquement la trace en ex&eacute;cutant une instruction <a href="debug.html#trace">trace</a>. Vous pouvez simplement &eacute;crire&nbsp;:</p>
+
+<pre class="examplecode"><font color="#0000FF">with trace</font>
+<font color="#0000FF">trace</font><font color="#880033">(</font><font color="#330033">1</font><font color="#880033">)</font>
+</pre>
+
+<p> Vous ne pouvez cependant pas poser ou retirer des points d'arr&ecirc;t pendant la trace. Il faut interrompre le programme, le modifier, l'enregistrer et le relancer.</p>
+
+<p> en haut de votre programme, pour suivre l'ex&eacute;cution d&egrave;s le d&eacute;but. Plus souvent, vous voudrez d&eacute;clencher la trace &agrave; l'entr&eacute;e d'une certaine routine ou lorsqu'une condition se pr&eacute;sente, par ex.</p>
+
+<pre class="examplecode"><font color="#0000FF">if </font><font color="#330033">x &lt; 0 </font><font color="#0000FF">then</font>
+<font color="#0000FF">    trace</font><font color="#880033">(</font><font color="#330033">1</font><font color="#880033">)</font>
+<font color="#0000FF">end if</font>
+</pre>
+
+<p> Vous d&eacute;sactivez la trace en ex&eacute;cutant une instruction <tt>trace(0)</tt>, ou de fa&ccedil;on interactive en tapant 'q'. N'oubliez pas que with trace doit se trouver <strong><em>hors</em></strong> de toute routine, alors que <tt>trace</tt> peut appara&icirc;tre <strong><em>dans</em></strong> une routine <strong><em>ou hors de celle-ci</em></strong>.</p>
+
+<p> Vous pouvez vouloir activer la trace depuis un <a href="lang_decl.html#_116_types">type</a>. Supposons que votre programme &eacute;choue et que <tt>ex.err</tt> montre une variable avec une valeur &eacute;trange, bien que l&eacute;gale, et que vous vous demandiez comment c'est arriv&eacute;. Cr&eacute;ez simplement pour cette variable un type qui ex&eacute;cute <tt>trace(1)</tt> si la valeur affect&eacute;e est celle qui vous int&eacute;resse, par ex.</p>
+
+<pre class="examplecode"><font color="#0000FF">type </font><font color="#330033">positive_int</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">x</font><font color="#880033">)</font>
+<font color="#0000FF">    if </font><font color="#330033">x = 99 </font><font color="#0000FF">then</font>
+<font color="#0000FF">        trace</font><font color="#880033">(</font><font color="#330033">1</font><font color="#880033">) </font><font color="#FF0055">-- how can this be???</font>
+<font color="#0000FF">        return </font><font color="#330033">1 </font><font color="#FF0055">-- keep going</font>
+<font color="#0000FF">    else</font>
+<font color="#0000FF">        return </font><font color="#330033">x &gt; 0</font>
+<font color="#0000FF">    end if</font>
+<font color="#0000FF">end type</font>
+</pre>
+
+<p> Au retour de <tt>positive_int</tt>, vous voyez l'instruction exacte qui a donn&eacute; la valeur &eacute;trange &agrave; votre variable, et vous pouvez examiner les valeurs d'autres variables ainsi que l'&eacute;cran de sortie pour voir ce qui s'est pass&eacute; jusque-l&agrave;. Si vous d&eacute;finissez <tt>positive_int</tt> de sorte qu'elle renvoie z&eacute;ro au lieu de un pour la valeur &eacute;trange (99), vous pouvez forcer un rapport de diagnostic dans <tt>ex.err</tt>.</p>
+
+<p> L'argument de <tt>trace</tt> n'a pas &agrave; &ecirc;tre une constante. Il doit seulement valoir 0, 1, 2 ou 3, mais peut r&eacute;sulter de n'importe quelle expression transmise &agrave; <tt>trace</tt>. Toute autre valeur fait &eacute;chouer <tt>trace</tt>.</p>
+
+<!-- ..\docs\debug.txt -->
+
+<a name="_473_tracescreen"></a><a name="tracescreen"></a><h3>6.2.2 &Eacute;cran de trace</h3>
+<p> Lorsque l'interpr&eacute;teur ex&eacute;cute une instruction <tt>trace(1)</tt> ou <tt>trace(2)</tt>, votre &eacute;cran de sortie principal est sauvegard&eacute; et un <strong>&eacute;cran de trace</strong> appara&icirc;t. Il montre une vue de votre programme, avec en surbrillance l'instruction qui sera ex&eacute;cut&eacute;e ensuite et plusieurs instructions avant et apr&egrave;s. La fen&ecirc;tre ne peut toutefois pas d&eacute;filer davantage. Plusieurs lignes en bas de l'&eacute;cran sont r&eacute;serv&eacute;es aux noms et valeurs des variables. La ligne du haut montre les commandes disponibles &agrave; ce moment&nbsp;:</p>
+<table><tr><th> Commande </th>
+<th> Action </th>
+</tr>
+<tr><td> </td>
+<td> </td>
+</tr>
+<tr><td> F1 </td>
+<td> afficher l'&eacute;cran de sortie principal <br />
+ regarder la sortie de votre programme jusqu'ici </td>
+</tr>
+<tr><td> F2 </td>
+<td> r&eacute;afficher l'&eacute;cran de trace. Appuyez sur cette touche depuis l'&eacute;cran de sortie principal <br />
+ pour revenir &agrave; la trace. </td>
+</tr>
+<tr><td> Entr&eacute;e </td>
+<td> ex&eacute;cuter uniquement l'instruction en surbrillance </td>
+</tr>
+<tr><td> fl&egrave;che vers le bas </td>
+<td> poursuivre l'ex&eacute;cution et s'arr&ecirc;ter lorsqu'une instruction venant apr&egrave;s <br />
+celle-ci dans le listing source est sur le point d'&ecirc;tre ex&eacute;cut&eacute;e. <br />
+Cela permet de sauter les appels de sous-programmes, ou de s'arr&ecirc;ter &agrave; la premi&egrave;re instruction qui suit la fin d'une boucle<br />
+ sans assister &agrave; toutes ses it&eacute;rations. </td>
+</tr>
+<tr><td> ? </td>
+<td> afficher la valeur d'une variable. Apr&egrave;s avoir tap&eacute; <strong>?</strong>, on vous demande le nom de la variable.<br />
+ De nombreuses variables s'affichent automatiquement lorsqu'elles re&ccedil;oivent une valeur. Si une variable n'est pas affich&eacute;e, ou seulement en partie, vous pouvez la demander.<br />
+ Les grandes s&eacute;quences sont limit&eacute;es &agrave; une ligne sur l'&eacute;cran de trace, mais si vous demandez la valeur<br />
+ d'une variable contenant une grande s&eacute;quence, l'&eacute;cran s'efface et vous pouvez faire d&eacute;filer<br />
+ un affichage format&eacute; de la s&eacute;quence. Vous revenez ensuite &agrave; l'&eacute;cran de trace, <br />
+o&ugrave; une seule ligne de la variable est affich&eacute;e. Les variables non d&eacute;finies &agrave; cet endroit<br />
+ du programme ne peuvent pas &ecirc;tre affich&eacute;es. Celles qui n'ont pas encore &eacute;t&eacute; initialis&eacute;es portent <br />
+la mention "&lt; NO VALUE &gt;" &agrave; c&ocirc;t&eacute; de leur nom. Seules des variables peuvent &ecirc;tre affich&eacute;es, pas des expressions.<br />
+ &Agrave; mesure que vous avancez, le syst&egrave;me met &agrave; jour les valeurs affich&eacute;es<br />
+ &agrave; l'&eacute;cran. Il retire parfois des variables qui ne sont plus dans leur port&eacute;e, ou<br />
+ qui n'ont pas &eacute;t&eacute; mises &agrave; jour depuis longtemps par rapport &agrave; d'autres plus r&eacute;centes. </td>
+</tr>
+<tr><td> q </td>
+<td> quitter la trace et reprendre l'ex&eacute;cution normale. La trace reprend &agrave; la prochaine ex&eacute;cution de trace(1). </td>
+</tr>
+<tr><td> Q </td>
+<td> quitter la trace et laisser le programme s'ex&eacute;cuter jusqu'&agrave; sa fin normale. Les instructions <tt>trace</tt> sont ignor&eacute;es. </td>
+</tr>
+<tr><td> !</td>
+<td> interrompt l'ex&eacute;cution de votre programme. Une trace d'appels et les valeurs des variables sont &eacute;crites dans <tt>ex.err</tt>. </td>
+</tr>
+</table>
+
+<p> Pendant la trace, noms et valeurs des variables apparaissent automatiquement en bas de l'&eacute;cran. D&egrave;s qu'une variable re&ccedil;oit une valeur, son nom et sa nouvelle valeur s'y affichent, toujours &agrave; jour. Les variables priv&eacute;es sont effac&eacute;es automatiquement au retour de leur routine. Lorsque la zone est pleine, les variables utilis&eacute;es le moins r&eacute;cemment sont retir&eacute;es pour faire place aux nouvelles. La valeur d'une longue s&eacute;quence est coup&eacute;e apr&egrave;s 80 caract&egrave;res.</p>
+
+<p> Par commodit&eacute;, les nombres correspondant &agrave; des caract&egrave;res ASCII affichables (32-127) sont accompagn&eacute;s du caract&egrave;re lui-m&ecirc;me, dans une autre couleur (ou entre guillemets en monochrome). Cela vaut pour toutes les variables, car Euphoria ne sait pas en g&eacute;n&eacute;ral si vous consid&eacute;rez un nombre comme un caract&egrave;re ASCII. Vous verrez aussi des caract&egrave;res ASCII (entre guillemets) dans <tt>ex.err</tt>. L'affichage peut en para&icirc;tre charg&eacute;, mais cette information est souvent tr&egrave;s utile.</p>
+
+<p> L'&eacute;cran de trace adopte le m&ecirc;me mode graphique que l'&eacute;cran de sortie principal. Le passage de l'un &agrave; l'autre en est plus rapide et plus facile.</p>
+
+<p> Lorsqu'un programme suivi demande une saisie au clavier, l'&eacute;cran de sortie principal appara&icirc;t pour que vous puissiez taper comme d'habitude. Cela fonctionne bien pour une saisie avec <a href="std_io.html#_1494_gets">gets</a> (lire une ligne). Pour un appel de <a href="std_console.html#_807_get_key">get_key</a> (interroger rapidement le clavier), vous avez 8 secondes pour taper un caract&egrave;re, sinon on consid&egrave;re qu'il n'y a pas de saisie pour cet appel de <tt>get_key</tt>. Vous pouvez ainsi tester <tt>get_key</tt> avec et sans saisie.</p>
+
+<!-- ..\docs\debug.txt -->
+
+<a name="_474_tracefile"></a><a name="tracefile"></a><h3>6.2.3 Fichier de trace</h3>
+<p> Lorsque votre programme appelle <tt>trace(3)</tt>, la trace dans un fichier est activ&eacute;e. Le fichier <tt>ctrace.out</tt> est cr&eacute;&eacute; dans le r&eacute;pertoire courant. Il contient les 500 derni&egrave;res instructions Euphoria ex&eacute;cut&eacute;es. C'est un tampon circulaire de 500 instructions au plus. Lorsque la fin de <tt>ctrace.out</tt> est atteinte, l'instruction suivante est &eacute;crite au d&eacute;but. La toute derni&egrave;re instruction ex&eacute;cut&eacute;e est toujours suivie de "=== THE END ===". Le tampon &eacute;tant circulaire, elle peut se trouver n'importe o&ugrave; dans <tt>ctrace.out</tt>. L'instruction qui suit "=== THE END ===" est la 500e en partant de la fin.</p>
+
+<p> Cette forme de trace est prise en charge par l'interpr&eacute;teur et par le traducteur Euphoria vers C. Elle est particuli&egrave;rement utile lorsqu'une erreur au niveau machine emp&ecirc;che Euphoria d'&eacute;crire un fichier de diagnostic <tt>ex.err</tt>. En regardant la derni&egrave;re instruction ex&eacute;cut&eacute;e, vous pourrez peut-&ecirc;tre deviner la cause du plantage&nbsp;: un <tt>poke</tt> dans une zone ill&eacute;gale de la m&eacute;moire, un appel &agrave; une routine C, ou parfois une erreur de l'interpr&eacute;teur ou du traducteur.</p>
+
+<p> Le code source d'une instruction est &eacute;crit dans <tt>ctrace.out</tt>, et le tampon vid&eacute;, juste <em>avant</em> son ex&eacute;cution&nbsp;; le plantage a donc probablement eu lieu <em>pendant</em> l'ex&eacute;cution de la derni&egrave;re instruction visible dans <tt>ctrace.out</tt>.</p>
+
+<!-- ..\docs\debug.txt -->
+
+<a name="_475_profiling"></a><a name="profiling"></a><h3>6.2.4 Profilage</h3>
+<p> Avec une directive <tt>with profile</tt> ou <tt>with profile_time</tt> (<em>Windows</em> uniquement), l'interpr&eacute;teur produit &agrave; la fin de l'ex&eacute;cution un listing sp&eacute;cial de votre programme, appel&eacute; <strong>profil</strong>. Il est &eacute;crit dans le fichier <strong><tt>ex.pro</tt></strong> du r&eacute;pertoire courant.</p>
+
+<p> Il existe deux types de profilage&nbsp;: par nombre d'ex&eacute;cutions et temporel. Le profilage par <strong>nombre d'ex&eacute;cutions</strong> s'obtient avec with profile, le <strong>profilage temporel</strong> avec <tt>profile_time</tt>. Les deux ne peuvent pas &ecirc;tre m&ecirc;l&eacute;s dans une m&ecirc;me ex&eacute;cution&nbsp;; il faut deux ex&eacute;cutions distinctes.</p>
+
+<p> Nous avons ex&eacute;cut&eacute; le banc d'essai <tt>sieve8k.ex</tt> de <tt>demo\bench</tt> avec les deux types de profilage. Les r&eacute;sultats sont dans <tt>sieve8k.pro</tt> (nombre d'ex&eacute;cutions) et <tt>sieve8k.pro2</tt> (temporel).</p>
+
+<p> 
+<a name="profile"></a> Le profilage par nombre d'ex&eacute;cutions montre pr&eacute;cis&eacute;ment combien de fois chaque instruction a &eacute;t&eacute; ex&eacute;cut&eacute;e. Si elle ne l'a jamais &eacute;t&eacute;, le champ est vide.</p>
+
+<p> Le profilage temporel montre une estimation du temps total pass&eacute; &agrave; ex&eacute;cuter chaque instruction, en pourcentage du temps de profilage du programme. Si une instruction n'a jamais &eacute;t&eacute; &eacute;chantillonn&eacute;e, le champ est vide. 0.00 signifie qu'elle l'a &eacute;t&eacute;, mais pas assez pour atteindre 0.01.</p>
+
+<p> Seules les instructions compil&eacute;es avec <tt>with profile</tt> ou <tt>with profile_time</tt> figurent dans le listing. Normalement, vous &eacute;crivez <tt>with profile</tt> ou <tt>with profile_time</tt> en haut de votre fichier <tt>.ex</tt>* principal pour obtenir un listing complet.</p>
+
+<p> Le profilage peut vous aider de bien des fa&ccedil;ons&nbsp;:</p>
+<ul><li>Il montre quelles instructions sont les plus ex&eacute;cut&eacute;es, ce qui donne des pistes pour acc&eacute;l&eacute;rer votre programme
+</li><li>Il permet de v&eacute;rifier que votre programme fonctionne r&eacute;ellement comme vous le vouliez
+</li><li>Il peut fournir des statistiques sur les donn&eacute;es d'entr&eacute;e
+</li><li>Il montre quelles parties du code n'ont jamais &eacute;t&eacute; test&eacute;es -- ne laissez pas vos utilisateurs &ecirc;tre les premiers&nbsp;!
+</li></ul>
+<p>Parfois, vous voudrez vous concentrer sur une action particuli&egrave;re de votre programme. Dans le jeu <strong>Language War</strong>, par exemple, nous avons constat&eacute; que le jeu &eacute;tait en g&eacute;n&eacute;ral assez rapide, mais qu'il ralentissait lorsqu'une plan&egrave;te explosait en projetant 2500 pixels dans toutes les directions. Nous voulions acc&eacute;l&eacute;rer la routine d'explosion, sans nous soucier du reste du code. La solution&nbsp;: appeler <tt>profile(0)</tt> au d&eacute;but de Language War, juste apr&egrave;s <tt>with profile_time</tt>, pour d&eacute;sactiver le profilage, puis <tt>profile(1)</tt> au d&eacute;but de la routine d'explosion et <tt>profile(0)</tt> &agrave; sa fin. Nous pouvions ainsi jouer, provoquer de nombreuses explosions et recueillir beaucoup d'&eacute;chantillons pour ce seul effet. Si des &eacute;chantillons &eacute;taient attribu&eacute;s &agrave; d'autres routines de plus bas niveau, nous savions qu'ils provenaient d'une explosion. En profilant tout le programme, l'image n'aurait pas &eacute;t&eacute; claire, car ces routines auraient aussi servi &agrave; d&eacute;placer les vaisseaux, dessiner les phaseurs, etc. <tt>profile</tt> aide de la m&ecirc;me fa&ccedil;on pour le profilage par nombre d'ex&eacute;cutions.</p>
+
+<!-- ..\docs\debug.txt -->
+
+<a name="_477_timeprofiling"></a><a name="timeprofiling"></a><h3>6.2.5 Profilage temporel</h3>
+<p> Chaque battement de l'horloge syst&egrave;me g&eacute;n&egrave;re une interruption. Avec <tt>with profile_time</tt>, Euphoria &eacute;chantillonne votre programme pour voir quelle instruction s'ex&eacute;cute au moment pr&eacute;cis de chaque interruption.</p>
+
+<p> Chaque &eacute;chantillon occupe quatre octets de m&eacute;moire, et l'espace r&eacute;serv&eacute; est normalement de 25000 &eacute;chantillons. S'il vous en faut plus, vous pouvez le demander&nbsp;:</p>
+
+<pre class="examplecode"><font color="#0000FF">with </font><font color="#330033">profile_time 100000</font>
+</pre>
+
+<p> r&eacute;serve de la place pour 100000 &eacute;chantillons (par exemple). Si le tampon d&eacute;borde, un avertissement appara&icirc;t en haut de <strong>ex.pro</strong>. &Agrave; 100 &eacute;chantillons par seconde, votre programme peut fonctionner 250 secondes avant d'&eacute;puiser les 25000 &eacute;chantillons par d&eacute;faut. Euphoria ne peut pas agrandir dynamiquement le tampon pendant le traitement d'une interruption&nbsp;; c'est pourquoi vous devrez peut-&ecirc;tre l'indiquer dans votre programme. Apr&egrave;s chaque instruction ex&eacute;cutable de premier niveau, Euphoria traite les &eacute;chantillons accumul&eacute;s et lib&egrave;re le tampon. Le profil peut ainsi reposer sur plus d'&eacute;chantillons que la place r&eacute;serv&eacute;e.</p>
+
+<p> Les pourcentages de la marge gauche de <tt>ex.pro</tt> se calculent en divisant le nombre de fois o&ugrave; une instruction a &eacute;t&eacute; &eacute;chantillonn&eacute;e par le nombre total d'&eacute;chantillons. Par exemple, si une instruction a &eacute;t&eacute; &eacute;chantillonn&eacute;e 50 fois sur 500, la valeur 10.0 (10 pour cent) appara&icirc;t &agrave; c&ocirc;t&eacute; d'elle. Lorsque le profilage est d&eacute;sactiv&eacute; avec <tt>profile(0)</tt>, les interruptions sont ignor&eacute;es, aucun &eacute;chantillon n'est pris et le total n'augmente pas.</p>
+
+<p> Plus il y a d'&eacute;chantillons, plus les r&eacute;sultats sont pr&eacute;cis. Attention toutefois au cas o&ugrave; un programme se synchronise sur l'interruption d'horloge en attendant que <tt><a href="std_datetime.html#_983_time">time</a></tt> avance. Les instructions ex&eacute;cut&eacute;es juste apr&egrave;s l'avanc&eacute;e de l'horloge pourraient <em>ne jamais</em> &ecirc;tre &eacute;chantillonn&eacute;es, ce qui donnerait une image tr&egrave;s d&eacute;form&eacute;e, par ex.</p>
+
+<pre class="examplecode"><font color="#0000FF">while time</font><font color="#880033">() </font><font color="#330033">&lt; LIMIT </font><font color="#0000FF">do</font>
+<font color="#0000FF">end while</font>
+<font color="#330033">x += 1 </font><font color="#FF0055">-- This statement will never be sampled</font>
+</pre>
+
+<p> Vous verrez parfois un pourcentage important &agrave; c&ocirc;t&eacute; d'une instruction <tt>return</tt>. Il s'agit en g&eacute;n&eacute;ral du temps pass&eacute; &agrave; lib&eacute;rer l'espace des variables temporaires et priv&eacute;es de la routine. Affecter une nouvelle valeur &agrave; une grande s&eacute;quence peut aussi entra&icirc;ner un temps de lib&eacute;ration important.</p>
+
+<p> Si la m&eacute;moire commence &agrave; &ecirc;tre &eacute;chang&eacute;e avec le disque, de longues dur&eacute;es peuvent &ecirc;tre attribu&eacute;es aux instructions qui acc&egrave;dent au fichier d'&eacute;change, comme celles qui utilisent les &eacute;l&eacute;ments d'une grande s&eacute;quence d&eacute;plac&eacute;e sur le disque.</p>
+
+<p> 
+<!-- ..\docs\bind.txt -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="demos.html"><img src="images/prev.png" /></a></td>
+									<td><a href="miniguide.html">Haut</a></td>
+									<td><a href="bind.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="syntax_toc.html">5 Syntaxe formelle</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="demos.html">6.1 D&eacute;mos fournies</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="miniguide.html">6 Petits guides</a>
+									</td>
+									<td width="20%">
+										<a href="bind.html">6.3 Masquage (shrouding) et liaison</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="tools.html">7 Outils fournis</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

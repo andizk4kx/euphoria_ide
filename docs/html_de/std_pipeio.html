@@ -1,0 +1,429 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="de">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria-Handbuch</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			Suche nach dem Namen einer <b>Routine</b> oder <b>Konstante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_os.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Nach oben</a></td>
+									<td><a href="std_pretty.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Mitgelieferte Werkzeuge</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_os.html">8.7 Hilfsroutinen f&uuml;r das Betriebssystem</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="apiref.html">8 API-Referenz</a>
+									</td>
+									<td width="20%">
+										<a href="std_pretty.html">8.9 Formatierte Ausgabe (Pretty Printing)</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Versionshinweise</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\include\std\pipeio.e -->
+
+<a name="_1753_pipeinputandoutput"></a><a name="pipeinputandoutput"></a><h2>8.8 Ein- und Ausgabe &uuml;ber Pipes</h2>
+<p> <div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="std_pipeio.html#_1753_pipeinputandoutput">8.8 Ein- und Ausgabe &uuml;ber Pipes</a></div>
+<div class="toc_3"><a href="std_pipeio.html#_1754_notes">8.8.1 Hinweise</a></div>
+<div class="toc_3"><a href="std_pipeio.html#_1755_accessorconstants">8.8.2 Zugriffskonstanten</a></div>
+<div class="toc_4"><a href="std_pipeio.html#_1757_stdin">8.8.2.1 STDIN</a></div>
+<div class="toc_4"><a href="std_pipeio.html#_1759_stdout">8.8.2.2 STDOUT</a></div>
+<div class="toc_4"><a href="std_pipeio.html#_1761_stderr">8.8.2.3 STDERR</a></div>
+<div class="toc_4"><a href="std_pipeio.html#_1763_pid">8.8.2.4 PID</a></div>
+<div class="toc_4"><a href="std_pipeio.html#_1765_parent">8.8.2.5 PARENT</a></div>
+<div class="toc_4"><a href="std_pipeio.html#_1767_child">8.8.2.6 CHILD</a></div>
+<div class="toc_3"><a href="std_pipeio.html#_1768_openingandclosing">8.8.3 &Ouml;ffnen und Schlie&szlig;en</a></div>
+<div class="toc_4"><a href="std_pipeio.html#_1770_process">8.8.3.1 process</a></div>
+<div class="toc_4"><a href="std_pipeio.html#_1772_close">8.8.3.2 close</a></div>
+<div class="toc_4"><a href="std_pipeio.html#_1776_kill">8.8.3.3 kill</a></div>
+<div class="toc_3"><a href="std_pipeio.html#_1779_readandwriteprocess">8.8.4 Prozess lesen und beschreiben</a></div>
+<div class="toc_4"><a href="std_pipeio.html#_1781_read">8.8.4.1 read</a></div>
+<div class="toc_4"><a href="std_pipeio.html#_1785_write">8.8.4.2 write</a></div>
+<div class="toc_4"><a href="std_pipeio.html#_1789_error_no">8.8.4.3 error_no</a></div>
+<div class="toc_4"><a href="std_pipeio.html#_1793_create">8.8.4.4 create</a></div>
+<div class="toc_4"><a href="std_pipeio.html#_1797_exec">8.8.4.5 exec</a></div>
+</div>
+</div>
+</p>
+
+<!-- ..\include\std\pipeio.e -->
+
+<a name="_1754_notes"></a><a name="notes"></a><h3>8.8.1 Hinweise</h3>
+<p> Aufgrund eines Fehlers behandelt Euphoria <tt>STDERR</tt> nicht richtig. Bei Euphoria-Programmen kann <tt>STDERR</tt> nicht erfasst werden (bei anderen Programmen funktioniert es vollst&auml;ndig). Die Ein-/Ausgabefunktionen arbeiten derzeit mit Dateihandles; eine k&uuml;nftige Version k&ouml;nnte sie in Streams einbetten, sodass sie zusammen mit anderen Datei-, Socket- und sonstigen Streams mit einer Funktion <tt>stream_select</tt> verwendet werden k&ouml;nnen.</p>
+
+<!-- ..\include\std\pipeio.e -->
+
+<a name="_1755_accessorconstants"></a><a name="accessorconstants"></a><h3>8.8.2 Zugriffskonstanten</h3>
+<p> 
+<a name="pipeiostdin"></a> </p>
+
+<!-- ..\include\std\pipeio.e -->
+
+<a name="_1757_stdin"></a><a name="stdin"></a><h4>8.8.2.1 STDIN</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/pipeio.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">pipeio</font>
+<font color="#0000FF">public enum </font><font color="#330033">STDIN</font>
+</pre>
+
+<p>  Standardeingabe des Kindprozesses </p>
+
+<p> 
+<a name="pipeiostdout"></a> </p>
+
+<!-- ..\include\std\pipeio.e -->
+
+<a name="_1759_stdout"></a><a name="stdout"></a><h4>8.8.2.2 STDOUT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/pipeio.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">pipeio</font>
+<font color="#0000FF">public enum </font><font color="#330033">STDOUT</font>
+</pre>
+
+<p>  Standardausgabe des Kindprozesses </p>
+
+<p> 
+<a name="pipeiostderr"></a> </p>
+
+<!-- ..\include\std\pipeio.e -->
+
+<a name="_1761_stderr"></a><a name="stderr"></a><h4>8.8.2.3 STDERR</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/pipeio.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">pipeio</font>
+<font color="#0000FF">public enum </font><font color="#330033">STDERR</font>
+</pre>
+
+<p>  Standardfehlerausgabe des Kindprozesses </p>
+
+<p> 
+<a name="pipeiopid"></a> </p>
+
+<!-- ..\include\std\pipeio.e -->
+
+<a name="_1763_pid"></a><a name="pid"></a><h4>8.8.2.4 PID</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/pipeio.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">pipeio</font>
+<font color="#0000FF">public enum </font><font color="#330033">PID</font>
+</pre>
+
+<p>  Prozess-ID </p>
+
+<p> 
+<a name="pipeioparent"></a> </p>
+
+<!-- ..\include\std\pipeio.e -->
+
+<a name="_1765_parent"></a><a name="parent"></a><h4>8.8.2.5 PARENT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/pipeio.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">pipeio</font>
+<font color="#0000FF">public enum </font><font color="#330033">PARENT</font>
+</pre>
+
+<p>  Pipes, die der Elternprozess verwendet </p>
+
+<p> 
+<a name="pipeiochild"></a> </p>
+
+<!-- ..\include\std\pipeio.e -->
+
+<a name="_1767_child"></a><a name="child"></a><h4>8.8.2.6 CHILD</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/pipeio.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">pipeio</font>
+<font color="#0000FF">public enum </font><font color="#330033">CHILD</font>
+</pre>
+
+<p>  Pipes, die dem Kindprozess gegeben werden -- der Elternprozess sollte sie nicht verwenden </p>
+
+<!-- ..\include\std\pipeio.e -->
+
+<a name="_1768_openingandclosing"></a><a name="openingandclosing"></a><h3>8.8.3 &Ouml;ffnen und Schlie&szlig;en</h3>
+<p> 
+<a name="pipeioprocess"></a> </p>
+
+<!-- ..\include\std\pipeio.e -->
+
+<a name="_1770_process"></a><a name="process"></a><h4>8.8.3.1 process</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/pipeio.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">pipeio</font>
+<font color="#0000FF">public type </font><font color="#330033">process</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">o</font><font color="#880033">)</font>
+</pre>
+
+<p>   Prozesstyp</p>
+
+<p> 
+<a name="pipeioclose"></a> </p>
+
+<!-- ..\include\std\pipeio.e -->
+
+<a name="_1772_close"></a><a name="close"></a><h4>8.8.3.2 close</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/pipeio.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">pipeio</font>
+<font color="#0000FF">public function close</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">fd</font><font color="#880033">)</font>
+</pre>
+
+<p>   schlie&szlig;t das Handle <tt>fd</tt>.</p>
+
+<!-- ..\include\std\pipeio.e -->
+
+<a name="_1773_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>integer</strong>: 0 bei Erfolg, -1 bei einem Fehler</p>
+
+<!-- ..\include\std\pipeio.e -->
+
+<a name="_1774_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">integer </font><font color="#330033">status = pipeio:</font><font color="#0000FF">close</font><font color="#880033">(</font><font color="#330033">p</font><font color="#993333">[</font><font color="#330033">STDIN</font><font color="#993333">]</font><font color="#880033">)</font>
+</pre>
+
+<p> 
+<a name="pipeiokill"></a> </p>
+
+<!-- ..\include\std\pipeio.e -->
+
+<a name="_1776_kill"></a><a name="kill"></a><h4>8.8.3.3 kill</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/pipeio.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">pipeio</font>
+<font color="#0000FF">public procedure </font><font color="#330033">kill</font><font color="#880033">(</font><font color="#330033">process p, </font><font color="#0000FF">atom </font><font color="#330033">signal = 15</font><font color="#880033">)</font>
+</pre>
+
+<p>   schlie&szlig;t Pipes und beendet den Prozess <tt>p</tt> mit dem Signal signal (Vorgabe 15).</p>
+
+<!-- ..\include\std\pipeio.e -->
+
+<a name="_1777_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Unter <em>Windows</em> wird das Signal ignoriert.</p>
+
+<!-- ..\include\std\pipeio.e -->
+
+<a name="_1778_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">kill</font><font color="#880033">(</font><font color="#330033">p</font><font color="#880033">)</font>
+</pre>
+
+<!-- ..\include\std\pipeio.e -->
+
+<a name="_1779_readandwriteprocess"></a><a name="readandwriteprocess"></a><h3>8.8.4 Prozess lesen und beschreiben</h3>
+<p> 
+<a name="pipeioread"></a> </p>
+
+<!-- ..\include\std\pipeio.e -->
+
+<a name="_1781_read"></a><a name="read"></a><h4>8.8.4.1 read</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/pipeio.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">pipeio</font>
+<font color="#0000FF">public function </font><font color="#330033">read</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">fd, </font><font color="#0000FF">integer </font><font color="#330033">bytes</font><font color="#880033">)</font>
+</pre>
+
+<p>   liest <tt>bytes</tt> Bytes vom Handle <tt>fd</tt>.</p>
+
+<!-- ..\include\std\pipeio.e -->
+
+<a name="_1782_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong> mit Daten, am Dateiende eine leere Sequenz oder ein Fehlercode. &Auml;hnlich wie <a href="std_io.html#_1503_get_bytes">get_bytes</a>.</p>
+
+<!-- ..\include\std\pipeio.e -->
+
+<a name="_1783_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">sequence </font><font color="#330033">data=read</font><font color="#880033">(</font><font color="#330033">p</font><font color="#993333">[</font><font color="#330033">STDOUT</font><font color="#993333">]</font><font color="#330033">,256</font><font color="#880033">)</font>
+</pre>
+
+<p> 
+<a name="pipeiowrite"></a> </p>
+
+<!-- ..\include\std\pipeio.e -->
+
+<a name="_1785_write"></a><a name="write"></a><h4>8.8.4.2 write</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/pipeio.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">pipeio</font>
+<font color="#0000FF">public function </font><font color="#330033">write</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">fd, </font><font color="#0000FF">sequence </font><font color="#330033">str</font><font color="#880033">)</font>
+</pre>
+
+<p>   schreibt <tt>bytes</tt> auf das Handle <tt>fd</tt>.</p>
+
+<!-- ..\include\std\pipeio.e -->
+
+<a name="_1786_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>integer</strong>, die Anzahl der geschriebenen Bytes, oder -1 bei einem Fehler</p>
+
+<!-- ..\include\std\pipeio.e -->
+
+<a name="_1787_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">integer </font><font color="#330033">bytes_written = write</font><font color="#880033">(</font><font color="#330033">p</font><font color="#993333">[</font><font color="#330033">STDIN</font><font color="#993333">]</font><font color="#330033">,</font><font color="#330033">"Hello World!"</font><font color="#880033">)</font>
+</pre>
+
+<p> 
+<a name="pipeioerror_no"></a><a name="no"></a> </p>
+
+<!-- ..\include\std\pipeio.e -->
+
+<a name="_1789_error_no"></a><a name="error_no"></a><h4>8.8.4.3 error_no</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/pipeio.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">pipeio</font>
+<font color="#0000FF">public function </font><font color="#330033">error_no</font><font color="#880033">()</font>
+</pre>
+
+<p>   ermittelt die Fehlernummer des letzten Aufrufs einer Pipe-Funktion.</p>
+
+<!-- ..\include\std\pipeio.e -->
+
+<a name="_1790_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Der zur&uuml;ckgegebene Wert h&auml;ngt vom Betriebssystem ab und ist zumindest unter <em>Windows</em> nicht immer gesetzt</p>
+
+<!-- ..\include\std\pipeio.e -->
+
+<a name="_1791_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">integer </font><font color="#330033">error = error_no</font><font color="#880033">()</font>
+</pre>
+
+<p> 
+<a name="pipeiocreate"></a> </p>
+
+<!-- ..\include\std\pipeio.e -->
+
+<a name="_1793_create"></a><a name="create"></a><h4>8.8.4.4 create</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/pipeio.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">pipeio</font>
+<font color="#0000FF">public function </font><font color="#330033">create</font><font color="#880033">()</font>
+</pre>
+
+<p>   erzeugt Pipes f&uuml;r die Kommunikation zwischen Prozessen.</p>
+
+<!-- ..\include\std\pipeio.e -->
+
+<a name="_1794_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>Handle</strong>, Prozesshandles { {Pipes der Elternseite},{Pipes der Kindseite} }</p>
+
+<!-- ..\include\std\pipeio.e -->
+
+<a name="_1795_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">object </font><font color="#330033">p = exec</font><font color="#880033">(</font><font color="#330033">"dir"</font><font color="#330033">, create</font><font color="#993333">()</font><font color="#880033">)</font>
+</pre>
+
+<p> 
+<a name="pipeioexec"></a> </p>
+
+<!-- ..\include\std\pipeio.e -->
+
+<a name="_1797_exec"></a><a name="exec"></a><h4>8.8.4.5 exec</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/pipeio.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">pipeio</font>
+<font color="#0000FF">public function </font><font color="#330033">exec</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">cmd, </font><font color="#0000FF">sequence </font><font color="#330033">pipe</font><font color="#880033">)</font>
+</pre>
+
+<p>   &ouml;ffnet einen Prozess mit der Kommandozeile cmd.</p>
+
+<!-- ..\include\std\pipeio.e -->
+
+<a name="_1798_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>Handle</strong>, Prozesshandles { <a href="std_pipeio.html#_1763_pid">PID</a>, <a href="std_pipeio.html#_1757_stdin">STDIN</a>, <a href="std_pipeio.html#_1759_stdout">STDOUT</a>, <a href="std_pipeio.html#_1761_stderr">STDERR</a> }</p>
+
+<!-- ..\include\std\pipeio.e -->
+
+<a name="_1799_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">object </font><font color="#330033">p = exec</font><font color="#880033">(</font><font color="#330033">"dir"</font><font color="#330033">, create</font><font color="#993333">()</font><font color="#880033">)</font>
+</pre>
+
+<p> 
+<!-- ..\include\std\pretty.e -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_os.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Nach oben</a></td>
+									<td><a href="std_pretty.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Mitgelieferte Werkzeuge</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_os.html">8.7 Hilfsroutinen f&uuml;r das Betriebssystem</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="apiref.html">8 API-Referenz</a>
+									</td>
+									<td width="20%">
+										<a href="std_pretty.html">8.9 Formatierte Ausgabe (Pretty Printing)</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Versionshinweise</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

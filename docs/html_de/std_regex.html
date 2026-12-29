@@ -1,0 +1,1670 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="de">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria-Handbuch</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			Suche nach dem Namen einer <b>Routine</b> oder <b>Konstante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_localeconv.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Nach oben</a></td>
+									<td><a href="std_text.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Mitgelieferte Werkzeuge</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_localeconv.html">8.20 Locale-Namen</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="apiref.html">8 API-Referenz</a>
+									</td>
+									<td width="20%">
+										<a href="std_text.html">8.22 Textbearbeitung</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Versionshinweise</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3036_regularexpressions"></a><a name="regularexpressions"></a><h2>8.21 Regul&auml;re Ausdr&uuml;cke</h2>
+<p> <div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="std_regex.html#_3036_regularexpressions">8.21 Regul&auml;re Ausdr&uuml;cke</a></div>
+<div class="toc_3"><a href="std_regex.html#_3037_introduction">8.21.1 Einf&uuml;hrung</a></div>
+<div class="toc_3"><a href="std_regex.html#_3038_generaluse">8.21.2 Allgemeine Verwendung</a></div>
+<div class="toc_3"><a href="std_regex.html#_3039_optionconstants">8.21.3 Optionskonstanten</a></div>
+<div class="toc_4"><a href="std_regex.html#_3040_compiletimeandmatchtime">8.21.3.1 Kompilierzeit und Vergleichszeit</a></div>
+<div class="toc_4"><a href="std_regex.html#_3044_anchored">8.21.3.2 ANCHORED</a></div>
+<div class="toc_4"><a href="std_regex.html#_3046_auto_callout">8.21.3.3 AUTO_CALLOUT</a></div>
+<div class="toc_4"><a href="std_regex.html#_3048_bsr_anycrlf">8.21.3.4 BSR_ANYCRLF</a></div>
+<div class="toc_4"><a href="std_regex.html#_3050_bsr_unicode">8.21.3.5 BSR_UNICODE</a></div>
+<div class="toc_4"><a href="std_regex.html#_3052_caseless">8.21.3.6 CASELESS</a></div>
+<div class="toc_4"><a href="std_regex.html#_3054_default">8.21.3.7 DEFAULT</a></div>
+<div class="toc_4"><a href="std_regex.html#_3056_dfa_shortest">8.21.3.8 DFA_SHORTEST</a></div>
+<div class="toc_4"><a href="std_regex.html#_3058_dfa_restart">8.21.3.9 DFA_RESTART</a></div>
+<div class="toc_4"><a href="std_regex.html#_3060_dollar_endonly">8.21.3.10 DOLLAR_ENDONLY</a></div>
+<div class="toc_4"><a href="std_regex.html#_3062_dotall">8.21.3.11 DOTALL</a></div>
+<div class="toc_4"><a href="std_regex.html#_3064_dupnames">8.21.3.12 DUPNAMES</a></div>
+<div class="toc_4"><a href="std_regex.html#_3066_extended">8.21.3.13 EXTENDED</a></div>
+<div class="toc_4"><a href="std_regex.html#_3068_extra">8.21.3.14 EXTRA</a></div>
+<div class="toc_4"><a href="std_regex.html#_3070_firstline">8.21.3.15 FIRSTLINE</a></div>
+<div class="toc_4"><a href="std_regex.html#_3072_multiline">8.21.3.16 MULTILINE</a></div>
+<div class="toc_4"><a href="std_regex.html#_3074_newline_cr">8.21.3.17 NEWLINE_CR</a></div>
+<div class="toc_4"><a href="std_regex.html#_3076_newline_lf">8.21.3.18 NEWLINE_LF</a></div>
+<div class="toc_4"><a href="std_regex.html#_3078_newline_crlf">8.21.3.19 NEWLINE_CRLF</a></div>
+<div class="toc_4"><a href="std_regex.html#_3080_newline_any">8.21.3.20 NEWLINE_ANY</a></div>
+<div class="toc_4"><a href="std_regex.html#_3082_newline_anycrlf">8.21.3.21 NEWLINE_ANYCRLF</a></div>
+<div class="toc_4"><a href="std_regex.html#_3084_notbol">8.21.3.22 NOTBOL</a></div>
+<div class="toc_4"><a href="std_regex.html#_3086_noteol">8.21.3.23 NOTEOL</a></div>
+<div class="toc_4"><a href="std_regex.html#_3088_no_auto_capture">8.21.3.24 NO_AUTO_CAPTURE</a></div>
+<div class="toc_4"><a href="std_regex.html#_3090_no_utf8_check">8.21.3.25 NO_UTF8_CHECK</a></div>
+<div class="toc_4"><a href="std_regex.html#_3092_notempty">8.21.3.26 NOTEMPTY</a></div>
+<div class="toc_4"><a href="std_regex.html#_3094_partial">8.21.3.27 PARTIAL</a></div>
+<div class="toc_4"><a href="std_regex.html#_3096_string_offsets">8.21.3.28 STRING_OFFSETS</a></div>
+<div class="toc_4"><a href="std_regex.html#_3098_ungreedy">8.21.3.29 UNGREEDY</a></div>
+<div class="toc_4"><a href="std_regex.html#_3100_utf8">8.21.3.30 UTF8</a></div>
+<div class="toc_3"><a href="std_regex.html#_3101_errorconstants">8.21.4 Fehlerkonstanten</a></div>
+<div class="toc_4"><a href="std_regex.html#_3103_error_nomatch">8.21.4.1 ERROR_NOMATCH</a></div>
+<div class="toc_4"><a href="std_regex.html#_3105_error_null">8.21.4.2 ERROR_NULL</a></div>
+<div class="toc_4"><a href="std_regex.html#_3107_error_badoption">8.21.4.3 ERROR_BADOPTION</a></div>
+<div class="toc_4"><a href="std_regex.html#_3109_error_badmagic">8.21.4.4 ERROR_BADMAGIC</a></div>
+<div class="toc_4"><a href="std_regex.html#_3111_error_unknown_opcode">8.21.4.5 ERROR_UNKNOWN_OPCODE</a></div>
+<div class="toc_4"><a href="std_regex.html#_3113_error_unknown_node">8.21.4.6 ERROR_UNKNOWN_NODE</a></div>
+<div class="toc_4"><a href="std_regex.html#_3115_error_nomemory">8.21.4.7 ERROR_NOMEMORY</a></div>
+<div class="toc_4"><a href="std_regex.html#_3117_error_nosubstring">8.21.4.8 ERROR_NOSUBSTRING</a></div>
+<div class="toc_4"><a href="std_regex.html#_3119_error_matchlimit">8.21.4.9 ERROR_MATCHLIMIT</a></div>
+<div class="toc_4"><a href="std_regex.html#_3121_error_callout">8.21.4.10 ERROR_CALLOUT</a></div>
+<div class="toc_4"><a href="std_regex.html#_3123_error_badutf8">8.21.4.11 ERROR_BADUTF8</a></div>
+<div class="toc_4"><a href="std_regex.html#_3125_error_badutf8_offset">8.21.4.12 ERROR_BADUTF8_OFFSET</a></div>
+<div class="toc_4"><a href="std_regex.html#_3127_error_partial">8.21.4.13 ERROR_PARTIAL</a></div>
+<div class="toc_4"><a href="std_regex.html#_3129_error_badpartial">8.21.4.14 ERROR_BADPARTIAL</a></div>
+<div class="toc_4"><a href="std_regex.html#_3131_error_internal">8.21.4.15 ERROR_INTERNAL</a></div>
+<div class="toc_4"><a href="std_regex.html#_3133_error_badcount">8.21.4.16 ERROR_BADCOUNT</a></div>
+<div class="toc_4"><a href="std_regex.html#_3135_error_dfa_uitem">8.21.4.17 ERROR_DFA_UITEM</a></div>
+<div class="toc_4"><a href="std_regex.html#_3137_error_dfa_ucond">8.21.4.18 ERROR_DFA_UCOND</a></div>
+<div class="toc_4"><a href="std_regex.html#_3139_error_dfa_umlimit">8.21.4.19 ERROR_DFA_UMLIMIT</a></div>
+<div class="toc_4"><a href="std_regex.html#_3141_error_dfa_wssize">8.21.4.20 ERROR_DFA_WSSIZE</a></div>
+<div class="toc_4"><a href="std_regex.html#_3143_error_dfa_recurse">8.21.4.21 ERROR_DFA_RECURSE</a></div>
+<div class="toc_4"><a href="std_regex.html#_3145_error_recursionlimit">8.21.4.22 ERROR_RECURSIONLIMIT</a></div>
+<div class="toc_4"><a href="std_regex.html#_3147_error_nullwslimit">8.21.4.23 ERROR_NULLWSLIMIT</a></div>
+<div class="toc_4"><a href="std_regex.html#_3149_error_badnewline">8.21.4.24 ERROR_BADNEWLINE</a></div>
+<div class="toc_4"><a href="std_regex.html#_3151_error_badoffset">8.21.4.25 ERROR_BADOFFSET</a></div>
+<div class="toc_4"><a href="std_regex.html#_3153_error_shortutf8">8.21.4.26 ERROR_SHORTUTF8</a></div>
+<div class="toc_4"><a href="std_regex.html#_3155_error_shortutf16">8.21.4.27 ERROR_SHORTUTF16</a></div>
+<div class="toc_4"><a href="std_regex.html#_3157_error_names">8.21.4.28 error_names</a></div>
+<div class="toc_3"><a href="std_regex.html#_3158_createanddestroy">8.21.5 Erzeugen und Freigeben</a></div>
+<div class="toc_4"><a href="std_regex.html#_3160_regex">8.21.5.1 regex</a></div>
+<div class="toc_4"><a href="std_regex.html#_3162_option_spec">8.21.5.2 option_spec</a></div>
+<div class="toc_4"><a href="std_regex.html#_3164_option_spec_to_string">8.21.5.3 option_spec_to_string</a></div>
+<div class="toc_4"><a href="std_regex.html#_3166_error_to_string">8.21.5.4 error_to_string</a></div>
+<div class="toc_4"><a href="std_regex.html#_3169_new">8.21.5.5 new</a></div>
+<div class="toc_4"><a href="std_regex.html#_3177_error_message">8.21.5.6 error_message</a></div>
+<div class="toc_3"><a href="std_regex.html#_3182_utilityroutines">8.21.6 Hilfsroutinen</a></div>
+<div class="toc_4"><a href="std_regex.html#_3184_escape">8.21.6.1 escape</a></div>
+<div class="toc_4"><a href="std_regex.html#_3190_get_ovector_size">8.21.6.2 get_ovector_size</a></div>
+<div class="toc_3"><a href="std_regex.html#_3193_match">8.21.7 Suchen</a></div>
+<div class="toc_4"><a href="std_regex.html#_3195_find">8.21.7.1 find</a></div>
+<div class="toc_4"><a href="std_regex.html#_3200_find_all">8.21.7.2 find_all</a></div>
+<div class="toc_4"><a href="std_regex.html#_3206_has_match">8.21.7.3 has_match</a></div>
+<div class="toc_4"><a href="std_regex.html#_3210_is_match">8.21.7.4 is_match</a></div>
+<div class="toc_4"><a href="std_regex.html#_3214_matches">8.21.7.5 matches</a></div>
+<div class="toc_4"><a href="std_regex.html#_3220_all_matches">8.21.7.6 all_matches</a></div>
+<div class="toc_3"><a href="std_regex.html#_3225_splitting">8.21.8 Aufteilen</a></div>
+<div class="toc_4"><a href="std_regex.html#_3227_split">8.21.8.1 split</a></div>
+<div class="toc_4"><a href="std_regex.html#_3232_split_limit">8.21.8.2 split_limit</a></div>
+<div class="toc_3"><a href="std_regex.html#_3233_replacement">8.21.9 Ersetzen</a></div>
+<div class="toc_4"><a href="std_regex.html#_3235_find_replace">8.21.9.1 find_replace</a></div>
+<div class="toc_4"><a href="std_regex.html#_3241_find_replace_limit">8.21.9.2 find_replace_limit</a></div>
+<div class="toc_4"><a href="std_regex.html#_3247_find_replace_callback">8.21.9.3 find_replace_callback</a></div>
+</div>
+</div>
+</p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3037_introduction"></a><a name="introduction"></a><h3>8.21.1 Einf&uuml;hrung</h3>
+<p> Die regul&auml;ren Ausdr&uuml;cke in Euphoria beruhen auf der von Philip Hazel geschaffenen Bibliothek PCRE (Perl Compatible Regular Expressions).</p>
+
+<p> Dieses Dokument beschreibt die Euphoria-Schnittstelle zu regul&auml;ren Ausdr&uuml;cken, nicht deren Syntax. Das ist ein sehr umfangreiches Thema, &uuml;ber das viele B&uuml;cher geschrieben wurden. Hier einige gute Online-Quellen, die beim Erlernen helfen k&ouml;nnen.</p>
+<ul><li><a class="external" href="http://openeuphoria.org/wiki/euwiki.cgi?EuGuide%20Regular%20Expressions">Artikel im EUForum</a>
+</li><li><a class="external" href="http://perldoc.perl.org/perlre.html">Manpage zu regul&auml;ren Ausdr&uuml;cken in Perl</a>
+</li><li><a class="external" href="http://regexlib.com/">Regular Expression Library</a> (von Anwendern beigesteuerte regul&auml;re Ausdr&uuml;cke f&uuml;r nahezu jede Aufgabe).
+</li><li><a class="external" href="http://en.wikipedia.org/wiki/Regular_expression">WikiPedia-Artikel zu regul&auml;ren Ausdr&uuml;cken</a>
+</li><li><a class="external" href="http://www.slabihoud.de/software/archives/pcrecompat.html">Manpage von PCRE in HTML</a>
+</li></ul>
+<!-- ..\include\std\regex.e -->
+
+<a name="_3038_generaluse"></a><a name="generaluse"></a><h3>8.21.2 Allgemeine Verwendung</h3>
+<p> Viele Funktionen nehmen ein optionales Argument <tt>options</tt>. Es kann eine einzelne Optionskonstante sein (siehe <a href="std_regex.html#_3039_optionconstants">Optionskonstanten</a>), mehrere mit or zu einem Atom verkn&uuml;pfte Optionskonstanten oder eine Sequenz von Optionen; in diesem Fall sorgt die Funktion f&uuml;r die richtige or-Verkn&uuml;pfung. Die Optionen entsprechen ihren C-Gegenst&uuml;cken ohne das Pr&auml;fix 'PCRE_'. Da Namensr&auml;ume die Symbole unterscheiden, brauchen wir es nicht.</p>
+
+<p> Alle an diese Bibliothek &uuml;bergebenen Zeichenketten m&uuml;ssen entweder 8 Bit je Zeichen haben oder in UTF vorliegen, das UNICODE-Zeichen mit mehreren Bytes kodiert. Mit der Option UTF8 k&ouml;nnen Sie UTF8-kodierte UNICODE-Zeichenketten verwenden.</p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3039_optionconstants"></a><a name="optionconstants"></a><h3>8.21.3 Optionskonstanten</h3>
+<!-- ..\include\std\regex.e -->
+
+<a name="_3040_compiletimeandmatchtime"></a><a name="compiletimeandmatchtime"></a><h4>8.21.3.1 Kompilierzeit und Vergleichszeit</h4>
+<p> Wird mit <tt>new</tt> ein regul&auml;rer Ausdruck erzeugt, sagt man auch, er wird &bdquo;kompiliert&ldquo;. Die daf&uuml;r m&ouml;glichen Optionen hei&szlig;en Optionskonstanten der &bdquo;Kompilierzeit&ldquo;. Mit dem fertigen Ausdruck k&ouml;nnen Sie dann die anderen Funktionen verwenden, die ihn zusammen mit einer Zeichenkette nehmen. Deren Optionen hei&szlig;en Optionskonstanten der &bdquo;Vergleichszeit&ldquo;. Um keine Optionen zu setzen, lassen Sie das Argument options weg oder geben <a href="std_regex.html#_3054_default">DEFAULT</a> an.</p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3041_compiletimeoptionconstants"></a><a name="compiletimeoptionconstants"></a><h5>Optionskonstanten der Kompilierzeit</h5>
+<p> Zur &bdquo;Kompilierzeit&ldquo; (also bei der &Uuml;bergabe an <tt>new</tt>) sind nur folgende Optionen m&ouml;glich: <a href="std_regex.html#_3044_anchored">ANCHORED</a>, <a href="std_regex.html#_3046_auto_callout">AUTO_CALLOUT</a>, <a href="std_regex.html#_3048_bsr_anycrlf">BSR_ANYCRLF</a>, <a href="std_regex.html#_3050_bsr_unicode">BSR_UNICODE</a>, <a href="std_regex.html#_3052_caseless">CASELESS</a>, <a href="std_regex.html#_3054_default">DEFAULT</a>, <a href="std_regex.html#_3060_dollar_endonly">DOLLAR_ENDONLY</a>, <a href="std_regex.html#_3062_dotall">DOTALL</a>, <a href="std_regex.html#_3064_dupnames">DUPNAMES</a>, <a href="std_regex.html#_3066_extended">EXTENDED</a>, <a href="std_regex.html#_3068_extra">EXTRA</a>, <a href="std_regex.html#_3070_firstline">FIRSTLINE</a>, <a href="std_regex.html#_3072_multiline">MULTILINE</a>, <a href="std_regex.html#_3074_newline_cr">NEWLINE_CR</a>, <a href="std_regex.html#_3076_newline_lf">NEWLINE_LF</a>, <a href="std_regex.html#_3078_newline_crlf">NEWLINE_CRLF</a>, <a href="std_regex.html#_3080_newline_any">NEWLINE_ANY</a>, <a href="std_regex.html#_3082_newline_anycrlf">NEWLINE_ANYCRLF</a>, <a href="std_regex.html#_3088_no_auto_capture">NO_AUTO_CAPTURE</a>, <a href="std_regex.html#_3090_no_utf8_check">NO_UTF8_CHECK</a>, <a href="std_regex.html#_3098_ungreedy">UNGREEDY</a> und <a href="std_regex.html#_3100_utf8">UTF8</a>.</p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3042_matchtimeoptionconstants"></a><a name="matchtimeoptionconstants"></a><h5>Optionskonstanten der Vergleichszeit</h5>
+<p> Zur &bdquo;Vergleichszeit&ldquo; sind folgende Optionen m&ouml;glich: <a href="std_regex.html#_3044_anchored">ANCHORED</a>, <a href="std_regex.html#_3074_newline_cr">NEWLINE_CR</a>, <a href="std_regex.html#_3076_newline_lf">NEWLINE_LF</a>, <a href="std_regex.html#_3078_newline_crlf">NEWLINE_CRLF</a>, <a href="std_regex.html#_3080_newline_any">NEWLINE_ANY</a> <a href="std_regex.html#_3082_newline_anycrlf">NEWLINE_ANYCRLF</a> <a href="std_regex.html#_3084_notbol">NOTBOL</a>, <a href="std_regex.html#_3086_noteol">NOTEOL</a>, <a href="std_regex.html#_3092_notempty">NOTEMPTY</a>, <a href="std_regex.html#_3090_no_utf8_check">NO_UTF8_CHECK</a>.</p>
+
+<p> Routinen, die Optionskonstanten der Vergleichszeit nehmen: <tt>match</tt>, <tt>split</tt> oder <tt>replace</tt> eines regul&auml;ren Ausdrucks mit einer Zeichenkette.</p>
+
+<p> 
+<a name="regexanchored"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3044_anchored"></a><a name="anchored"></a><h4>8.21.3.2 ANCHORED</h4>
+<pre class="examplecode"><font color="#0000FF">public constant </font><font color="#330033">ANCHORED</font>
+</pre>
+
+<p> Erzwingt, dass Treffer nur an der ersten Stelle m&ouml;glich sind, an der gesucht wird. In C hei&szlig;t dies PCRE_ANCHORED. F&uuml;r alle Routinen einschlie&szlig;lich <a href="std_regex.html#_3169_new">new</a>.</p>
+
+<p> 
+<a name="regexauto_callout"></a><a name="callout"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3046_auto_callout"></a><a name="auto_callout"></a><h4>8.21.3.3 AUTO_CALLOUT</h4>
+<pre class="examplecode"><font color="#0000FF">public constant </font><font color="#330033">AUTO_CALLOUT</font>
+</pre>
+
+<p> In C hei&szlig;t dies PCRE_AUTO_CALLOUT. Die Funktionalit&auml;t dieses Flags erhalten Sie in Euphoria mit <a href="std_regex.html#_3247_find_replace_callback">find_replace_callback</a>, ohne diese Option zu &uuml;bergeben. F&uuml;r <a href="std_regex.html#_3169_new">new</a>.</p>
+
+<p> 
+<a name="regexbsr_anycrlf"></a><a name="anycrlf"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3048_bsr_anycrlf"></a><a name="bsr_anycrlf"></a><h4>8.21.3.4 BSR_ANYCRLF</h4>
+<p> &lt;eucode public constant BSR_ANYCRLF &lt;/eucode&gt;</p>
+
+<p> Mit dieser Option werden nur ASCII-Zeilenumbr&uuml;che als Zeilenende erkannt. Andere UNICODE-Zeilenumbr&uuml;che (in UTF8) werden nicht als Zeilenende erkannt. F&uuml;r alle Routinen einschlie&szlig;lich <a href="std_regex.html#_3169_new">new</a>.</p>
+
+<p> 
+<a name="regexbsr_unicode"></a><a name="unicode"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3050_bsr_unicode"></a><a name="bsr_unicode"></a><h4>8.21.3.5 BSR_UNICODE</h4>
+<pre class="examplecode"><font color="#0000FF">public constant </font><font color="#330033">BSR_UNICODE</font>
+</pre>
+
+<p> Mit dieser Option wird jeder UNICODE-Zeilenumbruch als Zeilenende erkannt. UNICODE muss jedoch in UTF8 kodiert sein. F&uuml;r alle Routinen einschlie&szlig;lich <a href="std_regex.html#_3169_new">new</a>.</p>
+
+<p> 
+<a name="regexcaseless"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3052_caseless"></a><a name="caseless"></a><h4>8.21.3.6 CASELESS</h4>
+<pre class="examplecode"><font color="#0000FF">public constant </font><font color="#330033">CASELESS</font>
+</pre>
+
+<p> Der regul&auml;re Ausdruck beachtet Gro&szlig;-/Kleinschreibung nicht. <tt>[a-z]</tt> ist dann zum Beispiel dasselbe wie <tt>[A-Za-z]</tt>. F&uuml;r <a href="std_regex.html#_3169_new">new</a>.</p>
+
+<p> 
+<a name="regexdefault"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3054_default"></a><a name="default"></a><h4>8.21.3.7 DEFAULT</h4>
+<pre class="examplecode"><font color="#0000FF">public constant </font><font color="#330033">DEFAULT</font>
+</pre>
+
+<p> Dieser Wert setzt keinerlei Flags. F&uuml;r alle Routinen einschlie&szlig;lich <a href="std_regex.html#_3169_new">new</a></p>
+
+<p> 
+<a name="regexdfa_shortest"></a><a name="shortest"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3056_dfa_shortest"></a><a name="dfa_shortest"></a><h4>8.21.3.8 DFA_SHORTEST</h4>
+<pre class="examplecode"><font color="#0000FF">public constant </font><font color="#330033">DFA_SHORTEST</font>
+</pre>
+
+<p> Dies wird von KEINER Routine der Standardbibliothek verwendet.</p>
+
+<p> 
+<a name="regexdfa_restart"></a><a name="restart"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3058_dfa_restart"></a><a name="dfa_restart"></a><h4>8.21.3.9 DFA_RESTART</h4>
+<pre class="examplecode"><font color="#0000FF">public constant </font><font color="#330033">DFA_RESTART</font>
+</pre>
+
+<p> Dies wird von KEINER Routine der Standardbibliothek verwendet.</p>
+
+<p> 
+<a name="regexdollar_endonly"></a><a name="endonly"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3060_dollar_endonly"></a><a name="dollar_endonly"></a><h4>8.21.3.10 DOLLAR_ENDONLY</h4>
+<pre class="examplecode"><font color="#0000FF">public constant </font><font color="#330033">DOLLAR_ENDONLY</font>
+</pre>
+
+<p> Ist dieses Bit gesetzt, passt das Metazeichen Dollar im Muster nur am Ende der Zeichenkette. Ohne diese Option passt es auch unmittelbar vor einem Zeilenumbruch am Ende der Zeichenkette (aber nicht vor anderen Zeilenumbr&uuml;chen). Sie m&uuml;ssen daher den Zeilenumbruch im Muster vor das Dollarzeichen setzen, wenn eine Zeile mit Zeilenumbruch passen soll. <tt>DOLLAR_ENDONLY</tt> wird ignoriert, wenn <tt>MULTILINE</tt> gesetzt ist. Innerhalb eines Musters l&auml;sst sich diese Option nicht setzen. F&uuml;r <a href="std_regex.html#_3169_new">new</a>.</p>
+
+<p> 
+<a name="regexdotall"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3062_dotall"></a><a name="dotall"></a><h4>8.21.3.11 DOTALL</h4>
+<pre class="examplecode"><font color="#0000FF">public constant </font><font color="#330033">DOTALL</font>
+</pre>
+
+<p> Mit dieser Option passt das Zeichen '.' auch auf einen Zeilenumbruch. F&uuml;r <a href="std_regex.html#_3169_new">new</a>.</p>
+
+<p> 
+<a name="regexdupnames"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3064_dupnames"></a><a name="dupnames"></a><h4>8.21.3.12 DUPNAMES</h4>
+<pre class="examplecode"><font color="#0000FF">public constant </font><font color="#330033">DUPNAMES</font>
+</pre>
+
+<p> Erlaubt doppelte Namen f&uuml;r benannte Teilmuster. Da auf benannte Teilmuster nicht zugegriffen werden kann, hat dieses Flag keine Wirkung. F&uuml;r <a href="std_regex.html#_3169_new">new</a>.</p>
+
+<p> 
+<a name="regexextended"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3066_extended"></a><a name="extended"></a><h4>8.21.3.13 EXTENDED</h4>
+<pre class="examplecode"><font color="#0000FF">public constant </font><font color="#330033">EXTENDED</font>
+</pre>
+
+<p> Leerraum und Zeichen ab einem Rautezeichen bis zum Zeilenende werden im Muster ignoriert, au&szlig;er wenn Leerraum oder Raute maskiert sind oder in einer Zeichenklasse stehen. F&uuml;r <a href="std_regex.html#_3169_new">new</a>.</p>
+
+<p> 
+<a name="regexextra"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3068_extra"></a><a name="extra"></a><h4>8.21.3.14 EXTRA</h4>
+<pre class="examplecode"><font color="#0000FF">public constant </font><font color="#330033">EXTRA</font>
+</pre>
+
+<p> Folgt auf einen umgekehrten Schr&auml;gstrich ( <tt>\</tt> ) ein alphanumerisches Zeichen ohne besondere Bedeutung, wird ein Fehler erzeugt. F&uuml;r <a href="std_regex.html#_3169_new">new</a>.</p>
+
+<p> 
+<a name="regexfirstline"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3070_firstline"></a><a name="firstline"></a><h4>8.21.3.15 FIRSTLINE</h4>
+<pre class="examplecode"><font color="#0000FF">public constant </font><font color="#330033">FIRSTLINE</font>
+</pre>
+
+<p> Ist <tt>PCRE_FIRSTLINE</tt> gesetzt, muss der Treffer vor oder bei dem ersten Zeilenumbruch beginnen (er darf aber dar&uuml;ber hinausgehen). F&uuml;r <a href="std_regex.html#_3169_new">new</a>.</p>
+
+<p> 
+<a name="regexmultiline"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3072_multiline"></a><a name="multiline"></a><h4>8.21.3.16 MULTILINE</h4>
+<pre class="examplecode"><font color="#0000FF">public constant </font><font color="#330033">MULTILINE</font>
+</pre>
+
+<p> Ist <tt>MULTILINE</tt> gesetzt, passen &bdquo;Zeilenanfang&ldquo; und &bdquo;Zeilenende&ldquo; unmittelbar nach bzw. vor Zeilenumbr&uuml;chen innerhalb der Zeichenkette sowie ganz am Anfang und Ende. F&uuml;r <a href="std_regex.html#_3169_new">new</a>.</p>
+
+<p> 
+<a name="regexnewline_cr"></a><a name="cr"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3074_newline_cr"></a><a name="newline_cr"></a><h4>8.21.3.17 NEWLINE_CR</h4>
+<pre class="examplecode"><font color="#0000FF">public constant </font><font color="#330033">NEWLINE_CR</font>
+</pre>
+
+<p> Setzt CR als <tt>NEWLINE</tt>-Folge. Die <tt>NEWLINE</tt>-Folge passt auf <tt>$</tt>, wenn <tt>MULTILINE</tt> gesetzt ist. F&uuml;r alle Routinen einschlie&szlig;lich <a href="std_regex.html#_3169_new">new</a>.</p>
+
+<p> 
+<a name="regexnewline_lf"></a><a name="lf"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3076_newline_lf"></a><a name="newline_lf"></a><h4>8.21.3.18 NEWLINE_LF</h4>
+<pre class="examplecode"><font color="#0000FF">public constant </font><font color="#330033">NEWLINE_LF</font>
+</pre>
+
+<p> Setzt LF als <tt>NEWLINE</tt>-Folge. Die <tt>NEWLINE</tt>-Folge passt auf <tt>$</tt>, wenn <tt>MULTILINE</tt> gesetzt ist. F&uuml;r alle Routinen einschlie&szlig;lich <a href="std_regex.html#_3169_new">new</a>.</p>
+
+<p> 
+<a name="regexnewline_crlf"></a><a name="crlf"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3078_newline_crlf"></a><a name="newline_crlf"></a><h4>8.21.3.19 NEWLINE_CRLF</h4>
+<pre class="examplecode"><font color="#0000FF">public constant </font><font color="#330033">NEWLINE_CRLF</font>
+</pre>
+
+<p> Setzt <tt>CRLF</tt> als <tt>NEWLINE</tt>-Folge. Die <tt>NEWLINE</tt>-Folge passt auf <tt>$</tt>, wenn <tt>MULTILINE</tt> gesetzt ist. F&uuml;r alle Routinen einschlie&szlig;lich <a href="std_regex.html#_3169_new">new</a>.</p>
+
+<p> 
+<a name="regexnewline_any"></a><a name="any"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3080_newline_any"></a><a name="newline_any"></a><h4>8.21.3.20 NEWLINE_ANY</h4>
+<pre class="examplecode"><font color="#0000FF">public constant </font><font color="#330033">NEWLINE_ANY</font>
+</pre>
+
+<p> Setzt eine beliebige (<tt>ANY</tt>) Zeilenumbruchfolge als <tt>NEWLINE</tt>-Folge, auch die aus UNICODE, wenn UTF8 ebenfalls gesetzt ist. Die Zeichenkette muss dann in UTF8 kodiert sein. Die <tt>NEWLINE</tt>-Folge passt auf <tt>$</tt>, wenn <tt>MULTILINE</tt> gesetzt ist. F&uuml;r alle Routinen einschlie&szlig;lich <a href="std_regex.html#_3169_new">new</a>.</p>
+
+<p> 
+<a name="regexnewline_anycrlf"></a><a name="anycrlf"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3082_newline_anycrlf"></a><a name="newline_anycrlf"></a><h4>8.21.3.21 NEWLINE_ANYCRLF</h4>
+<pre class="examplecode"><font color="#0000FF">public constant </font><font color="#330033">NEWLINE_ANYCRLF</font>
+</pre>
+
+<p> Setzt eine beliebige (<tt>ANY</tt>) Zeilenumbruchfolge aus ASCII. Die <tt>NEWLINE</tt>-Folge passt auf <tt>$</tt>, wenn <tt>MULTILINE</tt> gesetzt ist. F&uuml;r alle Routinen einschlie&szlig;lich <a href="std_regex.html#_3169_new">new</a>.</p>
+
+<p> 
+<a name="regexnotbol"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3084_notbol"></a><a name="notbol"></a><h4>8.21.3.22 NOTBOL</h4>
+<pre class="examplecode"><font color="#0000FF">public constant </font><font color="#330033">NOTBOL</font>
+</pre>
+
+<p> Gibt an, dass der Anfang der &uuml;bergebenen Zeichenkette kein Zeilenanfang ist: NOTBOL ( <strong>NOT</strong> <strong>B</strong>eginning <strong>O</strong>f <strong>L</strong>ine), sodass ein Zirkumflex (<tt>^</tt>) im Muster <em>nicht</em> auf den Anfang der Zeichenkette passt. F&uuml;r andere Routinen als <a href="std_regex.html#_3169_new">new</a>.</p>
+
+<p> 
+<a name="regexnoteol"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3086_noteol"></a><a name="noteol"></a><h4>8.21.3.23 NOTEOL</h4>
+<pre class="examplecode"><font color="#0000FF">public constant </font><font color="#330033">NOTEOL</font>
+</pre>
+
+<p> Gibt an, dass das Ende der &uuml;bergebenen Zeichenkette kein Zeilenende ist: NOTEOL ( <strong>NOT</strong> <strong>E</strong>nd <strong>O</strong>f <strong>L</strong>ine), sodass ein Dollarzeichen (<tt>$</tt>) im Muster <em>nicht</em> auf das Ende der Zeichenkette passt. F&uuml;r andere Routinen als <a href="std_regex.html#_3169_new">new</a>.</p>
+
+<p> 
+<a name="regexno_auto_capture"></a><a name="auto_capture"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3088_no_auto_capture"></a><a name="no_auto_capture"></a><h4>8.21.3.24 NO_AUTO_CAPTURE</h4>
+<pre class="examplecode"><font color="#0000FF">public constant </font><font color="#330033">NO_AUTO_CAPTURE</font>
+</pre>
+
+<p> Schaltet das Erfassen von Teilmustern aus, au&szlig;er bei benannten. F&uuml;r <a href="std_regex.html#_3169_new">new</a>.</p>
+
+<p> 
+<a name="regexno_utf8_check"></a><a name="utf8_check"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3090_no_utf8_check"></a><a name="no_utf8_check"></a><h4>8.21.3.25 NO_UTF8_CHECK</h4>
+<pre class="examplecode"><font color="#0000FF">public constant </font><font color="#330033">NO_UTF8_CHECK</font>
+</pre>
+
+<p> Schaltet die G&uuml;ltigkeitspr&uuml;fung Ihrer UTF-Zeichenkette aus. Mit Vorsicht verwenden: Eine ung&uuml;ltige utf8-Zeichenkette kann Ihr Programm mit dieser Option zum <em>Absturz</em> bringen. Verwenden Sie sie nur, wenn Sie wissen, dass die Zeichenkette g&uuml;ltiges utf8 ist. F&uuml;r alle Routinen einschlie&szlig;lich <a href="std_regex.html#_3169_new">new</a>.</p>
+
+<p> 
+<a name="regexnotempty"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3092_notempty"></a><a name="notempty"></a><h4>8.21.3.26 NOTEMPTY</h4>
+<pre class="examplecode"><font color="#0000FF">public constant </font><font color="#330033">NOTEMPTY</font>
+</pre>
+
+<p> Treffer auf leere Zeichenketten sind nicht erlaubt. In C hei&szlig;t dies <tt>PCRE_NOTEMPTY</tt>. Das Muster <tt>`A*a*`</tt> passt auf <tt>"AAAA"</tt>, <tt>"aaaa"</tt> und <tt>"Aaaa"</tt>, aber nicht auf <tt>""</tt>. F&uuml;r andere Routinen als <a href="std_regex.html#_3169_new">new</a>.</p>
+
+<p> 
+<a name="regexpartial"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3094_partial"></a><a name="partial"></a><h4>8.21.3.27 PARTIAL</h4>
+<pre class="examplecode"><font color="#0000FF">public constant </font><font color="#330033">PARTIAL</font>
+</pre>
+
+<p> Diese Option beeinflusst nicht, ob es einen Treffer gibt, wohl aber den Fehlercode von <a href="std_regex.html#_3195_find">find</a> bei einem Fehlschlag: Erg&auml;be f&uuml;r ein Muster <tt>re</tt> und zwei Zeichenketten <tt>s1</tt> und <tt>s2</tt> der Aufruf <tt>find( re, s1 &amp; s2 )</tt> einen Treffer, <tt>find( re, s1 )</tt> und <tt>find( re, s2 )</tt> aber nicht, dann gibt <tt>find( re, s1, 1, PCRE_PARTIAL )</tt> <tt>ERROR_PARTIAL</tt> statt <tt>ERROR_NOMATCH</tt> zur&uuml;ck. Man sagt, <tt>s1</tt> ist ein <em>teilweiser Treffer</em> von <tt>re</tt>.</p>
+
+<p> Beachten Sie, dass <tt>find( re, s2, 1, PCRE_PARTIAL )</tt> <tt>ERROR_NOMATCH</tt> ergibt. In C hei&szlig;t diese Konstante <tt>PCRE_PARTIAL</tt>.</p>
+
+<p> 
+<a name="regexstring_offsets"></a><a name="offsets"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3096_string_offsets"></a><a name="string_offsets"></a><h4>8.21.3.28 STRING_OFFSETS</h4>
+<pre class="examplecode"><font color="#0000FF">public constant </font><font color="#330033">STRING_OFFSETS</font>
+</pre>
+
+<p> Dies wird von <a href="std_regex.html#_3214_matches">matches</a> und <a href="std_regex.html#_3220_all_matches">all_matches</a> verwendet.</p>
+
+<p> 
+<a name="regexungreedy"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3098_ungreedy"></a><a name="ungreedy"></a><h4>8.21.3.29 UNGREEDY</h4>
+<pre class="examplecode"><font color="#0000FF">public constant </font><font color="#330033">UNGREEDY</font>
+</pre>
+
+<p> F&uuml;r <a href="std_regex.html#_3169_new">new</a>. Mit diesem Modifizierer sind Quantoren standardm&auml;&szlig;ig nicht gierig, werden es aber, wenn ein Fragezeichen folgt.</p>
+
+<p> 
+<a name="regexutf8"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3100_utf8"></a><a name="utf8"></a><h4>8.21.3.30 UTF8</h4>
+<pre class="examplecode"><font color="#0000FF">public constant </font><font color="#330033">UTF8</font>
+</pre>
+
+<p> &Uuml;bergebene Zeichenketten werden als UTF8-kodiert verstanden. F&uuml;r <a href="std_regex.html#_3169_new">new</a>.</p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3101_errorconstants"></a><a name="errorconstants"></a><h3>8.21.4 Fehlerkonstanten</h3>
+<p> Die Fehlerkonstanten unterscheiden sich von ihren C-Gegenst&uuml;cken darin, dass den Namen kein <tt>PCRE_</tt> vorangestellt ist.</p>
+
+<p> 
+<a name="regexerror_nomatch"></a><a name="nomatch"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3103_error_nomatch"></a><a name="error_nomatch"></a><h4>8.21.4.1 ERROR_NOMATCH</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERROR_NOMATCH</font>
+</pre>
+
+<p>  Es wurde kein Treffer gefunden. </p>
+
+<p> 
+<a name="regexerror_null"></a><a name="null"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3105_error_null"></a><a name="error_null"></a><h4>8.21.4.2 ERROR_NULL</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERROR_NULL</font>
+</pre>
+
+<p>  Es gab einen internen Fehler im EUPHORIA-Wrapper (std/regex.e im Standard-Include-Verzeichnis oder be_regex.c im EUPHORIA-Quelltext). </p>
+
+<p> 
+<a name="regexerror_badoption"></a><a name="badoption"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3107_error_badoption"></a><a name="error_badoption"></a><h4>8.21.4.3 ERROR_BADOPTION</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERROR_BADOPTION</font>
+</pre>
+
+<p>  Es gab einen internen Fehler im EUPHORIA-Wrapper (std/regex.e im Standard-Include-Verzeichnis oder be_regex.c im EUPHORIA-Quelltext). </p>
+
+<p> 
+<a name="regexerror_badmagic"></a><a name="badmagic"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3109_error_badmagic"></a><a name="error_badmagic"></a><h4>8.21.4.4 ERROR_BADMAGIC</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERROR_BADMAGIC</font>
+</pre>
+
+<p>  Das &uuml;bergebene Muster ist kein von <a href="std_regex.html#_3169_new">new</a> zur&uuml;ckgegebener Wert. </p>
+
+<p> 
+<a name="regexerror_unknown_opcode"></a><a name="unknown_opcode"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3111_error_unknown_opcode"></a><a name="error_unknown_opcode"></a><h4>8.21.4.5 ERROR_UNKNOWN_OPCODE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERROR_UNKNOWN_OPCODE</font>
+</pre>
+
+<p>  In der von EUPHORIA verwendeten pcre-Bibliothek oder ihrem Wrapper trat ein interner Fehler auf. </p>
+
+<p> 
+<a name="regexerror_unknown_node"></a><a name="unknown_node"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3113_error_unknown_node"></a><a name="error_unknown_node"></a><h4>8.21.4.6 ERROR_UNKNOWN_NODE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERROR_UNKNOWN_NODE</font>
+</pre>
+
+<p>  In der von EUPHORIA verwendeten pcre-Bibliothek oder ihrem Wrapper trat ein interner Fehler auf. </p>
+
+<p> 
+<a name="regexerror_nomemory"></a><a name="nomemory"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3115_error_nomemory"></a><a name="error_nomemory"></a><h4>8.21.4.7 ERROR_NOMEMORY</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERROR_NOMEMORY</font>
+</pre>
+
+<p>  Kein Speicher mehr. </p>
+
+<p> 
+<a name="regexerror_nosubstring"></a><a name="nosubstring"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3117_error_nosubstring"></a><a name="error_nosubstring"></a><h4>8.21.4.8 ERROR_NOSUBSTRING</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERROR_NOSUBSTRING</font>
+</pre>
+
+<p>  Der Wrapper oder das PCRE-Backend hat f&uuml;r dieses Muster nicht gen&uuml;gend Erfassungsgruppen vorab belegt. </p>
+
+<p> 
+<a name="regexerror_matchlimit"></a><a name="matchlimit"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3119_error_matchlimit"></a><a name="error_matchlimit"></a><h4>8.21.4.9 ERROR_MATCHLIMIT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERROR_MATCHLIMIT</font>
+</pre>
+
+<p>  Zu viele Treffer. </p>
+
+<p> 
+<a name="regexerror_callout"></a><a name="callout"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3121_error_callout"></a><a name="error_callout"></a><h4>8.21.4.10 ERROR_CALLOUT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERROR_CALLOUT</font>
+</pre>
+
+<p>  F&uuml;r unsere Implementierung nicht zutreffend. </p>
+
+<p> 
+<a name="regexerror_badutf8"></a><a name="badutf8"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3123_error_badutf8"></a><a name="error_badutf8"></a><h4>8.21.4.11 ERROR_BADUTF8</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERROR_BADUTF8</font>
+</pre>
+
+<p>  Zeichenkette oder Muster ist kein g&uuml;ltiges UTF8, wurde aber mit <a href="std_regex.html#_3100_utf8">UTF8</a> als solches angegeben. </p>
+
+<p> 
+<a name="regexerror_badutf8_offset"></a><a name="badutf8_offset"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3125_error_badutf8_offset"></a><a name="error_badutf8_offset"></a><h4>8.21.4.12 ERROR_BADUTF8_OFFSET</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERROR_BADUTF8_OFFSET</font>
+</pre>
+
+<p>  Der angegebene Offset beginnt nicht an einer UTF8-Zeichengrenze, es wurde aber mit <a href="std_regex.html#_3100_utf8">UTF8</a> UTF8 angegeben. </p>
+
+<p> 
+<a name="regexerror_partial"></a><a name="partial"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3127_error_partial"></a><a name="error_partial"></a><h4>8.21.4.13 ERROR_PARTIAL</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERROR_PARTIAL</font>
+</pre>
+
+<p>  Das Muster passte nicht, es gibt aber einen <em>teilweisen Treffer</em>. Siehe <a href="std_regex.html#_3094_partial">PARTIAL</a>. </p>
+
+<p> 
+<a name="regexerror_badpartial"></a><a name="badpartial"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3129_error_badpartial"></a><a name="error_badpartial"></a><h4>8.21.4.14 ERROR_BADPARTIAL</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERROR_BADPARTIAL</font>
+</pre>
+
+<p>  Das PCRE-Backend unterst&uuml;tzt f&uuml;r dieses Muster keine teilweisen Treffer. </p>
+
+<p> 
+<a name="regexerror_internal"></a><a name="internal"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3131_error_internal"></a><a name="error_internal"></a><h4>8.21.4.15 ERROR_INTERNAL</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERROR_INTERNAL</font>
+</pre>
+
+<p> 
+<a name="regexerror_badcount"></a><a name="badcount"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3133_error_badcount"></a><a name="error_badcount"></a><h4>8.21.4.16 ERROR_BADCOUNT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERROR_BADCOUNT</font>
+</pre>
+
+<p>  Der Parameter size von find ist kleiner als minus 1. </p>
+
+<p> 
+<a name="regexerror_dfa_uitem"></a><a name="dfa_uitem"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3135_error_dfa_uitem"></a><a name="error_dfa_uitem"></a><h4>8.21.4.17 ERROR_DFA_UITEM</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERROR_DFA_UITEM</font>
+</pre>
+
+<p>  F&uuml;r unsere Implementierung nicht zutreffend: Der PCRE-Wrapper verwendet keine DFA-Routinen </p>
+
+<p> 
+<a name="regexerror_dfa_ucond"></a><a name="dfa_ucond"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3137_error_dfa_ucond"></a><a name="error_dfa_ucond"></a><h4>8.21.4.18 ERROR_DFA_UCOND</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERROR_DFA_UCOND</font>
+</pre>
+
+<p>  F&uuml;r unsere Implementierung nicht zutreffend: Der PCRE-Wrapper verwendet keine DFA-Routinen </p>
+
+<p> 
+<a name="regexerror_dfa_umlimit"></a><a name="dfa_umlimit"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3139_error_dfa_umlimit"></a><a name="error_dfa_umlimit"></a><h4>8.21.4.19 ERROR_DFA_UMLIMIT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERROR_DFA_UMLIMIT</font>
+</pre>
+
+<p>  F&uuml;r unsere Implementierung nicht zutreffend: Der PCRE-Wrapper verwendet keine DFA-Routinen </p>
+
+<p> 
+<a name="regexerror_dfa_wssize"></a><a name="dfa_wssize"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3141_error_dfa_wssize"></a><a name="error_dfa_wssize"></a><h4>8.21.4.20 ERROR_DFA_WSSIZE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERROR_DFA_WSSIZE</font>
+</pre>
+
+<p>  F&uuml;r unsere Implementierung nicht zutreffend: Der PCRE-Wrapper verwendet keine DFA-Routinen </p>
+
+<p> 
+<a name="regexerror_dfa_recurse"></a><a name="dfa_recurse"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3143_error_dfa_recurse"></a><a name="error_dfa_recurse"></a><h4>8.21.4.21 ERROR_DFA_RECURSE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERROR_DFA_RECURSE</font>
+</pre>
+
+<p>  F&uuml;r unsere Implementierung nicht zutreffend: Der PCRE-Wrapper verwendet keine DFA-Routinen </p>
+
+<p> 
+<a name="regexerror_recursionlimit"></a><a name="recursionlimit"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3145_error_recursionlimit"></a><a name="error_recursionlimit"></a><h4>8.21.4.22 ERROR_RECURSIONLIMIT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERROR_RECURSIONLIMIT</font>
+</pre>
+
+<p>  Beim Vergleich wurde zu viel Rekursion verwendet. </p>
+
+<p> 
+<a name="regexerror_nullwslimit"></a><a name="nullwslimit"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3147_error_nullwslimit"></a><a name="error_nullwslimit"></a><h4>8.21.4.23 ERROR_NULLWSLIMIT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERROR_NULLWSLIMIT</font>
+</pre>
+
+<p>  Dieser Fehler kommt im Quelltext nicht vor. </p>
+
+<p> 
+<a name="regexerror_badnewline"></a><a name="badnewline"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3149_error_badnewline"></a><a name="error_badnewline"></a><h4>8.21.4.24 ERROR_BADNEWLINE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERROR_BADNEWLINE</font>
+</pre>
+
+<p>  Die Optionen BSR_UNICODE und BSR_ANY wurden beide angegeben. Sie widersprechen sich. </p>
+
+<p> 
+<a name="regexerror_badoffset"></a><a name="badoffset"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3151_error_badoffset"></a><a name="error_badoffset"></a><h4>8.21.4.25 ERROR_BADOFFSET</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERROR_BADOFFSET</font>
+</pre>
+
+<p> 
+<a name="regexerror_shortutf8"></a><a name="shortutf8"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3153_error_shortutf8"></a><a name="error_shortutf8"></a><h4>8.21.4.26 ERROR_SHORTUTF8</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERROR_SHORTUTF8</font>
+</pre>
+
+<p> 
+<a name="regexerror_shortutf16"></a><a name="shortutf16"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3155_error_shortutf16"></a><a name="error_shortutf16"></a><h4>8.21.4.27 ERROR_SHORTUTF16</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public constant </font><font color="#330033">ERROR_SHORTUTF16</font>
+</pre>
+
+<p> 
+<a name="regexerror_names"></a><a name="names"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3157_error_names"></a><a name="error_names"></a><h4>8.21.4.28 error_names</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public constant </font><font color="#330033">error_names</font>
+</pre>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3158_createanddestroy"></a><a name="createanddestroy"></a><h3>8.21.5 Erzeugen und Freigeben</h3>
+<p> 
+<a name="regexregex"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3160_regex"></a><a name="regex"></a><h4>8.21.5.1 regex</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public type </font><font color="#330033">regex</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">o</font><font color="#880033">)</font>
+</pre>
+
+<p>   Typ f&uuml;r regul&auml;re Ausdr&uuml;cke</p>
+
+<p> 
+<a name="regexoption_spec"></a><a name="spec"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3162_option_spec"></a><a name="option_spec"></a><h4>8.21.5.2 option_spec</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public type </font><font color="#330033">option_spec</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">o</font><font color="#880033">)</font>
+</pre>
+
+<p>   Typ f&uuml;r Optionsangaben zu regul&auml;ren Ausdr&uuml;cken</p>
+
+<p> Die Funktionen verwenden diesen Typ zwar nicht (sie geben stattdessen einen Fehler zur&uuml;ck), Sie k&ouml;nnen damit aber pr&uuml;fen, ob Ihre Routine etwas Sinnvolles erh&auml;lt.</p>
+
+<p> 
+<a name="regexoption_spec_to_string"></a><a name="spec_to_string"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3164_option_spec_to_string"></a><a name="option_spec_to_string"></a><h4>8.21.5.3 option_spec_to_string</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public function </font><font color="#330033">option_spec_to_string</font><font color="#880033">(</font><font color="#330033">option_spec o</font><font color="#880033">)</font>
+</pre>
+
+<p>   wandelt eine Optionsangabe in eine Zeichenkette um.</p>
+
+<p> Das kann beim Debuggen n&uuml;tzlich sein, um zu sehen, welche Optionen &uuml;bergeben wurden. Sonst m&uuml;ssten Sie eine Zahl in hexadezimal umwandeln und die Konstanten im Quelltext nachschlagen.</p>
+
+<p> 
+<a name="regexerror_to_string"></a><a name="to_string"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3166_error_to_string"></a><a name="error_to_string"></a><h4>8.21.5.4 error_to_string</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public function </font><font color="#330033">error_to_string</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">i</font><font color="#880033">)</font>
+</pre>
+
+<p>   wandelt einen Fehler eines regul&auml;ren Ausdrucks in eine Zeichenkette um.</p>
+
+<p> Das kann beim Debuggen n&uuml;tzlich sein oder als grobe Information f&uuml;r den Anwender, wenn ein regul&auml;rer Ausdruck fehlschl&auml;gt. Es ist besser als eine Zahl.</p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3167_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_regex.html#_3177_error_message">error_message</a></p>
+
+<p> 
+<a name="regexnew"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3169_new"></a><a name="new"></a><h4>8.21.5.5 new</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public function </font><font color="#330033">new</font><font color="#880033">(</font><font color="#330033">string pattern, option_spec options = DEFAULT</font><font color="#880033">)</font>
+</pre>
+
+<p>   gibt einen angelegten regul&auml;ren Ausdruck zur&uuml;ck.</p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3170_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>pattern</tt> : eine Sequenz mit einem regul&auml;ren Ausdruck in lesbarer Form
+</li><li><tt>options</tt> : Vorgabe ist <a href="std_regex.html#_3054_default">DEFAULT</a>. Siehe <a href="std_regex.html#_3041_compiletimeoptionconstants">Optionskonstanten der Kompilierzeit</a>.
+</li></ol>
+<!-- ..\include\std\regex.e -->
+
+<a name="_3171_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>regex</strong>, mit dem andere Routinen f&uuml;r regul&auml;re Ausdr&uuml;cke arbeiten k&ouml;nnen, oder ein Atom, das einen Fehler anzeigt. Bei einem Fehler liefert <a href="std_regex.html#_3177_error_message">error_message</a> eine ausf&uuml;hrliche Fehlermeldung.</p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3172_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Dies ist die einzige Routine, die einen regul&auml;ren Ausdruck in lesbarer Form akzeptiert. Die Zeichenkette wird kompiliert und ein <a href="std_regex.html#_3160_regex">regex</a> zur&uuml;ckgegeben. Das Analysieren und Kompilieren ist aufwendig und sollte nicht &ouml;fter als n&ouml;tig geschehen. Sucht Ihre Anwendung zum Beispiel h&auml;ufig nach einer E-Mail-Adresse, sollten Sie den regul&auml;ren Ausdruck als Konstante anlegen, auf die Ihr Quelltext und alle betroffenen Dateien zugreifen k&ouml;nnen. So wird er pro Programmlauf nur einmal analysiert und kompiliert.</p>
+
+<pre class="examplecode"><font color="#FF0055">-- Bad Example</font>
+<font color="#0000FF">include </font><font color="#330033">std/regex.e </font><font color="#0000FF">as </font><font color="#330033">re </font>
+
+<font color="#0000FF">while sequence</font><font color="#880033">(</font><font color="#330033">line</font><font color="#880033">) </font><font color="#0000FF">do </font>
+<font color="#330033">    re:regex proper_name = re:new</font><font color="#880033">(</font><font color="#330033">"[A-Z][a-z]+ [A-Z][a-z]+"</font><font color="#880033">) </font>
+<font color="#0000FF">    if </font><font color="#330033">re:</font><font color="#0000FF">find</font><font color="#880033">(</font><font color="#330033">proper_name, line</font><font color="#880033">) </font><font color="#0000FF">then </font>
+<font color="#FF0055">        -- code </font>
+<font color="#0000FF">    end if </font>
+<font color="#0000FF">end while </font>
+</pre>
+
+<pre class="examplecode"><font color="#FF0055">-- Good Example</font>
+<font color="#0000FF">include </font><font color="#330033">std/regex.e </font><font color="#0000FF">as </font><font color="#330033">re </font>
+<font color="#0000FF">constant </font><font color="#330033">re_proper_name = re:new</font><font color="#880033">(</font><font color="#330033">"[A-Z][a-z]+ [A-Z][a-z]+"</font><font color="#880033">) </font>
+<font color="#0000FF">while sequence</font><font color="#880033">(</font><font color="#330033">line</font><font color="#880033">) </font><font color="#0000FF">do </font>
+<font color="#0000FF">    if </font><font color="#330033">re:</font><font color="#0000FF">find</font><font color="#880033">(</font><font color="#330033">re_proper_name, line</font><font color="#880033">) </font><font color="#0000FF">then </font>
+<font color="#FF0055">        -- code </font>
+<font color="#0000FF">    end if </font>
+<font color="#0000FF">end while </font>
+</pre>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3173_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e </font><font color="#0000FF">as </font><font color="#330033">re</font>
+<font color="#330033">re:regex number = re:new</font><font color="#880033">(</font><font color="#330033">"[0-9]+"</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3174_note"></a><a name="note"></a><h5>Hinweis:</h5>
+<p> F&uuml;r einfache Vergleiche sind die eingebaute Euphoria-Routine <a href="std_search.html#eumatch">eu:match</a> und die Bibliotheksroutine <a href="std_wildcard.html#wildcardis_match">wildcard:is_match</a> oft einfacher und etwas schneller. Bei komplexen Suchen und Vergleichen sind regul&auml;re Ausdr&uuml;cke schneller.</p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3175_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_regex.html#_3177_error_message">error_message</a>, <a href="std_regex.html#_3195_find">find</a>, <a href="std_regex.html#_3200_find_all">find_all</a></p>
+
+<p> 
+<a name="regexerror_message"></a><a name="message"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3177_error_message"></a><a name="error_message"></a><h4>8.21.5.6 error_message</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public function </font><font color="#330033">error_message</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">re</font><font color="#880033">)</font>
+</pre>
+
+<p>   gibt eine Fehlermeldung als Text zur&uuml;ck.</p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3178_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>re</tt>: Regul&auml;rer Ausdruck, dessen Fehlermeldung ermittelt werden soll
+</li></ol>
+<!-- ..\include\std\regex.e -->
+
+<a name="_3179_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein Atom (0), wenn es keine Fehlermeldung gibt, sonst eine Sequenz, die den Fehler beschreibt.</p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3180_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Gibt <tt><a href="std_regex.html#_3169_new">new</a></tt> ein Atom zur&uuml;ck, liefert diese Funktion eine Fehlermeldung mit dem Grund.</p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3181_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">object </font><font color="#330033">r = regex:new</font><font color="#880033">(</font><font color="#330033">"[A-Z[a-z]*"</font><font color="#880033">) </font>
+<font color="#0000FF">if atom</font><font color="#880033">(</font><font color="#330033">r</font><font color="#880033">) </font><font color="#0000FF">then </font>
+<font color="#0000FF">  printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"Regex failed to compile: %s\n"</font><font color="#330033">, </font><font color="#993333">{ </font><font color="#330033">regex:error_message</font><font color="#0000FF">(</font><font color="#330033">r</font><font color="#0000FF">) </font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+</pre>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3182_utilityroutines"></a><a name="utilityroutines"></a><h3>8.21.6 Hilfsroutinen</h3>
+<p> 
+<a name="regexescape"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3184_escape"></a><a name="escape"></a><h4>8.21.6.1 escape</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public function </font><font color="#330033">escape</font><font color="#880033">(</font><font color="#330033">string s</font><font color="#880033">)</font>
+</pre>
+
+<p>   maskiert Sonderzeichen f&uuml;r regul&auml;re Ausdr&uuml;cke, die durch Benutzereingaben in eine Suchzeichenkette gelangen k&ouml;nnen.</p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3185_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>s</tt>: zu maskierende Zeichenkette
+</li></ol>
+<!-- ..\include\std\regex.e -->
+
+<a name="_3186_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine maskierte <tt>sequence</tt>, die <tt>s</tt> darstellt.</p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3187_note"></a><a name="note"></a><h5>Hinweis:</h5>
+<p> Sonderzeichen in regul&auml;ren Ausdr&uuml;cken sind: 
+<pre>. \ + * ? [ ^ ] $ ( ) { } = ! &lt; &gt; | : -
+</pre>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3188_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e </font><font color="#0000FF">as </font><font color="#330033">re</font>
+<font color="#0000FF">sequence </font><font color="#330033">search_s = re:escape</font><font color="#880033">(</font><font color="#330033">"Payroll is $***15.00"</font><font color="#880033">) </font>
+<font color="#FF0055">-- search_s = "Payroll is \\$\\*\\*\\*15\\.00" </font>
+</pre>
+
+<p> 
+<a name="regexget_ovector_size"></a><a name="ovector_size"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3190_get_ovector_size"></a><a name="get_ovector_size"></a><h4>8.21.6.2 get_ovector_size</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public function </font><font color="#330033">get_ovector_size</font><font color="#880033">(</font><font color="#330033">regex ex, </font><font color="#0000FF">integer </font><font color="#330033">maxsize = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   gibt die Anzahl der erfassenden Teilmuster (die ovector-Gr&ouml;&szlig;e) eines regul&auml;ren Ausdrucks zur&uuml;ck.</p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3191_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>ex</tt> : ein regex
+</li><li><tt>maxsize</tt> : optionale H&ouml;chstzahl benannter Gruppen, f&uuml;r die Daten ermittelt werden
+</li></ol>
+<!-- ..\include\std\regex.e -->
+
+<a name="_3192_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>integer</strong></p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3193_match"></a><a name="match"></a><h3>8.21.7 Suchen</h3>
+<p> 
+<a name="regexfind"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3195_find"></a><a name="find"></a><h4>8.21.7.1 find</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public function find</font><font color="#880033">(</font><font color="#330033">regex re, string haystack, </font><font color="#0000FF">integer </font><font color="#330033">from = 1,</font>
+<font color="#330033">        option_spec options = DEFAULT,</font>
+<font color="#0000FF">        integer </font><font color="#330033">size = get_ovector_size</font><font color="#993333">(</font><font color="#330033">re, 30</font><font color="#993333">)</font><font color="#880033">)</font>
+</pre>
+
+<p>   gibt den ersten Treffer von <tt>re</tt> in <tt>haystack</tt> zur&uuml;ck. Optional k&ouml;nnen Sie bei der Position <tt>from</tt> beginnen.</p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3196_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>re</tt> : ein regex, mit dem verglichen wird
+</li><li><tt>haystack</tt> : eine Zeichenkette, in der gesucht wird
+</li><li><tt>from</tt> : ein integer, die Position, ab der gesucht wird. Vorgabe ist 1
+</li><li><tt>options</tt> : Vorgabe ist <a href="std_regex.html#_3054_default">DEFAULT</a>. Siehe <a href="std_regex.html#_3042_matchtimeoptionconstants">Optionskonstanten der Vergleichszeit</a>. Bei find sind nur folgende Optionen m&ouml;glich: <a href="std_regex.html#_3044_anchored">ANCHORED</a>, <a href="std_regex.html#_3074_newline_cr">NEWLINE_CR</a>, <a href="std_regex.html#_3076_newline_lf">NEWLINE_LF</a>, <a href="std_regex.html#_3078_newline_crlf">NEWLINE_CRLF</a>, <a href="std_regex.html#_3080_newline_any">NEWLINE_ANY</a> <a href="std_regex.html#_3082_newline_anycrlf">NEWLINE_ANYCRLF</a> <a href="std_regex.html#_3084_notbol">NOTBOL</a>, <a href="std_regex.html#_3086_noteol">NOTEOL</a>, <a href="std_regex.html#_3092_notempty">NOTEMPTY</a> und <a href="std_regex.html#_3090_no_utf8_check">NO_UTF8_CHECK</a>. <tt>options</tt> kann eine beliebige Option der Vergleichszeit, eine Sequenz g&uuml;ltiger Optionen oder ein mit or_bits aus zwei g&uuml;ltigen Optionswerten gebildeter Wert sein.
+</li><li><tt>size</tt> : intern (wie gro&szlig; das vom C-Backend belegte Array sein soll). Vorgabe ist 90; in seltenen F&auml;llen muss der Wert f&uuml;r komplexe regul&auml;re Ausdr&uuml;cke erh&ouml;ht werden.
+</li></ol>
+<!-- ..\include\std\regex.e -->
+
+<a name="_3197_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>Objekt</strong>: entweder das Atom 0, wenn nichts passte, oder eine Sequenz von Indexpaaren. Es k&ouml;nnen weniger Paare sein als Gruppen angegeben sind. Auch das ung&uuml;ltige Indexpaar <tt>{0,0}</tt> kann vorkommen.</p>
+
+<p> Das erste Paar enth&auml;lt Anfangs- und Endindex der Teilzeichenkette, die auf den Ausdruck passt. Darauf k&ouml;nnen die Indizes der Gruppen folgen. Gruppen sind in runde Klammern () eingeschlossene Teilausdr&uuml;cke des regul&auml;ren Ausdrucks.</p>
+
+<p> Es kann einen Treffer geben, ohne dass alle Gruppen passen, etwa wenn auf eine Gruppe ein Quantor folgt. Zum Beispiel: <tt>'([01])*'</tt> oder <tt>'([01])?'</tt>. Dann fehlen in der zur&uuml;ckgegebenen Sequenz die Indizes der letzten Gruppe ohne Treffer. Folgt auf die fehlende Gruppe jedoch eine Gruppe, die passt, dient <tt>{0,0}</tt> als Platzhalter. Damit Ihre Gruppen immer passen, wenn der Ausdruck passt, setzen Sie Quantoren in die Gruppen, zum Beispiel <tt>'([01]?)'</tt> statt <tt>'([01])?'</tt></p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3198_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e </font><font color="#0000FF">as </font><font color="#330033">re</font>
+<font color="#330033">r = re:new</font><font color="#880033">(</font><font color="#330033">"([A-Za-z]+) ([0-9]+)"</font><font color="#880033">) </font><font color="#FF0055">-- John 20 or Jane 45 </font>
+<font color="#0000FF">object </font><font color="#330033">result = re:</font><font color="#0000FF">find</font><font color="#880033">(</font><font color="#330033">r, </font><font color="#330033">"John 20"</font><font color="#880033">) </font>
+
+<font color="#FF0055">-- The return value will be: </font>
+<font color="#FF0055">-- { </font>
+<font color="#FF0055">--    { 1, 7 }, -- Total match </font>
+<font color="#FF0055">--    { 1, 4 }, -- First grouping "John" ([A-Za-z]+) </font>
+<font color="#FF0055">--    { 6, 7 }  -- Second grouping "20" ([0-9]+) </font>
+<font color="#FF0055">-- } </font>
+</pre>
+
+<p> 
+<a name="regexfind_all"></a><a name="all"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3200_find_all"></a><a name="find_all"></a><h4>8.21.7.2 find_all</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public function </font><font color="#330033">find_all</font><font color="#880033">(</font><font color="#330033">regex re, string haystack, </font><font color="#0000FF">integer </font><font color="#330033">from = 1,</font>
+<font color="#330033">        option_spec options = DEFAULT,</font>
+<font color="#0000FF">        integer </font><font color="#330033">size = get_ovector_size</font><font color="#993333">(</font><font color="#330033">re, 30</font><font color="#993333">)</font><font color="#880033">)</font>
+</pre>
+
+<p>   gibt alle Treffer von <tt>re</tt> in <tt>haystack</tt> zur&uuml;ck, optional ab der Sequenzposition <tt>from</tt>.</p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3201_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>re</tt> : ein regex, mit dem verglichen wird
+</li><li><tt>haystack</tt> : eine Zeichenkette, in der gesucht wird
+</li><li><tt>from</tt> : ein integer, die Position, ab der gesucht wird. Vorgabe ist 1
+</li><li><tt>options</tt> : Vorgabe ist <a href="std_regex.html#_3054_default">DEFAULT</a>. Siehe <a href="std_regex.html#_3042_matchtimeoptionconstants">Optionskonstanten der Vergleichszeit</a>.
+</li></ol>
+<!-- ..\include\std\regex.e -->
+
+<a name="_3202_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong> von <strong>Sequenzen</strong>, wie <a href="std_regex.html#_3195_find">find</a> sie zur&uuml;ckgibt; ohne Treffer eine leere <strong>Sequenz</strong>.</p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3203_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Eine ausf&uuml;hrliche Beschreibung der Elemente der zur&uuml;ckgegebenen Sequenz finden Sie unter <a href="std_regex.html#_3195_find">find</a>.</p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3204_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e </font><font color="#0000FF">as </font><font color="#330033">re</font>
+<font color="#0000FF">constant </font><font color="#330033">re_number = re:new</font><font color="#880033">(</font><font color="#330033">"[0-9]+"</font><font color="#880033">) </font>
+<font color="#0000FF">object </font><font color="#330033">matches = re:find_all</font><font color="#880033">(</font><font color="#330033">re_number, </font><font color="#330033">"10 20 30"</font><font color="#880033">) </font>
+
+<font color="#FF0055">-- matches is: </font>
+<font color="#FF0055">-- { </font>
+<font color="#FF0055">--     {{1, 2}}, </font>
+<font color="#FF0055">--     {{4, 5}}, </font>
+<font color="#FF0055">--     {{7, 8}} </font>
+<font color="#FF0055">-- } </font>
+</pre>
+
+<p> 
+<a name="regexhas_match"></a><a name="match"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3206_has_match"></a><a name="has_match"></a><h4>8.21.7.3 has_match</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public function </font><font color="#330033">has_match</font><font color="#880033">(</font><font color="#330033">regex re, string haystack, </font><font color="#0000FF">integer </font><font color="#330033">from = 1,</font>
+<font color="#330033">        option_spec options = DEFAULT</font><font color="#880033">)</font>
+</pre>
+
+<p>   stellt fest, ob <tt>re</tt> auf irgendeinen Teil von <tt>haystack</tt> passt.</p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3207_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>re</tt> : ein regex, mit dem verglichen wird
+</li><li><tt>haystack</tt> : eine Zeichenkette, in der gesucht wird
+</li><li><tt>from</tt> : ein integer, die Position, ab der gesucht wird. Vorgabe ist 1
+</li><li><tt>options</tt> : Vorgabe ist <a href="std_regex.html#_3054_default">DEFAULT</a>. Siehe <a href="std_regex.html#_3042_matchtimeoptionconstants">Optionskonstanten der Vergleichszeit</a>. <tt>options</tt> kann eine beliebige Option der Vergleichszeit, eine Sequenz g&uuml;ltiger Optionen oder ein mit or_bits aus zwei g&uuml;ltigen Optionswerten gebildeter Wert sein.
+</li></ol>
+<!-- ..\include\std\regex.e -->
+
+<a name="_3208_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>Atom</strong>: 1, wenn <tt>re</tt> auf irgendeinen Teil von <tt>haystack</tt> passt, sonst 0.</p>
+
+<p> 
+<a name="regexis_match"></a><a name="match"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3210_is_match"></a><a name="is_match"></a><h4>8.21.7.4 is_match</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public function </font><font color="#330033">is_match</font><font color="#880033">(</font><font color="#330033">regex re, string haystack, </font><font color="#0000FF">integer </font><font color="#330033">from = 1,</font>
+<font color="#330033">        option_spec options = DEFAULT</font><font color="#880033">)</font>
+</pre>
+
+<p>   stellt fest, ob <tt>haystack</tt> als Ganzes auf <tt>re</tt> passt.</p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3211_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>re</tt> : ein regex, mit dem verglichen wird
+</li><li><tt>haystack</tt> : eine Zeichenkette, in der gesucht wird
+</li><li><tt>from</tt> : ein integer, die Position, ab der gesucht wird. Vorgabe ist 1
+</li><li><tt>options</tt> : Vorgabe ist <a href="std_regex.html#_3054_default">DEFAULT</a>. Siehe <a href="std_regex.html#_3042_matchtimeoptionconstants">Optionskonstanten der Vergleichszeit</a>. <tt>options</tt> kann eine beliebige Option der Vergleichszeit, eine Sequenz g&uuml;ltiger Optionen oder ein mit or_bits aus zwei g&uuml;ltigen Optionswerten gebildeter Wert sein.
+</li></ol>
+<!-- ..\include\std\regex.e -->
+
+<a name="_3212_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>Atom</strong>: 1, wenn <tt>re</tt> auf den gesamten <tt>haystack</tt> passt, sonst 0.</p>
+
+<p> 
+<a name="regexmatches"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3214_matches"></a><a name="matches"></a><h4>8.21.7.5 matches</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public function </font><font color="#330033">matches</font><font color="#880033">(</font><font color="#330033">regex re, string haystack, </font><font color="#0000FF">integer </font><font color="#330033">from = 1,</font>
+<font color="#330033">        option_spec options = DEFAULT</font><font color="#880033">)</font>
+</pre>
+
+<p>   ermittelt nur den &uuml;bereinstimmenden Text.</p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3215_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>re</tt> : ein regex, mit dem verglichen wird
+</li><li><tt>haystack</tt> : eine Zeichenkette, in der gesucht wird
+</li><li><tt>from</tt> : ein integer, die Position, ab der gesucht wird. Vorgabe ist 1
+</li><li><tt>options</tt> : Vorgabe ist <a href="std_regex.html#_3054_default">DEFAULT</a>. Siehe <a href="std_regex.html#_3042_matchtimeoptionconstants">Optionskonstanten der Vergleichszeit</a>. <tt>options</tt> kann eine beliebige Option der Vergleichszeit, STRING_OFFSETS, eine Sequenz g&uuml;ltiger Optionen oder ein mit or_bits aus zwei g&uuml;ltigen Optionswerten gebildeter Wert sein.
+</li></ol>
+<!-- ..\include\std\regex.e -->
+
+<a name="_3216_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Gibt eine <strong>Sequenz</strong> von Zeichenketten zur&uuml;ck, zuerst den gesamten Treffer, danach die erfassten Gruppen, oder <strong>ERROR_NOMATCH</strong>, wenn es keinen Treffer gibt. Die Gr&ouml;&szlig;e der Sequenz ist die Anzahl der Gruppen im Ausdruck plus eins (f&uuml;r den gesamten Treffer).</p>
+
+<p> Enth&auml;lt <tt>options</tt> das Bit <a href="std_regex.html#_3096_string_offsets">STRING_OFFSETS</a>, ist das Ergebnis anders: F&uuml;r jedes Element wird eine Sequenz mit dem &uuml;bereinstimmenden Text sowie dem Anfangs- und Endindex in <tt>haystack</tt> zur&uuml;ckgegeben.</p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3217_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e </font><font color="#0000FF">as </font><font color="#330033">re</font>
+<font color="#0000FF">constant </font><font color="#330033">re_name = re:new</font><font color="#880033">(</font><font color="#330033">"([A-Z][a-z]+) ([A-Z][a-z]+)"</font><font color="#880033">) </font>
+
+<font color="#0000FF">object </font><font color="#330033">matches = re:matches</font><font color="#880033">(</font><font color="#330033">re_name, </font><font color="#330033">"John Doe and Jane Doe"</font><font color="#880033">) </font>
+<font color="#FF0055">-- matches is: </font>
+<font color="#FF0055">-- { </font>
+<font color="#FF0055">--   "John Doe", -- full match data </font>
+<font color="#FF0055">--   "John",     -- first group </font>
+<font color="#FF0055">--   "Doe"       -- second group </font>
+<font color="#FF0055">-- } </font>
+
+<font color="#330033">matches = re:matches</font><font color="#880033">(</font><font color="#330033">re_name, </font><font color="#330033">"John Doe and Jane Doe"</font><font color="#330033">, 1, re:STRING_OFFSETS</font><font color="#880033">) </font>
+<font color="#FF0055">-- matches is: </font>
+<font color="#FF0055">-- { </font>
+<font color="#FF0055">--   { "John Doe", 1, 8 }, -- full match data </font>
+<font color="#FF0055">--   { "John",     1, 4 }, -- first group </font>
+<font color="#FF0055">--   { "Doe",      6, 8 }  -- second group </font>
+<font color="#FF0055">-- } </font>
+</pre>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3218_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_regex.html#_3220_all_matches">all_matches</a></p>
+
+<p> 
+<a name="regexall_matches"></a><a name="matches"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3220_all_matches"></a><a name="all_matches"></a><h4>8.21.7.6 all_matches</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public function </font><font color="#330033">all_matches</font><font color="#880033">(</font><font color="#330033">regex re, string haystack, </font><font color="#0000FF">integer </font><font color="#330033">from = 1,</font>
+<font color="#330033">        option_spec options = DEFAULT</font><font color="#880033">)</font>
+</pre>
+
+<p>   ermittelt den Text aller Treffer.</p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3221_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>re</tt> : ein regex, mit dem verglichen wird
+</li><li><tt>haystack</tt> : eine Zeichenkette, in der gesucht wird
+</li><li><tt>from</tt> : ein integer, die Position, ab der gesucht wird. Vorgabe ist 1
+</li><li><tt>options</tt> : Optionen, Vorgabe ist <a href="std_regex.html#_3054_default">DEFAULT</a>. Siehe <a href="std_regex.html#_3042_matchtimeoptionconstants">Optionskonstanten der Vergleichszeit</a>. <tt>options</tt> kann eine beliebige Option der Vergleichszeit, eine Sequenz g&uuml;ltiger Optionen oder ein mit or_bits aus zwei g&uuml;ltigen Optionswerten gebildeter Wert sein.
+</li></ol>
+<!-- ..\include\std\regex.e -->
+
+<a name="_3222_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Gibt <strong>ERROR_NOMATCH</strong> zur&uuml;ck, wenn es keine Treffer gibt, sonst eine <strong>Sequenz</strong> von <strong>Sequenzen</strong> von <strong>Zeichenketten</strong>. In jeder Teilsequenz steht zuerst der gesamte Treffer, danach folgen die erfassten Gruppen. Ihre Gr&ouml;&szlig;e ist die Anzahl der Gruppen im Ausdruck plus eins (f&uuml;r den gesamten Treffer). Jedes Element des R&uuml;ckgabewerts ist also so aufgebaut wie der R&uuml;ckgabewert von <a href="std_regex.html#_3214_matches">matches</a>.</p>
+
+<p> Enth&auml;lt <tt>options</tt> das Bit <a href="std_regex.html#_3096_string_offsets">STRING_OFFSETS</a>, ist das Ergebnis anders: In jeder Teilsequenz steht statt jeder Zeichenkette eine Sequenz mit dem &uuml;bereinstimmenden Text sowie dem Anfangs- und Endindex in <tt>haystack</tt>.</p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3223_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e </font><font color="#0000FF">as </font><font color="#330033">re</font>
+<font color="#0000FF">constant </font><font color="#330033">re_name = re:new</font><font color="#880033">(</font><font color="#330033">"([A-Z][a-z]+) ([A-Z][a-z]+)"</font><font color="#880033">) </font>
+
+<font color="#0000FF">object </font><font color="#330033">matches = re:all_matches</font><font color="#880033">(</font><font color="#330033">re_name, </font><font color="#330033">"John Doe and Jane Doe"</font><font color="#880033">) </font>
+<font color="#FF0055">-- matches is: </font>
+<font color="#FF0055">-- { </font>
+<font color="#FF0055">--   {             -- first match </font>
+<font color="#FF0055">--     "John Doe", -- full match data </font>
+<font color="#FF0055">--     "John",     -- first group </font>
+<font color="#FF0055">--     "Doe"       -- second group </font>
+<font color="#FF0055">--   }, </font>
+<font color="#FF0055">--   {             -- second match </font>
+<font color="#FF0055">--     "Jane Doe", -- full match data </font>
+<font color="#FF0055">--     "Jane",     -- first group </font>
+<font color="#FF0055">--     "Doe"       -- second group </font>
+<font color="#FF0055">--   } </font>
+<font color="#FF0055">-- } </font>
+
+<font color="#330033">matches = re:all_matches</font><font color="#880033">(</font><font color="#330033">re_name, </font><font color="#330033">"John Doe and Jane Doe"</font><font color="#330033">, , re:STRING_OFFSETS</font><font color="#880033">) </font>
+<font color="#FF0055">-- matches is: </font>
+<font color="#FF0055">-- { </font>
+<font color="#FF0055">--   {                         -- first match </font>
+<font color="#FF0055">--     { "John Doe",  1,  8 }, -- full match data </font>
+<font color="#FF0055">--     { "John",      1,  4 }, -- first group </font>
+<font color="#FF0055">--     { "Doe",       6,  8 }  -- second group </font>
+<font color="#FF0055">--   }, </font>
+<font color="#FF0055">--   {                         -- second match </font>
+<font color="#FF0055">--     { "Jane Doe", 14, 21 }, -- full match data </font>
+<font color="#FF0055">--     { "Jane",     14, 17 }, -- first group </font>
+<font color="#FF0055">--     { "Doe",      19, 21 }  -- second group </font>
+<font color="#FF0055">--   } </font>
+<font color="#FF0055">-- } </font>
+</pre>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3224_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_regex.html#_3214_matches">matches</a></p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3225_splitting"></a><a name="splitting"></a><h3>8.21.8 Aufteilen</h3>
+<p> 
+<a name="regexsplit"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3227_split"></a><a name="split"></a><h4>8.21.8.1 split</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public function </font><font color="#330033">split</font><font color="#880033">(</font><font color="#330033">regex re, string text, </font><font color="#0000FF">integer </font><font color="#330033">from = 1, option_spec options = DEFAULT</font><font color="#880033">)</font>
+</pre>
+
+<p>   teilt eine Zeichenkette mit einem regul&auml;ren Ausdruck als Trennzeichen auf.</p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3228_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>re</tt> : ein regex, mit dem verglichen wird
+</li><li><tt>text</tt> : eine Zeichenkette, auf die Suchen und Ersetzen angewendet wird
+</li><li><tt>from</tt> : optionale Anfangsposition
+</li><li><tt>options</tt> : Optionen, Vorgabe ist <a href="std_regex.html#_3054_default">DEFAULT</a>. Siehe <a href="std_regex.html#_3042_matchtimeoptionconstants">Optionskonstanten der Vergleichszeit</a>. <tt>options</tt> kann eine beliebige Option der Vergleichszeit, eine Sequenz g&uuml;ltiger Optionen oder ein mit or_bits aus zwei g&uuml;ltigen Optionswerten gebildeter Wert sein.
+</li></ol>
+<!-- ..\include\std\regex.e -->
+
+<a name="_3229_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong> von Zeichenketten, geteilt an den Trennzeichen; wurde keines gefunden, eine <strong>Sequenz</strong> mit einem Element, gleich <tt>{text}</tt>.</p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3230_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e </font><font color="#0000FF">as </font><font color="#330033">re</font>
+<font color="#330033">regex comma_space_re = re:new</font><font color="#880033">(</font><font color="#330033">`,\s`</font><font color="#880033">) </font>
+<font color="#0000FF">sequence </font><font color="#330033">data = re:split</font><font color="#880033">(</font><font color="#330033">comma_space_re,  </font>
+<font color="#330033">                         "euphoria programming, source code, reference data"</font><font color="#880033">) </font>
+<font color="#FF0055">-- data is </font>
+<font color="#FF0055">-- { </font>
+<font color="#FF0055">--   "euphoria programming", </font>
+<font color="#FF0055">--   "source code", </font>
+<font color="#FF0055">--   "reference data" </font>
+<font color="#FF0055">-- } </font>
+</pre>
+
+<p> 
+<a name="regexsplit_limit"></a><a name="limit"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3232_split_limit"></a><a name="split_limit"></a><h4>8.21.8.2 split_limit</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public function </font><font color="#330033">split_limit</font><font color="#880033">(</font><font color="#330033">regex re, string text, </font><font color="#0000FF">integer </font><font color="#330033">limit = 0, </font><font color="#0000FF">integer </font><font color="#330033">from = 1,</font>
+<font color="#330033">        option_spec options = DEFAULT</font><font color="#880033">)</font>
+</pre>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3233_replacement"></a><a name="replacement"></a><h3>8.21.9 Ersetzen</h3>
+<p> 
+<a name="regexfind_replace"></a><a name="replace"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3235_find_replace"></a><a name="find_replace"></a><h4>8.21.9.1 find_replace</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public function </font><font color="#330033">find_replace</font><font color="#880033">(</font><font color="#330033">regex ex, string text, </font><font color="#0000FF">sequence </font><font color="#330033">replacement, </font><font color="#0000FF">integer </font><font color="#330033">from = 1,</font>
+<font color="#330033">        option_spec options = DEFAULT</font><font color="#880033">)</font>
+</pre>
+
+<p>   ersetzt alle Treffer eines regul&auml;ren Ausdrucks durch den Ersetzungstext.</p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3236_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>re</tt> : ein regex, mit dem verglichen wird
+</li><li><tt>text</tt> : eine Zeichenkette, auf die Suchen und Ersetzen angewendet wird
+</li><li><tt>replacement</tt> : eine Zeichenkette, die jeden vollst&auml;ndigen Treffer ersetzt
+</li><li><tt>from</tt> : optionale Anfangsposition
+</li><li><tt>options</tt> : Optionen, Vorgabe ist <a href="std_regex.html#_3054_default">DEFAULT</a>. Siehe <a href="std_regex.html#_3042_matchtimeoptionconstants">Optionskonstanten der Vergleichszeit</a>. <tt>options</tt> kann eine beliebige Option der Vergleichszeit, eine Sequenz g&uuml;ltiger Optionen oder ein mit or_bits aus zwei g&uuml;ltigen Optionswerten gebildeter Wert sein.
+</li></ol>
+<!-- ..\include\std\regex.e -->
+
+<a name="_3237_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong>, der ge&auml;nderte <tt>text</tt>. Gibt es keinen Treffer f&uuml;r <tt>re</tt>, entspricht der R&uuml;ckgabewert dem &uuml;bergebenen <tt>text</tt>.</p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3238_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Besondere Ersetzungsoperatoren:</p>
+<ul><li><strong><tt>\</tt></strong> -- Das n&auml;chste Zeichen verliert seine besondere Bedeutung.
+</li><li><strong><tt>\n</tt></strong> ~ -- F&uuml;gt ein Zeichen <tt>0x0A</tt> (LF) ein.
+</li><li><strong><tt>\r</tt></strong> -- F&uuml;gt ein Zeichen <tt>0x0D</tt> (CR) ein.
+</li><li><strong><tt>\t</tt></strong> -- F&uuml;gt ein Zeichen <tt>0x09</tt> (TAB) ein.
+</li><li><strong><tt>\1</tt></strong> bis <strong><tt>\9</tt></strong> -- Ruft gespeicherte Teilzeichenketten aus Registern ab (\1, \2, \3 bis \9).
+</li><li><strong><tt>\0</tt></strong> -- Ruft den gesamten Treffer ab.
+</li><li><strong><tt>\u</tt></strong> -- N&auml;chstes Zeichen in Gro&szlig;buchstaben umwandeln
+</li><li><strong><tt>\l</tt></strong> -- N&auml;chstes Zeichen in Kleinbuchstaben umwandeln
+</li><li><strong><tt>\U</tt></strong> -- In Gro&szlig;buchstaben umwandeln bis <tt>\E</tt> oder <tt>\e</tt>
+</li><li><strong><tt>\L</tt></strong> -- In Kleinbuchstaben umwandeln bis <tt>\E</tt> oder <tt>\e</tt>
+</li><li><strong><tt>\E</tt></strong> oder <strong><tt>\e</tt></strong> -- Beendet eine Umwandlung mit <tt>\\U</tt> oder <tt>\L</tt>
+</li></ul>
+<!-- ..\include\std\regex.e -->
+
+<a name="_3239_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#330033">regex r = new</font><font color="#880033">(</font><font color="#330033">`([A-Za-z]+)\.([A-Za-z]+)`</font><font color="#880033">) </font>
+<font color="#0000FF">sequence </font><font color="#330033">details = find_replace</font><font color="#880033">(</font><font color="#330033">r, </font><font color="#330033">"hello.txt"</font><font color="#330033">,  </font>
+<font color="#330033">                                        `Filename: \U\1\e Extension: \U\2\e`</font><font color="#880033">) </font>
+<font color="#FF0055">-- details = "Filename: HELLO Extension: TXT" </font>
+</pre>
+
+<p> 
+<a name="regexfind_replace_limit"></a><a name="replace_limit"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3241_find_replace_limit"></a><a name="find_replace_limit"></a><h4>8.21.9.2 find_replace_limit</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public function </font><font color="#330033">find_replace_limit</font><font color="#880033">(</font><font color="#330033">regex ex, string text, </font><font color="#0000FF">sequence </font><font color="#330033">replacement,</font>
+<font color="#0000FF">        integer </font><font color="#330033">limit, </font><font color="#0000FF">integer </font><font color="#330033">from = 1, option_spec options = DEFAULT</font><font color="#880033">)</font>
+</pre>
+
+<p>   ersetzt bis zu <tt>limit</tt> Treffer von <tt>ex</tt> in <tt>text</tt>. Ist <tt>limit</tt> 0, werden alle Treffer ersetzt.</p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3242_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>re</tt> : ein regex, mit dem verglichen wird
+</li><li><tt>text</tt> : eine Zeichenkette, auf die Suchen und Ersetzen angewendet wird
+</li><li><tt>replacement</tt> : eine Zeichenkette, die jeden vollst&auml;ndigen Treffer ersetzt
+</li><li><tt>limit</tt> : die Anzahl der zu verarbeitenden Treffer
+</li><li><tt>from</tt> : optionale Anfangsposition
+</li><li><tt>options</tt> : Optionen, Vorgabe ist <a href="std_regex.html#_3054_default">DEFAULT</a>. Siehe <a href="std_regex.html#_3042_matchtimeoptionconstants">Optionskonstanten der Vergleichszeit</a>. <tt>options</tt> kann eine beliebige Option der Vergleichszeit, eine Sequenz g&uuml;ltiger Optionen oder ein mit or_bits aus zwei g&uuml;ltigen Optionswerten gebildeter Wert sein.
+</li></ol>
+<!-- ..\include\std\regex.e -->
+
+<a name="_3243_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Diese Funktion entspricht <a href="std_regex.html#_3235_find_replace">find_replace</a>, erlaubt aber, die Anzahl der Ersetzungen zu begrenzen. Alle Einzelheiten finden Sie unter <a href="std_regex.html#_3235_find_replace">find_replace</a>.</p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3244_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong>, der ge&auml;nderte <tt>text</tt>.</p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3245_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_regex.html#_3235_find_replace">find_replace</a></p>
+
+<p> 
+<a name="regexfind_replace_callback"></a><a name="replace_callback"></a> </p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3247_find_replace_callback"></a><a name="find_replace_callback"></a><h4>8.21.9.3 find_replace_callback</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/regex.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">regex</font>
+<font color="#0000FF">public function </font><font color="#330033">find_replace_callback</font><font color="#880033">(</font><font color="#330033">regex ex, string text, </font><font color="#0000FF">integer </font><font color="#330033">rid, </font><font color="#0000FF">integer </font><font color="#330033">limit = 0,</font>
+<font color="#0000FF">        integer </font><font color="#330033">from = 1, option_spec options = DEFAULT</font><font color="#880033">)</font>
+</pre>
+
+<p>   sucht Text und ersetzt ihn durch das Ergebnis einer Callback-Funktion.</p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3248_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>re</tt> : ein regex, mit dem verglichen wird
+</li><li><tt>text</tt> : eine Zeichenkette, auf die Suchen und Ersetzen angewendet wird
+</li><li><tt>rid</tt> : ID der Routine, die f&uuml;r jeden Treffer ausgef&uuml;hrt wird
+</li><li><tt>limit</tt> : die Anzahl der zu verarbeitenden Treffer
+</li><li><tt>from</tt> : optionale Anfangsposition
+</li><li><tt>options</tt> : Optionen, Vorgabe ist <a href="std_regex.html#_3054_default">DEFAULT</a>. Siehe <a href="std_regex.html#_3042_matchtimeoptionconstants">Optionskonstanten der Vergleichszeit</a>. <tt>options</tt> kann eine beliebige Option der Vergleichszeit, eine Sequenz g&uuml;ltiger Optionen oder ein mit or_bits aus zwei g&uuml;ltigen Optionswerten gebildeter Wert sein.
+</li></ol>
+<!-- ..\include\std\regex.e -->
+
+<a name="_3249_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong>, der ge&auml;nderte <tt>text</tt>.</p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3250_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Ist <tt>limit</tt> positiv, ersetzt diese Routine bis zu <tt>limit</tt> Treffer von <tt>ex</tt> in <tt>text</tt> durch das Ergebnis des benutzerdefinierten Callbacks <tt>rid</tt>. Ist <tt>limit</tt> 0, ersetzt sie alle Treffer von <tt>ex</tt> in <tt>text</tt> durch das Ergebnis dieses Callbacks <tt>rid</tt>.</p>
+
+<p> Der Callback nimmt eine Sequenz. Ihr erstes Element ist eine Zeichenkette mit dem gesamten Treffer, die folgenden sind, falls vorhanden, Zeichenketten der erfassten Gruppen des regul&auml;ren Ausdrucks.</p>
+
+<p> Die Funktion rid muss einen Sequenzparameter nehmen, n&auml;mlich eine Sequenz von Zeichenketten, und eine Zeichenkette zur&uuml;ckgeben. Sie wird f&uuml;r jeden Treffer aufgerufen. Die erste Zeichenkette ist der gesamte Treffer, die folgenden sind die erfassten Gruppen. Kommt eine Gruppe im Treffer nicht vor, steht an ihrer Stelle 0, andernfalls die Zeichenkette der Gruppe.</p>
+
+<!-- ..\include\std\regex.e -->
+
+<a name="_3251_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/text.e</font>
+<font color="#0000FF">function </font><font color="#330033">my_convert</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">params</font><font color="#880033">) </font>
+<font color="#0000FF">    switch </font><font color="#330033">params</font><font color="#880033">[</font><font color="#330033">1</font><font color="#880033">] </font><font color="#0000FF">do </font>
+<font color="#0000FF">        case </font><font color="#330033">"1" </font><font color="#0000FF">then </font>
+<font color="#0000FF">            return </font><font color="#330033">"one " </font>
+<font color="#0000FF">        case </font><font color="#330033">"2" </font><font color="#0000FF">then </font>
+<font color="#0000FF">            return </font><font color="#330033">"two " </font>
+<font color="#0000FF">        case else </font>
+<font color="#0000FF">            return </font><font color="#330033">"unknown " </font>
+<font color="#0000FF">    end switch </font>
+<font color="#0000FF">end function </font>
+ 
+<font color="#330033">regex r = re:new</font><font color="#880033">(</font><font color="#330033">`\d`</font><font color="#880033">) </font>
+<font color="#0000FF">sequence </font><font color="#330033">result = re:find_replace_callback</font><font color="#880033">(</font><font color="#330033">r, </font><font color="#330033">"125"</font><font color="#330033">,</font><font color="#0000FF">routine_id</font><font color="#993333">(</font><font color="#330033">"my_convert"</font><font color="#993333">)</font><font color="#880033">) </font>
+<font color="#FF0055">-- result = "one two unknown " </font>
+ 
+ 
+<font color="#0000FF">integer </font><font color="#330033">missing_data_flag = 0 </font>
+<font color="#330033">regex r2 = re:new</font><font color="#880033">(</font><font color="#330033">`[A-Z][a-z]+ ([A-Z][a-z]+)?`</font><font color="#880033">) </font>
+<font color="#0000FF">function </font><font color="#330033">my_toupper</font><font color="#880033">( </font><font color="#0000FF">sequence </font><font color="#330033">params</font><font color="#880033">) </font>
+<font color="#FF0055">      -- here params[2] may be 0. </font>
+<font color="#0000FF">      return </font><font color="#330033">upper</font><font color="#880033">( </font><font color="#330033">params</font><font color="#993333">[</font><font color="#330033">1</font><font color="#993333">] </font><font color="#880033">) </font>
+<font color="#0000FF">end function </font>
+ 
+<font color="#330033">result = find_replace_callback</font><font color="#880033">(</font><font color="#330033">r2, </font><font color="#330033">"John Doe"</font><font color="#330033">, </font><font color="#0000FF">routine_id</font><font color="#993333">(</font><font color="#330033">"my_toupper"</font><font color="#993333">)</font><font color="#880033">) </font>
+<font color="#FF0055">-- params[2] is "Doe" </font>
+<font color="#FF0055">-- result = "JOHN DOE" </font>
+<font color="#0000FF">printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"result=%s\n"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">result</font><font color="#993333">} </font><font color="#880033">) </font>
+<font color="#330033">result = find_replace_callback</font><font color="#880033">(</font><font color="#330033">r2, </font><font color="#330033">"Mary"</font><font color="#330033">, </font><font color="#0000FF">routine_id</font><font color="#993333">(</font><font color="#330033">"my_toupper"</font><font color="#993333">)</font><font color="#880033">) </font>
+<font color="#FF0055">-- result = "MARY" </font>
+</pre>
+
+<p> 
+<!-- ..\include\std\text.e -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_localeconv.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Nach oben</a></td>
+									<td><a href="std_text.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Mitgelieferte Werkzeuge</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_localeconv.html">8.20 Locale-Namen</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="apiref.html">8 API-Referenz</a>
+									</td>
+									<td width="20%">
+										<a href="std_text.html">8.22 Textbearbeitung</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Versionshinweise</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

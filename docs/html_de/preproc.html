@@ -1,0 +1,405 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="de">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria-Handbuch</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			Suche nach dem Namen einer <b>Routine</b> oder <b>Konstante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="database.html"><img src="images/prev.png" /></a></td>
+									<td><a href="miniguide.html">Nach oben</a></td>
+									<td><a href="trouble.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="syntax_toc.html">5 Formale Syntax</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="database.html">6.7 Euphoria-Datenbanksystem (EDS)</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="miniguide.html">6 Kurzanleitungen</a>
+									</td>
+									<td width="20%">
+										<a href="trouble.html">6.9 Euphoria-Leitfaden zur Fehlerbehebung</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="tools.html">7 Mitgelieferte Werkzeuge</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\docs\preproc.txt -->
+
+<a name="_560_theuserdefinedpreprocessor"></a><a name="theuserdefinedpreprocessor"></a><h2>6.8 Der benutzerdefinierte Pr&auml;prozessor</h2>
+<p> <div style="margin-left:2em"><div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="preproc.html#_560_theuserdefinedpreprocessor">6.8 Der benutzerdefinierte Pr&auml;prozessor</a></div>
+<div class="toc_3"><a href="preproc.html#_561_aquickexample">6.8.1 Ein kurzes Beispiel</a></div>
+<div class="toc_3"><a href="preproc.html#_562_preprocessdetails">6.8.2 Einzelheiten zur Vorverarbeitung</a></div>
+<div class="toc_3"><a href="preproc.html#_563_commandlineoptions">6.8.3 Kommandozeilenoptionen</a></div>
+<div class="toc_4"><a href="preproc.html#_564_pdefineapreprocessor">6.8.3.1 -p - Einen Pr&auml;prozessor definieren</a></div>
+<div class="toc_4"><a href="preproc.html#_565_pfforcepreprocessing">6.8.3.2 -pf - Vorverarbeitung erzwingen</a></div>
+<div class="toc_4"><a href="preproc.html#_566_useofaconfigurationfile">6.8.3.3 Eine Konfigurationsdatei verwenden</a></div>
+<div class="toc_3"><a href="preproc.html#_567_dllsharedlibraryinterface">6.8.4 Schnittstelle f&uuml;r DLLs/gemeinsam genutzte Bibliotheken</a></div>
+<div class="toc_3"><a href="preproc.html#_568_advancedexamples">6.8.5 Fortgeschrittene Beispiele</a></div>
+<div class="toc_4"><a href="preproc.html#_569_finishdatesubex">6.8.5.1 datesub.ex fertigstellen</a></div>
+<div class="toc_4"><a href="preproc.html#_570_others">6.8.5.2 Andere</a></div>
+</div>
+</div>
+</p>
+</div>
+<p> Der von Jeremy Cowgar entwickelte benutzerdefinierte <strong>Pr&auml;prozessor</strong> er&ouml;ffnet dem Euphoria-Programmierer eine Welt voller M&ouml;glichkeiten. Kurz gesagt l&auml;sst sich damit ein &Uuml;bersetzungsvorgang erstellen (oder verwenden), der beim Ausf&uuml;hren eines Programms unbemerkt abl&auml;uft. Diese Kurzanleitung stellt die Pr&auml;prozessor-Schnittstelle zuerst an einem kurzen Beispiel vor, erkl&auml;rt sie dann ausf&uuml;hrlich und zeigt schlie&szlig;lich einige n&uuml;tzliche Pr&auml;prozessoren, die sofort eingesetzt werden k&ouml;nnen.</p>
+
+<p> Jedes Programm kann als Pr&auml;prozessor verwendet werden. Es muss jedoch eine einfache Spezifikation einhalten:</p>
+<ol><li>Es akzeptiert den Parameter &bdquo;-i filename&ldquo;, der angibt, welche Datei gelesen und verarbeitet werden soll.
+</li><li>Es akzeptiert den Parameter &bdquo;-o filename&ldquo;, der angibt, in welche Datei das Ergebnis geschrieben werden soll.
+</li><li>Es endet bei Erfolg mit dem Fehlercode null und bei einem Fehler mit einem Code ungleich null.
+</li></ol>
+<p>Um welche Art von Programm es sich handelt, spielt keine Rolle: ein Euphoria-Skript, eine in C geschriebene ausf&uuml;hrbare Datei, eine Skript-/Batchdatei oder alles andere, was eine Datei lesen und in eine andere schreiben kann. Als Euphoria-Programmierer konzentrieren wir uns aber auf Pr&auml;prozessoren in Euphoria. Sp&auml;ter beschreiben wir auch, wie Sie Ihren Pr&auml;prozessor leicht in eine gemeinsam genutzte Bibliothek umwandeln, die Euphoria direkt verwenden kann, was die Leistung verbessert.</p>
+
+<!-- ..\docs\preproc.txt -->
+
+<a name="_561_aquickexample"></a><a name="aquickexample"></a><h3>6.8.1 Ein kurzes Beispiel</h3>
+<p> In diesem Fall sollen der Copyright-Hinweis und der Info-Bildschirm anzeigen, an welchem Datum das Programm kompiliert wurde, ohne dass Sie das Datum von Hand pflegen. Wir schreiben dazu einen einfachen Pr&auml;prozessor, der eine Quelldatei liest, alle Vorkommen von @DATE@ durch das aktuelle Datum ersetzt und die Ausgabe wieder schreibt.</p>
+
+<p> Vorab: Dieses Beispiel bauen wir sp&auml;ter noch aus. Zun&auml;chst verzichten wir fast ganz auf Fehlerpr&uuml;fungen, da es um die Vorf&uuml;hrung des Pr&auml;prozessors geht und nicht um eine produktionsreife Anwendung.</p>
+
+<p> Wir nennen diese Datei <tt>datesub.ex</tt>.</p>
+
+<pre class="examplecode"><font color="#FF0055">-- datesub.ex</font>
+<font color="#0000FF">include </font><font color="#330033">std/datetime.e </font><font color="#FF0055">-- now() and format()</font>
+<font color="#0000FF">include </font><font color="#330033">std/io.e       </font><font color="#FF0055">-- read_file() and write_file()</font>
+<font color="#0000FF">include </font><font color="#330033">std/search.e   </font><font color="#FF0055">-- match_replace()</font>
+
+<font color="#0000FF">sequence </font><font color="#330033">cmds = </font><font color="#0000FF">command_line</font><font color="#880033">()</font>
+<font color="#0000FF">sequence </font><font color="#330033">inFileName, outFileName</font>
+
+<font color="#0000FF">for </font><font color="#330033">i = 3 </font><font color="#0000FF">to length</font><font color="#880033">(</font><font color="#330033">cmds</font><font color="#880033">) </font><font color="#0000FF">do</font>
+<font color="#0000FF">    switch </font><font color="#330033">cmds</font><font color="#880033">[</font><font color="#330033">i</font><font color="#880033">] </font><font color="#0000FF">do</font>
+<font color="#0000FF">        case </font><font color="#330033">"-i" </font><font color="#0000FF">then</font>
+<font color="#330033">            inFileName = cmds</font><font color="#880033">[</font><font color="#330033">i+1</font><font color="#880033">]</font>
+<font color="#0000FF">        case </font><font color="#330033">"-o" </font><font color="#0000FF">then</font>
+<font color="#330033">            outFileName = cmds</font><font color="#880033">[</font><font color="#330033">i+1</font><font color="#880033">]</font>
+<font color="#0000FF">    end switch</font>
+<font color="#0000FF">end for</font>
+
+<font color="#0000FF">sequence </font><font color="#330033">content = read_file</font><font color="#880033">(</font><font color="#330033">inFileName</font><font color="#880033">)</font>
+
+<font color="#330033">content = match_replace</font><font color="#880033">(</font><font color="#330033">"@DATE@"</font><font color="#330033">, content, format</font><font color="#993333">(</font><font color="#330033">now</font><font color="#0000FF">()</font><font color="#993333">)</font><font color="#880033">)</font>
+
+<font color="#330033">write_file</font><font color="#880033">(</font><font color="#330033">outFileName, content</font><font color="#880033">)</font>
+
+<font color="#FF0055">-- programs automatically exit with ZERO error code, if you want</font>
+<font color="#FF0055">-- non-zero, you exit with abort(1), for example.</font>
+</pre>
+
+<p> Das ist also unser Pr&auml;prozessor. Wie verwenden wir ihn nun? Zuerst schreiben wir ein einfaches Testprogramm, mit dem wir ihn bei der Arbeit beobachten k&ouml;nnen. Nennen Sie die Datei <tt>thedate.eui</tt>.</p>
+
+<pre class="examplecode"><font color="#FF0055">-- thedate.eui</font>
+
+<font color="#0000FF">puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"The date this was run is @DATE@\n"</font><font color="#880033">)</font>
+</pre>
+
+<p> Recht einfach, aber es zeigt unseren Pr&auml;prozessor. F&uuml;hren wir es nun aus, zun&auml;chst ohne definierten Pr&auml;prozessor.</p>
+
+<p> HINWEIS: In diesem Dokument gehe ich davon aus, dass Sie unter <em>Windows</em> arbeiten. Falls nicht, passen Sie die Shell-Beispiele entsprechend an.</p>
+
+<p> 
+<pre>C:\MyProjects\datesub&gt; eui thedate.eui
+The date this was run is @DATE@
+</pre>
+
+<p> Nicht sehr hilfreich? Teilen wir Euphoria mit, wie es den gerade erstellten Pr&auml;prozessor verwenden soll, und sehen, was geschieht.</p>
+
+<p> 
+<pre>C:\MyProjects\datesub&gt; eui -p eui:datesub.ex thedate.eui
+The date this was run is 2009-08-05 19:36:22
+</pre>
+
+<p> Wenn Ihre Ausgabe der obigen &auml;hnelt: Gl&uuml;ckwunsch, es hat funktioniert! Falls nicht, pr&uuml;fen Sie Ihren Code auf Syntaxfehler und Abweichungen von den Beispielen oben.</p>
+
+<p> Was ist der Parameter -p? Kurz gesagt teilt -p eui oder euc mit, dass es einen Pr&auml;prozessor gibt. Danach folgt dessen Definition aus 2 erforderlichen und 1 optionalen Abschnitt. Die Abschnitte werden durch Doppelpunkte (:) getrennt. <br />
+Zum Beispiel <tt>-p e,ex:datesub.ex</tt></p>
+<ol><li><tt>e,ex</tt> teilt Euphoria mit, dass bei Dateien mit der Endung <tt>e</tt> oder <tt>ex</tt> ein Pr&auml;prozessor ausgef&uuml;hrt werden soll
+</li><li><tt>datesub.ex</tt> teilt Euphoria mit, welcher Pr&auml;prozessor ausgef&uuml;hrt werden soll. Das kann eine <tt>.ex</tt>-Datei oder ein anderer ausf&uuml;hrbarer Befehl sein.
+</li><li>Ein optionaler Abschnitt &uuml;bergibt Optionen an den Pr&auml;prozessor; darauf gehen wir sp&auml;ter ein.
+</li></ol>
+<p>So weit die kurze Einf&uuml;hrung. Ich hoffe, Sie haben schon Ideen, was sich mit einem solchen System erreichen l&auml;sst. Wenn es Sie interessiert, lesen Sie weiter; es wird noch sehr spannend!</p>
+
+<!-- ..\docs\preproc.txt -->
+
+<a name="_562_preprocessdetails"></a><a name="preprocessdetails"></a><h3>6.8.2 Einzelheiten zur Vorverarbeitung</h3>
+<p> Euphoria regelt, wann der Pr&auml;prozessor mit welchen Argumenten aufgerufen wird. Der Pr&auml;prozessor muss sich nicht darum k&uuml;mmern, ob er laufen soll, welche Datei er liest oder in welche er schreibt. Er tut einfach, was Euphoria ihm sagt. Euphoria &uuml;berwacht n&auml;mlich den &Auml;nderungszeitpunkt der Quelldatei und den Zeitpunkt des letzten Pr&auml;prozessoraufrufs. Hat sich die Quelldatei nicht ge&auml;ndert, wird der Pr&auml;prozessor nicht erneut aufgerufen. Die Vorverarbeitung kostet etwas Geschwindigkeit, da die Datei zweimal verarbeitet wird. So las der Pr&auml;prozessor <tt>datesub.ex</tt> die gesamte Datei, suchte nach <tt>@DATE@</tt> und schrieb die Datei; dann las Euphoria die Ausgabedatei ein, parste sie und f&uuml;hrte sie aus. Um Zeit zu sparen, speichert Euphoria die Ausgabe des Pr&auml;prozessors zwischen, sodass dieser Zwischenschritt nach dem ersten Lauf normalerweise entf&auml;llt.</p>
+
+<!-- ..\docs\preproc.txt -->
+
+<a name="_563_commandlineoptions"></a><a name="commandlineoptions"></a><h3>6.8.3 Kommandozeilenoptionen</h3>
+<!-- ..\docs\preproc.txt -->
+
+<a name="_564_pdefineapreprocessor"></a><a name="pdefineapreprocessor"></a><h4>6.8.3.1 -p - Einen Pr&auml;prozessor definieren</h4>
+<p> Die wichtigste Kommandozeilenoption ist <tt>-p</tt>, die den Pr&auml;prozessor definiert. Sie besteht aus zwei oder drei Abschnitten. Der erste ist eine durch Kommas getrennte Liste der zugeordneten Dateiendungen, der zweite das eigentliche Pr&auml;prozessorskript bzw. der Befehl, und der optionale dritte enth&auml;lt Parameter, die zus&auml;tzlich zu <tt>-i</tt> und <tt>-o</tt> an den Pr&auml;prozessor &uuml;bergeben werden.</p>
+
+<p> Sehen wir uns einige Beispiele an:</p>
+<ul><li><tt>-p e:datesub.ex</tt> - Wird f&uuml;r jede <tt>.e</tt>-Datei ausgef&uuml;hrt; der aufzurufende Befehl ist <tt>datesub.ex</tt>.
+</li><li><tt>-p "de,dex,dew:dot4.dll:-verbose -no-dbc"</tt> - Dateien mit den Endungen <tt>de, dex, dew</tt> werden an <tt>dot4.dll</tt> &uuml;bergeben. <tt>dot4.dll</tt> erh&auml;lt zus&auml;tzlich die optionalen Parameter <tt>-verbose -no-dbc</tt>.
+</li></ul>
+<p>Es k&ouml;nnen mehrere Pr&auml;prozessoren gleichzeitig definiert werden. Zum Beispiel ist</p>
+
+<p> 
+<pre>C:\MyProjects\datesub&gt; eui -p e,ex:datesub.ex -p de,dex:dot4.dll \
+        -p le,lex:literate.ex hello.ex
+</pre>
+
+<p> eine g&uuml;ltige Kommandozeile. <tt>hello.ex</tt> k&ouml;nnte eine Datei <tt>greeter.le</tt> einbinden und diese wiederum <tt>person.de</tt>. Dann werden alle drei Pr&auml;prozessoren aufgerufen, obwohl die Hauptdatei nur von <tt>datesub.ex</tt> verarbeitet wird</p>
+
+<!-- ..\docs\preproc.txt -->
+
+<a name="_565_pfforcepreprocessing"></a><a name="pfforcepreprocessing"></a><h4>6.8.3.2 -pf - Vorverarbeitung erzwingen</h4>
+<p> Beim Schreiben eines Pr&auml;prozessors kann folgendes Problem auftreten: Ihre Quelldatei hat sich nicht ge&auml;ndert, also ruft Euphoria den Pr&auml;prozessor nicht auf. Ihr Pr&auml;prozessor hat sich aber ge&auml;ndert, und Euphoria soll die unver&auml;nderte Quelldatei neu verarbeiten. Hier kommt <tt>-pf</tt> ins Spiel. <tt>-pf</tt> erzwingt die Vorverarbeitung unabh&auml;ngig vom zwischengespeicherten Zustand. Euphoria ruft den Pr&auml;prozessor dann immer f&uuml;r alle Dateien mit passender Definition auf.</p>
+
+<!-- ..\docs\preproc.txt -->
+
+<a name="_566_useofaconfigurationfile"></a><a name="useofaconfigurationfile"></a><h4>6.8.3.3 Eine Konfigurationsdatei verwenden</h4>
+<p> Wer m&ouml;chte schon st&auml;ndig diese Pr&auml;prozessordefinitionen eintippen? Ich auch nicht. Daf&uuml;r gibt es die Konfigurationsdatei von Euphoria. Legen Sie einfach eine Datei namens <tt>eu.cfg</tt> an und schreiben Sie etwas wie das Folgende hinein.</p>
+
+<p> 
+<pre>-p le,lex:literate.ex
+-p ei,eui:datesub.ex
+... etc ...
+</pre>
+
+<p> Dann k&ouml;nnen Sie diese Dateien direkt ohne die <tt>-p</tt>-Parameter auf der Kommandozeile ausf&uuml;hren. Die Datei <tt>eu.cfg</tt> kann f&uuml;r ein Projekt, f&uuml;r einen Benutzer oder global f&uuml;r ein System gelten. Weitere Informationen finden Sie unter <a href="command_switches.html#eucfg">eu.cfg</a>.</p>
+
+<!-- ..\docs\preproc.txt -->
+
+<a name="_567_dllsharedlibraryinterface"></a><a name="dllsharedlibraryinterface"></a><h3>6.8.4 Schnittstelle f&uuml;r DLLs/gemeinsam genutzte Bibliotheken</h3>
+<p> Ein Pr&auml;prozessor kann eine Euphoria-Datei mit der Endung <tt>.ex</tt>, ein kompiliertes Euphoria-Programm (<tt>.exe</tt>) oder sogar eine kompilierte Euphoria-DLL (<tt>.dll</tt>) sein. Er muss lediglich die beiden oben beschriebenen Kommandozeilenoptionen -i und -o akzeptieren und bei Erfolg mit dem Statuscode NULL, bei einem Fehler mit einem Code ungleich NULL enden.</p>
+
+<p> Die DLL (oder gemeinsam genutzte Bibliothek unter <em>Unix</em>) hat einen echten Vorteil: Anders als bei einer ausf&uuml;hrbaren Datei oder einem Euphoria-Skript muss nicht f&uuml;r jede vorzuverarbeitende Datei ein neuer Prozess gestartet werden. Ist der Pr&auml;prozessor geschrieben und funktioniert, l&auml;sst sich das Skript leicht auf die leistungsf&auml;higere Bibliothek umstellen. Das tun wir jetzt mit <tt>datesub.ex</tt>. Sehen Sie sich den obigen Code von <tt>datesub.ex</tt> noch einmal an, bevor Sie weiterlesen. So erkennen Sie die &Auml;nderungen leichter.</p>
+
+<pre class="examplecode"><font color="#FF0055">-- datesub.ex</font>
+<font color="#0000FF">include </font><font color="#330033">std/datetime.e </font><font color="#FF0055">-- now() and format()</font>
+<font color="#0000FF">include </font><font color="#330033">std/io.e       </font><font color="#FF0055">-- read_file() and write_file()</font>
+<font color="#0000FF">include </font><font color="#330033">std/search.e   </font><font color="#FF0055">-- match_replace()</font>
+
+<font color="#0000FF">public function </font><font color="#330033">preprocess</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">inFileName, </font><font color="#0000FF">sequence </font><font color="#330033">outFileName,</font>
+<font color="#0000FF">        sequence </font><font color="#330033">options=</font><font color="#993333">{}</font><font color="#880033">)</font>
+
+<font color="#0000FF">    sequence </font><font color="#330033">content = read_file</font><font color="#880033">(</font><font color="#330033">inFileName</font><font color="#880033">)</font>
+
+<font color="#330033">    content = match_replace</font><font color="#880033">(</font><font color="#330033">"@DATE@"</font><font color="#330033">, content, format</font><font color="#993333">(</font><font color="#330033">now</font><font color="#0000FF">()</font><font color="#993333">)</font><font color="#880033">)</font>
+
+<font color="#330033">    write_file</font><font color="#880033">(</font><font color="#330033">outFileName, content</font><font color="#880033">)</font>
+
+<font color="#0000FF">    return </font><font color="#330033">0</font>
+<font color="#0000FF">end function</font>
+
+<font color="#0000FF">ifdef not </font><font color="#330033">EUC_DLL </font><font color="#0000FF">then</font>
+<font color="#0000FF">    sequence </font><font color="#330033">cmds = </font><font color="#0000FF">command_line</font><font color="#880033">()</font>
+<font color="#0000FF">    sequence </font><font color="#330033">inFileName, outFileName</font>
+
+<font color="#0000FF">    for </font><font color="#330033">i = 3 </font><font color="#0000FF">to length</font><font color="#880033">(</font><font color="#330033">cmds</font><font color="#880033">) </font><font color="#0000FF">do</font>
+<font color="#0000FF">        switch </font><font color="#330033">cmds</font><font color="#880033">[</font><font color="#330033">i</font><font color="#880033">] </font><font color="#0000FF">do</font>
+<font color="#0000FF">            case </font><font color="#330033">"-i" </font><font color="#0000FF">then</font>
+<font color="#330033">                inFileName = cmds</font><font color="#880033">[</font><font color="#330033">i+1</font><font color="#880033">]</font>
+<font color="#0000FF">            case </font><font color="#330033">"-o" </font><font color="#0000FF">then</font>
+<font color="#330033">                outFileName = cmds</font><font color="#880033">[</font><font color="#330033">i+1</font><font color="#880033">]</font>
+<font color="#0000FF">        end switch</font>
+<font color="#0000FF">    end for</font>
+
+<font color="#330033">    preprocess</font><font color="#880033">(</font><font color="#330033">inFileName, outFileName</font><font color="#880033">)</font>
+<font color="#0000FF">end ifdef</font>
+</pre>
+
+<p> Es sieht allm&auml;hlich mehr nach einem gut strukturierten Programm aus. Wie Sie sehen, haben wir die eigentliche Vorverarbeitung aus dem Programm der obersten Ebene herausgenommen und zu einer exportierten Funktion namens <tt>preprocess</tt> gemacht. Sie nimmt drei Parameter:</p>
+<ol><li><tt>inFileName</tt> - Name der zu lesenden Datei
+</li><li><tt>outFileName</tt> - Name der zu schreibenden Datei
+</li><li><tt>options</tt> - Optionen, die der Anwender unver&auml;ndert an den Pr&auml;prozessor &uuml;bergeben m&ouml;chte
+</li></ol>
+<p>Sie sollte 0 zur&uuml;ckgeben, wenn kein Fehler auftrat, und bei einem Fehler einen Wert ungleich null. Das entspricht der Konvention f&uuml;r Fehlercodes ausf&uuml;hrbarer Dateien: 0 bedeutet OK, 1, 2, 3 usw. bezeichnen verschiedene Fehler. Die Funktion k&ouml;nnte zwar eine negative Zahl zur&uuml;ckgeben, die Hauptroutine kann aber nicht mit einer negativen Zahl enden.</p>
+
+<p> Um diese neue Fassung zu verwenden, &uuml;bersetzen wir sie einfach mit <tt>euc</tt>:</p>
+
+<p> 
+<pre>C:\MyProjects\datesub&gt; euc -dll datesub.ex
+</pre>
+
+<p> Wenn alles geklappt hat, haben Sie nun die Datei datesub.dll. Wie sie verwendet wird, k&ouml;nnen Sie sich sicher denken, der Vollst&auml;ndigkeit halber aber:</p>
+
+<p> 
+<pre>C:\MyProjects\datesub&gt; eui -p eui:datesub.dll thedate.eui
+</pre>
+
+<p> Bei einer so einfachen Datei und einem so einfachen Pr&auml;prozessor werden Sie wahrscheinlich keinen Geschwindigkeitsunterschied bemerken. Mit wachsenden Dateien und komplizierteren Pr&auml;prozessoren ist eine gemeinsam genutzte Bibliothek aber die beste Wahl.</p>
+
+<!-- ..\docs\preproc.txt -->
+
+<a name="_568_advancedexamples"></a><a name="advancedexamples"></a><h3>6.8.5 Fortgeschrittene Beispiele</h3>
+<!-- ..\docs\preproc.txt -->
+
+<a name="_569_finishdatesubex"></a><a name="finishdatesubex"></a><h4>6.8.5.1 datesub.ex fertigstellen</h4>
+<p> Bevor wir unser Beispiel <tt>datesub.ex</tt> ganz verlassen, geben wir ihm den letzten Schliff und verwenden optionale Parameter. Sehen Sie sich bitte wieder die Bibliotheksversion von <tt>datesub.ex</tt> an, bevor Sie weiterlesen, damit Sie die &Auml;nderungen erkennen.</p>
+
+<pre class="examplecode"><font color="#FF0055">-- datesub.ex</font>
+<font color="#0000FF">include </font><font color="#330033">std/cmdline.e  </font><font color="#FF0055">-- command line parsing</font>
+<font color="#0000FF">include </font><font color="#330033">std/datetime.e </font><font color="#FF0055">-- now() and format()</font>
+<font color="#0000FF">include </font><font color="#330033">std/io.e       </font><font color="#FF0055">-- read_file() and write_file()</font>
+<font color="#0000FF">include </font><font color="#330033">std/map.e      </font><font color="#FF0055">-- map accessor functions (get())</font>
+<font color="#0000FF">include </font><font color="#330033">std/search.e   </font><font color="#FF0055">-- match_replace()</font>
+
+<font color="#0000FF">sequence </font><font color="#330033">cmdopts = </font><font color="#880033">{</font>
+<font color="#993333">    { </font><font color="#330033">"f"</font><font color="#330033">, 0, </font><font color="#330033">"Date format"</font><font color="#330033">, </font><font color="#0000FF">{ </font><font color="#330033">NO_CASE, HAS_PARAMETER, </font><font color="#330033">"format" </font><font color="#0000FF">} </font><font color="#993333">}</font>
+<font color="#880033">}</font>
+
+<font color="#0000FF">public function </font><font color="#330033">preprocess</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">inFileName, </font><font color="#0000FF">sequence </font><font color="#330033">outFileName,</font>
+<font color="#0000FF">        sequence </font><font color="#330033">options=</font><font color="#993333">{}</font><font color="#880033">)</font>
+<font color="#330033">    map opts = cmd_parse</font><font color="#880033">(</font><font color="#330033">cmdopts, options</font><font color="#880033">)</font>
+<font color="#0000FF">    sequence </font><font color="#330033">content = read_file</font><font color="#880033">(</font><font color="#330033">inFileName</font><font color="#880033">)</font>
+
+<font color="#330033">    content = match_replace</font><font color="#880033">(</font><font color="#330033">"@DATE@"</font><font color="#330033">, content, format</font><font color="#993333">(</font><font color="#330033">now</font><font color="#0000FF">()</font><font color="#330033">, map:get</font><font color="#0000FF">(</font><font color="#330033">opts,</font>
+<font color="#330033">"f"</font><font color="#0000FF">)</font><font color="#993333">)</font><font color="#880033">)</font>
+
+<font color="#330033">    write_file</font><font color="#880033">(</font><font color="#330033">outFileName, content</font><font color="#880033">)</font>
+
+<font color="#0000FF">    return </font><font color="#330033">0</font>
+<font color="#0000FF">end function</font>
+
+<font color="#0000FF">ifdef not </font><font color="#330033">EUC_DLL </font><font color="#0000FF">then</font>
+<font color="#330033">    cmdopts = </font><font color="#880033">{</font>
+<font color="#993333">        { </font><font color="#330033">"i"</font><font color="#330033">, 0, </font><font color="#330033">"Input filename"</font><font color="#330033">, </font><font color="#0000FF">{ </font><font color="#330033">NO_CASE, MANDATORY, HAS_PARAMETER,</font>
+<font color="#330033">"filename"</font><font color="#0000FF">} </font><font color="#993333">}</font><font color="#330033">,</font>
+<font color="#993333">        { </font><font color="#330033">"o"</font><font color="#330033">, 0, </font><font color="#330033">"Output filename"</font><font color="#330033">, </font><font color="#0000FF">{ </font><font color="#330033">NO_CASE, MANDATORY, HAS_PARAMETER,</font>
+<font color="#330033">"filename"</font><font color="#0000FF">} </font><font color="#993333">}</font>
+<font color="#880033">    } </font><font color="#330033">&amp; cmdopts</font>
+
+<font color="#330033">    map opts = cmd_parse</font><font color="#880033">(</font><font color="#330033">cmdopts</font><font color="#880033">)</font>
+<font color="#330033">    preprocess</font><font color="#880033">(</font><font color="#330033">map:get</font><font color="#993333">(</font><font color="#330033">opts, </font><font color="#330033">"i"</font><font color="#993333">)</font><font color="#330033">, map:get</font><font color="#993333">(</font><font color="#330033">opts, </font><font color="#330033">"o"</font><font color="#993333">)</font><font color="#330033">,</font>
+<font color="#330033">        "-f " </font><font color="#330033">&amp; map:get</font><font color="#993333">(</font><font color="#330033">opts, </font><font color="#330033">"f"</font><font color="#330033">, </font><font color="#330033">"%Y-%m-%d"</font><font color="#993333">)</font><font color="#880033">)</font>
+<font color="#0000FF">end ifdef</font>
+</pre>
+
+<p> Hier haben wir einfach <tt>cmdline.e</tt> verwendet, um die Kommandozeile auszuwerten. Das gibt unserem Programm eine sch&ouml;ne Oberfl&auml;che mit Parameterpr&uuml;fung und automatischem Hilfebildschirm. Zugleich haben wir einen Parameter f&uuml;r das Datumsformat erg&auml;nzt. Er ist optional; fehlt er, wird <tt>%Y-%m-%d</tt> verwendet.</p>
+
+<p> Die endg&uuml;ltigen Versionen von <tt>datesub.ex</tt> und <tt>thedate.ex</tt> finden Sie im Verzeichnis <tt>demo/preproc</tt> Ihrer Euphoria-Installation.</p>
+
+<!-- ..\docs\preproc.txt -->
+
+<a name="_570_others"></a><a name="others"></a><h4>6.8.5.2 Andere</h4>
+<p> TODO: Dies muss noch erledigt werden.</p>
+
+<p> Euphoria enth&auml;lt zwei weitere Pr&auml;prozessor-Demos: ETML und literate. Beispiele und Erl&auml;uterungen finden Sie in <tt>demo/preproc</tt>.</p>
+
+<!-- ..\docs\preproc.txt -->
+
+<a name="_571_otherexamplesofpreprocessorsinclude"></a><a name="otherexamplesofpreprocessorsinclude"></a><h5>Weitere Beispiele f&uuml;r Pr&auml;prozessoren:</h5><ul><li>eSQL - Erlaubt das direkte Einbinden einer <tt>.sql</tt>-Datei. Es wertet <tt>CREATE TABLE</tt>- und <tt>CREATE INDEX</tt>-Anweisungen aus und erzeugt g&auml;ngige Routinen zum Anlegen, L&ouml;schen, Abrufen per ID, Suchen &uuml;ber einen Index, Hinzuf&uuml;gen, Entfernen und Speichern von Entit&auml;ten.
+</li><li>make40 - Verarbeitet jedes 3.x-Skript w&auml;hrend der Ausf&uuml;hrung so, dass es unter 4.x l&auml;uft. Dazu werden Namen von Variablen, Konstanten und Routinen, die neuen 4.x-Schl&uuml;sselw&ouml;rtern entsprechen, in f&uuml;r 4.x zul&auml;ssige umgewandelt. So laufen 3.x-Programme ohne Eingriff des Anwenders im 4.x-Interpreter und -Translator.
+</li><li>dot4 - Erg&auml;nzt Euphoria um allerlei syntaktische Annehmlichkeiten wie strukturierten Sequenzzugriff, einzeilige if-Anweisungen, Punktnotation f&uuml;r Funktions- und Routinenaufrufe, Design by Contract und mehr.
+</li></ul>
+<!-- ..\docs\preproc.txt -->
+
+<a name="_572_otherideas"></a><a name="otherideas"></a><h5>Weitere Ideen</h5><ul><li>Eine <em>Windows</em>-.RC-Datei mit einem Dialoglayout einbinden und Code erzeugen, der den Dialog anlegt und bedient.
+</li><li>Ein objektorientiertes System f&uuml;r Euphoria, das in reinen Euphoria-Code &uuml;bersetzt wird und damit die volle Geschwindigkeit von Euphoria hat.
+</li><li>Eine Yacc-, Lex- oder ANTLR-Parserdefinition direkt einbinden, aus der dann ein Euphoria-Parser f&uuml;r die jeweilige Syntax erzeugt wird.
+</li><li>Statt Interpreter wie einen QBasic-Klon zu schreiben, einfach einen Pr&auml;prozessor schreiben, der QBasic-Code in Euphoria-Code umwandelt. Dann k&ouml;nnen Sie direkt eui -p bas:qbasic.ex hello.bas ausf&uuml;hren.
+</li><li>Eine XML-Spezifikation einbinden, die Ihnen praktische Zugriffsfunktionen f&uuml;r XML-Dateien nach diesem Schema liefert.
+</li></ul>
+<p>Wenn Sie Ideen f&uuml;r hilfreiche Pr&auml;prozessoren haben, stellen Sie sie bitte im Forum zur Diskussion.</p>
+
+<p> 
+<!-- ..\docs\trouble.txt -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="database.html"><img src="images/prev.png" /></a></td>
+									<td><a href="miniguide.html">Nach oben</a></td>
+									<td><a href="trouble.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="syntax_toc.html">5 Formale Syntax</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="database.html">6.7 Euphoria-Datenbanksystem (EDS)</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="miniguide.html">6 Kurzanleitungen</a>
+									</td>
+									<td width="20%">
+										<a href="trouble.html">6.9 Euphoria-Leitfaden zur Fehlerbehebung</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="tools.html">7 Mitgelieferte Werkzeuge</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

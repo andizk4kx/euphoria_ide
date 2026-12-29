@@ -1,0 +1,229 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="de">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria-Handbuch</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			Suche nach dem Namen einer <b>Routine</b> oder <b>Konstante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="examples.html"><img src="images/prev.png" /></a></td>
+									<td><a href="using.html">Nach oben</a></td>
+									<td><a href="editing_source.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="installation.html">2 Euphoria installieren</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="examples.html">3.1 Beispielprogramme</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="using.html">3 Euphoria verwenden</a>
+									</td>
+									<td width="20%">
+										<a href="editing_source.html">3.3 Ein Programm bearbeiten</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="langref_index.html">4 Sprachreferenz</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							 </p>
+
+<!-- ..\docs\using_euphoria.txt -->
+
+<a name="_69_creatingeuphoriaprograms"></a><a name="creatingeuphoriaprograms"></a><h2>3.2 Euphoria-Programme erstellen</h2>
+<p> <div style="margin-left:2em"><div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="creating_eu_progs.html#_69_creatingeuphoriaprograms">3.2 Euphoria-Programme erstellen</a></div>
+<div class="toc_3"><a href="creating_eu_progs.html#_70_runningaprogram">3.2.1 Ein Programm ausf&uuml;hren</a></div>
+<div class="toc_3"><a href="creating_eu_progs.html#_71_runningunderwindows">3.2.2 Ausf&uuml;hren unter Windows</a></div>
+</div>
+</div>
+</p>
+</div>
+<p> Euphoria-Programme lassen sich mit <em>jedem</em> reinen Texteditor schreiben. Der Einfachheit halber wird Euphoria mit <tt>edx</tt> geliefert, einem in Euphoria geschriebenen Editor, der zum Bearbeiten und Ausf&uuml;hren von Euphoria-Programmen praktisch ist. Viele Beispielprogramme finden Sie in <tt>\euphoria\demo</tt> und <tt>euphoria\tutorial</tt>.</p>
+
+<!-- ..\docs\using_euphoria.txt -->
+
+<a name="_70_runningaprogram"></a><a name="runningaprogram"></a><h3>3.2.1 Ein Programm ausf&uuml;hren</h3>
+<p> Um ein Euphoria-Programm auszuf&uuml;hren, geben Sie den Namen des Interpreters (<tt>eui</tt>) ein, gefolgt vom Dateinamen des gew&uuml;nschten Programms. Zum Beispiel:</p>
+
+<pre class="examplecode"><font color="#330033">eui example.ex</font>
+</pre>
+
+<p> Was Sie gerade eingegeben haben, nennt man <em>Kommandozeile</em>.</p>
+
+<p> Je nach verwendeter Plattform kann der Interpreter folgende Namen haben:</p>
+<table><tr><th> Programm </th>
+<th> Zweck                                        </th>
+</tr>
+<tr><td> <tt>eui</tt>     </td>
+<td> Allgemeiner Interpreter unter <em>Windows</em> und <em>Unix</em>-Varianten </td>
+</tr>
+<tr><td> <tt>euiw</tt>    </td>
+<td> <em>Windows</em>-Interpreter ohne Konsole                 </td>
+</tr>
+</table>
+
+<p> Die Kommandozeile kann neben Interpreter und Dateiname weitere Angaben enthalten. Sie k&ouml;nnen sogenannte <tt>Argumente</tt> anf&uuml;gen, die an Ihr Programm &uuml;bergeben werden, um sein Verhalten anzupassen. Ihr Programm liest diese Argumente mit der eingebauten Funktion <a href="std_cmdline.html#_733_command_line">command_line</a>.</p>
+
+<p> Optional k&ouml;nnen Sie auch <a href="command_switches.html#_74_commandlineswitches">Kommandozeilenschalter</a> verwenden, die zwischen dem Namen des Interpreters und dem Programmnamen stehen. Sie passen das Verhalten des Interpreters selbst an.</p>
+
+<p> Anders als bei vielen anderen Compilern und Interpretern sind f&uuml;r <tt>eui</tt> oder <tt>euiw</tt> keine besonderen Kommandozeilenoptionen vorgeschrieben. Erwartet wird nur der Name Ihrer Euphoria-Datei; geben Sie ihn nicht an, zeigt Euphoria alle verf&uuml;gbaren Kommandozeilenoptionen an.</p>
+
+<p> Welche Dateiendung Sie verwenden, ist Euphoria gleichg&uuml;ltig. Per Konvention haben jedoch konsolenbasierte Anwendungen die Endung <tt>.ex</tt>, GUI-basierte Anwendungen die Endung <tt>.exw</tt> und Include-Dateien die Endung <tt>.e</tt>. Eine GUI-Anwendung ist nicht zwangsl&auml;ufig ein <em>Windows</em>-Programm; es gibt sie auch unter Linux, OS X, FreeBSD und so weiter.</p>
+
+<p> Sie k&ouml;nnen beim Ausf&uuml;hren eines Euphoria-Programms die Standardeingabe und Standardausgabe umleiten, zum Beispiel:</p>
+
+<pre class="examplecode"><font color="#330033">eui filesort.ex &lt; raw.txt &gt; sorted.txt</font>
+</pre>
+
+<p> oder einfach </p>
+
+<pre class="examplecode"><font color="#330033">eui filesort &lt; raw.txt &gt; sorted.txt</font>
+</pre>
+
+<p> F&uuml;r h&auml;ufig verwendete Programme unter <em>Windows</em> k&ouml;nnen Sie eine kleine <tt>.bat</tt>-Datei (Batchdatei) anlegen, etwa mit dem Namen <tt>myprog.bat</tt>, die zwei Anweisungen wie diese enth&auml;lt: </p>
+
+<pre class="examplecode"><font color="#330033">@echo off</font>
+<font color="#330033">eui myprog.ex %1 %2 %3 %4 %5 %6 %7 %8 %9</font>
+</pre>
+
+<p> Die erste Anweisung schaltet das Anzeigen der Befehle auf dem Bildschirm ab. Die zweite f&uuml;hrt <tt>eui myprog.ex</tt> mit bis zu 9 Kommandozeilenargumenten aus. Ein Beispiel zum Lesen dieser Argumente finden Sie unter <a href="std_cmdline.html#_733_command_line">command_line</a>. Mit einer .bat-Datei ersparen Sie sich die kleine Unannehmlichkeit, jedes Mal <tt>eui</tt> eingeben zu m&uuml;ssen; Sie geben zum Beispiel einfach </p>
+
+<pre class="examplecode"><font color="#330033">myprog</font>
+</pre>
+
+<p> ein statt: </p>
+
+<pre class="examplecode"><font color="#330033">eui myprog</font>
+</pre>
+
+<p> Unter modernen <em>Unix</em>-Varianten k&ouml;nnen Sie <tt>#!/usr/bin/env eui</tt> als erste Zeile Ihrer Skriptdatei verwenden. Unter &auml;lteren <em>Unix</em>-Varianten m&uuml;ssen Sie eventuell den vollst&auml;ndigen Pfad zu <tt>eui</tt> angeben, <tt>#!/usr/local/bin/eui</tt>.</p>
+
+<p> Wenn Ihr Programm <tt>foo.ex</tt> hei&szlig;t: </p>
+
+<pre class="examplecode"><font color="#330033">#!/usr/bin/env eui</font>
+
+<font color="#0000FF">procedure </font><font color="#330033">foo</font><font color="#880033">()</font>
+<font color="#330033">   ? 2+2</font>
+<font color="#0000FF">end procedure</font>
+
+<font color="#330033">foo</font><font color="#880033">()</font>
+</pre>
+
+<p> Wenn Sie Ihre Datei dann ausf&uuml;hrbar machen:</p>
+
+<pre class="examplecode"><font color="#330033">chmod +x foo.ex</font>
+</pre>
+
+<p> k&ouml;nnen Sie einfach</p>
+
+<pre class="examplecode"><font color="#330033">foo.ex</font>
+</pre>
+
+<p> eingeben, um Ihr Programm auszuf&uuml;hren. Sie k&ouml;nnten den Namen sogar einfach auf &bdquo;foo&ldquo; verk&uuml;rzen. Euphoria ignoriert die erste Zeile, wenn sie mit <strong>#!</strong> beginnt. Achten Sie aber darauf, dass die erste Zeile mit <tt>\n</tt> im <em>Unix</em>-Stil endet und nicht mit <tt>\r\n</tt> im <em>Windows</em>-Stil, sonst kann die Unix-Shell durcheinandergeraten. Wenn Ihre Datei verschleiert ist, m&uuml;ssen Sie den Pfad zu <tt>eub</tt> angeben, nicht zu <tt>eui</tt>.</p>
+
+<p> Sie k&ouml;nnen auch <tt>bind</tt> ausf&uuml;hren, um Ihr Euphoria-Programm mit dem Interpreter <tt>eui</tt> zu einer eigenst&auml;ndigen ausf&uuml;hrbaren Datei zu verbinden. Bei einer eigenst&auml;ndigen ausf&uuml;hrbaren Datei <em>k&ouml;nnen</em> Sie die Standardein- und -ausgabe umleiten. Mehr zum Binden finden Sie unter <a href="distributing.html#_73_distributingaprogram">Ein Programm weitergeben</a> und <a href="bind.html#_479_shroudingandbinding">Verschleiern und Binden</a>.</p>
+
+<p> Mit dem <a href="e2c.html#_487_euphoriatoctranslator">Euphoria-nach-C-Translator</a> k&ouml;nnen Sie ebenfalls eine eigenst&auml;ndige ausf&uuml;hrbare Datei erzeugen, die normalerweise wesentlich schneller l&auml;uft als ein gebundenes Programm.</p>
+
+<!-- ..\docs\using_euphoria.txt -->
+
+<a name="_71_runningunderwindows"></a><a name="runningunderwindows"></a><h3>3.2.2 Ausf&uuml;hren unter Windows</h3>
+<p> Sie k&ouml;nnen Euphoria-Programme direkt aus der <em>Windows</em>-Umgebung oder aus einer unter <em>Windows</em> ge&ouml;ffneten Konsole ausf&uuml;hren. Wenn Sie <tt>.ex</tt>-Dateien mit <tt>eui.exe</tt> und <tt>.exw</tt>-Dateien mit <tt>euiw.exe</tt> &bdquo;verkn&uuml;pfen&ldquo;, k&ouml;nnen Sie eine Euphoria-Quelldatei per Doppelklick ausf&uuml;hren. Auf Wunsch erledigt das Installationsprogramm dies f&uuml;r Sie.</p>
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="examples.html"><img src="images/prev.png" /></a></td>
+									<td><a href="using.html">Nach oben</a></td>
+									<td><a href="editing_source.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="installation.html">2 Euphoria installieren</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="examples.html">3.1 Beispielprogramme</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="using.html">3 Euphoria verwenden</a>
+									</td>
+									<td width="20%">
+										<a href="editing_source.html">3.3 Ein Programm bearbeiten</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="langref_index.html">4 Sprachreferenz</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

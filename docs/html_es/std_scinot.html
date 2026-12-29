@@ -1,0 +1,299 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="es">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria: el manual</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			b&uacute;squeda por nombre de <b>rutina</b> o de <b>constante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_stack.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Arriba</a></td>
+									<td><a href="std_socket.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Contenido</a></td>
+									<td><a href="key_index.html">&Iacute;ndice</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Herramientas incluidas</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_stack.html">8.34 Pila</a>
+									</td>
+									<td width="20%">
+										Arriba: <a href="apiref.html">8 Referencia de la API</a>
+									</td>
+									<td width="20%">
+										<a href="std_socket.html">8.36 Sockets (rutinas b&aacute;sicas)</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notas de la versi&oacute;n</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\include\std\scinot.e -->
+
+<a name="_4675_scientificnotationparsing"></a><a name="scientificnotationparsing"></a><h2>8.35 An&aacute;lisis de notaci&oacute;n cient&iacute;fica</h2>
+<p> <div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="std_scinot.html#_4675_scientificnotationparsing">8.35 An&aacute;lisis de notaci&oacute;n cient&iacute;fica</a></div>
+<div class="toc_3"><a href="std_scinot.html#_4676_parsingroutines">8.35.1 Rutinas de an&aacute;lisis</a></div>
+<div class="toc_3"><a href="std_scinot.html#_4677_floatingpointtypes">8.35.2 Tipos de coma flotante</a></div>
+<div class="toc_4"><a href="std_scinot.html#_4679_native">8.35.2.1 NATIVE</a></div>
+<div class="toc_4"><a href="std_scinot.html#_4681_double">8.35.2.2 DOUBLE</a></div>
+<div class="toc_4"><a href="std_scinot.html#_4684_extended">8.35.2.3 EXTENDED</a></div>
+<div class="toc_4"><a href="std_scinot.html#_4686_bits_to_bytes">8.35.2.4 bits_to_bytes</a></div>
+<div class="toc_4"><a href="std_scinot.html#_4689_bytes_to_bits">8.35.2.5 bytes_to_bits</a></div>
+<div class="toc_4"><a href="std_scinot.html#_4693_scientific_to_float">8.35.2.6 scientific_to_float</a></div>
+<div class="toc_4"><a href="std_scinot.html#_4698_scientific_to_atom">8.35.2.7 scientific_to_atom</a></div>
+</div>
+</div>
+</p>
+
+<!-- ..\include\std\scinot.e -->
+
+<a name="_4676_parsingroutines"></a><a name="parsingroutines"></a><h3>8.35.1 Rutinas de an&aacute;lisis</h3>
+<p> Las funciones de an&aacute;lisis necesitan una secuencia con un n&uacute;mero bien formado en notaci&oacute;n cient&iacute;fica: un signo negativo opcional (-), un n&uacute;mero, normalmente con punto decimal, seguido de una 'e' may&uacute;scula o min&uacute;scula, un signo opcional m&aacute;s (+) o menos (-) y un entero. No debe haber espacios ni otros caracteres. Estos n&uacute;meros son v&aacute;lidos: 
+<pre>1e0
+3.1415e-2
+-9.0E+3
+</pre>
+Esta biblioteca eval&uacute;a la notaci&oacute;n cient&iacute;fica con la mayor precisi&oacute;n posible en &aacute;tomos de Euphoria. Un &aacute;tomo de euphoria de 32 bits tiene hasta 16 d&iacute;gitos de precisi&oacute;n (19 en 64 bits). Un n&uacute;mero en notaci&oacute;n cient&iacute;fica puede tener hasta 17 (o 20) d&iacute;gitos. El d&iacute;gito 17.&ordm; (o 20.&ordm;) puede influir en el valor del &aacute;tomo por errores de redondeo en los c&aacute;lculos.</p>
+
+<p> Esto no significa que deba incluir el d&iacute;gito 17.&ordm; (o 20.&ordm;) si es 5 o mayor. Los c&aacute;lculos son mucho m&aacute;s complicados, porque una fracci&oacute;n decimal debe convertirse en una binaria y no hay una correspondencia exacta entre los d&iacute;gitos decimales y los bits del &aacute;tomo. El d&iacute;gito 18.&ordm; y los siguientes, en cambio, nunca influyen en el &aacute;tomo.</p>
+
+<p> Los &aacute;tomos mayor y menor (en magnitud) posibles son: 
+<pre>32-bit:
+1.7976931348623157e+308
+4.9406564584124654e-324
+</pre>
+
+<!-- ..\include\std\scinot.e -->
+
+<a name="_4677_floatingpointtypes"></a><a name="floatingpointtypes"></a><h3>8.35.2 Tipos de coma flotante</h3>
+<p> 
+<a name="native"></a> </p>
+
+<!-- ..\include\std\scinot.e -->
+
+<a name="_4679_native"></a><a name="native"></a><h4>8.35.2.1 NATIVE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/scinot.e</font>
+<font color="#0000FF">public enum </font><font color="#330033">NATIVE</font>
+</pre>
+
+<p>  NATIVE Usa el formato adecuado a la versi&oacute;n de euphoria (DOUBLE en 32 bits, EXTENDED en 64 bits)</p>
+
+<p> 
+<a name="double"></a> </p>
+
+<!-- ..\include\std\scinot.e -->
+
+<a name="_4681_double"></a><a name="double"></a><h4>8.35.2.2 DOUBLE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/scinot.e</font>
+<font color="#0000FF">public enum </font><font color="#330033">DOUBLE</font>
+</pre>
+
+<!-- ..\include\std\scinot.e -->
+
+<a name="_4682_double"></a><a name="double"></a><h5>DOUBLE:</h5>
+<p> Descripci&oacute;n: formato de coma flotante IEEE 754 double (64 bits). La representaci&oacute;n nativa de euphoria de 32 bits.</p>
+
+<p> 
+<a name="extended"></a> </p>
+
+<!-- ..\include\std\scinot.e -->
+
+<a name="_4684_extended"></a><a name="extended"></a><h4>8.35.2.3 EXTENDED</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/scinot.e</font>
+<font color="#0000FF">public enum </font><font color="#330033">EXTENDED</font>
+</pre>
+
+<p>  EXTENDED: formato de coma flotante de 80 bits. La representaci&oacute;n nativa de euphoria de 64 bits.</p>
+
+<p> 
+<a name="bits_to_bytes"></a><a name="to_bytes"></a> </p>
+
+<!-- ..\include\std\scinot.e -->
+
+<a name="_4686_bits_to_bytes"></a><a name="bits_to_bytes"></a><h4>8.35.2.4 bits_to_bytes</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/scinot.e</font>
+<font color="#0000FF">public function </font><font color="#330033">bits_to_bytes</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">bits</font><font color="#880033">)</font>
+</pre>
+
+<p> Toma una secuencia de bits (todos los elementos son 0 o 1) y la convierte en una secuencia de bytes.</p>
+
+<!-- ..\include\std\scinot.e -->
+
+<a name="_4687_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>bits</tt>: secuencia de unos y ceros
+</li></ol>
+<p>Una secuencia de enteros de 8 bits</p>
+
+<p> 
+<a name="bytes_to_bits"></a><a name="to_bits"></a> </p>
+
+<!-- ..\include\std\scinot.e -->
+
+<a name="_4689_bytes_to_bits"></a><a name="bytes_to_bits"></a><h4>8.35.2.5 bytes_to_bits</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/scinot.e</font>
+<font color="#0000FF">public function </font><font color="#330033">bytes_to_bits</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">bytes</font><font color="#880033">)</font>
+</pre>
+
+<p> Toma una secuencia de bytes (todos los elementos son enteros entre 0 y 255) y la convierte en una secuencia de bits.</p>
+
+<!-- ..\include\std\scinot.e -->
+
+<a name="_4690_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>bytes</tt>: secuencia de valores de 0 a 255
+</li></ol>
+<!-- ..\include\std\scinot.e -->
+
+<a name="_4691_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Secuencia de bits (unos y ceros)</p>
+
+<p> 
+<a name="scientific_to_float"></a><a name="to_float"></a> </p>
+
+<!-- ..\include\std\scinot.e -->
+
+<a name="_4693_scientific_to_float"></a><a name="scientific_to_float"></a><h4>8.35.2.6 scientific_to_float</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/scinot.e</font>
+<font color="#0000FF">public function </font><font color="#330033">scientific_to_float</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">s, floating_point fp = NATIVE</font><font color="#880033">)</font>
+</pre>
+
+<p> Toma la representaci&oacute;n en cadena de un n&uacute;mero en notaci&oacute;n cient&iacute;fica y la precisi&oacute;n deseada (DOUBLE o EXTENDED), y devuelve una secuencia de bytes con el formato interno de un n&uacute;mero de coma flotante IEEE 754 double o de precisi&oacute;n extendida. Este valor se puede pasar a la funci&oacute;n <tt><a href="std_convert.html#_2186_float64_to_atom">float64_to_atom</a></tt> o <tt><a href="std_convert.html#_2177_float80_to_atom">float80_to_atom</a></tt>, respectivamente.</p>
+
+<!-- ..\include\std\scinot.e -->
+
+<a name="_4694_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>s</tt>: representaci&oacute;n en cadena de un n&uacute;mero, p. ej. "1.23E4"
+</li><li><tt>fp</tt>: la precisi&oacute;n deseada de la representaci&oacute;n final<ol><li><tt>DOUBLE</tt> Usa IEEE 754, la representaci&oacute;n de euphoria de 32 bits
+</li><li><tt>EXTENDED</tt> Usa coma flotante extendida, la representaci&oacute;n de euphoria de 64 bits
+</li></ol>
+</li></ol>
+<!-- ..\include\std\scinot.e -->
+
+<a name="_4695_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Secuencia de bytes que representa la forma f&iacute;sica del n&uacute;mero convertido.</p>
+
+<!-- ..\include\std\scinot.e -->
+
+<a name="_4696_note"></a><a name="note"></a><h5>Nota:</h5>
+<p> No comprueba si la cadena supera los l&iacute;mites de la doble precisi&oacute;n IEEE 754.</p>
+
+<p> 
+<a name="scientific_to_atom"></a><a name="to_atom"></a> </p>
+
+<!-- ..\include\std\scinot.e -->
+
+<a name="_4698_scientific_to_atom"></a><a name="scientific_to_atom"></a><h4>8.35.2.7 scientific_to_atom</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/scinot.e</font>
+<font color="#0000FF">public function </font><font color="#330033">scientific_to_atom</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">s, floating_point fp = NATIVE</font><font color="#880033">)</font>
+</pre>
+
+<p> Toma la representaci&oacute;n en cadena de un n&uacute;mero en notaci&oacute;n cient&iacute;fica y devuelve un &aacute;tomo.</p>
+
+<!-- ..\include\std\scinot.e -->
+
+<a name="_4699_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>s</tt>: representaci&oacute;n en cadena de un n&uacute;mero (como "1.23E4" ).
+</li><li><tt>fp</tt>: la precisi&oacute;n deseada de la representaci&oacute;n final.<ol><li><tt>DOUBLE</tt> Usa IEEE 754, la representaci&oacute;n de Euphoria de 32 bits.
+</li><li><tt>EXTENDED</tt> Usa coma flotante extendida, la representaci&oacute;n de Euphoria de 64 bits.
+</li></ol>
+</li></ol>
+<!-- ..\include\std\scinot.e -->
+
+<a name="_4700_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> N&uacute;mero de coma flotante, &aacute;tomo de Euphoria.</p>
+
+<p> 
+<!-- ..\include\std\socket.e -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_stack.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Arriba</a></td>
+									<td><a href="std_socket.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Contenido</a></td>
+									<td><a href="key_index.html">&Iacute;ndice</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Herramientas incluidas</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_stack.html">8.34 Pila</a>
+									</td>
+									<td width="20%">
+										Arriba: <a href="apiref.html">8 Referencia de la API</a>
+									</td>
+									<td width="20%">
+										<a href="std_socket.html">8.36 Sockets (rutinas b&aacute;sicas)</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notas de la versi&oacute;n</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

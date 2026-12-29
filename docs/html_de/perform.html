@@ -1,0 +1,455 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="de">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria-Handbuch</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			Suche nach dem Namen einer <b>Routine</b> oder <b>Konstante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="platform.html"><img src="images/prev.png" /></a></td>
+									<td><a href="miniguide.html">Nach oben</a></td>
+									<td><a href=""><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="syntax_toc.html">5 Formale Syntax</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="platform.html">6.10 Plattformspezifische Besonderheiten</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="miniguide.html">6 Kurzanleitungen</a>
+									</td>
+									<td width="20%">
+										<a href=""></a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="tools.html">7 Mitgelieferte Werkzeuge</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\docs\perform.txt -->
+
+<a name="_607_performancetips"></a><a name="performancetips"></a><h2>6.11 Tipps zur Leistung</h2>
+<p> <div style="margin-left:2em"><div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="perform.html#_607_performancetips">6.11 Tipps zur Leistung</a></div>
+<div class="toc_3"><a href="perform.html#_608_generaltips">6.11.1 Allgemeine Tipps</a></div>
+<div class="toc_3"><a href="perform.html#_609_measuringperformance">6.11.2 Leistung messen</a></div>
+<div class="toc_3"><a href="perform.html#_610_howtospeeduploops">6.11.3 Schleifen beschleunigen</a></div>
+<div class="toc_3"><a href="perform.html#_611_convertingmultipliestoaddsinaloop">6.11.4 Multiplikationen in einer Schleife in Additionen umwandeln</a></div>
+<div class="toc_3"><a href="perform.html#_612_savingresultsinvariables">6.11.5 Ergebnisse in Variablen speichern</a></div>
+<div class="toc_3"><a href="perform.html#_613_inliningofroutinecalls">6.11.6 Einbetten (Inlining) von Routinenaufrufen</a></div>
+<div class="toc_3"><a href="perform.html#_614_operationsonsequences">6.11.7 Operationen auf Sequenzen</a></div>
+<div class="toc_3"><a href="perform.html#_615_somespecialcaseoptimizations">6.11.8 Optimierungen f&uuml;r einige Sonderf&auml;lle</a></div>
+<div class="toc_3"><a href="perform.html#_616_assignmentwithoperators">6.11.9 Zuweisung mit Operatoren</a></div>
+<div class="toc_3"><a href="perform.html#_617_librarybuiltinroutines">6.11.10 Bibliotheks- und eingebaute Routinen</a></div>
+<div class="toc_4"><a href="perform.html#_618_lowlevelmemorymanipulation">6.11.10.1 Speicherbearbeitung auf niedriger Ebene</a></div>
+<div class="toc_4"><a href="perform.html#_619_sequencemanipulation">6.11.10.2 Bearbeitung von Sequenzen</a></div>
+<div class="toc_4"><a href="perform.html#_620_bitwiseoperationsvsarithmetic">6.11.10.3 Bitoperationen und Arithmetik im Vergleich</a></div>
+<div class="toc_3"><a href="perform.html#_621_searching">6.11.11 Suchen</a></div>
+<div class="toc_3"><a href="perform.html#_622_sorting">6.11.12 Sortieren</a></div>
+<div class="toc_3"><a href="perform.html#_623_takingadvantageofcachememory">6.11.13 Den Cache-Speicher ausnutzen</a></div>
+<div class="toc_3"><a href="perform.html#_624_usingmachinecodeandc">6.11.14 Maschinencode und C verwenden</a></div>
+<div class="toc_3"><a href="perform.html#_625_usingtheeuphoriatoctranslator">6.11.15 Den Euphoria-nach-C-Translator verwenden</a></div>
+</div>
+</div>
+</p>
+</div>
+<!-- ..\docs\perform.txt -->
+
+<a name="_608_generaltips"></a><a name="generaltips"></a><h3>6.11.1 Allgemeine Tipps</h3><ul><li>Ist Ihr Programm schnell genug, beschleunigen Sie es nicht. Halten Sie es einfach und lesbar.
+</li><li>Ist Ihr Programm viel zu langsam, werden die folgenden Tipps das Problem wahrscheinlich nicht l&ouml;sen. Suchen Sie einen insgesamt besseren Algorithmus.
+</li><li>Am einfachsten gewinnen Sie etwas Geschwindigkeit, indem Sie die Typpr&uuml;fung zur Laufzeit ausschalten. F&uuml;gen Sie die Zeile
+</li></ul>
+<pre class="examplecode"><font color="#0000FF">without </font><font color="#330033">type_check</font>
+</pre>
+
+<p>    am Anfang Ihrer Haupt-<tt>.ex</tt>-Datei vor allen <tt>include</tt>-Anweisungen ein. Typischerweise gewinnen Sie 0 bis 20 Prozent, je nach definierten Typen und eingebundenen Dateien. Die meisten Standard-Include-Dateien f&uuml;hren benutzerdefinierte Typpr&uuml;fungen durch. Selbst ein Programm ganz ohne benutzerdefinierte Typpr&uuml;fungen kann etwas schneller werden. <br />
+   Entfernen Sie au&szlig;erdem alle folgenden Anweisungen oder kommentieren Sie sie aus: </p>
+
+<pre class="examplecode"><font color="#0000FF">with trace</font>
+<font color="#0000FF">with </font><font color="#330033">profile</font>
+<font color="#0000FF">with </font><font color="#330033">profile_time</font>
+</pre>
+
+<p>    <strong>with trace</strong> (auch ohne Aufruf von <a href="debug.html#trace">trace</a>) und <strong>with profile</strong> k&ouml;nnen Ihr Programm leicht um 10 % oder mehr verlangsamen, <strong>with profile_time</strong> etwa um 1 %. Jede dieser Optionen verbraucht au&szlig;erdem zus&auml;tzlichen Speicher. </p>
+<ul><li>Berechnungen mit Ganzzahlen sind schneller als solche mit Gleitkommazahlen
+</li><li>Deklarieren Sie Variablen nach M&ouml;glichkeit als integer statt atom und als sequence statt object. Das bringt meist einige Prozent an Geschwindigkeit.
+</li><li>In Ausdr&uuml;cken mit Gleitkommaberechnungen ist es meist schneller, konstante Zahlen in Gleitkommaform zu schreiben, z. B. wenn x einen Gleitkommawert hat, etwa x = 9.9<br />
+<br />
+&auml;ndern Sie:
+</li></ul>
+<pre class="examplecode"><font color="#330033">x = x * 5</font>
+</pre>
+
+<p>    in: </p>
+
+<pre class="examplecode"><font color="#330033">x = x * 5.0</font>
+</pre>
+
+<p>    So muss der Interpreter die Ganzzahl 5 nicht jedes Mal in die Gleitkommazahl 5.0 umwandeln. </p>
+<ul><li>Euphoria verwendet bei <tt>if</tt>-, <tt>elsif</tt>- und <tt>while</tt>-Bedingungen mit <tt>and</tt> und <tt>or</tt> die <em>Kurzschlussauswertung</em>. Die Auswertung endet, sobald feststeht, ob die Bedingung wahr ist. So wird in der <em>if-Anweisung</em>
+</li></ul>
+<pre class="examplecode"><font color="#0000FF">if </font><font color="#330033">x &gt; 20 </font><font color="#0000FF">and </font><font color="#330033">y = 0 </font><font color="#0000FF">then</font>
+<font color="#330033">    ...</font>
+<font color="#0000FF">end if</font>
+</pre>
+
+<p>    die Pr&uuml;fung &bdquo;y = 0&ldquo; nur durchgef&uuml;hrt, wenn &bdquo;x &gt; 20&ldquo; wahr ist. <br />
+   F&uuml;r h&ouml;chste Geschwindigkeit k&ouml;nnen Sie die Pr&uuml;fungen ordnen. Setzen Sie &bdquo;x &gt; 20&ldquo; an die erste Stelle, wenn es eher falsch ist als &bdquo;y = 0&ldquo;. <br />
+   Allgemein wertet Euphoria bei einer Bedingung &bdquo;A and B&ldquo; den Ausdruck B nicht aus, wenn A falsch (null) ist. Ebenso wird bei &bdquo;A or B&ldquo; der Ausdruck B nicht ausgewertet, wenn A wahr (ungleich null) ist. <br />
+   Einfache if-Anweisungen sind stark optimiert. In der aktuellen Version des Interpreters sind verschachtelte einfache if-Anweisungen, die Ganzzahlen vergleichen, meist etwas schneller als eine einzelne if-Anweisung mit Kurzschlussauswertung, z. B.: </p>
+
+<pre class="examplecode"><font color="#0000FF">if </font><font color="#330033">x &gt; 20 </font><font color="#0000FF">then</font>
+<font color="#0000FF">    if </font><font color="#330033">y = 0 </font><font color="#0000FF">then</font>
+<font color="#330033">       ...</font>
+<font color="#0000FF">    end if</font>
+<font color="#0000FF">end if</font>
+</pre>
+<ul><li>Der Zugriff auf private, lokale und globale Variablen ist gleich schnell.
+</li><li>Konstanten zu definieren, kostet gegen&uuml;ber fest eingetragenen Literalzahlen keine Leistung. Die Geschwindigkeit von:
+</li></ul>
+<pre class="examplecode"><font color="#330033">y = x * MAX</font>
+</pre>
+
+<p>    ist genau dieselbe wie von: </p>
+
+<pre class="examplecode"><font color="#330033">y = x * 1000</font>
+</pre>
+
+<p>    wenn Sie zuvor definiert haben: </p>
+
+<pre class="examplecode"><font color="#0000FF">constant </font><font color="#330033">MAX = 1000</font>
+</pre>
+<ul><li>Viele Kommentare im Programm kosten keine Leistung. Kommentare werden vollst&auml;ndig ignoriert und in keiner Weise ausgef&uuml;hrt. Das anf&auml;ngliche Laden kann einige Millisekunden l&auml;nger dauern, was f&uuml;r die sp&auml;tere Wartbarkeit ein sehr kleiner Preis ist. Wenn Sie Ihr Programm <strong>binden</strong> oder nach C <strong>&uuml;bersetzen</strong>, werden alle Kommentare entfernt, sodass die Kosten exakt null sind.
+</li></ul>
+<!-- ..\docs\perform.txt -->
+
+<a name="_609_measuringperformance"></a><a name="measuringperformance"></a><h3>6.11.2 Leistung messen</h3>
+<p>  In jeder Programmiersprache und besonders in Euphoria <strong>m&uuml;ssen Sie wirklich messen, bevor Sie Schl&uuml;sse &uuml;ber die Leistung ziehen</strong>.</p>
+
+<p>  Euphoria bietet sowohl <strong>Profiling nach Ausf&uuml;hrungsanzahl</strong> als auch <strong>Zeit-Profiling</strong>. Die Ergebnisse werden Sie oft &uuml;berraschen. Konzentrieren Sie sich auf die Stellen, die einen hohen Anteil der Gesamtzeit verbrauchen (oder zumindest sehr oft ausgef&uuml;hrt werden). Es ist sinnlos, einen Codeabschnitt neu zu schreiben, der 0,01 % der Gesamtzeit verbraucht. Meist gibt es eine oder wenige Stellen, an denen eine Optimierung einen deutlichen Unterschied macht.</p>
+
+<p>  Die Geschwindigkeit von Code k&ouml;nnen Sie auch mit der Funktion <a href="std_datetime.html#_983_time">time</a>() messen, z. B. </p>
+
+<pre class="examplecode"><font color="#0000FF">atom </font><font color="#330033">t = </font><font color="#0000FF">time</font><font color="#880033">()</font>
+<font color="#0000FF">for </font><font color="#330033">i = 1 </font><font color="#0000FF">to </font><font color="#330033">10000 </font><font color="#0000FF">do</font>
+<font color="#FF0055">    -- small chunk of code here</font>
+<font color="#0000FF">end for</font>
+<font color="#330033">? </font><font color="#0000FF">time</font><font color="#880033">() </font><font color="#330033">- t</font>
+</pre>
+
+<p>  Schreiben Sie den kleinen Codeabschnitt auf verschiedene Arten, um zu sehen, welche schneller ist.</p>
+
+<!-- ..\docs\perform.txt -->
+
+<a name="_610_howtospeeduploops"></a><a name="howtospeeduploops"></a><h3>6.11.3 Schleifen beschleunigen</h3>
+<p>  <strong>Profiling</strong> zeigt Ihnen die <em>Brennpunkte</em> (hot spots) Ihres Programms. Meist liegen sie in Schleifen. Fragen Sie sich bei jeder Berechnung in der Schleife, ob sie wirklich bei jedem Durchlauf n&ouml;tig ist oder nur einmal vor der Schleife erfolgen k&ouml;nnte.</p>
+
+<!-- ..\docs\perform.txt -->
+
+<a name="_611_convertingmultipliestoaddsinaloop"></a><a name="convertingmultipliestoaddsinaloop"></a><h3>6.11.4 Multiplikationen in einer Schleife in Additionen umwandeln</h3>
+<p>  Addition ist schneller als Multiplikation. Manchmal k&ouml;nnen Sie eine Multiplikation mit der Schleifenvariablen durch eine Addition ersetzen. Etwa so: </p>
+
+<pre class="examplecode"><font color="#0000FF">for </font><font color="#330033">i = 0 </font><font color="#0000FF">to </font><font color="#330033">199 </font><font color="#0000FF">do</font>
+<font color="#0000FF">    poke</font><font color="#880033">(</font><font color="#330033">screen_memory+i*320, 0</font><font color="#880033">)</font>
+<font color="#0000FF">end for</font>
+</pre>
+
+<p>   wird zu: </p>
+
+<pre class="examplecode"><font color="#330033">x = screen_memory</font>
+<font color="#0000FF">for </font><font color="#330033">i = 0 </font><font color="#0000FF">to </font><font color="#330033">199 </font><font color="#0000FF">do</font>
+<font color="#0000FF">    poke</font><font color="#880033">(</font><font color="#330033">x, 0</font><font color="#880033">)</font>
+<font color="#330033">    x = x + 320</font>
+<font color="#0000FF">end for</font>
+</pre>
+
+<!-- ..\docs\perform.txt -->
+
+<a name="_612_savingresultsinvariables"></a><a name="savingresultsinvariables"></a><h3>6.11.5 Ergebnisse in Variablen speichern</h3><ul><li>Das Ergebnis einer Berechnung in einer Variablen zu speichern ist schneller, als es sp&auml;ter neu zu berechnen. Selbst etwas so Einfaches wie eine Indizierung oder das Addieren von <tt>1</tt> zu einer Variablen lohnt das Speichern.
+</li><li>Bei einer Sequenz mit mehreren Indexebenen ist es schneller, Code wie diesen zu &auml;ndern:
+</li></ul>
+<pre class="examplecode"><font color="#0000FF">for </font><font color="#330033">i = 1 </font><font color="#0000FF">to </font><font color="#330033">1000 </font><font color="#0000FF">do</font>
+<font color="#330033">   y</font><font color="#880033">[</font><font color="#330033">a</font><font color="#880033">][</font><font color="#330033">i</font><font color="#880033">] </font><font color="#330033">= y</font><font color="#880033">[</font><font color="#330033">a</font><font color="#880033">][</font><font color="#330033">i</font><font color="#880033">]</font><font color="#330033">+1</font>
+<font color="#0000FF">end for</font>
+</pre>
+
+<p>    in: </p>
+
+<pre class="examplecode"><font color="#330033">ya = y</font><font color="#880033">[</font><font color="#330033">a</font><font color="#880033">]</font>
+<font color="#0000FF">for </font><font color="#330033">i = 1 </font><font color="#0000FF">to </font><font color="#330033">1000 </font><font color="#0000FF">do</font>
+<font color="#330033">    ya</font><font color="#880033">[</font><font color="#330033">i</font><font color="#880033">] </font><font color="#330033">= ya</font><font color="#880033">[</font><font color="#330033">i</font><font color="#880033">] </font><font color="#330033">+ 1</font>
+<font color="#0000FF">end for</font>
+<font color="#330033">y</font><font color="#880033">[</font><font color="#330033">a</font><font color="#880033">] </font><font color="#330033">= ya</font>
+</pre>
+
+<p>     So f&uuml;hren Sie pro Schleifendurchlauf zwei statt vier Indizierungen aus. Die Operationen <tt>ya = y[a]</tt> und <tt>y[a] = ya</tt> kosten sehr wenig. <strong>Sie kopieren nur einen Zeiger</strong>, keine ganze Sequenz. </p>
+<ul><li>Das Erzeugen einer neuen Sequenz mit <strong>{a,b,c}</strong> kostet etwas Zeit. Nehmen Sie diese Operation nach M&ouml;glichkeit aus einer kritischen Schleife heraus, indem Sie sie vorher in einer Variablen speichern und in der Schleife diese verwenden.
+</li></ul>
+<!-- ..\docs\perform.txt -->
+
+<a name="_613_inliningofroutinecalls"></a><a name="inliningofroutinecalls"></a><h3>6.11.6 Einbetten (Inlining) von Routinenaufrufen</h3>
+<p>  Kleine Routinen betten Interpreter und Translator f&uuml;r Sie <em>inline</em> ein. Ihr Code bleibt so lesbar wie zuvor.</p>
+
+<!-- ..\docs\perform.txt -->
+
+<a name="_614_operationsonsequences"></a><a name="operationsonsequences"></a><h3>6.11.7 Operationen auf Sequenzen</h3>
+<p>  In Euphoria k&ouml;nnen Sie eine gro&szlig;e Datensequenz mit einer einzigen Anweisung bearbeiten. Das erspart Ihnen eine Schleife, die ein Element nach dem anderen verarbeitet, z. B. </p>
+
+<pre class="examplecode"><font color="#330033">x = </font><font color="#880033">{</font><font color="#330033">1,3,5,7,9</font><font color="#880033">}</font>
+<font color="#330033">y = </font><font color="#880033">{</font><font color="#330033">2,4,6,8,10</font><font color="#880033">}</font>
+<font color="#330033">z = x + y</font>
+</pre>
+
+<p>  gegen&uuml;ber: </p>
+
+<pre class="examplecode"><font color="#330033">z = </font><font color="#0000FF">repeat</font><font color="#880033">(</font><font color="#330033">0, 5</font><font color="#880033">)  </font><font color="#FF0055">-- if necessary</font>
+<font color="#0000FF">for </font><font color="#330033">i = 1 </font><font color="#0000FF">to </font><font color="#330033">5 </font><font color="#0000FF">do</font>
+<font color="#330033">    z</font><font color="#880033">[</font><font color="#330033">i</font><font color="#880033">] </font><font color="#330033">= x</font><font color="#880033">[</font><font color="#330033">i</font><font color="#880033">] </font><font color="#330033">+ y</font><font color="#880033">[</font><font color="#330033">i</font><font color="#880033">]</font>
+<font color="#0000FF">end for</font>
+</pre>
+
+<p>  In den meisten interpretierten Sprachen ist es viel schneller, eine ganze Sequenz (ein Array) mit einer Anweisung zu verarbeiten, als skalare Operationen in einer Schleife auszuf&uuml;hren, da der Interpreter f&uuml;r jede Anweisung einen hohen Mehraufwand hat.</p>
+
+<p>  Euphoria ist anders. Es ist sehr schlank und hat wenig Interpretationsaufwand, sodass Sequenzoperationen nicht immer gewinnen. Hier hilft nur, beide Varianten zu messen. Die Kosten pro Element sind meist geringer, wenn Sie eine Sequenz mit einer Anweisung verarbeiten, das Belegen und Freigeben von Sequenzen kann das Verh&auml;ltnis aber umkehren.</p>
+
+<!-- ..\docs\perform.txt -->
+
+<a name="_615_somespecialcaseoptimizations"></a><a name="somespecialcaseoptimizations"></a><h3>6.11.8 Optimierungen f&uuml;r einige Sonderf&auml;lle</h3>
+<p>  Euphoria optimiert bestimmte Sonderf&auml;lle automatisch. <tt>x</tt> und <tt>y</tt> k&ouml;nnen im Folgenden Variablen oder beliebige Ausdr&uuml;cke sein. </p>
+
+<pre class="examplecode"><font color="#330033">x + 1      </font><font color="#FF0055">-- faster than general x + y</font>
+<font color="#330033">1 + x      </font><font color="#FF0055">-- faster than general y + x</font>
+<font color="#330033">x * 2      </font><font color="#FF0055">-- faster than general x * y</font>
+<font color="#330033">2 * x      </font><font color="#FF0055">-- faster than general y * x</font>
+<font color="#330033">x / 2      </font><font color="#FF0055">-- faster than general x / y</font>
+<font color="#0000FF">floor</font><font color="#880033">(</font><font color="#330033">x/y</font><font color="#880033">) </font><font color="#FF0055">-- where x and y are integers, is faster than x/y</font>
+<font color="#0000FF">floor</font><font color="#880033">(</font><font color="#330033">x/2</font><font color="#880033">) </font><font color="#FF0055">-- faster than floor(x/y)</font>
+</pre>
+
+<p>  x ist im Folgenden eine einfache Variable, y eine beliebige Variable oder ein beliebiger Ausdruck: </p>
+
+<pre class="examplecode"><font color="#330033">x = </font><font color="#0000FF">append</font><font color="#880033">(</font><font color="#330033">x, y</font><font color="#880033">)   </font><font color="#FF0055">-- faster than general z = append(x, y)</font>
+<font color="#330033">x = </font><font color="#0000FF">prepend</font><font color="#880033">(</font><font color="#330033">x, y</font><font color="#880033">)  </font><font color="#FF0055">-- faster than general z = prepend(x, y)</font>
+
+<font color="#330033">x = x &amp; y          </font><font color="#FF0055">-- where x is much larger than y,</font>
+<font color="#FF0055">                   -- is faster than general z = x &amp; y</font>
+</pre>
+
+<p> Wenn eine Schleife eine Sequenz durch Anf&uuml;gen oder Verketten von Daten &bdquo;wachsen&ldquo; l&auml;sst, nimmt die Zeit im Allgemeinen mit dem <strong>Quadrat</strong> der Anzahl (N) der hinzugef&uuml;gten Elemente zu. K&ouml;nnen Sie jedoch eine der oben aufgef&uuml;hrten optimierten Formen von <tt>append</tt>, <tt>prepend</tt> oder der Verkettung verwenden, nimmt sie (ungef&auml;hr) nur proportional zu N zu. Beim Erzeugen einer extrem langen Sequenz kann das <strong>enorm</strong> viel Zeit sparen. </p>
+
+<p> (Sie k&ouml;nnen auch mit <tt>repeat</tt> die maximale Gr&ouml;&szlig;e der Sequenz festlegen und die Elemente dann in einer Schleife f&uuml;llen, wie unten beschrieben.)</p>
+
+<!-- ..\docs\perform.txt -->
+
+<a name="_616_assignmentwithoperators"></a><a name="assignmentwithoperators"></a><h3>6.11.9 Zuweisung mit Operatoren</h3>
+<p> F&uuml;r h&ouml;here Geschwindigkeit wandeln Sie um: 
+<pre>**left-hand-side = left-hand-side op expression**
+</pre>
+ in: 
+<pre>**left-hand-side op= expression**
+</pre>
+Zum Beispiel: </p>
+
+<pre class="examplecode"><font color="#FF0055">-- Instead of ...</font>
+<font color="#330033">some_val = some_val * 3</font>
+<font color="#FF0055">-- Use ...</font>
+<font color="#330033">some_val *= 3</font>
+</pre>
+
+<p>  wenn die linke Seite mindestens zwei Indizes oder mindestens einen Index und einen Ausschnitt enth&auml;lt. In allen einfacheren F&auml;llen sind beide Formen (nahezu) gleich schnell.</p>
+
+<!-- ..\docs\perform.txt -->
+
+<a name="_617_librarybuiltinroutines"></a><a name="librarybuiltinroutines"></a><h3>6.11.10 Bibliotheks- und eingebaute Routinen</h3>
+<p>  Einige g&auml;ngige Routinen sind extrem schnell. Schneller ginge es wahrscheinlich nicht einmal in C oder Assembler. Dazu geh&ouml;ren:</p>
+
+<!-- ..\docs\perform.txt -->
+
+<a name="_618_lowlevelmemorymanipulation"></a><a name="lowlevelmemorymanipulation"></a><h4>6.11.10.1 Speicherbearbeitung auf niedriger Ebene</h4><ul><li><tt><a href="std_machine.html#_5740_mem_copy">mem_copy</a></tt>
+</li><li><tt><a href="std_machine.html#_5746_mem_set">mem_set</a></tt>
+</li></ul>
+<!-- ..\docs\perform.txt -->
+
+<a name="_619_sequencemanipulation"></a><a name="sequencemanipulation"></a><h4>6.11.10.2 Bearbeitung von Sequenzen</h4><ul><li><tt><a href="std_sequence.html#_2566_append">append</a></tt>
+</li><li><tt><a href="std_sequence.html#_2630_head">head</a></tt>
+</li><li><tt><a href="std_sequence.html#_2582_insert">insert</a></tt>
+</li><li><tt><a href="std_sequence.html#_2673_remove">remove</a></tt>
+</li><li><tt><a href="std_sequence.html#_2557_repeat">repeat</a></tt>
+</li><li><tt><a href="std_sequence.html#_2718_replace">replace</a></tt>
+</li><li><tt><a href="std_sequence.html#_2590_splice">splice</a></tt>
+</li><li><tt><a href="std_sequence.html#_2638_tail">tail</a></tt>
+</li></ul>
+<p>  Andere Routinen sind recht schnell, in manchen F&auml;llen k&ouml;nnten Sie die Aufgabe aber schneller erledigen, wenn Geschwindigkeit entscheidend ist. </p>
+
+<pre class="examplecode"><font color="#330033">x = </font><font color="#0000FF">repeat</font><font color="#880033">(</font><font color="#330033">0,100</font><font color="#880033">) </font><font color="#FF0055">-- Pre-allocate all the elements first.</font>
+<font color="#0000FF">for </font><font color="#330033">i = 1 </font><font color="#0000FF">to </font><font color="#330033">100 </font><font color="#0000FF">do</font>
+<font color="#330033">    x</font><font color="#880033">[</font><font color="#330033">i</font><font color="#880033">] </font><font color="#330033">= i</font>
+<font color="#0000FF">end for</font>
+</pre>
+
+<p>  ist etwas schneller als: </p>
+
+<pre class="examplecode"><font color="#330033">x = </font><font color="#880033">{}</font>
+<font color="#0000FF">for </font><font color="#330033">i = 1 </font><font color="#0000FF">to </font><font color="#330033">100 </font><font color="#0000FF">do</font>
+<font color="#330033">    x = </font><font color="#0000FF">append</font><font color="#880033">(</font><font color="#330033">x, i</font><font color="#880033">)</font>
+<font color="#0000FF">end for</font>
+</pre>
+
+<p>  weil <tt>append</tt> Platz belegen und neu belegen muss, w&auml;hrend <tt>x</tt> w&auml;chst. Mit <tt>repeat</tt>() wird der Platz f&uuml;r <tt>x</tt> einmal am Anfang belegt. (<tt>append</tt> ist klug genug, nicht bei <em>jedem</em> Anf&uuml;gen an <tt>x</tt> Platz zu belegen. Es belegt etwas mehr als n&ouml;tig, um die Zahl der Neubelegungen zu verringern.)</p>
+
+<p> Diese eingebauten Operationen sind au&szlig;erdem so optimiert, dass sie &Auml;nderungen nach M&ouml;glichkeit an Ort und Stelle vornehmen, statt &uuml;ber Ausschnitte Kopien von Sequenzen zu erzeugen.</p>
+
+<!-- ..\docs\perform.txt -->
+
+<a name="_620_bitwiseoperationsvsarithmetic"></a><a name="bitwiseoperationsvsarithmetic"></a><h4>6.11.10.3 Bitoperationen und Arithmetik im Vergleich</h4>
+<p>  Sie k&ouml;nnen ersetzen: </p>
+
+<pre class="examplecode"><font color="#0000FF">remainder</font><font color="#880033">(</font><font color="#330033">x, p</font><font color="#880033">)</font>
+</pre>
+
+<p>  durch: </p>
+
+<pre class="examplecode"><font color="#0000FF">and_bits</font><font color="#880033">(</font><font color="#330033">x, p-1</font><font color="#880033">)</font>
+</pre>
+
+<p>  was schneller ist, wenn <tt>p</tt> eine positive Zweierpotenz ist. <tt>x</tt> muss eine nicht negative Ganzzahl sein, die in 32 Bit passt.</p>
+
+<p>  <a href="std_math.html#_3521_arctan">arctan</a> ist schneller als <a href="std_math.html#_3550_arccos">arccos</a> oder <a href="std_math.html#_3558_arcsin">arcsin</a>.</p>
+
+<!-- ..\docs\perform.txt -->
+
+<a name="_621_searching"></a><a name="searching"></a><h3>6.11.11 Suchen</h3>
+<p>  <a href="std_search.html#_2292_find">find</a> von Euphoria ist bis zu etwa 50 Elementen der schnellste Weg, einen Wert in einer Sequenz zu suchen. Dar&uuml;ber hinaus kommt eine <a href="std_map.html#_4384_map">Map</a>, eine andere Umsetzung einer <em>Hashtabelle</em> (<strong>demo\hash.ex</strong>) oder ein <em>Bin&auml;rbaum</em> (<strong>demo\tree.ex</strong>) in Betracht.</p>
+
+<!-- ..\docs\perform.txt -->
+
+<a name="_622_sorting"></a><a name="sorting"></a><h3>6.11.12 Sortieren</h3>
+<p>  In den meisten F&auml;llen gen&uuml;gt die <em>Shellsort</em>-Routine in <tt>sort.e</tt>.</p>
+
+<p>  Bei riesigen Datenmengen k&ouml;nnen Sie einen der Sortieralgorithmen in <strong>demo\allsorts.e</strong> ausprobieren (z. B. <em>great sort</em>). Passen die Daten nicht in den Speicher, verlassen Sie sich nicht auf die automatische Speicherauslagerung von Euphoria. Sortieren Sie stattdessen einige Tausend Datens&auml;tze auf einmal und schreiben Sie sie in mehrere tempor&auml;re Dateien. Mischen Sie dann alle sortierten tempor&auml;ren Dateien zu einer gro&szlig;en sortierten Datei.</p>
+
+<p>  Bestehen Ihre Daten nur aus Ganzzahlen in einem recht engen Bereich, probieren Sie den <em>Bucketsort</em> in <strong>demo\allsorts.e</strong>.</p>
+
+<!-- ..\docs\perform.txt -->
+
+<a name="_623_takingadvantageofcachememory"></a><a name="takingadvantageofcachememory"></a><h3>6.11.13 Den Cache-Speicher ausnutzen</h3>
+<p> Mit steigender CPU-Geschwindigkeit w&auml;chst der Abstand zwischen der Geschwindigkeit des Cache-Speichers auf dem Chip und der des Hauptspeichers (DRAM). Ihr Computer hat vielleicht 256 MB DRAM, der Cache auf dem Chip umfasst aber wahrscheinlich nur 8K (Daten) plus 8K (Befehle) bei einem Pentium oder 16K (Daten) plus 16K (Befehle) bei einem Pentium mit MMX oder Pentium II/III. Die meisten Rechner haben au&szlig;erdem einen &bdquo;Level-2&ldquo;-Cache von 256K oder 512K.</p>
+
+<p> Ein Algorithmus, der eine lange Sequenz mit einigen Tausend oder mehr Elementen viele Male von Anfang bis Ende durchl&auml;uft und dabei an jedem Element nur eine kleine Operation ausf&uuml;hrt, nutzt den Daten-Cache auf dem Chip schlecht. Besser ist es wom&ouml;glich, die Sequenz einmal zu durchlaufen und an jedem Element mehrere Operationen auszuf&uuml;hren, bevor das n&auml;chste an die Reihe kommt. Dasselbe gilt, wenn Ihr Programm auszulagern beginnt und die am l&auml;ngsten nicht verwendeten Daten auf die Festplatte wandern.</p>
+
+<p> Diese Cache-Effekte sind in Euphoria nicht so deutlich wie in maschinenn&auml;heren kompilierten Sprachen, aber messbar.</p>
+
+<!-- ..\docs\perform.txt -->
+
+<a name="_624_usingmachinecodeandc"></a><a name="usingmachinecodeandc"></a><h3>6.11.14 Maschinencode und C verwenden</h3>
+<p> In Euphoria k&ouml;nnen Sie in Maschinencode geschriebene Routinen aufrufen. Sie k&ouml;nnen C-Routinen in dynamisch geladenen Bibliotheken aufrufen, und diese k&ouml;nnen Ihre Euphoria-Routinen aufrufen. C oder Maschinencode brauchen Sie vielleicht f&uuml;r etwas, das in Euphoria nicht direkt m&ouml;glich ist, oder um schneller zu sein.</p>
+
+<p> Damit es schneller wird, muss die Maschinencode- oder C-Routine bei jedem Aufruf ein betr&auml;chtliches Ma&szlig; an Arbeit leisten. Sonst &uuml;berwiegt der Aufwand f&uuml;r das Vorbereiten der Argumente und den Aufruf, und Sie gewinnen wenig.</p>
+
+<p> Viele Programme haben eine innere Kernoperation, die den Gro&szlig;teil der CPU-Zeit verbraucht. Wenn Sie diese in C oder Maschinencode schreiben und den Rest des Programms in Euphoria belassen, erreichen Sie wom&ouml;glich eine mit C vergleichbare Geschwindigkeit, ohne auf Sicherheit und Flexibilit&auml;t von Euphoria zu verzichten.</p>
+
+<!-- ..\docs\perform.txt -->
+
+<a name="_625_usingtheeuphoriatoctranslator"></a><a name="usingtheeuphoriatoctranslator"></a><h3>6.11.15 Den Euphoria-nach-C-Translator verwenden</h3>
+<p> Der Euphoria-nach-C-Translator ist im Installationspaket enthalten. Er &uuml;bersetzt jedes Euphoria-Programm in C-Quelldateien, die Sie mit einem C-Compiler kompilieren k&ouml;nnen.</p>
+
+<p> Die mit dem Translator erzeugte ausf&uuml;hrbare Datei sollte sich genauso verhalten wie mit dem Interpreter, nur schneller. Der Gewinn reicht von wenigen Prozent bis zum Faktor 5 oder mehr. </p>
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="platform.html"><img src="images/prev.png" /></a></td>
+									<td><a href="miniguide.html">Nach oben</a></td>
+									<td><a href=""><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="syntax_toc.html">5 Formale Syntax</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="platform.html">6.10 Plattformspezifische Besonderheiten</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="miniguide.html">6 Kurzanleitungen</a>
+									</td>
+									<td width="20%">
+										<a href=""></a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="tools.html">7 Mitgelieferte Werkzeuge</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

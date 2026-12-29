@@ -1,0 +1,416 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="de">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria-Handbuch</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			Suche nach dem Namen einer <b>Routine</b> oder <b>Konstante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_net_http.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Nach oben</a></td>
+									<td><a href="std_dll.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Mitgelieferte Werkzeuge</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_net_http.html">8.39 HTTP-Client</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="apiref.html">8 API-Referenz</a>
+									</td>
+									<td width="20%">
+										<a href="std_dll.html">8.41 Dynamisches Einbinden von externem Code</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Versionshinweise</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\include\std\net\url.e -->
+
+<a name="_5292_urlhandling"></a><a name="urlhandling"></a><h2>8.40 URL-Verarbeitung</h2>
+<p> <div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="std_net_url.html#_5292_urlhandling">8.40 URL-Verarbeitung</a></div>
+<div class="toc_3"><a href="std_net_url.html#_5293_parsing">8.40.1 Zerlegen</a></div>
+<div class="toc_4"><a href="std_net_url.html#_5295_parse_querystring">8.40.1.1 parse_querystring</a></div>
+<div class="toc_3"><a href="std_net_url.html#_5299_urlparseaccessorconstants">8.40.2 Zugriffskonstanten f&uuml;r zerlegte URLs</a></div>
+<div class="toc_4"><a href="std_net_url.html#_5302_url_protocol">8.40.2.1 URL_PROTOCOL</a></div>
+<div class="toc_4"><a href="std_net_url.html#_5304_url_hostname">8.40.2.2 URL_HOSTNAME</a></div>
+<div class="toc_4"><a href="std_net_url.html#_5306_url_port">8.40.2.3 URL_PORT</a></div>
+<div class="toc_4"><a href="std_net_url.html#_5308_url_path">8.40.2.4 URL_PATH</a></div>
+<div class="toc_4"><a href="std_net_url.html#_5310_url_user">8.40.2.5 URL_USER</a></div>
+<div class="toc_4"><a href="std_net_url.html#_5312_url_password">8.40.2.6 URL_PASSWORD</a></div>
+<div class="toc_4"><a href="std_net_url.html#_5314_url_query_string">8.40.2.7 URL_QUERY_STRING</a></div>
+<div class="toc_4"><a href="std_net_url.html#_5316_parse">8.40.2.8 parse</a></div>
+<div class="toc_3"><a href="std_net_url.html#_5321_urlencodinganddecoding">8.40.3 URL-Kodierung und -Dekodierung</a></div>
+<div class="toc_4"><a href="std_net_url.html#_5323_encode">8.40.3.1 encode</a></div>
+<div class="toc_4"><a href="std_net_url.html#_5330_decode">8.40.3.2 decode</a></div>
+</div>
+</div>
+</p>
+
+<!-- ..\include\std\net\url.e -->
+
+<a name="_5293_parsing"></a><a name="parsing"></a><h3>8.40.1 Zerlegen</h3>
+<p> 
+<a name="urlparse_querystring"></a><a name="querystring"></a> </p>
+
+<!-- ..\include\std\net\url.e -->
+
+<a name="_5295_parse_querystring"></a><a name="parse_querystring"></a><h4>8.40.1.1 parse_querystring</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/net/url.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">url</font>
+<font color="#0000FF">public function </font><font color="#330033">parse_querystring</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">query_string</font><font color="#880033">)</font>
+</pre>
+
+<p>   Zerlegt eine Abfragezeichenkette in eine Map</p>
+
+<!-- ..\include\std\net\url.e -->
+
+<a name="_5296_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>query_string</tt>: Zu zerlegende Abfragezeichenkette
+</li></ol>
+<!-- ..\include\std\net\url.e -->
+
+<a name="_5297_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> <a href="std_map.html#_4384_map">Map</a> mit den Schl&uuml;ssel/Wert-Paaren</p>
+
+<!-- ..\include\std\net\url.e -->
+
+<a name="_5298_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">map qs = parse_querystring</font><font color="#880033">(</font><font color="#330033">"name=John&amp;age=18"</font><font color="#880033">)</font>
+<font color="#0000FF">printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"%s is %s years old\n"</font><font color="#330033">, </font><font color="#993333">{ </font><font color="#330033">map:get</font><font color="#0000FF">(</font><font color="#330033">qs, </font><font color="#330033">"name"</font><font color="#0000FF">)</font><font color="#330033">, map:get</font><font color="#0000FF">(</font><font color="#330033">qs, </font><font color="#330033">"age) }) </font>
+</pre>
+
+<!-- ..\include\std\net\url.e -->
+
+<a name="_5299_urlparseaccessorconstants"></a><a name="urlparseaccessorconstants"></a><h3>8.40.2 Zugriffskonstanten f&uuml;r zerlegte URLs</h3>
+<p> Zur Verwendung mit dem Ergebnis von <a href="std_net_url.html#_5316_parse">parse</a>.</p>
+
+<!-- ..\include\std\net\url.e -->
+
+<a name="_5300_notes"></a><a name="notes"></a><h5>Hinweise:</h5>
+<p> Sind Hostname, Port, Pfad, Benutzername, Kennwort oder Abfragezeichenkette nicht Teil der URL, wird daf&uuml;r der ganzzahlige Wert null zur&uuml;ckgegeben.</p>
+
+<p> 
+<a name="urlurl_protocol"></a><a name="protocol"></a> </p>
+
+<!-- ..\include\std\net\url.e -->
+
+<a name="_5302_url_protocol"></a><a name="url_protocol"></a><h4>8.40.2.1 URL_PROTOCOL</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/net/url.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">url</font>
+<font color="#0000FF">public enum </font><font color="#330033">URL_PROTOCOL</font>
+</pre>
+
+<p>  Das Protokoll der URL</p>
+
+<p> 
+<a name="urlurl_hostname"></a><a name="hostname"></a> </p>
+
+<!-- ..\include\std\net\url.e -->
+
+<a name="_5304_url_hostname"></a><a name="url_hostname"></a><h4>8.40.2.2 URL_HOSTNAME</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/net/url.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">url</font>
+<font color="#0000FF">public enum </font><font color="#330033">URL_HOSTNAME</font>
+</pre>
+
+<p>  Der Hostname der URL</p>
+
+<p> 
+<a name="urlurl_port"></a><a name="port"></a> </p>
+
+<!-- ..\include\std\net\url.e -->
+
+<a name="_5306_url_port"></a><a name="url_port"></a><h4>8.40.2.3 URL_PORT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/net/url.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">url</font>
+<font color="#0000FF">public enum </font><font color="#330033">URL_PORT</font>
+</pre>
+
+<p>  Der TCP-Port, zu dem sich die URL verbindet</p>
+
+<p> 
+<a name="urlurl_path"></a><a name="path"></a> </p>
+
+<!-- ..\include\std\net\url.e -->
+
+<a name="_5308_url_path"></a><a name="url_path"></a><h4>8.40.2.4 URL_PATH</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/net/url.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">url</font>
+<font color="#0000FF">public enum </font><font color="#330033">URL_PATH</font>
+</pre>
+
+<p>  Der protokollspezifische Pfadname der URL</p>
+
+<p> 
+<a name="urlurl_user"></a><a name="user"></a> </p>
+
+<!-- ..\include\std\net\url.e -->
+
+<a name="_5310_url_user"></a><a name="url_user"></a><h4>8.40.2.5 URL_USER</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/net/url.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">url</font>
+<font color="#0000FF">public enum </font><font color="#330033">URL_USER</font>
+</pre>
+
+<p>  Der Benutzername der URL</p>
+
+<p> 
+<a name="urlurl_password"></a><a name="password"></a> </p>
+
+<!-- ..\include\std\net\url.e -->
+
+<a name="_5312_url_password"></a><a name="url_password"></a><h4>8.40.2.6 URL_PASSWORD</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/net/url.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">url</font>
+<font color="#0000FF">public enum </font><font color="#330033">URL_PASSWORD</font>
+</pre>
+
+<p>  Das Kennwort der URL</p>
+
+<p> 
+<a name="urlurl_query_string"></a><a name="query_string"></a> </p>
+
+<!-- ..\include\std\net\url.e -->
+
+<a name="_5314_url_query_string"></a><a name="url_query_string"></a><h4>8.40.2.7 URL_QUERY_STRING</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/net/url.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">url</font>
+<font color="#0000FF">public enum </font><font color="#330033">URL_QUERY_STRING</font>
+</pre>
+
+<p>  Die HTTP-Abfragezeichenkette</p>
+
+<p> 
+<a name="urlparse"></a> </p>
+
+<!-- ..\include\std\net\url.e -->
+
+<a name="_5316_parse"></a><a name="parse"></a><h4>8.40.2.8 parse</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/net/url.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">url</font>
+<font color="#0000FF">public function </font><font color="#330033">parse</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">url, </font><font color="#0000FF">integer </font><font color="#330033">querystring_also = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   Zerlegt eine URL und gibt ihre Bestandteile zur&uuml;ck.</p>
+
+<!-- ..\include\std\net\url.e -->
+
+<a name="_5317_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>url</tt>: Zu zerlegende URL
+</li><li><tt>querystring_also</tt>: Auch die Abfragezeichenkette in eine Map zerlegen?
+</li></ol>
+<!-- ..\include\std\net\url.e -->
+
+<a name="_5318_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine Sequenz aus mehreren Elementen: </p>
+<ol><li>Protokoll
+</li><li>Hostname
+</li><li>Port
+</li><li>Pfad
+</li><li>Benutzername
+</li><li>Kennwort
+</li><li>Abfragezeichenkette
+</li></ol>
+<p>Oder null, wenn die URL nicht zerlegt werden konnte.</p>
+
+<!-- ..\include\std\net\url.e -->
+
+<a name="_5319_notes"></a><a name="notes"></a><h5>Hinweise:</h5>
+<p> Sind Hostname, Port, Pfad, Benutzername, Kennwort oder Abfragezeichenkette nicht Teil der URL, wird daf&uuml;r der ganzzahlige Wert null zur&uuml;ckgegeben.</p>
+
+<!-- ..\include\std\net\url.e -->
+
+<a name="_5320_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">sequence </font><font color="#330033">parsed =</font>
+<font color="#330033">      parse</font><font color="#880033">(</font><font color="#330033">"http://user:pass@www.debian.org:80/index.html?name=John&amp;age=39"</font><font color="#880033">) </font>
+<font color="#FF0055">-- parsed is </font>
+<font color="#FF0055">-- {  </font>
+<font color="#FF0055">--     "http", </font>
+<font color="#FF0055">--     "www.debian.org", </font>
+<font color="#FF0055">--     80, </font>
+<font color="#FF0055">--     "/index.html", </font>
+<font color="#FF0055">--     "user", </font>
+<font color="#FF0055">--     "pass", </font>
+<font color="#FF0055">--     "name=John&amp;age=39" </font>
+<font color="#FF0055">-- } </font>
+</pre>
+
+<!-- ..\include\std\net\url.e -->
+
+<a name="_5321_urlencodinganddecoding"></a><a name="urlencodinganddecoding"></a><h3>8.40.3 URL-Kodierung und -Dekodierung</h3>
+<p> 
+<a name="urlencode"></a> </p>
+
+<!-- ..\include\std\net\url.e -->
+
+<a name="_5323_encode"></a><a name="encode"></a><h4>8.40.3.1 encode</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/net/url.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">url</font>
+<font color="#0000FF">public function </font><font color="#330033">encode</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">what, </font><font color="#0000FF">sequence </font><font color="#330033">spacecode = </font><font color="#330033">"+"</font><font color="#880033">)</font>
+</pre>
+
+<p>   Wandelt alle nicht alphanumerischen Zeichen einer Zeichenkette in ihre hexadezimale Darstellung mit Prozentzeichen um, Leerzeichen in Pluszeichen.</p>
+
+<!-- ..\include\std\net\url.e -->
+
+<a name="_5324_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>what</tt> : die zu kodierende Zeichenkette
+</li><li><tt>spacecode</tt> : was anstelle eines Leerzeichens eingef&uuml;gt wird
+</li></ol>
+<!-- ..\include\std\net\url.e -->
+
+<a name="_5325_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong>, die kodierte Zeichenkette.</p>
+
+<!-- ..\include\std\net\url.e -->
+
+<a name="_5326_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Vorgabe f&uuml;r <tt>spacecode</tt> ist <tt>+</tt>, da dies korrekter ist; manche Websites verlangen jedoch <tt>%20</tt> f&uuml;r Leerzeichen.</p>
+
+<!-- ..\include\std\net\url.e -->
+
+<a name="_5327_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">puts</font><font color="#880033">(</font><font color="#330033">1, encode</font><font color="#993333">(</font><font color="#330033">"Fred &amp; Ethel"</font><font color="#993333">)</font><font color="#880033">)</font>
+<font color="#FF0055">-- Prints "Fred+%26+Ethel" </font>
+</pre>
+
+<!-- ..\include\std\net\url.e -->
+
+<a name="_5328_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_net_url.html#_5330_decode">decode</a></p>
+
+<p> 
+<a name="urldecode"></a> </p>
+
+<!-- ..\include\std\net\url.e -->
+
+<a name="_5330_decode"></a><a name="decode"></a><h4>8.40.3.2 decode</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/net/url.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">url</font>
+<font color="#0000FF">public function </font><font color="#330033">decode</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">what</font><font color="#880033">)</font>
+</pre>
+
+<p>   Wandelt alle kodierten Zeichen in ihre dekodierten Entsprechungen um</p>
+
+<!-- ..\include\std\net\url.e -->
+
+<a name="_5331_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>what</tt>: der zu dekodierende Wert
+</li></ol>
+<!-- ..\include\std\net\url.e -->
+
+<a name="_5332_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine dekodierte Sequenz</p>
+
+<!-- ..\include\std\net\url.e -->
+
+<a name="_5333_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">puts</font><font color="#880033">(</font><font color="#330033">1, decode</font><font color="#993333">(</font><font color="#330033">"Fred+%26+Ethel"</font><font color="#993333">)</font><font color="#880033">)</font>
+<font color="#FF0055">-- Prints "Fred &amp; Ethel" </font>
+</pre>
+
+<!-- ..\include\std\net\url.e -->
+
+<a name="_5334_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_net_url.html#_5323_encode">encode</a></p>
+
+<p> 
+<!-- ..\include\std\dll.e -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_net_http.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Nach oben</a></td>
+									<td><a href="std_dll.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Mitgelieferte Werkzeuge</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_net_http.html">8.39 HTTP-Client</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="apiref.html">8 API-Referenz</a>
+									</td>
+									<td width="20%">
+										<a href="std_dll.html">8.41 Dynamisches Einbinden von externem Code</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Versionshinweise</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

@@ -1,0 +1,796 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="fr">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria&nbsp;: le manuel</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			recherche par nom de <b>routine</b> ou de <b>constante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_utils.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Haut</a></td>
+									<td><a href="std_get.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Outils fournis</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_utils.html">8.12 Utilitaires</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="apiref.html">8 R&eacute;f&eacute;rence de l'API</a>
+									</td>
+									<td width="20%">
+										<a href="std_get.html">8.14 Routines de saisie</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notes de version</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2134_datatypeconversion"></a><a name="datatypeconversion"></a><h2>8.13 Conversion de types de donn&eacute;es</h2>
+<p> <div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="std_convert.html#_2134_datatypeconversion">8.13 Conversion de types de donn&eacute;es</a></div>
+<div class="toc_3"><a href="std_convert.html#_2135_routines">8.13.1 Routines</a></div>
+<div class="toc_4"><a href="std_convert.html#_2137_int_to_bytes">8.13.1.1 int_to_bytes</a></div>
+<div class="toc_4"><a href="std_convert.html#_2147_bytes_to_int">8.13.1.2 bytes_to_int</a></div>
+<div class="toc_4"><a href="std_convert.html#_2154_int_to_bits">8.13.1.3 int_to_bits</a></div>
+<div class="toc_4"><a href="std_convert.html#_2161_bits_to_int">8.13.1.4 bits_to_int</a></div>
+<div class="toc_4"><a href="std_convert.html#_2168_atom_to_float64">8.13.1.5 atom_to_float64</a></div>
+<div class="toc_4"><a href="std_convert.html#_2175_atom_to_float80">8.13.1.6 atom_to_float80</a></div>
+<div class="toc_4"><a href="std_convert.html#_2177_float80_to_atom">8.13.1.7 float80_to_atom</a></div>
+<div class="toc_4"><a href="std_convert.html#_2179_atom_to_float32">8.13.1.8 atom_to_float32</a></div>
+<div class="toc_4"><a href="std_convert.html#_2186_float64_to_atom">8.13.1.9 float64_to_atom</a></div>
+<div class="toc_4"><a href="std_convert.html#_2193_float32_to_atom">8.13.1.10 float32_to_atom</a></div>
+<div class="toc_4"><a href="std_convert.html#_2200_hex_text">8.13.1.11 hex_text</a></div>
+<div class="toc_4"><a href="std_convert.html#_2207_set_decimal_mark">8.13.1.12 set_decimal_mark</a></div>
+<div class="toc_4"><a href="std_convert.html#_2213_to_number">8.13.1.13 to_number</a></div>
+<div class="toc_4"><a href="std_convert.html#_2219_to_integer">8.13.1.14 to_integer</a></div>
+<div class="toc_4"><a href="std_convert.html#_2225_to_string">8.13.1.15 to_string</a></div>
+</div>
+</div>
+</p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2135_routines"></a><a name="routines"></a><h3>8.13.1 Routines</h3>
+<p> 
+<a name="convertint_to_bytes"></a><a name="to_bytes"></a> </p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2137_int_to_bytes"></a><a name="int_to_bytes"></a><h4>8.13.1.1 int_to_bytes</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/convert.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">convert</font>
+<font color="#0000FF">public function </font><font color="#330033">int_to_bytes</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">x, </font><font color="#0000FF">integer </font><font color="#330033">size = 4</font><font color="#880033">)</font>
+</pre>
+
+<p>   convertit un atome repr&eacute;sentant un entier en une s&eacute;quence de 4 octets.</p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2138_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>x</tt>&nbsp;: un atome, la valeur &agrave; convertir.
+</li></ol>
+<!-- ..\include\std\convert.e -->
+
+<a name="_2139_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Une <strong>s&eacute;quence</strong> de 4 octets, l'octet de poids faible en premier.</p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2140_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> M&ecirc;me si l'atome ne tient pas dans un entier de 32 bits, le r&eacute;sultat peut &ecirc;tre utilisable&nbsp;: </p>
+<ul><li>S'il y a une partie fractionnaire, le premier &eacute;l&eacute;ment renvoy&eacute; la porte. Si vous &eacute;crivez la s&eacute;quence en RAM avec poke, elle est de toute fa&ccedil;on abandonn&eacute;e.
+</li><li>Si <tt>x</tt> est simplement trop grand, les trois premiers octets restent corrects, et le 4e &eacute;l&eacute;ment vaut <tt>floor(x/power(2,24))</tt>. Si celui-ci ne tient pas sur un octet, il peut &ecirc;tre tronqu&eacute;, mais en g&eacute;n&eacute;ral sans erreur.
+</li></ul>
+<p>L'entier peut &ecirc;tre n&eacute;gatif. Des valeurs d'octets n&eacute;gatives sont alors renvoy&eacute;es, mais une fois &eacute;crites en m&eacute;moire, vous obtenez la repr&eacute;sentation correcte (compl&eacute;ment &agrave; deux) pour les 386 et suivants.</p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2141_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/convert.e</font>
+<font color="#0000FF">sequence </font><font color="#330033">s = int_to_bytes</font><font color="#880033">(</font><font color="#330033">999</font><font color="#880033">) </font>
+<font color="#330033">?s </font>
+</pre>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2142_result"></a><a name="result"></a><h5>R&eacute;sultat&nbsp;:</h5>
+<p> {231, 3, 0, 0}</p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2143_example2"></a><a name="example2"></a><h5>Exemple 2&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/convert.e</font>
+<font color="#0000FF">sequence </font><font color="#330033">s = int_to_bytes</font><font color="#880033">(</font><font color="#330033">-999</font><font color="#880033">) </font>
+<font color="#330033">?s </font>
+</pre>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2144_result"></a><a name="result"></a><h5>R&eacute;sultat&nbsp;:</h5>
+<p> {-231, -4, -1, -1}</p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2145_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_convert.html#_2147_bytes_to_int">bytes_to_int</a>, <a href="std_convert.html#_2154_int_to_bits">int_to_bits</a>, <a href="std_convert.html#_2168_atom_to_float64">atom_to_float64</a>, <a href="std_machine.html#_5697_poke4">poke4</a></p>
+
+<p> 
+<a name="convertbytes_to_int"></a><a name="to_int"></a> </p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2147_bytes_to_int"></a><a name="bytes_to_int"></a><h4>8.13.1.2 bytes_to_int</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/convert.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">convert</font>
+<font color="#0000FF">public function </font><font color="#330033">bytes_to_int</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">s</font><font color="#880033">)</font>
+</pre>
+
+<p>   convertit une s&eacute;quence d'au plus 4 octets en atome.</p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2148_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>s</tt>&nbsp;: la s&eacute;quence &agrave; convertir
+</li></ol>
+<!-- ..\include\std\convert.e -->
+
+<a name="_2149_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>atome</strong>, la valeur des octets de <tt>s</tt> mis bout &agrave; bout.</p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2150_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Effectue l'op&eacute;ration inverse de <a href="std_convert.html#_2137_int_to_bytes">int_to_bytes</a></p>
+
+<p> Un atome est renvoy&eacute;, car la valeur convertie peut d&eacute;passer ce qui tient dans un entier Euphoria.</p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2151_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">atom </font><font color="#330033">int32</font>
+
+<font color="#330033">int32 = bytes_to_int</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">37,1,0,0</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#FF0055">-- int32 is 37 + 256*1 = 293 </font>
+</pre>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2152_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_convert.html#_2161_bits_to_int">bits_to_int</a>, <a href="std_convert.html#_2186_float64_to_atom">float64_to_atom</a>, <a href="std_convert.html#_2137_int_to_bytes">int_to_bytes</a>, <a href="std_machine.html#_5595_peek">peek</a>, <a href="std_machine.html#_5627_peek4s">peek4s</a>, <a href="std_machine.html#_5643_peek4u">peek4u</a>, <a href="std_machine.html#_5697_poke4">poke4</a></p>
+
+<p> 
+<a name="convertint_to_bits"></a><a name="to_bits"></a> </p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2154_int_to_bits"></a><a name="int_to_bits"></a><h4>8.13.1.3 int_to_bits</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/convert.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">convert</font>
+<font color="#0000FF">public function </font><font color="#330033">int_to_bits</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">x, </font><font color="#0000FF">integer </font><font color="#330033">nbits = 32</font><font color="#880033">)</font>
+</pre>
+
+<p>   extrait les bits de poids faible d'un entier.</p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2155_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>x</tt>&nbsp;: l'atome &agrave; convertir
+</li><li><tt>nbits</tt>&nbsp;: le nombre de bits voulu. 32 par d&eacute;faut.
+</li></ol>
+<!-- ..\include\std\convert.e -->
+
+<a name="_2156_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Une <strong>s&eacute;quence</strong> de longueur <tt>nbits</tt>, compos&eacute;e de 1 et de 0.</p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2157_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> <tt>x</tt> ne devrait pas avoir de partie fractionnaire. Sinon, le premier &laquo;&nbsp;bit&nbsp;&raquo; est un atome entre 0 et 2.</p>
+
+<p> Les bits sont renvoy&eacute;s en commen&ccedil;ant par le poids faible.</p>
+
+<p> Pour les nombres n&eacute;gatifs, la repr&eacute;sentation en compl&eacute;ment &agrave; deux est renvoy&eacute;e.</p>
+
+<p> Des op&eacute;rateurs comme l'indexation, les tranches, and, or, xor et not s'appliquent &agrave; des s&eacute;quences de bits enti&egrave;res. D&eacute;calages et rotations de bits sont faciles &agrave; r&eacute;aliser.</p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2158_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/convert.e</font>
+<font color="#0000FF">sequence </font><font color="#330033">s = int_to_bits</font><font color="#880033">(</font><font color="#330033">177, 8</font><font color="#880033">) </font>
+<font color="#FF0055">-- s is {1,0,0,0,1,1,0,1} -- "reverse" order </font>
+</pre>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2159_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_convert.html#_2161_bits_to_int">bits_to_int</a>, <a href="std_convert.html#_2137_int_to_bytes">int_to_bytes</a>, <a href="lang_def.html#_91_relationaloperators">Op&eacute;rateurs relationnels</a>, <a href="lang_def.html#_94_operationsonsequences">op&eacute;rations sur les s&eacute;quences</a></p>
+
+<p> 
+<a name="convertbits_to_int"></a><a name="to_int"></a> </p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2161_bits_to_int"></a><a name="bits_to_int"></a><h4>8.13.1.4 bits_to_int</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/convert.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">convert</font>
+<font color="#0000FF">public function </font><font color="#330033">bits_to_int</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">bits</font><font color="#880033">)</font>
+</pre>
+
+<p>   convertit une s&eacute;quence de bits en un atome sans partie fractionnaire.</p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2162_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>bits</tt>&nbsp;: la s&eacute;quence &agrave; convertir.
+</li></ol>
+<!-- ..\include\std\convert.e -->
+
+<a name="_2163_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>atome</strong> positif dont la repr&eacute;sentation machine &eacute;tait donn&eacute;e par <tt>bits</tt>.</p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2164_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Un &eacute;l&eacute;ment de <tt>bits</tt> peut &ecirc;tre n'importe quel atome. Non nul, il compte pour 1, sinon pour 0.</p>
+
+<p> Les premiers &eacute;l&eacute;ments de <tt>bits</tt> repr&eacute;sentent les bits de poids faible de la valeur renvoy&eacute;e. Seuls les 52 derniers bits comptent, car le mat&eacute;riel d'un PC ne peut pas contenir d'entier plus long.</p>
+
+<p> Si vous affichez s, les bits apparaissent dans l'ordre &laquo;&nbsp;inverse&nbsp;&raquo;, mais il est commode que des indices croissants donnent acc&egrave;s &agrave; des bits de poids croissant.</p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2165_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">a = bits_to_int</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1,1,1,0,1</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#FF0055">-- a is 23 (binary 10111) </font>
+</pre>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2166_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_convert.html#_2147_bytes_to_int">bytes_to_int</a>, <a href="std_convert.html#_2154_int_to_bits">int_to_bits</a>, <a href="lang_def.html#_94_operationsonsequences">op&eacute;rations sur les s&eacute;quences</a></p>
+
+<p> 
+<a name="convertatom_to_float64"></a><a name="to_float64"></a> </p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2168_atom_to_float64"></a><a name="atom_to_float64"></a><h4>8.13.1.5 atom_to_float64</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/convert.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">convert</font>
+<font color="#0000FF">public function </font><font color="#330033">atom_to_float64</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">a</font><font color="#880033">)</font>
+</pre>
+
+<p>   convertit un atome en une s&eacute;quence de 8 octets au format IEEE 64 bits.</p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2169_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>a</tt>&nbsp;: l'atome &agrave; convertir&nbsp;:
+</li></ol>
+<!-- ..\include\std\convert.e -->
+
+<a name="_2170_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Une <strong>s&eacute;quence</strong> de 8 octets, que l'on peut &eacute;crire en m&eacute;moire avec poke pour repr&eacute;senter <tt>a</tt>.</p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2171_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Tous les atomes Euphoria sont repr&eacute;sentables comme nombres &agrave; virgule flottante IEEE de 64 bits&nbsp;; tout atome se convertit donc &agrave; ce format sans perte de pr&eacute;cision.</p>
+
+<p> Les valeurs enti&egrave;res sont aussi converties au format &agrave; virgule flottante de 64 bits.</p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2172_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/convert.e</font>
+<font color="#0000FF">sequence </font><font color="#330033">bytes = atom_to_float64</font><font color="#880033">( </font><font color="#330033">3.14159265359 </font><font color="#880033">) </font>
+<font color="#330033">? bytes </font>
+<font color="#0000FF">atom </font><font color="#330033">pi = float64_to_atom</font><font color="#880033">( </font><font color="#330033">bytes </font><font color="#880033">) </font>
+<font color="#330033">? pi </font>
+
+<font color="#330033">Result: </font>
+
+<font color="#880033">{</font><font color="#330033">234,46,68,84,251,33,9,64</font><font color="#880033">} </font>
+<font color="#330033">3.141592654 </font>
+</pre>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2173_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_convert.html#_2186_float64_to_atom">float64_to_atom</a>, <a href="std_convert.html#_2137_int_to_bytes">int_to_bytes</a>, <a href="std_convert.html#_2179_atom_to_float32">atom_to_float32</a></p>
+
+<p> 
+<a name="convertatom_to_float80"></a><a name="to_float80"></a> </p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2175_atom_to_float80"></a><a name="atom_to_float80"></a><h4>8.13.1.6 atom_to_float80</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/convert.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">convert</font>
+<font color="#0000FF">public function </font><font color="#330033">atom_to_float80</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">a</font><font color="#880033">)</font>
+</pre>
+
+<p> 
+<a name="convertfloat80_to_atom"></a><a name="to_atom"></a> </p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2177_float80_to_atom"></a><a name="float80_to_atom"></a><h4>8.13.1.7 float80_to_atom</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/convert.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">convert</font>
+<font color="#0000FF">public function </font><font color="#330033">float80_to_atom</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">bytes</font><font color="#880033">)</font>
+</pre>
+
+<p> 
+<a name="convertatom_to_float32"></a><a name="to_float32"></a> </p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2179_atom_to_float32"></a><a name="atom_to_float32"></a><h4>8.13.1.8 atom_to_float32</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/convert.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">convert</font>
+<font color="#0000FF">public function </font><font color="#330033">atom_to_float32</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">a</font><font color="#880033">)</font>
+</pre>
+
+<p>   convertit un atome en une s&eacute;quence de 4 octets au format IEEE 32 bits.</p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2180_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>a</tt>&nbsp;: l'atome &agrave; convertir&nbsp;:
+</li></ol>
+<!-- ..\include\std\convert.e -->
+
+<a name="_2181_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Une <strong>s&eacute;quence</strong> de 4 octets, que l'on peut &eacute;crire en m&eacute;moire avec poke pour repr&eacute;senter <tt>a</tt>.</p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2182_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Les atomes Euphoria peuvent &ecirc;tre des nombres IEEE de 64 bits&nbsp;; la conversion en 32 bits peut donc perdre en pr&eacute;cision (7 chiffres significatifs au lieu de 16). L'&eacute;tendue des exposants est bien plus grande en 64 bits (10 puissance 308 contre 10 puissance 38)&nbsp;; certains atomes sont trop grands ou trop petits pour 32 bits. Vous obtenez alors l'une des valeurs sp&eacute;ciales <tt>inf</tt> ou <tt>-inf</tt> (infini ou -infini). Pour l'&eacute;viter, utilisez <a href="std_convert.html#_2168_atom_to_float64">atom_to_float64</a>.</p>
+
+<p> Les valeurs enti&egrave;res sont aussi converties au format &agrave; virgule flottante de 32 bits.</p>
+
+<p> Sur les ordinateurs modernes, les calculs en 64 bits ne sont pas plus lents qu'en 32 bits. En interne, le PC les stocke de toute fa&ccedil;on dans des registres de 80 bits. Euphoria ne prend pas en charge ces &laquo;&nbsp;long double&nbsp;&raquo;, et tous les compilateurs C non plus.</p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2183_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/convert.e</font>
+<font color="#0000FF">sequence </font><font color="#330033">bytes = atom_to_float32</font><font color="#880033">( </font><font color="#330033">3.14159265359 </font><font color="#880033">) </font>
+<font color="#330033">? bytes </font>
+<font color="#0000FF">atom </font><font color="#330033">pi = float32_to_atom</font><font color="#880033">( </font><font color="#330033">bytes </font><font color="#880033">) </font>
+<font color="#330033">? pi </font>
+
+<font color="#330033">Result: </font>
+
+<font color="#880033">{</font><font color="#330033">219,15,73,64</font><font color="#880033">} </font>
+<font color="#330033">3.141592741 </font>
+</pre>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2184_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_convert.html#_2193_float32_to_atom">float32_to_atom</a>, <a href="std_convert.html#_2137_int_to_bytes">int_to_bytes</a>, <a href="std_convert.html#_2168_atom_to_float64">atom_to_float64</a></p>
+
+<p> 
+<a name="convertfloat64_to_atom"></a><a name="to_atom"></a> </p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2186_float64_to_atom"></a><a name="float64_to_atom"></a><h4>8.13.1.9 float64_to_atom</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/convert.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">convert</font>
+<font color="#0000FF">public function </font><font color="#330033">float64_to_atom</font><font color="#880033">(</font><font color="#330033">sequence_8 ieee64</font><font color="#880033">)</font>
+</pre>
+
+<p>   convertit une s&eacute;quence de 8 octets au format IEEE 64 bits en atome.</p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2187_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>ieee64</tt>&nbsp;: la s&eacute;quence &agrave; convertir.
+</li></ol>
+<!-- ..\include\std\convert.e -->
+
+<a name="_2188_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>atome</strong>, la valeur que verrait la FPU en lisant <tt>ieee64</tt> en RAM.</p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2189_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Tout nombre &agrave; virgule flottante IEEE de 64 bits peut &ecirc;tre converti en atome.</p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2190_example"></a><a name="example"></a><h5>Exemple&nbsp;:</h5>
+<p> Voir l'exemple de <a href="std_convert.html#_2168_atom_to_float64">atom_to_float64</a>.</p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2191_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_convert.html#_2193_float32_to_atom">float32_to_atom</a>, <a href="std_convert.html#_2147_bytes_to_int">bytes_to_int</a>, <a href="std_convert.html#_2168_atom_to_float64">atom_to_float64</a></p>
+
+<p> 
+<a name="convertfloat32_to_atom"></a><a name="to_atom"></a> </p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2193_float32_to_atom"></a><a name="float32_to_atom"></a><h4>8.13.1.10 float32_to_atom</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/convert.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">convert</font>
+<font color="#0000FF">public function </font><font color="#330033">float32_to_atom</font><font color="#880033">(</font><font color="#330033">sequence_4 ieee32</font><font color="#880033">)</font>
+</pre>
+
+<p>   convertit une s&eacute;quence de 4 octets au format IEEE 32 bits en atome.</p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2194_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>ieee32</tt>&nbsp;: la s&eacute;quence &agrave; convertir.
+</li></ol>
+<!-- ..\include\std\convert.e -->
+
+<a name="_2195_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>atome</strong>, la valeur que verrait la FPU en lisant <tt>ieee64</tt> en RAM.</p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2196_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Tout nombre &agrave; virgule flottante IEEE de 32 bits peut &ecirc;tre converti en atome.</p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2197_example"></a><a name="example"></a><h5>Exemple&nbsp;:</h5>
+<p> Voir l'exemple de <a href="std_convert.html#_2179_atom_to_float32">atom_to_float32</a></p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2198_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_convert.html#_2186_float64_to_atom">float64_to_atom</a>, <a href="std_convert.html#_2147_bytes_to_int">bytes_to_int</a>, <a href="std_convert.html#_2179_atom_to_float32">atom_to_float32</a></p>
+
+<p> 
+<a name="converthex_text"></a><a name="text"></a> </p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2200_hex_text"></a><a name="hex_text"></a><h4>8.13.1.11 hex_text</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/convert.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">convert</font>
+<font color="#0000FF">public function </font><font color="#330033">hex_text</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">text</font><font color="#880033">)</font>
+</pre>
+
+<p>   convertit la repr&eacute;sentation textuelle d'un nombre hexad&eacute;cimal en atome.</p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2201_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>text</tt>&nbsp;: le texte &agrave; convertir.
+</li></ol>
+<!-- ..\include\std\convert.e -->
+
+<a name="_2202_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>atome</strong>, l'&eacute;quivalent num&eacute;rique de <tt>text</tt></p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2203_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5><ul><li>Le texte peut commencer par <tt>'#'</tt>, qui est ignor&eacute;.
+</li><li>Le texte peut contenir un nombre quelconque de soulignements, tous ignor&eacute;s.
+</li><li>Le texte peut commencer par un <tt>'-'</tt>, indiquant un nombre n&eacute;gatif.
+</li><li>Le texte peut contenir un nombre quelconque de soulignements, tous ignor&eacute;s.
+</li><li>Tout autre caract&egrave;re arr&ecirc;te l'analyse, et la valeur obtenue jusque-l&agrave; est renvoy&eacute;e.
+</li></ul>
+<!-- ..\include\std\convert.e -->
+
+<a name="_2204_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/convert.e</font>
+<font color="#0000FF">include </font><font color="#330033">std/console.e </font>
+<font color="#0000FF">atom </font><font color="#330033">h1 = hex_text</font><font color="#880033">(</font><font color="#330033">"-#3_4FA.00E_1BD"</font><font color="#880033">) </font>
+<font color="#330033">?h1 </font>
+<font color="#330033">display</font><font color="#880033">(</font><font color="#330033">"h1 is:[]"</font><font color="#330033">,h1</font><font color="#880033">) </font>
+<font color="#0000FF">atom </font><font color="#330033">h2 = hex_text</font><font color="#880033">(</font><font color="#330033">"DEAD_BEEF"</font><font color="#880033">) </font>
+<font color="#330033">?h2 </font>
+<font color="#330033">display</font><font color="#880033">(</font><font color="#330033">"h2 is:[]"</font><font color="#330033">,h2</font><font color="#880033">) </font>
+ 
+<font color="#330033">Results: </font>
+
+<font color="#330033">-13562.00344 </font>
+<font color="#330033">H1 is:-13562.0034444928 </font>
+<font color="#330033">3735928559 </font>
+<font color="#330033">H2 is:3735928559 </font>
+</pre>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2205_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_get.html#_2256_value">value</a></p>
+
+<p> 
+<a name="convertset_decimal_mark"></a><a name="decimal_mark"></a> </p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2207_set_decimal_mark"></a><a name="set_decimal_mark"></a><h4>8.13.1.12 set_decimal_mark</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/convert.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">convert</font>
+<font color="#0000FF">public function </font><font color="#330033">set_decimal_mark</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">new_mark</font><font color="#880033">)</font>
+</pre>
+
+<p>   donne, et &eacute;ventuellement d&eacute;finit, le s&eacute;parateur d&eacute;cimal utilis&eacute; par <a href="std_convert.html#_2213_to_number">to_number</a>.</p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2208_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>new_mark</tt>&nbsp;: un entier&nbsp;: une virgule (,), un point (.) ou tout autre entier.
+</li></ol>
+<!-- ..\include\std\convert.e -->
+
+<a name="_2209_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>entier</strong>, la valeur en vigueur avant le changement par <tt>new_mark</tt>.</p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2210_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5><ul><li>Si <tt>new_mark</tt> est un <em>point</em>, <tt>to_number</tt> interpr&egrave;te un point <tt>(.)</tt> comme s&eacute;parateur d&eacute;cimal. La valeur ant&eacute;rieure est renvoy&eacute;e.
+</li><li>Si <tt>new_mark</tt> est une <em>virgule</em>, <tt>to_number</tt> interpr&egrave;te une virgule <tt>(,)</tt> comme s&eacute;parateur d&eacute;cimal. La valeur ant&eacute;rieure est renvoy&eacute;e.
+</li><li>Toute autre valeur laisse le r&eacute;glage inchang&eacute; et renvoie simplement la valeur actuelle.
+</li><li>Le s&eacute;parateur d&eacute;cimal initial est un point.
+</li></ul>
+<!-- ..\include\std\convert.e -->
+
+<a name="_2211_example"></a><a name="example"></a><h5>Exemple&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/convert.e</font>
+<font color="#0000FF">atom </font><font color="#330033">n1 = to_number</font><font color="#880033">(</font><font color="#330033">"12,345.95"</font><font color="#880033">)   </font>
+<font color="#330033">? n1   </font>
+<font color="#330033">set_decimal_mark</font><font color="#880033">(</font><font color="#330033">','</font><font color="#880033">)   </font>
+<font color="#0000FF">atom </font><font color="#330033">n2 = to_number</font><font color="#880033">(</font><font color="#330033">"12.345,95"</font><font color="#880033">)   </font>
+<font color="#330033">? n2  </font>
+
+<font color="#330033">Result: </font>
+
+<font color="#330033">12345.95 </font>
+<font color="#330033">12345.95 </font>
+</pre>
+
+<p> 
+<a name="convertto_number"></a><a name="number"></a> </p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2213_to_number"></a><a name="to_number"></a><h4>8.13.1.13 to_number</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/convert.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">convert</font>
+<font color="#0000FF">public function </font><font color="#330033">to_number</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">text_in, </font><font color="#0000FF">integer </font><font color="#330033">return_bad_pos = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   convertit le texte en nombre.</p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2214_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>text_in</tt>&nbsp;: une cha&icirc;ne contenant la repr&eacute;sentation textuelle d'un nombre.
+</li><li><tt>return_bad_pos</tt>&nbsp;: un entier.<ul><li>0 (par d&eacute;faut)&nbsp;: un nombre fond&eacute; sur le texte est renvoy&eacute;, mais <strong>pas</strong> la position de <tt>text_in</tt> ayant caus&eacute; une conversion incompl&egrave;te.
+</li><li>-1 pour <tt>return_bad_pos</tt>&nbsp;: si la conversion de <tt>text_in</tt> est compl&egrave;te, le nombre est renvoy&eacute;&nbsp;; sinon, une s&eacute;quence d'un &eacute;l&eacute;ment contenant la position de <tt>text_in</tt> o&ugrave; elle s'est arr&ecirc;t&eacute;e.
+</li><li>Toute autre valeur non nulle&nbsp;: la valeur convertie jusqu'&agrave; l'&eacute;chec &eacute;ventuel et la position de <tt>text_in</tt> en cause sont renvoy&eacute;es. Si cette position est 0, il n'y a pas eu d'&eacute;chec.
+</li></ul>
+</li></ol>
+<!-- ..\include\std\convert.e -->
+
+<a name="_2215_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5><ul><li>un <strong>atome</strong>, si <tt>return_bad_pos</tt> est z&eacute;ro&nbsp;: le nombre repr&eacute;sent&eacute; par <tt>text_in</tt>. Si <tt>text_in</tt> contient des caract&egrave;res invalides, z&eacute;ro est renvoy&eacute;.<br />
+
+</li><li>une <strong>s&eacute;quence</strong>, si <tt>return_bad_pos</tt> est non nul. Si <tt>return_bad_pos</tt> vaut -1, elle a 1 &eacute;l&eacute;ment, l'endroit de <tt>text_in</tt> o&ugrave; la conversion s'est arr&ecirc;t&eacute;e. Sinon, elle a 2 &eacute;l&eacute;ments&nbsp;: le nombre repr&eacute;sent&eacute; par <tt>text_in</tt>, et 0 ou la position de <tt>text_in</tt> o&ugrave; la conversion s'est arr&ecirc;t&eacute;e.
+</li></ul>
+<!-- ..\include\std\convert.e -->
+
+<a name="_2216_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5><ol><li>Les valeurs <strong>hexad&eacute;cimales</strong> sont pr&eacute;c&eacute;d&eacute;es de &laquo;&nbsp;#&nbsp;&raquo;, les <strong>octales</strong> de &laquo;&nbsp;@&nbsp;&raquo; et les <strong>binaires</strong> de &laquo;&nbsp;!&nbsp;&raquo;. Pour l'hexad&eacute;cimal, la casse des chiffres 'A' - 'F' est indiff&eacute;rente. Un s&eacute;parateur d&eacute;cimal dans le nombre est interpr&eacute;t&eacute; dans la base correspondante.
+</li><li>Les soulignements et s&eacute;parateurs de milliers dans le nombre sont ignor&eacute;s. Ils am&eacute;liorent la lisibilit&eacute; des grands nombres. Le s&eacute;parateur de milliers est &laquo;&nbsp;,&nbsp;&raquo; si le s&eacute;parateur d&eacute;cimal est &laquo;&nbsp;.&nbsp;&raquo; (par d&eacute;faut), ou &laquo;&nbsp;.&nbsp;&raquo; si le s&eacute;parateur d&eacute;cimal est &laquo;&nbsp;,&nbsp;&raquo;. <a href="std_convert.html#_2207_set_decimal_mark">set_decimal_mark</a>() permet de le consulter et de le d&eacute;finir.
+</li><li>Un seul signe est permis au d&eacute;but ou &agrave; la fin, moins (-) ou plus (+).
+</li><li>Un ou plusieurs signes pour cent cons&eacute;cutifs sont permis &agrave; la fin. Le premier divise la valeur par 100, chacun des suivants encore par 10. Ainsi, <tt>3845%</tt> donne <tt>(3845 / 100) ==&gt; 38.45</tt>, et <tt>3845%%</tt> donne <tt>(3845 / 1000) ==&gt; 3.845</tt>.
+</li><li>Un seul symbole mon&eacute;taire est permis avant le premier chiffre ou apr&egrave;s le dernier. C'est l'un des caract&egrave;res de la cha&icirc;ne&nbsp;: "$&pound;&curren;&yen;".
+</li><li>Un nombre quelconque de caract&egrave;res blancs est permis avant le premier chiffre et apr&egrave;s le dernier.
+</li><li>Les symboles de monnaie, de signe et de base peuvent &ecirc;tre dans n'importe quel ordre. <tt>"$ -21.10"</tt> &eacute;quivaut donc &agrave; <tt>" -$21.10 "</tt>, ainsi qu'&agrave; <tt>"21.10$-"</tt>, etc.
+</li><li>Cette fonction peut aussi renvoyer des informations sur les nombres invalides. Si <tt>return_bad_pos</tt> n'est pas z&eacute;ro, une s&eacute;quence de deux &eacute;l&eacute;ments est renvoy&eacute;e&nbsp;: la valeur convertie et la position du texte o&ugrave; la conversion s'est arr&ecirc;t&eacute;e. Sans erreur, le second &eacute;l&eacute;ment est z&eacute;ro.
+</li><li>En convertissant des nombres &agrave; virgule flottante en atomes, sachez que beaucoup ne peuvent pas &ecirc;tre convertis exactement, &agrave; cause des limites du format IEEE de 64 bits.
+</li></ol>
+<!-- ..\include\std\convert.e -->
+
+<a name="_2217_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/convert.e</font>
+<font color="#0000FF">object </font><font color="#330033">val </font>
+<font color="#330033">val = to_number</font><font color="#880033">(</font><font color="#330033">"12.34"</font><font color="#880033">)      </font><font color="#FF0055">---&gt; 12.34 -- No errors and no error return needed. </font>
+<font color="#330033">val = to_number</font><font color="#880033">(</font><font color="#330033">"12.34"</font><font color="#330033">, 1</font><font color="#880033">)   </font><font color="#FF0055">---&gt; {12.34, 0} -- No errors. </font>
+<font color="#330033">val = to_number</font><font color="#880033">(</font><font color="#330033">"12.34"</font><font color="#330033">, -1</font><font color="#880033">)  </font><font color="#FF0055">---&gt; 12.34 -- No errors. </font>
+<font color="#330033">val = to_number</font><font color="#880033">(</font><font color="#330033">"12.34a"</font><font color="#330033">, 1</font><font color="#880033">)  </font><font color="#FF0055">---&gt; {12.34, 6} -- Error at position 6 </font>
+<font color="#330033">val = to_number</font><font color="#880033">(</font><font color="#330033">"12.34a"</font><font color="#330033">, -1</font><font color="#880033">) </font><font color="#FF0055">---&gt; {6} -- Error at position 6 </font>
+<font color="#330033">val = to_number</font><font color="#880033">(</font><font color="#330033">"12.34a"</font><font color="#880033">)     </font><font color="#FF0055">---&gt; 0 because its not a valid number </font>
+
+<font color="#330033">val = to_number</font><font color="#880033">(</font><font color="#330033">"#f80c"</font><font color="#880033">)        </font><font color="#FF0055">--&gt; 63500 </font>
+<font color="#330033">val = to_number</font><font color="#880033">(</font><font color="#330033">"#f80c.7aa"</font><font color="#880033">)    </font><font color="#FF0055">--&gt; 63500.47900390625 </font>
+<font color="#330033">val = to_number</font><font color="#880033">(</font><font color="#330033">"@1703"</font><font color="#880033">)        </font><font color="#FF0055">--&gt; 963 </font>
+<font color="#330033">val = to_number</font><font color="#880033">(</font><font color="#330033">"!101101"</font><font color="#880033">)      </font><font color="#FF0055">--&gt; 45 </font>
+<font color="#330033">val = to_number</font><font color="#880033">(</font><font color="#330033">"12_583_891"</font><font color="#880033">)   </font><font color="#FF0055">--&gt; 12583891 </font>
+<font color="#330033">val = to_number</font><font color="#880033">(</font><font color="#330033">"12_583_891%"</font><font color="#880033">)  </font><font color="#FF0055">--&gt; 125838.91 </font>
+<font color="#330033">val = to_number</font><font color="#880033">(</font><font color="#330033">"12,583,891%%"</font><font color="#880033">) </font><font color="#FF0055">--&gt; 12583.891 </font>
+</pre>
+
+<p> 
+<a name="convertto_integer"></a><a name="integer"></a> </p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2219_to_integer"></a><a name="to_integer"></a><h4>8.13.1.14 to_integer</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/convert.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">convert</font>
+<font color="#0000FF">public function </font><font color="#330033">to_integer</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">data_in, </font><font color="#0000FF">integer </font><font color="#330033">def_value = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   convertit un objet en entier.</p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2220_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>data_in</tt>&nbsp;: un objet Euphoria quelconque.
+</li><li><tt>def_value</tt>&nbsp;: un entier, renvoy&eacute; si <tt>data_in</tt> ne peut pas &ecirc;tre converti en entier. Z&eacute;ro par d&eacute;faut.
+</li></ol>
+<!-- ..\include\std\convert.e -->
+
+<a name="_2221_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>entier</strong>, la forme enti&egrave;re de <tt>data_in</tt>, ou <tt>def_value</tt> s'il n'en a pas.</p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2222_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> La valeur renvoy&eacute;e est garantie &ecirc;tre un entier Euphoria valide.</p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2223_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/convert.e</font>
+<font color="#330033">? to_integer</font><font color="#880033">(</font><font color="#330033">12</font><font color="#880033">)            </font><font color="#FF0055">--&gt; 12 </font>
+<font color="#330033">? to_integer</font><font color="#880033">(</font><font color="#330033">12.4</font><font color="#880033">)          </font><font color="#FF0055">--&gt; 12 </font>
+<font color="#330033">? to_integer</font><font color="#880033">(</font><font color="#330033">"12"</font><font color="#880033">)          </font><font color="#FF0055">--&gt; 12 </font>
+<font color="#330033">? to_integer</font><font color="#880033">(</font><font color="#330033">"12.9"</font><font color="#880033">)        </font><font color="#FF0055">--&gt; 12 </font>
+
+<font color="#330033">? to_integer</font><font color="#880033">(</font><font color="#330033">"a12"</font><font color="#880033">)         </font><font color="#FF0055">--&gt; 0 (not a valid number) </font>
+<font color="#330033">? to_integer</font><font color="#880033">(</font><font color="#330033">"a12"</font><font color="#330033">,-1</font><font color="#880033">)      </font><font color="#FF0055">--&gt; -1 (not a valid number) </font>
+<font color="#330033">? to_integer</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">"12"</font><font color="#993333">}</font><font color="#880033">)        </font><font color="#FF0055">--&gt; 0 (sub-sequence found) </font>
+<font color="#330033">? to_integer</font><font color="#880033">(</font><font color="#330033">#3FFFFFFF</font><font color="#880033">)     </font><font color="#FF0055">--&gt; 1073741823 </font>
+<font color="#330033">? to_integer</font><font color="#880033">(</font><font color="#330033">#3FFFFFFF + 1</font><font color="#880033">) </font><font color="#FF0055">--&gt; 0 (too big for a Euphoria integer) </font>
+</pre>
+
+<p> 
+<a name="convertto_string"></a><a name="string"></a> </p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2225_to_string"></a><a name="to_string"></a><h4>8.13.1.15 to_string</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/convert.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">convert</font>
+<font color="#0000FF">public function </font><font color="#330033">to_string</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">data_in, </font><font color="#0000FF">integer </font><font color="#330033">string_quote = 0,</font>
+<font color="#0000FF">        integer </font><font color="#330033">embed_string_quote = </font><font color="#330033">'"'</font><font color="#880033">)</font>
+</pre>
+
+<p>   convertit un objet en cha&icirc;ne de texte.</p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2226_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>data_in</tt>&nbsp;: un objet Euphoria quelconque.
+</li><li><tt>string_quote</tt>&nbsp;: un entier. S'il n'est pas z&eacute;ro (par d&eacute;faut), il entoure <tt>data_in</tt> si c'est d&eacute;j&agrave; une cha&icirc;ne.
+</li><li><tt>embed_string_quote</tt>&nbsp;: un entier. Il entoure les cha&icirc;nes contenues dans <tt>data_in</tt>. '"' par d&eacute;faut
+</li></ol>
+<!-- ..\include\std\convert.e -->
+
+<a name="_2227_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Une <strong>s&eacute;quence</strong>, la repr&eacute;sentation de <tt>data_in</tt> sous forme de cha&icirc;ne.</p>
+
+<!-- ..\include\std\convert.e -->
+
+<a name="_2228_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5><ul><li>La valeur renvoy&eacute;e est garantie &ecirc;tre une cha&icirc;ne de texte affichable.
+</li><li><tt>string_quote</tt> ne sert que si <tt>data_in</tt> est d&eacute;j&agrave; une cha&icirc;ne. Toutes les occurrences de <tt>string_quote</tt> dans <tt>data_in</tt> sont alors pr&eacute;c&eacute;d&eacute;es du caract&egrave;re d'&eacute;chappement '\', de m&ecirc;me que les caract&egrave;res d'&eacute;chappement existants. <tt>string_quote</tt> est ensuite ajout&eacute; aux deux extr&eacute;mit&eacute;s de <tt>data_in</tt>.
+</li><li><tt>embed_string_quote</tt> ne sert que si <tt>data_in</tt> est une s&eacute;quence contenant des cha&icirc;nes&nbsp;; il entoure alors ces cha&icirc;nes.
+</li></ul>
+<!-- ..\include\std\convert.e -->
+
+<a name="_2229_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/convert.e</font>
+<font color="#0000FF">include </font><font color="#330033">std/console.e </font>
+<font color="#330033">display</font><font color="#880033">(</font><font color="#330033">to_string</font><font color="#993333">(</font><font color="#330033">12</font><font color="#993333">)</font><font color="#880033">)           </font><font color="#FF0055">--&gt; 12 </font>
+<font color="#330033">display</font><font color="#880033">(</font><font color="#330033">to_string</font><font color="#993333">(</font><font color="#330033">"abc"</font><font color="#993333">)</font><font color="#880033">)        </font><font color="#FF0055">--&gt; abc </font>
+<font color="#330033">display</font><font color="#880033">(</font><font color="#330033">to_string</font><font color="#993333">(</font><font color="#330033">"abc"</font><font color="#330033">,</font><font color="#330033">'"'</font><font color="#993333">)</font><font color="#880033">)    </font><font color="#FF0055">--&gt; "abc" </font>
+<font color="#330033">display</font><font color="#880033">(</font><font color="#330033">to_string</font><font color="#993333">(</font><font color="#330033">`abc\"`</font><font color="#330033">,</font><font color="#330033">'"'</font><font color="#993333">)</font><font color="#880033">)  </font><font color="#FF0055">--&gt; "abc\\\"" </font>
+<font color="#330033">display</font><font color="#880033">(</font><font color="#330033">to_string</font><font color="#993333">(</font><font color="#0000FF">{</font><font color="#330033">12,</font><font color="#330033">"abc"</font><font color="#330033">,</font><font color="#5500FF">{</font><font color="#330033">4.5, -99</font><font color="#5500FF">}</font><font color="#0000FF">}</font><font color="#993333">)</font><font color="#880033">)    </font><font color="#FF0055">--&gt; {12, "abc", {4.5, -99}} </font>
+<font color="#330033">display</font><font color="#880033">(</font><font color="#330033">to_string</font><font color="#993333">(</font><font color="#0000FF">{</font><font color="#330033">12,</font><font color="#330033">"abc"</font><font color="#330033">,</font><font color="#5500FF">{</font><font color="#330033">4.5, -99</font><font color="#5500FF">}</font><font color="#0000FF">}</font><font color="#330033">,,0</font><font color="#993333">)</font><font color="#880033">) </font><font color="#FF0055">--&gt; {12, abc, {4.5, -99}} </font>
+</pre>
+
+<p> 
+<!-- ..\include\std\get.e -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_utils.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Haut</a></td>
+									<td><a href="std_get.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Outils fournis</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_utils.html">8.12 Utilitaires</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="apiref.html">8 R&eacute;f&eacute;rence de l'API</a>
+									</td>
+									<td width="20%">
+										<a href="std_get.html">8.14 Routines de saisie</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notes de version</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

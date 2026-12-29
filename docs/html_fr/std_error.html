@@ -1,0 +1,440 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="fr">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria&nbsp;: le manuel</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			recherche par nom de <b>routine</b> ou de <b>constante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_dll.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Haut</a></td>
+									<td><a href="std_eumem.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Outils fournis</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_dll.html">8.41 Liaison dynamique avec du code externe</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="apiref.html">8 R&eacute;f&eacute;rence de l'API</a>
+									</td>
+									<td width="20%">
+										<a href="std_eumem.html">8.43 Pseudo-m&eacute;moire</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notes de version</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\include\std\error.e -->
+
+<a name="_5455_errorsandwarnings"></a><a name="errorsandwarnings"></a><h2>8.42 Erreurs et avertissements</h2>
+<p> <div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="std_error.html#_5455_errorsandwarnings">8.42 Erreurs et avertissements</a></div>
+<div class="toc_3"><a href="std_error.html#_5456_routines">8.42.1 Routines</a></div>
+<div class="toc_4"><a href="std_error.html#_5458_crash">8.42.1.1 crash</a></div>
+<div class="toc_4"><a href="std_error.html#_5465_crash_message">8.42.1.2 crash_message</a></div>
+<div class="toc_4"><a href="std_error.html#_5471_crash_file">8.42.1.3 crash_file</a></div>
+<div class="toc_4"><a href="std_error.html#_5476_abort">8.42.1.4 abort</a></div>
+<div class="toc_4"><a href="std_error.html#_5482_warning_file">8.42.1.5 warning_file</a></div>
+<div class="toc_4"><a href="std_error.html#_5488_warning">8.42.1.6 warning</a></div>
+<div class="toc_4"><a href="std_error.html#_5494_crash_routine">8.42.1.7 crash_routine</a></div>
+</div>
+</div>
+</p>
+
+<!-- ..\include\std\error.e -->
+
+<a name="_5456_routines"></a><a name="routines"></a><h3>8.42.1 Routines</h3>
+<p> 
+<a name="errorcrash"></a> </p>
+
+<!-- ..\include\std\error.e -->
+
+<a name="_5458_crash"></a><a name="crash"></a><h4>8.42.1.1 crash</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/error.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">error</font>
+<font color="#0000FF">public procedure </font><font color="#330033">crash</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">fmt, </font><font color="#0000FF">object </font><font color="#330033">data = </font><font color="#993333">{}</font><font color="#880033">)</font>
+</pre>
+
+<p>   fait planter le programme en cours et affiche un message d'erreur mis en forme.</p>
+
+<!-- ..\include\std\error.e -->
+
+<a name="_5459_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>fmt</tt>&nbsp;: une s&eacute;quence repr&eacute;sentant le texte du message. Elle peut contenir des sp&eacute;cificateurs de format
+</li><li><tt>data</tt>&nbsp;: un objet, <tt>{}</tt> par d&eacute;faut.
+</li></ol>
+<!-- ..\include\std\error.e -->
+
+<a name="_5460_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> La mise en forme est la m&ecirc;me qu'avec <tt>printf</tt>.</p>
+
+<p> Le message affich&eacute;, &agrave; la fois sur l'erreur standard et dans <tt>ex.err</tt> (ou le dernier fichier transmis &agrave; <a href="std_error.html#_5471_crash_file">crash_file</a>), est <tt>sprintf(fmt, data)</tt>. Le programme se termine comme pour toute erreur d'ex&eacute;cution.</p>
+
+<!-- ..\include\std\error.e -->
+
+<a name="_5461_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">if </font><font color="#330033">PI = 3 </font><font color="#0000FF">then</font>
+<font color="#330033">    crash</font><font color="#880033">(</font><font color="#330033">"The structure of universe just changed -- reload solar_system.ex"</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+</pre>
+
+<!-- ..\include\std\error.e -->
+
+<a name="_5462_example2"></a><a name="example2"></a><h5>Exemple 2&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">if </font><font color="#330033">token = end_of_file </font><font color="#0000FF">then</font>
+<font color="#330033">    crash</font><font color="#880033">(</font><font color="#330033">"Test file #%d is bad, text read so far is %s\n"</font><font color="#330033">,  </font>
+<font color="#993333">                                                  {</font><font color="#330033">file_number, read_so_far</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+</pre>
+
+<!-- ..\include\std\error.e -->
+
+<a name="_5463_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_error.html#_5471_crash_file">crash_file</a>, <a href="std_error.html#_5465_crash_message">crash_message</a>, <a href="std_io.html#_1468_printf">printf</a></p>
+
+<p> 
+<a name="errorcrash_message"></a><a name="message"></a> </p>
+
+<!-- ..\include\std\error.e -->
+
+<a name="_5465_crash_message"></a><a name="crash_message"></a><h4>8.42.1.2 crash_message</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/error.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">error</font>
+<font color="#0000FF">public procedure </font><font color="#330033">crash_message</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">msg</font><font color="#880033">)</font>
+</pre>
+
+<p>   indique un dernier message &agrave; montrer &agrave; l'utilisateur si Euphoria doit arr&ecirc;ter votre programme &agrave; cause d'une erreur.</p>
+
+<!-- ..\include\std\error.e -->
+
+<a name="_5466_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>msg</tt>&nbsp;: une s&eacute;quence &agrave; afficher. Elle ne doit contenir que des caract&egrave;res imprimables.
+</li></ol>
+<!-- ..\include\std\error.e -->
+
+<a name="_5467_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> <tt>crash_message</tt> peut &ecirc;tre appel&eacute;e aussi souvent que n&eacute;cessaire. Le dernier message d&eacute;fini est utilis&eacute; en cas d'erreur d'ex&eacute;cution.</p>
+
+<!-- ..\include\std\error.e -->
+
+<a name="_5468_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">crash_message</font><font color="#880033">(</font><font color="#330033">"The password you entered must have at least 8 characters."</font><font color="#880033">)</font>
+<font color="#330033">pwd_key = input_text</font><font color="#880033">[</font><font color="#330033">1..8</font><font color="#880033">] </font>
+<font color="#FF0055">-- if ##input_text## is too short,  </font>
+<font color="#FF0055">-- user will get a more meaningful message than  </font>
+<font color="#FF0055">-- "index out of bounds". </font>
+</pre>
+
+<!-- ..\include\std\error.e -->
+
+<a name="_5469_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_error.html#_5458_crash">crash</a>, <a href="std_error.html#_5471_crash_file">crash_file</a></p>
+
+<p> 
+<a name="errorcrash_file"></a><a name="file"></a> </p>
+
+<!-- ..\include\std\error.e -->
+
+<a name="_5471_crash_file"></a><a name="crash_file"></a><h4>8.42.1.3 crash_file</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/error.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">error</font>
+<font color="#0000FF">public procedure </font><font color="#330033">crash_file</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">file_path</font><font color="#880033">)</font>
+</pre>
+
+<p>   indique le chemin d'un fichier rempla&ccedil;ant <tt>"ex.err"</tt> pour les informations de diagnostic.</p>
+
+<!-- ..\include\std\error.e -->
+
+<a name="_5472_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>file_path</tt>&nbsp;: une s&eacute;quence, le nouveau chemin du fichier d'erreurs et de trace d'appels.
+</li></ol>
+<!-- ..\include\std\error.e -->
+
+<a name="_5473_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> <tt>crash_file</tt> peut &ecirc;tre appel&eacute;e aussi souvent que n&eacute;cessaire. Le dernier chemin d&eacute;fini est utilis&eacute; en cas d'erreur d'ex&eacute;cution, qu'elle soit provoqu&eacute;e par <a href="std_error.html#_5458_crash">crash</a> ou non.</p>
+
+<!-- ..\include\std\error.e -->
+
+<a name="_5474_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_error.html#_5458_crash">crash</a>, <a href="std_error.html#_5465_crash_message">crash_message</a></p>
+
+<p> 
+<a name="euabort"></a> </p>
+
+<!-- ..\include\std\error.e -->
+
+<a name="_5476_abort"></a><a name="abort"></a><h4>8.42.1.4 abort</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">procedure abort</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">error</font><font color="#880033">)</font>
+</pre>
+
+<p> interrompt l'ex&eacute;cution du programme.</p>
+
+<!-- ..\include\std\error.e -->
+
+<a name="_5477_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>error</tt>&nbsp;: un entier, le code de sortie &agrave; renvoyer.
+</li></ol>
+<!-- ..\include\std\error.e -->
+
+<a name="_5478_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> <tt>error</tt> est cens&eacute; &ecirc;tre dans l'intervalle <tt>0..255</tt>. Z&eacute;ro est en g&eacute;n&eacute;ral interpr&eacute;t&eacute; comme une fin normale.</p>
+
+<p> D'autres valeurs peuvent indiquer divers types d'erreurs. Les programmes batch <em>Windows</em> (<tt>.bat</tt>) peuvent lire cette valeur avec errorlevel. Les valeurs non enti&egrave;res sont arrondies &agrave; l'inf&eacute;rieur. Un programme Euphoria peut la lire avec <a href="std_os.html#_1737_system_exec">system_exec</a>.</p>
+
+<p> <tt>abort</tt> est utile lorsqu'un programme se trouve &agrave; une grande profondeur d'appels et doit s'arr&ecirc;ter imm&eacute;diatement, par exemple &agrave; cause d'une erreur grave.</p>
+
+<p> Sans <tt>abort</tt>, l'interpr&eacute;teur renvoie normalement le code de sortie z&eacute;ro. Si votre programme &eacute;choue avec une erreur de compilation ou d'ex&eacute;cution d&eacute;tect&eacute;e par Euphoria, le code un est renvoy&eacute;.</p>
+
+<!-- ..\include\std\error.e -->
+
+<a name="_5479_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">if </font><font color="#330033">x = 0 </font><font color="#0000FF">then</font>
+<font color="#0000FF">    puts</font><font color="#880033">(</font><font color="#330033">ERR, </font><font color="#330033">"can't divide by 0 !!!\n"</font><font color="#880033">) </font>
+<font color="#0000FF">    abort</font><font color="#880033">(</font><font color="#330033">1</font><font color="#880033">) </font>
+<font color="#0000FF">else </font>
+<font color="#330033">    z = y / x </font>
+<font color="#0000FF">end if </font>
+</pre>
+
+<!-- ..\include\std\error.e -->
+
+<a name="_5480_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_error.html#_5465_crash_message">crash_message</a>, <a href="std_os.html#_1737_system_exec">system_exec</a></p>
+
+<p> 
+<a name="errorwarning_file"></a><a name="file"></a> </p>
+
+<!-- ..\include\std\error.e -->
+
+<a name="_5482_warning_file"></a><a name="warning_file"></a><h4>8.42.1.5 warning_file</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/error.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">error</font>
+<font color="#0000FF">public procedure </font><font color="#330033">warning_file</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">file_path</font><font color="#880033">)</font>
+</pre>
+
+<p>   indique le chemin d'un fichier o&ugrave; &eacute;crire les avertissements.</p>
+
+<!-- ..\include\std\error.e -->
+
+<a name="_5483_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>file_path</tt>&nbsp;: un objet indiquant o&ugrave; &eacute;crire les avertissements produits.
+</li></ol>
+<!-- ..\include\std\error.e -->
+
+<a name="_5484_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Par d&eacute;faut, les avertissements sont affich&eacute;s sur l'erreur standard, et il faut appuyer sur Entr&eacute;e pour continuer. Une redirection vers un fichier &eacute;vite cette &eacute;tape et l'ouverture d'une fen&ecirc;tre de console, tout en permettant d'examiner les avertissements &eacute;ventuels.</p>
+
+<p> Tout atome <tt>&gt;= 0</tt> fait utiliser l'erreur standard et r&eacute;tablit donc le comportement par d&eacute;faut.</p>
+
+<p> Tout atome <tt>&lt; 0</tt> supprime la production et l'affichage des avertissements. &Agrave; n'utiliser que dans des cas extr&ecirc;mes.</p>
+
+<p> En cas d'erreur, une sortie a de toute fa&ccedil;on lieu sur la console&nbsp;; le fichier d'avertissements indiqu&eacute; est alors ignor&eacute;.</p>
+
+<!-- ..\include\std\error.e -->
+
+<a name="_5485_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">warning_file</font><font color="#880033">(</font><font color="#330033">"warnings.lst"</font><font color="#880033">)</font>
+<font color="#FF0055">-- some code </font>
+<font color="#330033">warning_file</font><font color="#880033">(</font><font color="#330033">0</font><font color="#880033">) </font>
+<font color="#FF0055">-- changed opinion: warnings will go to standard error as usual </font>
+</pre>
+
+<!-- ..\include\std\error.e -->
+
+<a name="_5486_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="lang_toplevel.html#_181_onoffoptions">without warning</a>, <a href="std_error.html#_5488_warning">warning</a></p>
+
+<p> 
+<a name="euwarning"></a> </p>
+
+<!-- ..\include\std\error.e -->
+
+<a name="_5488_warning"></a><a name="warning"></a><h4>8.42.1.6 warning</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">procedure </font><font color="#330033">warning</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">message</font><font color="#880033">)</font>
+</pre>
+
+<p> affiche le message indiqu&eacute; comme avertissement ordinaire.</p>
+
+<!-- ..\include\std\error.e -->
+
+<a name="_5489_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>message</tt>&nbsp;: une cha&icirc;ne litt&eacute;rale entre guillemets doubles, le texte &agrave; afficher.
+</li></ol>
+<!-- ..\include\std\error.e -->
+
+<a name="_5490_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> &Eacute;crire une biblioth&egrave;que a ses exigences propres, car votre code sera surtout utilis&eacute; dans du code que vous n'avez pas &eacute;crit. Il peut alors &ecirc;tre souhaitable d'influer sur ce code depuis la biblioth&egrave;que.</p>
+
+<p> C'est ce que fait <tt>warning</tt>, de fa&ccedil;on limit&eacute;e. Elle permet de produire des avertissements personnalis&eacute;s dans le code qui inclut le v&ocirc;tre, et bien s&ucirc;r aussi dans votre propre code, par exemple comme aide-m&eacute;moire. L'instruction de premier niveau <a href="lang_toplevel.html#_181_onoffoptions">without warning</a> d&eacute;sactive ces avertissements.</p>
+
+<p> L'avertissement a le niveau <tt>custom_warning</tt>, actif par d&eacute;faut mais d&eacute;sactivable &agrave; tout moment.</p>
+
+<p> Une expression quelconque dans <tt>message</tt> donne un texte d'avertissement vide.</p>
+
+<!-- ..\include\std\error.e -->
+
+<a name="_5491_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#FF0055">-- mylib.e</font>
+<font color="#0000FF">procedure </font><font color="#330033">foo</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">n</font><font color="#880033">) </font>
+<font color="#330033">    warning</font><font color="#880033">(</font><font color="#330033">"The foo() procedure is obsolete, use bar() instead."</font><font color="#880033">) </font>
+<font color="#330033">    ? n </font>
+<font color="#0000FF">end procedure </font>
+ 
+<font color="#FF0055">-- some_app.exw </font>
+<font color="#0000FF">include </font><font color="#330033">mylib.e </font>
+<font color="#330033">foo</font><font color="#880033">(</font><font color="#330033">123</font><font color="#880033">) </font>
+</pre>
+
+<p> affiche, lorsque <tt>some_app.exw</tt> est ex&eacute;cut&eacute; <tt>with warning</tt>, le texte suivant dans la fen&ecirc;tre de console (terminal) 
+<pre>123
+Warning: ( custom_warning ):
+The foo() procedure is obsolete, use bar() instead.
+
+Press Enter...
+</pre>
+
+<!-- ..\include\std\error.e -->
+
+<a name="_5492_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_error.html#_5482_warning_file">warning_file</a> <a href="lang_toplevel.html#_181_onoffoptions">without warning</a></p>
+
+<p> 
+<a name="errorcrash_routine"></a><a name="routine"></a> </p>
+
+<!-- ..\include\std\error.e -->
+
+<a name="_5494_crash_routine"></a><a name="crash_routine"></a><h4>8.42.1.7 crash_routine</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/error.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">error</font>
+<font color="#0000FF">public procedure </font><font color="#330033">crash_routine</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">func</font><font color="#880033">)</font>
+</pre>
+
+<p>   indique une fonction &agrave; appeler lorsqu'une erreur d'ex&eacute;cution se produit.</p>
+
+<!-- ..\include\std\error.e -->
+
+<a name="_5495_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>func</tt>&nbsp;: un entier, le routine_id de la fonction &agrave; enregistrer.
+</li></ol>
+<!-- ..\include\std\error.e -->
+
+<a name="_5496_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> La fonction fournie doit n'avoir qu'un argument, entier ou plus g&eacute;n&eacute;ral. Les param&egrave;tres par d&eacute;faut ne sont pas encore pris en charge dans les routines de plantage.</p>
+
+<p> Euphoria g&egrave;re une liste cha&icirc;n&eacute;e des routines &agrave; ex&eacute;cuter en cas de plantage. <tt>crash_routine</tt> ajoute une fonction &agrave; la liste. Les premi&egrave;res d&eacute;finies sont ex&eacute;cut&eacute;es en dernier. On ne peut ni retirer une routine de la cha&icirc;ne, ni examiner celle-ci.</p>
+
+<p> Actuellement, les routines de plantage re&ccedil;oivent z&eacute;ro. De futures versions pourront leur transmettre plus d'informations. Si une routine renvoie autre chose que z&eacute;ro, les suivantes de la cha&icirc;ne sont ignor&eacute;es.</p>
+
+<p> Les routines de plantage ne sont pas de v&eacute;ritables gestionnaires d'exceptions et ne peuvent pas reprendre l'ex&eacute;cution &agrave; l'instruction courante ou suivante. Elles peuvent toutefois lire le fichier de plantage et effectuer n'importe quelle action, y compris relancer le programme.</p>
+
+<!-- ..\include\std\error.e -->
+
+<a name="_5497_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">function </font><font color="#330033">report_error</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">dummy</font><font color="#880033">)</font>
+<font color="#330033">  mylib:email</font><font color="#880033">(</font><font color="#330033">"maintainer@remote_site.org"</font><font color="#330033">, </font><font color="#330033">"ex.err"</font><font color="#880033">) </font>
+<font color="#0000FF">   return </font><font color="#330033">0 </font><font color="#0000FF">and </font><font color="#330033">dummy </font>
+<font color="#0000FF">end function </font>
+<font color="#330033">crash_routine</font><font color="#880033">(</font><font color="#0000FF">routine_id</font><font color="#993333">(</font><font color="#330033">"report_error"</font><font color="#993333">)</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\error.e -->
+
+<a name="_5498_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_error.html#_5471_crash_file">crash_file</a>, <a href="std_machine.html#_5810_routine_id">routine_id</a>, <a href="debug.html#_469_debuggingandprofiling">D&eacute;bogage et profilage</a></p>
+
+<p> 
+<!-- ..\include\std\eumem.e -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_dll.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Haut</a></td>
+									<td><a href="std_eumem.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Outils fournis</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_dll.html">8.41 Liaison dynamique avec du code externe</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="apiref.html">8 R&eacute;f&eacute;rence de l'API</a>
+									</td>
+									<td width="20%">
+										<a href="std_eumem.html">8.43 Pseudo-m&eacute;moire</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notes de version</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

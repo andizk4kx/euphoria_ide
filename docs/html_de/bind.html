@@ -1,0 +1,238 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="de">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria-Handbuch</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			Suche nach dem Namen einer <b>Routine</b> oder <b>Konstante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="debug.html"><img src="images/prev.png" /></a></td>
+									<td><a href="miniguide.html">Nach oben</a></td>
+									<td><a href="e2c.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="syntax_toc.html">5 Formale Syntax</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="debug.html">6.2 Debugging und Profiling</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="miniguide.html">6 Kurzanleitungen</a>
+									</td>
+									<td width="20%">
+										<a href="e2c.html">6.4 Euphoria-nach-C-Translator</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="tools.html">7 Mitgelieferte Werkzeuge</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\docs\bind.txt -->
+
+<a name="_479_shroudingandbinding"></a><a name="shroudingandbinding"></a><h2>6.3 Verschleiern (Shrouding) und Binden</h2>
+<p> <div style="margin-left:2em"><div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="bind.html#_479_shroudingandbinding">6.3 Verschleiern (Shrouding) und Binden</a></div>
+<div class="toc_3"><a href="bind.html#_480_theeushroudcommand">6.3.1 Der Befehl eushroud</a></div>
+<div class="toc_4"><a href="bind.html#_481_synopsis">6.3.1.1 &Uuml;bersicht</a></div>
+<div class="toc_4"><a href="bind.html#_482_options">6.3.1.2 Optionen</a></div>
+<div class="toc_3"><a href="bind.html#_483_thebindcommand">6.3.2 Der Befehl bind</a></div>
+<div class="toc_4"><a href="bind.html#_484_synopsis">6.3.2.1 &Uuml;bersicht:</a></div>
+<div class="toc_4"><a href="bind.html#_485_options">6.3.2.2 Optionen:</a></div>
+</div>
+</div>
+</p>
+</div>
+<!-- ..\docs\bind.txt -->
+
+<a name="_480_theeushroudcommand"></a><a name="theeushroudcommand"></a><h3>6.3.1 Der Befehl eushroud</h3>
+<!-- ..\docs\bind.txt -->
+
+<a name="_481_synopsis"></a><a name="synopsis"></a><h4>6.3.1.1 &Uuml;bersicht</h4>
+<p> 
+<pre>eushroud [-full_debug] [-list] [-quiet] [-out shrouded_file] filename.ex[w/u]
+</pre>
+
+<p> Der Befehl <strong><tt>eushroud</tt></strong> wandelt ein Euphoria-Programm, das typischerweise aus einer Hauptdatei und vielen Include-Dateien besteht, in eine einzige, kompakte Datei um. Eine einzelne Datei l&auml;sst sich leichter weitergeben, und Sie k&ouml;nnen Ihr Programm anderen geben, ohne den Quelltext offenzulegen.</p>
+
+<p> Eine verschleierte Datei enth&auml;lt keine Anweisungen im Euphoria-Quelltext, sondern eine maschinennahe <strong>Zwischensprache</strong> (Intermediate Language, IL), die vom Backend des Interpreters ausgef&uuml;hrt wird. Eine verschleierte Datei muss nicht geparst werden. Sie startet sofort, bei gro&szlig;en Programmen verk&uuml;rzt sich die Startzeit merklich. Verschleierte Dateien m&uuml;ssen mit dem Backend des Interpreters ausgef&uuml;hrt werden:</p>
+
+<p> <tt>eubw.exe</tt> (<em>Windows</em>) oder <tt>eub.exe</tt> (<em>Unix</em>).  </p>
+
+<p> Dieses Backend ist frei verf&uuml;gbar, und Sie k&ouml;nnen es allen Anwendern geben, die es brauchen. Es liegt im Euphoria-Interpreterpaket unter <tt>.../euphoria/bin</tt>. Ihre <tt>.il</tt>-Datei f&uuml;hren Sie so aus:</p>
+
+<p> Unter <em>Windows</em>:</p>
+
+<p> 
+<pre>eub myprog.il
+eubw myprog.il
+</pre>
+
+<p> Unter <em>Unix</em>:</p>
+
+<p> 
+<pre>eub myprog.il
+</pre>
+
+<p> Obwohl eine <tt>.il</tt>-Datei keine Quelltextanweisungen enth&auml;lt, erzeugt sie bei einem Laufzeitfehler eine n&uuml;tzliche <tt>ex.err</tt>-Ausgabe.</p>
+
+<p> Der Shrouder entfernt alle Routinen und Variablen, die Ihr Programm nicht verwendet. Dadurch wird die <tt>.il</tt>-Datei kleiner. Oft gibt es sehr viele ungenutzte Routinen und Variablen. So kann Ihr Programm mehrere Include-Dateien von Drittanbietern und einige Standarddateien aus <tt>.../euphoria/include</tt> einbinden, aber jeweils nur wenige Elemente davon verwenden. Die ungenutzten werden gel&ouml;scht.</p>
+
+<!-- ..\docs\bind.txt -->
+
+<a name="_482_options"></a><a name="options"></a><h4>6.3.1.2 Optionen</h4><ul><li><strong>-full_debug</strong>: Erzeugt eine etwas gr&ouml;&szlig;ere <tt>.il</tt>-Datei mit gen&uuml;gend Debug-Informationen f&uuml;r eine vollst&auml;ndige <tt>ex.err</tt>-Ausgabe bei einem Absturz. Normalerweise werden Variablennamen und Zeilennummern aus der <tt>.il</tt>-Datei entfernt, sodass in <tt>ex.err</tt> statt der Variablennamen nur &bdquo;no-name&ldquo; steht und Zeilennummern nur bis zum Anfang einer Routine oder Datei genau sind. Nur die Werte privater Variablen werden gezeigt, nicht die globaler oder lokaler. Neben der Platzersparnis mag es manchen lieber sein, dass die verschleierte Datei und eine eventuelle <tt>ex.err</tt>-Datei weniger Informationen preisgeben.
+</li><li><strong>-list</strong>: Schreibt eine Liste der gel&ouml;schten Routinen und Konstanten in <strong>deleted.txt</strong>.
+</li><li><strong>-quiet</strong>: Unterdr&uuml;ckt normale Meldungen und Statistiken. Nur Fehler werden gemeldet.
+</li><li><strong>-out shrouded_file</strong>: Schreibt die Ausgabe in <tt>shrouded_file</tt>.
+</li></ul>
+<p>Der Euphoria-Interpreter f&uuml;hrt bei einer verschleierten Datei keine Ablaufverfolgung durch. Verfolgen Sie den urspr&uuml;nglichen Quelltext.</p>
+
+<p> Unter <em>Unix</em> macht der Shrouder Ihre verschleierte Datei ausf&uuml;hrbar und f&uuml;gt oben eine <tt>!</tt>-Zeile ein, die <tt>eub.exe.</tt> ausf&uuml;hrt. Sie k&ouml;nnen diese <tt>!</tt>-Zeile ersetzen, indem Sie am Anfang Ihrer Euphoria-Hauptdatei eine eigene <tt>!</tt>-Zeile angeben.</p>
+
+<p> Bewahren Sie immer eine Kopie Ihres urspr&uuml;nglichen Quelltexts auf. Aus einer verschleierten Datei l&auml;sst er sich nicht wiederherstellen.</p>
+
+<!-- ..\docs\bind.txt -->
+
+<a name="_483_thebindcommand"></a><a name="thebindcommand"></a><h3>6.3.2 Der Befehl bind</h3>
+<!-- ..\docs\bind.txt -->
+
+<a name="_484_synopsis"></a><a name="synopsis"></a><h4>6.3.2.1 &Uuml;bersicht:</h4>
+<p> 
+<pre>eubind [-c config-file] [-con] [-copyright] [-eub path-to-backend] 
+       [-full_debug] [-i dir] [-icon file] [-list] [-quiet] 
+       [-out executable_file] [-shroud_only [filename.ex]
+</pre>
+
+<p> <tt>eubind</tt> tut dasselbe wie <tt>eushroud</tt> und hat dieselben Optionen. Danach verbindet es Ihre verschleierte <tt>.il</tt>-Datei mit dem Backend des Interpreters (<tt>eub.exe</tt>, <tt>eubw.exe</tt> oder <tt>eub</tt>) zu einer <strong>einzigen, eigenst&auml;ndigen ausf&uuml;hrbaren Datei</strong>, die Sie bequem verwenden und weitergeben k&ouml;nnen. Ihre Anwender m&uuml;ssen Euphoria nicht installiert haben. Bei jedem Start der ausf&uuml;hrbaren Datei erfolgt eine schnelle Integrit&auml;tspr&uuml;fung, um Manipulationen oder Besch&auml;digungen zu erkennen. Ihr Programm startet sehr schnell, da kein Parsen n&ouml;tig ist.</p>
+
+<p> Der Euphoria-Interpreter f&uuml;hrt bei einer gebundenen Datei keine Ablaufverfolgung durch, da die Quelltextanweisungen fehlen.</p>
+
+<!-- ..\docs\bind.txt -->
+
+<a name="_485_options"></a><a name="options"></a><h4>6.3.2.2 Optionen:</h4><ul><li><strong>-c config-file</strong>: Eine Euphoria-Konfigurationsdatei, die beim Binden verwendet werden soll.
+</li><li><strong>-con</strong>: <strong>(nur <em>Windows</em>)</strong>: Diese Option erzeugt ein <em>Windows</em>-Konsolenprogramm statt eines <em>Windows</em>-GUI-Programms. Konsolenprogramme k&ouml;nnen auf Standardein- und -ausgabe zugreifen und arbeiten im aktuellen Konsolenfenster, statt ein neues zu &ouml;ffnen.
+</li><li><strong>-eub path-to-backend</strong> Gibt das zu verwendende Backend anstelle der installierten Standardversion an.
+</li><li><strong>-full_debug</strong>: Wie bei <tt>eushroud</tt> oben. Entdeckt Euphoria einen Fehler, erzeugt Ihre ausf&uuml;hrbare Datei je nach dieser Option eine teilweise oder vollst&auml;ndige <tt>ex.err</tt>-Ausgabe.
+</li><li><strong>-i dir</strong>: Ein Verzeichnis, das den Suchpfaden f&uuml;r eingebundene Dateien hinzugef&uuml;gt wird.
+</li><li><strong>-icon filename[.ico]</strong>: <strong>(nur <em>Windows</em>)</strong> Beim Binden eines Programms k&ouml;nnen Sie ein eigenes Symbol einsetzen, das jenes in <tt>euiw.exe</tt> &uuml;berschreibt. <tt>eui.exe</tt> enth&auml;lt ein 32x32-Symbol mit 256 Farben, das einem <strong>E)</strong> &auml;hnelt. <em>Windows</em> zeigt es in Dateilisten neben <tt>euiw.exe</tt> und Ihrem gebundenen Programm an. Sie k&ouml;nnen dieses Symbol auch als Ressource unter dem Namen &bdquo;euiw&ldquo; laden (ein Beispiel finden Sie in <tt>...\euphoria\demo\win32\window.exw</tt>). Beim Binden k&ouml;nnen Sie eine eigene 32x32-Symboldatei mit 256 Farben und h&ouml;chstens 2238 Byte einsetzen. Andere Abmessungen k&ouml;nnen ebenfalls funktionieren, solange die Datei h&ouml;chstens 2238 Byte gro&szlig; ist. Die Datei muss genau ein Symbolbild enthalten (<em>Windows</em> erzeugt bei Bedarf ein kleineres oder gr&ouml;&szlig;eres Bild). Das Standardsymbol <tt>euphoria.ico</tt> liegt im Verzeichnis <tt>...\euphoria\bin</tt>.
+</li><li><strong>-list</strong>: Wie bei <tt>shroud</tt> oben.
+</li><li><strong>-quiet</strong>: Wie bei <tt>shroud</tt> oben.
+</li><li><strong>-out executable_file</strong>: Mit dieser Option legen Sie den Namen der vom Binder erzeugten ausf&uuml;hrbaren Datei fest. Ohne sie w&auml;hlt <tt>eubind</tt> einen Namen anhand der Euphoria-Hauptquelldatei.
+</li></ul>
+<p>Ein einzeiliges Euphoria-Programm ergibt eine ausf&uuml;hrbare Datei, die so gro&szlig; ist wie das verwendete Backend; mit wachsendem Programm nimmt die Gr&ouml;&szlig;e aber nur sehr langsam zu. <strong>Gebunden vergr&ouml;&szlig;ert der gesamte Euphoria-Editor <tt>ed.ex</tt> das Backend um nur 27K.</strong> </p>
+
+<p> Die ersten beiden Elemente, die <a href="std_cmdline.html#_733_command_line">command_line</a> zur&uuml;ckgibt, unterscheiden sich bei gebundenen Programmen leicht. Einzelheiten finden Sie in der Beschreibung der Prozedur.</p>
+
+<p> Eine <strong>gebundene ausf&uuml;hrbare</strong> Datei <em>kann</em> mit der Umleitung von Standardein- und -ausgabe umgehen, wie in dieser Syntax:</p>
+
+<p> 
+<pre>myprog.exe &lt; file.in &gt; file.out
+</pre>
+
+<p> W&uuml;rden Sie eine kleine <tt>.bat</tt>-Datei schreiben, etwa <tt>myprog.bat</tt>, mit der Zeile &bdquo;<tt>eui myprog.ex</tt>&ldquo;, k&ouml;nnten Sie Ein- und Ausgabe <em>nicht</em> umleiten. Folgendes funktioniert nicht:</p>
+
+<p> 
+<pre>myprog.bat &lt; file.in &gt; file.out
+</pre>
+
+<p> Sie <em>k&ouml;nnten</em> jedoch in einzelnen Zeilen <em>innerhalb</em> der <tt>.bat</tt>-Datei umleiten.</p>
+
+<p> 
+<!-- ..\docs\e2c.txt -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="debug.html"><img src="images/prev.png" /></a></td>
+									<td><a href="miniguide.html">Nach oben</a></td>
+									<td><a href="e2c.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="syntax_toc.html">5 Formale Syntax</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="debug.html">6.2 Debugging und Profiling</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="miniguide.html">6 Kurzanleitungen</a>
+									</td>
+									<td width="20%">
+										<a href="e2c.html">6.4 Euphoria-nach-C-Translator</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="tools.html">7 Mitgelieferte Werkzeuge</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

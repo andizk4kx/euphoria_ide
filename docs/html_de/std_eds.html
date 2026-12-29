@@ -1,0 +1,1849 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="de">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria-Handbuch</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			Suche nach dem Namen einer <b>Routine</b> oder <b>Konstante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_stats.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Nach oben</a></td>
+									<td><a href="std_primes.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Mitgelieferte Werkzeuge</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_stats.html">8.28 Statistik</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="apiref.html">8 API-Referenz</a>
+									</td>
+									<td width="20%">
+										<a href="std_primes.html">8.30 Primzahlen</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Versionshinweise</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4039_euphoriadatabaseeds"></a><a name="euphoriadatabaseeds"></a><h2>8.29 Euphoria-Datenbank (EDS)</h2>
+<p> <div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="std_eds.html#_4039_euphoriadatabaseeds">8.29 Euphoria-Datenbank (EDS)</a></div>
+<div class="toc_3"><a href="std_eds.html#_4040_errorstatusconstants">8.29.1 Konstanten f&uuml;r den Fehlerstatus</a></div>
+<div class="toc_4"><a href="std_eds.html#_4042_db_ok">8.29.1.1 DB_OK</a></div>
+<div class="toc_4"><a href="std_eds.html#_4044_db_open_fail">8.29.1.2 DB_OPEN_FAIL</a></div>
+<div class="toc_4"><a href="std_eds.html#_4046_db_exists_already">8.29.1.3 DB_EXISTS_ALREADY</a></div>
+<div class="toc_4"><a href="std_eds.html#_4048_db_lock_fail">8.29.1.4 DB_LOCK_FAIL</a></div>
+<div class="toc_4"><a href="std_eds.html#_4050_db_bad_name">8.29.1.5 DB_BAD_NAME</a></div>
+<div class="toc_4"><a href="std_eds.html#_4052_db_fatal_fail">8.29.1.6 DB_FATAL_FAIL</a></div>
+<div class="toc_3"><a href="std_eds.html#_4053_locktypeconstants">8.29.2 Konstanten f&uuml;r Sperrarten</a></div>
+<div class="toc_4"><a href="std_eds.html#_4055_db_lock_no">8.29.2.1 DB_LOCK_NO</a></div>
+<div class="toc_4"><a href="std_eds.html#_4057_db_lock_shared">8.29.2.2 DB_LOCK_SHARED</a></div>
+<div class="toc_4"><a href="std_eds.html#_4059_db_lock_exclusive">8.29.2.3 DB_LOCK_EXCLUSIVE</a></div>
+<div class="toc_4"><a href="std_eds.html#_4061_db_lock_read_only">8.29.2.4 DB_LOCK_READ_ONLY</a></div>
+<div class="toc_3"><a href="std_eds.html#_4062_errorcodeconstants">8.29.3 Konstanten f&uuml;r Fehlercodes</a></div>
+<div class="toc_4"><a href="std_eds.html#_4064_missing_end">8.29.3.1 MISSING_END</a></div>
+<div class="toc_4"><a href="std_eds.html#_4066_no_database">8.29.3.2 NO_DATABASE</a></div>
+<div class="toc_4"><a href="std_eds.html#_4068_bad_seek">8.29.3.3 BAD_SEEK</a></div>
+<div class="toc_4"><a href="std_eds.html#_4070_no_table">8.29.3.4 NO_TABLE</a></div>
+<div class="toc_4"><a href="std_eds.html#_4072_dup_table">8.29.3.5 DUP_TABLE</a></div>
+<div class="toc_4"><a href="std_eds.html#_4074_bad_recno">8.29.3.6 BAD_RECNO</a></div>
+<div class="toc_4"><a href="std_eds.html#_4076_insert_failed">8.29.3.7 INSERT_FAILED</a></div>
+<div class="toc_4"><a href="std_eds.html#_4078_last_error_code">8.29.3.8 LAST_ERROR_CODE</a></div>
+<div class="toc_4"><a href="std_eds.html#_4080_bad_file">8.29.3.9 BAD_FILE</a></div>
+<div class="toc_3"><a href="std_eds.html#_4081_indexesforconnectionoptionstructure">8.29.4 Indizes der Struktur f&uuml;r Verbindungsoptionen.</a></div>
+<div class="toc_4"><a href="std_eds.html#_4083_connect_lock">8.29.4.1 CONNECT_LOCK</a></div>
+<div class="toc_4"><a href="std_eds.html#_4085_connect_tables">8.29.4.2 CONNECT_TABLES</a></div>
+<div class="toc_4"><a href="std_eds.html#_4087_connect_free">8.29.4.3 CONNECT_FREE</a></div>
+<div class="toc_3"><a href="std_eds.html#_4088_databaseconnectionoptions">8.29.5 Verbindungsoptionen der Datenbank</a></div>
+<div class="toc_4"><a href="std_eds.html#_4090_disconnect">8.29.5.1 DISCONNECT</a></div>
+<div class="toc_4"><a href="std_eds.html#_4092_lock_method">8.29.5.2 LOCK_METHOD</a></div>
+<div class="toc_4"><a href="std_eds.html#_4094_init_tables">8.29.5.3 INIT_TABLES</a></div>
+<div class="toc_4"><a href="std_eds.html#_4096_init_free">8.29.5.4 INIT_FREE</a></div>
+<div class="toc_4"><a href="std_eds.html#_4098_connection">8.29.5.5 CONNECTION</a></div>
+<div class="toc_3"><a href="std_eds.html#_4099_variables">8.29.6 Variablen</a></div>
+<div class="toc_4"><a href="std_eds.html#_4101_db_fatal_id">8.29.6.1 db_fatal_id</a></div>
+<div class="toc_3"><a href="std_eds.html#_4102_routines">8.29.7 Routinen</a></div>
+<div class="toc_4"><a href="std_eds.html#_4104_db_get_errors">8.29.7.1 db_get_errors</a></div>
+<div class="toc_4"><a href="std_eds.html#_4110_db_dump">8.29.7.2 db_dump</a></div>
+<div class="toc_4"><a href="std_eds.html#_4116_check_free_list">8.29.7.3 check_free_list</a></div>
+<div class="toc_3"><a href="std_eds.html#_4118_managingdatabases">8.29.8 Datenbanken verwalten</a></div>
+<div class="toc_4"><a href="std_eds.html#_4120_db_connect">8.29.8.1 db_connect</a></div>
+<div class="toc_4"><a href="std_eds.html#_4129_db_create">8.29.8.2 db_create</a></div>
+<div class="toc_4"><a href="std_eds.html#_4136_db_open">8.29.8.3 db_open</a></div>
+<div class="toc_4"><a href="std_eds.html#_4143_db_select">8.29.8.4 db_select</a></div>
+<div class="toc_4"><a href="std_eds.html#_4151_db_close">8.29.8.5 db_close</a></div>
+<div class="toc_3"><a href="std_eds.html#_4153_managingtables">8.29.9 Tabellen verwalten</a></div>
+<div class="toc_4"><a href="std_eds.html#_4155_db_select_table">8.29.9.1 db_select_table</a></div>
+<div class="toc_4"><a href="std_eds.html#_4163_db_current_table">8.29.9.2 db_current_table</a></div>
+<div class="toc_4"><a href="std_eds.html#_4169_db_create_table">8.29.9.3 db_create_table</a></div>
+<div class="toc_4"><a href="std_eds.html#_4177_db_delete_table">8.29.9.4 db_delete_table</a></div>
+<div class="toc_4"><a href="std_eds.html#_4183_db_clear_table">8.29.9.5 db_clear_table</a></div>
+<div class="toc_4"><a href="std_eds.html#_4189_db_rename_table">8.29.9.6 db_rename_table</a></div>
+<div class="toc_4"><a href="std_eds.html#_4195_db_table_list">8.29.9.7 db_table_list</a></div>
+<div class="toc_3"><a href="std_eds.html#_4200_managingrecords">8.29.10 Datens&auml;tze verwalten</a></div>
+<div class="toc_4"><a href="std_eds.html#_4202_db_find_key">8.29.10.1 db_find_key</a></div>
+<div class="toc_4"><a href="std_eds.html#_4210_db_insert">8.29.10.2 db_insert</a></div>
+<div class="toc_4"><a href="std_eds.html#_4217_db_delete_record">8.29.10.3 db_delete_record</a></div>
+<div class="toc_4"><a href="std_eds.html#_4223_db_replace_data">8.29.10.4 db_replace_data</a></div>
+<div class="toc_4"><a href="std_eds.html#_4229_db_table_size">8.29.10.5 db_table_size</a></div>
+<div class="toc_4"><a href="std_eds.html#_4235_db_record_data">8.29.10.6 db_record_data</a></div>
+<div class="toc_4"><a href="std_eds.html#_4244_db_fetch_record">8.29.10.7 db_fetch_record</a></div>
+<div class="toc_4"><a href="std_eds.html#_4253_db_record_key">8.29.10.8 db_record_key</a></div>
+<div class="toc_4"><a href="std_eds.html#_4261_db_compress">8.29.10.9 db_compress</a></div>
+<div class="toc_4"><a href="std_eds.html#_4266_db_current">8.29.10.10 db_current</a></div>
+<div class="toc_4"><a href="std_eds.html#_4273_db_cache_clear">8.29.10.11 db_cache_clear</a></div>
+<div class="toc_4"><a href="std_eds.html#_4278_db_set_caching">8.29.10.12 db_set_caching</a></div>
+<div class="toc_4"><a href="std_eds.html#_4284_db_replace_recid">8.29.10.13 db_replace_recid</a></div>
+<div class="toc_4"><a href="std_eds.html#_4290_db_record_recid">8.29.10.14 db_record_recid</a></div>
+<div class="toc_4"><a href="std_eds.html#_4297_db_get_recid">8.29.10.15 db_get_recid</a></div>
+</div>
+</div>
+</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4040_errorstatusconstants"></a><a name="errorstatusconstants"></a><h3>8.29.1 Konstanten f&uuml;r den Fehlerstatus</h3>
+<p> 
+<a name="edsdb_ok"></a><a name="ok"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4042_db_ok"></a><a name="db_ok"></a><h4>8.29.1.1 DB_OK</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public enum </font><font color="#330033">DB_OK</font>
+</pre>
+
+<p>  Datenbank in Ordnung, kein Fehler aufgetreten. </p>
+
+<p> 
+<a name="edsdb_open_fail"></a><a name="open_fail"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4044_db_open_fail"></a><a name="db_open_fail"></a><h4>8.29.1.2 DB_OPEN_FAIL</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public enum </font><font color="#330033">DB_OPEN_FAIL</font>
+</pre>
+
+<p>  Die Datenbank konnte nicht ge&ouml;ffnet werden. </p>
+
+<p> 
+<a name="edsdb_exists_already"></a><a name="exists_already"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4046_db_exists_already"></a><a name="db_exists_already"></a><h4>8.29.1.3 DB_EXISTS_ALREADY</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public enum </font><font color="#330033">DB_EXISTS_ALREADY</font>
+</pre>
+
+<p>  Die Datenbank konnte nicht angelegt werden, sie existiert bereits. </p>
+
+<p> 
+<a name="edsdb_lock_fail"></a><a name="lock_fail"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4048_db_lock_fail"></a><a name="db_lock_fail"></a><h4>8.29.1.4 DB_LOCK_FAIL</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public enum </font><font color="#330033">DB_LOCK_FAIL</font>
+</pre>
+
+<p>  Die Datenbank konnte nicht gesperrt werden. </p>
+
+<p> 
+<a name="edsdb_bad_name"></a><a name="bad_name"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4050_db_bad_name"></a><a name="db_bad_name"></a><h4>8.29.1.5 DB_BAD_NAME</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public enum </font><font color="#330033">DB_BAD_NAME</font>
+</pre>
+
+<p>  Beim Anlegen einer Tabelle wurde ein ung&uuml;ltiger Name angegeben. </p>
+
+<p> 
+<a name="edsdb_fatal_fail"></a><a name="fatal_fail"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4052_db_fatal_fail"></a><a name="db_fatal_fail"></a><h4>8.29.1.6 DB_FATAL_FAIL</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public enum </font><font color="#330033">DB_FATAL_FAIL</font>
+</pre>
+
+<p>  Ein schwerwiegender Fehler ist aufgetreten. </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4053_locktypeconstants"></a><a name="locktypeconstants"></a><h3>8.29.2 Konstanten f&uuml;r Sperrarten</h3>
+<p> 
+<a name="edsdb_lock_no"></a><a name="lock_no"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4055_db_lock_no"></a><a name="db_lock_no"></a><h4>8.29.2.1 DB_LOCK_NO</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public enum </font><font color="#330033">DB_LOCK_NO</font>
+</pre>
+
+<p>  Die Datei nicht sperren. </p>
+
+<p> 
+<a name="edsdb_lock_shared"></a><a name="lock_shared"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4057_db_lock_shared"></a><a name="db_lock_shared"></a><h4>8.29.2.2 DB_LOCK_SHARED</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public enum </font><font color="#330033">DB_LOCK_SHARED</font>
+</pre>
+
+<p>  Die Datenbank nur zum Lesen &ouml;ffnen, anderen aber &Auml;nderungen erlauben. </p>
+
+<p> 
+<a name="edsdb_lock_exclusive"></a><a name="lock_exclusive"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4059_db_lock_exclusive"></a><a name="db_lock_exclusive"></a><h4>8.29.2.3 DB_LOCK_EXCLUSIVE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public enum </font><font color="#330033">DB_LOCK_EXCLUSIVE</font>
+</pre>
+
+<p>  Die Datenbank zum Lesen und Schreiben &ouml;ffnen. </p>
+
+<p> 
+<a name="edsdb_lock_read_only"></a><a name="lock_read_only"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4061_db_lock_read_only"></a><a name="db_lock_read_only"></a><h4>8.29.2.4 DB_LOCK_READ_ONLY</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public enum </font><font color="#330033">DB_LOCK_READ_ONLY</font>
+</pre>
+
+<p>  Die Datenbank nur zum Lesen &ouml;ffnen und &Auml;nderungen durch andere ignorieren </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4062_errorcodeconstants"></a><a name="errorcodeconstants"></a><h3>8.29.3 Konstanten f&uuml;r Fehlercodes</h3>
+<p> 
+<a name="edsmissing_end"></a><a name="end"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4064_missing_end"></a><a name="missing_end"></a><h4>8.29.3.1 MISSING_END</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public enum </font><font color="#330033">MISSING_END</font>
+</pre>
+
+<p>  Abschlie&szlig;ende 0 fehlt </p>
+
+<p> 
+<a name="edsno_database"></a><a name="database"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4066_no_database"></a><a name="no_database"></a><h4>8.29.3.2 NO_DATABASE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public enum </font><font color="#330033">NO_DATABASE</font>
+</pre>
+
+<p>  current_db ist nicht gesetzt </p>
+
+<p> 
+<a name="edsbad_seek"></a><a name="seek"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4068_bad_seek"></a><a name="bad_seek"></a><h4>8.29.3.3 BAD_SEEK</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public enum </font><font color="#330033">BAD_SEEK</font>
+</pre>
+
+<p>  <tt>io:seek</tt> ist fehlgeschlagen. </p>
+
+<p> 
+<a name="edsno_table"></a><a name="table"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4070_no_table"></a><a name="no_table"></a><h4>8.29.3.4 NO_TABLE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public enum </font><font color="#330033">NO_TABLE</font>
+</pre>
+
+<p>  es wurde keine Tabelle gefunden. </p>
+
+<p> 
+<a name="edsdup_table"></a><a name="table"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4072_dup_table"></a><a name="dup_table"></a><h4>8.29.3.5 DUP_TABLE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public enum </font><font color="#330033">DUP_TABLE</font>
+</pre>
+
+<p>  diese Tabelle existiert bereits. </p>
+
+<p> 
+<a name="edsbad_recno"></a><a name="recno"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4074_bad_recno"></a><a name="bad_recno"></a><h4>8.29.3.6 BAD_RECNO</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public enum </font><font color="#330033">BAD_RECNO</font>
+</pre>
+
+<p>  ein unbekannter Index key_location wurde angegeben. </p>
+
+<p> 
+<a name="edsinsert_failed"></a><a name="failed"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4076_insert_failed"></a><a name="insert_failed"></a><h4>8.29.3.7 INSERT_FAILED</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public enum </font><font color="#330033">INSERT_FAILED</font>
+</pre>
+
+<p>  ein neuer Datensatz konnte nicht eingef&uuml;gt werden. </p>
+
+<p> 
+<a name="edslast_error_code"></a><a name="error_code"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4078_last_error_code"></a><a name="last_error_code"></a><h4>8.29.3.8 LAST_ERROR_CODE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public enum </font><font color="#330033">LAST_ERROR_CODE</font>
+</pre>
+
+<p>  letzter Fehlercode </p>
+
+<p> 
+<a name="edsbad_file"></a><a name="file"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4080_bad_file"></a><a name="bad_file"></a><h4>8.29.3.9 BAD_FILE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public enum </font><font color="#330033">BAD_FILE</font>
+</pre>
+
+<p>  fehlerhafte Datei </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4081_indexesforconnectionoptionstructure"></a><a name="indexesforconnectionoptionstructure"></a><h3>8.29.4 Indizes der Struktur f&uuml;r Verbindungsoptionen.</h3>
+<p> 
+<a name="edsconnect_lock"></a><a name="lock"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4083_connect_lock"></a><a name="connect_lock"></a><h4>8.29.4.1 CONNECT_LOCK</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public enum </font><font color="#330033">CONNECT_LOCK</font>
+</pre>
+
+<p>  Sperrverfahren </p>
+
+<p> 
+<a name="edsconnect_tables"></a><a name="tables"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4085_connect_tables"></a><a name="connect_tables"></a><h4>8.29.4.2 CONNECT_TABLES</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public enum </font><font color="#330033">CONNECT_TABLES</font>
+</pre>
+
+<p>  Anf&auml;ngliche Anzahl anzulegender Tabellen </p>
+
+<p> 
+<a name="edsconnect_free"></a><a name="free"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4087_connect_free"></a><a name="connect_free"></a><h4>8.29.4.3 CONNECT_FREE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public enum </font><font color="#330033">CONNECT_FREE</font>
+</pre>
+
+<p>  Anf&auml;ngliche Anzahl anzulegender freier Zeiger </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4088_databaseconnectionoptions"></a><a name="databaseconnectionoptions"></a><h3>8.29.5 Verbindungsoptionen der Datenbank</h3>
+<p> 
+<a name="edsdisconnect"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4090_disconnect"></a><a name="disconnect"></a><h4>8.29.5.1 DISCONNECT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public constant </font><font color="#330033">DISCONNECT</font>
+</pre>
+
+<p>  Eine verbundene Datenbank trennen </p>
+
+<p> 
+<a name="edslock_method"></a><a name="method"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4092_lock_method"></a><a name="lock_method"></a><h4>8.29.5.2 LOCK_METHOD</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public constant </font><font color="#330033">LOCK_METHOD</font>
+</pre>
+
+<p>  Zu verwendendes Sperrverfahren </p>
+
+<p> 
+<a name="edsinit_tables"></a><a name="tables"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4094_init_tables"></a><a name="init_tables"></a><h4>8.29.5.3 INIT_TABLES</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public constant </font><font color="#330033">INIT_TABLES</font>
+</pre>
+
+<p>  Die anf&auml;ngliche Anzahl von Tabellen, f&uuml;r die beim Anlegen einer Datenbank Platz reserviert wird. </p>
+
+<p> 
+<a name="edsinit_free"></a><a name="free"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4096_init_free"></a><a name="init_free"></a><h4>8.29.5.4 INIT_FREE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public constant </font><font color="#330033">INIT_FREE</font>
+</pre>
+
+<p>  Die anf&auml;ngliche Anzahl von Freiplatzzeigern, f&uuml;r die beim Anlegen einer Datenbank Platz reserviert wird. </p>
+
+<p> 
+<a name="edsconnection"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4098_connection"></a><a name="connection"></a><h4>8.29.5.5 CONNECTION</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public constant </font><font color="#330033">CONNECTION</font>
+</pre>
+
+<p>  Die Einzelheiten zum Alias abrufen </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4099_variables"></a><a name="variables"></a><h3>8.29.6 Variablen</h3>
+<p> 
+<a name="edsdb_fatal_id"></a><a name="fatal_id"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4101_db_fatal_id"></a><a name="db_fatal_id"></a><h4>8.29.6.1 db_fatal_id</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public integer </font><font color="#330033">db_fatal_id</font>
+</pre>
+
+<p>   Dies ist eine <em>Ausnahmebehandlung</em>.</p>
+
+<p> Setzen Sie dies auf die g&uuml;ltige routine_id einer Prozedur, die aufgerufen wird, sobald die Bibliothek einen schwerwiegenden Fehler entdeckt. Ihre Prozedur erh&auml;lt eine einzelne Zeichenkette mit der Fehlerbeschreibung. Sie kann auch <a href="std_eds.html#_4104_db_get_errors">db_get_errors</a> aufrufen, um mehr &uuml;ber die Fehlerursache zu erfahren.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4102_routines"></a><a name="routines"></a><h3>8.29.7 Routinen</h3>
+<p> 
+<a name="edsdb_get_errors"></a><a name="get_errors"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4104_db_get_errors"></a><a name="db_get_errors"></a><h4>8.29.7.1 db_get_errors</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public function </font><font color="#330033">db_get_errors</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">clearing = 1</font><font color="#880033">)</font>
+</pre>
+
+<p>   ruft die zuletzt von der Bibliothek aufgezeichneten Fehler ab.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4105_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>clearing</tt> : Bei null werden die Fehler nicht zur&uuml;ckgesetzt, sonst gel&ouml;scht. Vorgabe ist das L&ouml;schen.
+</li></ol>
+<!-- ..\include\std\eds.e -->
+
+<a name="_4106_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong>, deren Elemente aus je vier Feldern bestehen. </p>
+<ol><li>Fehlercode.
+</li><li>Fehlertext.
+</li><li>Name der Bibliotheksroutine, die den Fehler aufgezeichnet hat.
+</li><li>An diese Routine &uuml;bergebene Parameter.
+</li></ol>
+<!-- ..\include\std\eds.e -->
+
+<a name="_4107_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5><ul><li>Eine Reihe von Bibliotheksroutinen kann Fehler erkennen. Funktionen geben dann meist einen Fehlercode zur&uuml;ck, Prozeduren k&ouml;nnen das nicht. Sie zeichnen stattdessen die Einzelheiten des Fehlers auf, die Sie nach dem Aufruf der Routine abfragen k&ouml;nnen.
+</li><li>Funktionen und Prozeduren, die Fehler erkennen, zeichnen die Einzelheiten im <tt>Last Error Set</tt> auf, das diese Funktion abruft.
+</li></ul>
+<!-- ..\include\std\eds.e -->
+
+<a name="_4108_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">db_replace_data</font><font color="#880033">(</font><font color="#330033">recno, new_data</font><font color="#880033">)</font>
+<font color="#330033">errs = db_get_errors</font><font color="#880033">() </font>
+<font color="#0000FF">if length</font><font color="#880033">(</font><font color="#330033">errs</font><font color="#880033">) </font><font color="#330033">!= 0 </font><font color="#0000FF">then </font>
+<font color="#330033">    display_errors</font><font color="#880033">(</font><font color="#330033">errs</font><font color="#880033">) </font>
+<font color="#0000FF">    abort</font><font color="#880033">(</font><font color="#330033">1</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+</pre>
+
+<p> 
+<a name="edsdb_dump"></a><a name="dump"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4110_db_dump"></a><a name="db_dump"></a><h4>8.29.7.2 db_dump</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public procedure </font><font color="#330033">db_dump</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">file_id, </font><font color="#0000FF">integer </font><font color="#330033">low_level_too = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   gibt die aktuelle Datenbank in lesbarer Form in die Datei <tt>fn</tt> aus.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4111_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>fn</tt> : die Zieldatei f&uuml;r die Ausgabe der aktuellen Euphoria-Datenbank;
+</li><li><tt>low_level_too</tt> : ein boolescher Wert. Bei <em>wahr</em> wird zus&auml;tzlich eine byteweise Bin&auml;rausgabe erstellt, sonst entf&auml;llt sie. Fehlt der Parameter, wird <em>falsch</em> angenommen.
+</li></ol>
+<!-- ..\include\std\eds.e -->
+
+<a name="_4112_errors"></a><a name="errors"></a><h5>Fehler:</h5>
+<p> Ist die aktuelle Datenbank nicht festgelegt, tritt ein Fehler auf.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4113_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5><ul><li>Alle Datens&auml;tze aller Tabellen werden angezeigt.
+</li><li>Ist low_level_too nicht null, wird zus&auml;tzlich eine maschinennahe byteweise Ausgabe angezeigt. Sie ist nur f&uuml;r jemanden aussagekr&auml;ftig, der das interne Format einer Euphoria-Datenbank kennt.
+</li></ul>
+<!-- ..\include\std\eds.e -->
+
+<a name="_4114_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">if </font><font color="#330033">db_open</font><font color="#880033">(</font><font color="#330033">"mydata"</font><font color="#330033">, DB_LOCK_SHARED</font><font color="#880033">) </font><font color="#330033">!= DB_OK </font><font color="#0000FF">then</font>
+<font color="#0000FF">    puts</font><font color="#880033">(</font><font color="#330033">2, </font><font color="#330033">"Couldn't open the database!\n"</font><font color="#880033">) </font>
+<font color="#0000FF">    abort</font><font color="#880033">(</font><font color="#330033">1</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+<font color="#330033">fn = </font><font color="#0000FF">open</font><font color="#880033">(</font><font color="#330033">"db.txt"</font><font color="#330033">, </font><font color="#330033">"w"</font><font color="#880033">) </font>
+<font color="#330033">db_dump</font><font color="#880033">(</font><font color="#330033">fn</font><font color="#880033">) </font><font color="#FF0055">-- Simple output </font>
+<font color="#330033">db_dump</font><font color="#880033">(</font><font color="#330033">"lowlvl_db.txt"</font><font color="#330033">, 1</font><font color="#880033">) </font><font color="#FF0055">-- Full low-level dump created. </font>
+</pre>
+
+<p> 
+<a name="edscheck_free_list"></a><a name="free_list"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4116_check_free_list"></a><a name="check_free_list"></a><h4>8.29.7.3 check_free_list</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public procedure </font><font color="#330033">check_free_list</font><font color="#880033">()</font>
+</pre>
+
+<p>   erkennt Besch&auml;digungen der Freiliste einer Euphoria-Datenbank.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4117_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Diese Debug-Routine wird von RDS verwendet, um Besch&auml;digungen der Freiliste zu erkennen. Anwender rufen sie normalerweise nicht auf.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4118_managingdatabases"></a><a name="managingdatabases"></a><h3>8.29.8 Datenbanken verwalten</h3>
+<p> 
+<a name="edsdb_connect"></a><a name="connect"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4120_db_connect"></a><a name="db_connect"></a><h4>8.29.8.1 db_connect</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public function </font><font color="#330033">db_connect</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">dbalias, </font><font color="#0000FF">sequence </font><font color="#330033">path = </font><font color="#330033">""</font><font color="#330033">, </font><font color="#0000FF">sequence </font><font color="#330033">dboptions = </font><font color="#993333">{}</font><font color="#880033">)</font>
+</pre>
+
+<p>   definiert einen symbolischen Namen f&uuml;r eine Datenbank und ihre Standardattribute.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4121_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>dbalias</tt> : eine Sequenz. Der symbolische Name, unter dem die Datenbank angesprochen werden kann.
+</li><li><tt>path</tt> : eine Sequenz, der Pfad zur Datei, die die Datenbank enth&auml;lt.
+</li><li><tt>dboptions</tt>: eine Sequenz mit den Attributen der Datenbank. Vorgabe ist <tt>{}</tt>; dann gelten die Standardwerte von EDS.
+</li></ol>
+<!-- ..\include\std\eds.e -->
+
+<a name="_4122_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>integer</strong>, der Statuscode: <tt>DB_OK</tt>, wenn das Anlegen erfolgreich war, etwas anderes bei einem Fehler.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4123_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5><ul><li>Dies legt keine Datenbank an und &ouml;ffnet auch keine. Es verkn&uuml;pft nur einen symbolischen Namen mit einem Datenbankpfad. Dieser Name kann dann in Aufrufen von <tt>db_create</tt>, <tt>db_open</tt> und <tt>db_select</tt> anstelle des tats&auml;chlichen Datenbanknamens verwendet werden.
+</li><li>Hat die Datei im Pfad keine Endung, wird <tt>".edb"</tt> automatisch erg&auml;nzt.
+</li><li><tt>dboptions</tt> kann alle unten beschriebenen Optionen enthalten, entweder als eine Zeichenkette der Form <tt>"option=value, option=value, ..."</tt> oder als Sequenz von Option-Wert-Paaren, <tt>{ {option,value}, {option,value}, ... }</tt> <em>Hinweis:</em> Die Reihenfolge der Optionen ist beliebig.
+</li><li>Die Optionen sind:<ul><li><tt>LOCK_METHOD</tt> : ein integer, der die Art des Zugriffs auf die Datenbank festlegt. M&ouml;glich sind <tt>DB_LOCK_NO</tt>, <tt>DB_LOCK_EXCLUSIVE</tt>, <tt>DB_LOCK_SHARDED</tt> oder <tt>DB_LOCK_READ_ONLY</tt>.
+</li><li><tt>INIT_TABLES</tt> : ein integer, die anf&auml;ngliche Anzahl von Tabellen, f&uuml;r die Platz reserviert wird. Vorgabe ist 5, Minimum 1.
+</li><li><tt>INIT_FREE</tt> : ein integer, die anf&auml;ngliche Anzahl von Freiplatzzeigern, f&uuml;r die Platz reserviert wird. Vorgabe ist 5, Minimum 0.
+</li></ul>
+</li><li>Ist f&uuml;r eine Datenbank bereits ein symbolischer Name definiert, erhalten Sie ihren vollst&auml;ndigen Pfad und ihre Optionen, indem Sie diese Funktion mit <tt>dboptions</tt> gleich <tt>CONNECTION</tt> aufrufen. Der R&uuml;ckgabewert ist eine Sequenz aus zwei Elementen: dem vollst&auml;ndigen Pfadnamen und einer Liste der Optionswerte. Deren Indizes sind <tt>[CONNECT_LOCK]</tt>, <tt>[CONNECT_TABLES]</tt> und <tt>[CONNECT_FREE]</tt>.
+</li><li>Einen bereits definierten symbolischen Namen einer Datenbank entfernen Sie, indem Sie diese Funktion mit <tt>dboptions</tt> gleich <tt>DISCONNECT</tt> aufrufen.
+</li></ul>
+<!-- ..\include\std\eds.e -->
+
+<a name="_4124_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">db_connect</font><font color="#880033">(</font><font color="#330033">"myDB"</font><font color="#330033">, </font><font color="#330033">"/usr/data/myapp/customer.edb"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#0000FF">{</font><font color="#330033">LOCK_METHOD,DB_LOCK_NO</font><font color="#0000FF">}</font><font color="#330033">,</font>
+<font color="#0000FF">                                                            {</font><font color="#330033">INIT_TABLES,1</font><font color="#0000FF">}</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#330033">db_open</font><font color="#880033">(</font><font color="#330033">"myDB"</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4125_example2"></a><a name="example2"></a><h5>Beispiel 2:</h5>
+<pre class="examplecode"><font color="#330033">db_connect</font><font color="#880033">(</font><font color="#330033">"myDB"</font><font color="#330033">, </font><font color="#330033">"/usr/data/myapp/customer.edb"</font><font color="#330033">,</font>
+<font color="#0000FF">                          sprintf</font><font color="#993333">(</font><font color="#330033">"init_tables=1,lock_method=%d"</font><font color="#330033">,DB_LOCK_NO</font><font color="#993333">)</font><font color="#880033">) </font>
+<font color="#330033">db_open</font><font color="#880033">(</font><font color="#330033">"myDB"</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4126_example3"></a><a name="example3"></a><h5>Beispiel 3:</h5>
+<pre class="examplecode"><font color="#330033">db_connect</font><font color="#880033">(</font><font color="#330033">"myDB"</font><font color="#330033">, </font><font color="#330033">"/usr/data/myapp/customer.edb"</font><font color="#330033">,</font>
+<font color="#0000FF">                          sprintf</font><font color="#993333">(</font><font color="#330033">"init_tables=1,lock_method=%d"</font><font color="#330033">,DB_LOCK_NO</font><font color="#993333">)</font><font color="#880033">) </font>
+<font color="#330033">db_connect</font><font color="#880033">(</font><font color="#330033">"myDB"</font><font color="#330033">,,CONNECTION</font><font color="#880033">) </font><font color="#FF0055">--&gt; {"/usr/data/myapp/customer.edb", {0,1,1}} </font>
+<font color="#330033">db_connect</font><font color="#880033">(</font><font color="#330033">"myDB"</font><font color="#330033">,,DISCONNECT</font><font color="#880033">) </font><font color="#FF0055">-- The name 'myDB' is removed from EDS. </font>
+</pre>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4127_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_eds.html#_4129_db_create">db_create</a>, <a href="std_eds.html#_4136_db_open">db_open</a>, <a href="std_eds.html#_4143_db_select">db_select</a></p>
+
+<p> 
+<a name="edsdb_create"></a><a name="create"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4129_db_create"></a><a name="db_create"></a><h4>8.29.8.2 db_create</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public function </font><font color="#330033">db_create</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">path, </font><font color="#0000FF">integer </font><font color="#330033">lock_method = DB_LOCK_NO,</font>
+<font color="#0000FF">        integer </font><font color="#330033">init_tables = DEF_INIT_TABLES,</font>
+<font color="#0000FF">        integer </font><font color="#330033">init_free = DEF_INIT_FREE</font><font color="#880033">)</font>
+</pre>
+
+<p>   legt eine neue Datenbank mit dem angegebenen Dateipfad und Sperrverfahren an.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4130_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>path</tt> : eine Sequenz, der Pfad zur Datei, die die Datenbank enth&auml;lt.
+</li><li><tt>lock_method</tt> : ein integer, der die Art des Zugriffs auf die Datenbank festlegt. M&ouml;glich sind f&uuml;r <tt>lock_method</tt> <tt>DB_LOCK_NO</tt> (keine Sperre) oder <tt>DB_LOCK_EXCLUSIVE</tt> (exklusive Sperre).
+</li><li><tt>init_tables</tt> : ein integer, die anf&auml;ngliche Anzahl von Tabellen, f&uuml;r die Platz reserviert wird. Vorgabe ist <tt>5</tt>, Minimum <tt>1</tt> .
+</li><li><tt>init_free</tt> : ein integer, die anf&auml;ngliche Anzahl von Freiplatzzeigern, f&uuml;r die Platz reserviert wird. Vorgabe ist <tt>5</tt>, Minimum <tt>0</tt> .
+</li></ol>
+<!-- ..\include\std\eds.e -->
+
+<a name="_4131_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>integer</strong>, der Statuscode: <tt>DB_OK</tt>, wenn das Anlegen erfolgreich war, etwas anderes bei einem Fehler.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4132_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Bei Erfolg wird die neu angelegte Datenbank zur <strong>aktuellen Datenbank</strong>, auf die sich alle anderen Datenbankoperationen beziehen.</p>
+
+<p> Hat die Datei im Pfad keine Endung, wird <tt>.edb</tt> automatisch erg&auml;nzt.</p>
+
+<p> In der Datenbankdatei wird eine Versionsnummer gespeichert, damit k&uuml;nftige Versionen der Datenbanksoftware das Format erkennen und eventuell lesen und verarbeiten k&ouml;nnen.</p>
+
+<p> Existiert die Datenbank bereits, wird sie nicht &uuml;berschrieben. <tt>db_create</tt> gibt dann <tt>DB_EXISTS_ALREADY</tt> zur&uuml;ck.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4133_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">if </font><font color="#330033">db_create</font><font color="#880033">(</font><font color="#330033">"mydata"</font><font color="#330033">, DB_LOCK_NO</font><font color="#880033">) </font><font color="#330033">!= DB_OK </font><font color="#0000FF">then</font>
+<font color="#0000FF">    puts</font><font color="#880033">(</font><font color="#330033">2, </font><font color="#330033">"Couldn't create the database!\n"</font><font color="#880033">) </font>
+<font color="#0000FF">    abort</font><font color="#880033">(</font><font color="#330033">1</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+</pre>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4134_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_eds.html#_4136_db_open">db_open</a>, <a href="std_eds.html#_4143_db_select">db_select</a></p>
+
+<p> 
+<a name="edsdb_open"></a><a name="open"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4136_db_open"></a><a name="db_open"></a><h4>8.29.8.3 db_open</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public function </font><font color="#330033">db_open</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">path, </font><font color="#0000FF">integer </font><font color="#330033">lock_method = DB_LOCK_NO</font><font color="#880033">)</font>
+</pre>
+
+<p>   &ouml;ffnet eine vorhandene Euphoria-Datenbank.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4137_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>path</tt> : eine Sequenz, der Pfad zur Datei mit der Datenbank
+</li><li><tt>lock_method</tt> : ein integer, der die Art des Zugriffs auf die Datenbank festlegt. M&ouml;gliche Sperrarten sind:<ol><li><tt>DB_LOCK_NO</tt> : (keine Sperre) -- Die Vorgabe
+</li><li><tt>DB_LOCK_SHARED</tt> : (gemeinsame Sperre f&uuml;r Lesezugriff)
+</li><li><tt>DB_LOCK_EXCLUSIVE</tt> : (f&uuml;r Lese- und Schreibzugriff).
+</li></ol>
+</li></ol>
+<!-- ..\include\std\eds.e -->
+
+<a name="_4138_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>integer</strong>, der Statuscode: <tt>DB_OK</tt>, wenn das Anlegen erfolgreich war, etwas anderes bei einem Fehler.</p>
+
+<p> Die R&uuml;ckgabecodes sind:</p>
+
+<pre class="examplecode"><font color="#0000FF">public constant</font>
+<font color="#330033">    DB_OK = 0          </font><font color="#FF0055">-- success </font>
+<font color="#330033">    DB_OPEN_FAIL = -1  </font><font color="#FF0055">-- could not open the file </font>
+<font color="#330033">    DB_LOCK_FAIL = -3  </font><font color="#FF0055">-- could not lock the file in the </font>
+<font color="#FF0055">                       -- manner requested </font>
+</pre>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4139_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> <tt>DB_LOCK_SHARED</tt> wird nur auf <em>Unix</em>-Plattformen unterst&uuml;tzt. Damit k&ouml;nnen Sie die Datenbank lesen, aber nichts hineinschreiben. Fordern Sie <tt>DB_LOCK_SHARED</tt> unter <em>Windows</em> an, wird dies wie <tt>DB_LOCK_EXCLUSIVE</tt> behandelt.</p>
+
+<p> Schl&auml;gt die Sperre fehl, sollte Ihr Programm einige Sekunden warten und es erneut versuchen. M&ouml;glicherweise greift gerade ein anderer Prozess auf die Datenbank zu.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4140_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">tries = 0</font>
+<font color="#0000FF">while </font><font color="#330033">1 </font><font color="#0000FF">do </font>
+<font color="#330033">    err = db_open</font><font color="#880033">(</font><font color="#330033">"mydata"</font><font color="#330033">, DB_LOCK_SHARED</font><font color="#880033">) </font>
+<font color="#0000FF">    if </font><font color="#330033">err = DB_OK </font><font color="#0000FF">then </font>
+<font color="#0000FF">        exit </font>
+<font color="#0000FF">    elsif </font><font color="#330033">err = DB_LOCK_FAIL </font><font color="#0000FF">then </font>
+<font color="#330033">        tries += 1 </font>
+<font color="#0000FF">        if </font><font color="#330033">tries &gt; 10 </font><font color="#0000FF">then </font>
+<font color="#0000FF">            puts</font><font color="#880033">(</font><font color="#330033">2, </font><font color="#330033">"too many tries, giving up\n"</font><font color="#880033">) </font>
+<font color="#0000FF">            abort</font><font color="#880033">(</font><font color="#330033">1</font><font color="#880033">) </font>
+<font color="#0000FF">        else </font>
+<font color="#330033">            sleep</font><font color="#880033">(</font><font color="#330033">5</font><font color="#880033">) </font>
+<font color="#0000FF">        end if </font>
+<font color="#0000FF">    else </font>
+<font color="#0000FF">        puts</font><font color="#880033">(</font><font color="#330033">2, </font><font color="#330033">"Couldn't open the database!\n"</font><font color="#880033">) </font>
+<font color="#0000FF">        abort</font><font color="#880033">(</font><font color="#330033">1</font><font color="#880033">) </font>
+<font color="#0000FF">    end if </font>
+<font color="#0000FF">end while </font>
+</pre>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4141_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_eds.html#_4129_db_create">db_create</a>, <a href="std_eds.html#_4143_db_select">db_select</a></p>
+
+<p> 
+<a name="edsdb_select"></a><a name="select"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4143_db_select"></a><a name="db_select"></a><h4>8.29.8.4 db_select</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public function </font><font color="#330033">db_select</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">path, </font><font color="#0000FF">integer </font><font color="#330033">lock_method = - 1</font><font color="#880033">)</font>
+</pre>
+
+<p>   w&auml;hlt eine andere, bereits ge&ouml;ffnete Datenbank als aktuelle Datenbank aus.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4144_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>path</tt> : eine Sequenz, der Pfad zur Datenbank, die zur aktuellen werden soll.
+</li><li><tt>lock_method</tt> : ein integer. Optionales Sperrverfahren.
+</li></ol>
+<!-- ..\include\std\eds.e -->
+
+<a name="_4145_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>integer</strong>: <tt>DB_OK</tt> bei Erfolg oder ein Fehlercode.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4146_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5><ul><li>Nachfolgende Datenbankoperationen beziehen sich auf diese Datenbank. <tt>path</tt> ist der Pfad der Datenbankdatei, mit dem sie urspr&uuml;nglich durch <tt>db_open</tt> oder <tt>db_create</tt> ge&ouml;ffnet wurde.
+</li><li>Wenn Sie eine Datenbank anlegen (<tt>db_create</tt>) oder &ouml;ffnen (<tt>db_open</tt>), wird sie automatisch zur aktuellen. Mit <tt>db_select</tt> wechseln Sie zwischen ge&ouml;ffneten Datenbanken, etwa um Datens&auml;tze von einer in die andere zu kopieren. Nach der Auswahl einer Datenbank sollten Sie mit <tt>db_select_table</tt> eine Tabelle darin ausw&auml;hlen.
+</li><li>Fehlt <tt>lock_method</tt> und ist die Datenbank noch nicht ge&ouml;ffnet, schl&auml;gt diese Funktion fehl. Ist <tt>lock_method</tt> jedoch eine f&uuml;r <a href="std_eds.html#_4136_db_open">db_open</a> g&uuml;ltige Sperrart und die Datenbank noch nicht ge&ouml;ffnet, versucht die Funktion, sie zu &ouml;ffnen. Das kann weiterhin fehlschlagen, wenn sich die Datenbank nicht &ouml;ffnen l&auml;sst.
+</li></ul>
+<!-- ..\include\std\eds.e -->
+
+<a name="_4147_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">if </font><font color="#330033">db_select</font><font color="#880033">(</font><font color="#330033">"employees"</font><font color="#880033">) </font><font color="#330033">!= DB_OK </font><font color="#0000FF">then</font>
+<font color="#0000FF">    puts</font><font color="#880033">(</font><font color="#330033">2, </font><font color="#330033">"Could not select employees database\n"</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+</pre>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4148_example2"></a><a name="example2"></a><h5>Beispiel 2:</h5>
+<pre class="examplecode"><font color="#0000FF">if </font><font color="#330033">db_select</font><font color="#880033">(</font><font color="#330033">"customer"</font><font color="#330033">, DB_LOCK_SHARED</font><font color="#880033">) </font><font color="#330033">!= DB_OK </font><font color="#0000FF">then</font>
+<font color="#0000FF">    puts</font><font color="#880033">(</font><font color="#330033">2, </font><font color="#330033">"Could not open or select Customer database\n"</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+</pre>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4149_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_eds.html#_4136_db_open">db_open</a>, <a href="std_eds.html#_4143_db_select">db_select</a></p>
+
+<p> 
+<a name="edsdb_close"></a><a name="close"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4151_db_close"></a><a name="db_close"></a><h4>8.29.8.5 db_close</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public procedure </font><font color="#330033">db_close</font><font color="#880033">()</font>
+</pre>
+
+<p>   gibt die aktuelle Datenbank frei und schlie&szlig;t sie.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4152_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Rufen Sie diese Prozedur auf, wenn Sie mit der aktuellen Datenbank fertig sind. Eine Sperre wird aufgehoben, sodass andere Prozesse auf die Datenbankdatei zugreifen k&ouml;nnen. Danach ist keine aktuelle Datenbank mehr festgelegt.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4153_managingtables"></a><a name="managingtables"></a><h3>8.29.9 Tabellen verwalten</h3>
+<p> 
+<a name="edsdb_select_table"></a><a name="select_table"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4155_db_select_table"></a><a name="db_select_table"></a><h4>8.29.9.1 db_select_table</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public function </font><font color="#330033">db_select_table</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">name</font><font color="#880033">)</font>
+</pre>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4156_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>name</tt> : eine Sequenz, der Name der neuen aktuellen Tabelle.
+</li></ol>
+<p>Bei Erfolg wird die Tabelle mit dem in name angegebenen Namen zur aktuellen Tabelle.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4157_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>integer</strong>: <tt>DB_OK</tt> bei Erfolg, sonst <tt>DB_OPEN_FAIL</tt>.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4158_errors"></a><a name="errors"></a><h5>Fehler:</h5>
+<p> Es tritt ein Fehler auf, wenn die aktuelle Datenbank nicht festgelegt ist.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4159_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Alle Datenbankoperationen auf Datensatzebene beziehen sich automatisch auf die aktuelle Tabelle.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4160_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">if </font><font color="#330033">db_select_table</font><font color="#880033">(</font><font color="#330033">"salary"</font><font color="#880033">) </font><font color="#330033">!= DB_OK </font><font color="#0000FF">then</font>
+<font color="#0000FF">    puts</font><font color="#880033">(</font><font color="#330033">2, </font><font color="#330033">"Couldn't find salary table!\n"</font><font color="#880033">) </font>
+<font color="#0000FF">    abort</font><font color="#880033">(</font><font color="#330033">1</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+</pre>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4161_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_eds.html#_4195_db_table_list">db_table_list</a></p>
+
+<p> 
+<a name="edsdb_current_table"></a><a name="current_table"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4163_db_current_table"></a><a name="db_current_table"></a><h4>8.29.9.2 db_current_table</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public function </font><font color="#330033">db_current_table</font><font color="#880033">()</font>
+</pre>
+
+<p>   ermittelt den Namen der aktuell ausgew&auml;hlten Tabelle.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4164_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li>Keiner.
+</li></ol>
+<!-- ..\include\std\eds.e -->
+
+<a name="_4165_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong>, der Name der aktuellen Tabelle. Eine leere Zeichenkette bedeutet, dass keine Tabelle ausgew&auml;hlt ist.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4166_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">s = db_current_table</font><font color="#880033">()</font>
+</pre>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4167_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_eds.html#_4155_db_select_table">db_select_table</a>, <a href="std_eds.html#_4195_db_table_list">db_table_list</a></p>
+
+<p> 
+<a name="edsdb_create_table"></a><a name="create_table"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4169_db_create_table"></a><a name="db_create_table"></a><h4>8.29.9.3 db_create_table</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public function </font><font color="#330033">db_create_table</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">name, </font><font color="#0000FF">integer </font><font color="#330033">init_records = DEF_INIT_RECORDS</font><font color="#880033">)</font>
+</pre>
+
+<p>   legt in der aktuellen Datenbank eine neue Tabelle an.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4170_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>name</tt> : eine Sequenz, der Name der neuen Tabelle.
+</li><li><tt>init_records</tt> : Die Anzahl der Datens&auml;tze, f&uuml;r die anfangs Platz reserviert wird (Vorgabe 50)
+</li></ol>
+<!-- ..\include\std\eds.e -->
+
+<a name="_4171_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>integer</strong>: <tt>DB_OK</tt> bei Erfolg oder <tt>DB_EXISTS_ALREADY</tt> bei einem Fehler.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4172_errors"></a><a name="errors"></a><h5>Fehler:</h5>
+<p> Es tritt ein Fehler auf, wenn die aktuelle Datenbank nicht festgelegt ist.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4173_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5><ul><li>Der angegebene Name darf in der aktuellen Datenbank noch nicht existieren.
+</li><li>Die angelegte Tabelle hat anfangs null Datens&auml;tze. Es wird aber Platz f&uuml;r einige Datens&auml;tze reserviert, was das erste Laden von Daten in die Tabelle beschleunigt.
+</li><li>Sie wird zur aktuellen Tabelle.
+</li></ul>
+<!-- ..\include\std\eds.e -->
+
+<a name="_4174_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">if </font><font color="#330033">db_create_table</font><font color="#880033">(</font><font color="#330033">"my_new_table"</font><font color="#880033">) </font><font color="#330033">!= DB_OK </font><font color="#0000FF">then</font>
+<font color="#0000FF">    puts</font><font color="#880033">(</font><font color="#330033">2, </font><font color="#330033">"Could not create my_new_table!\n"</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+</pre>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4175_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_eds.html#_4155_db_select_table">db_select_table</a>, <a href="std_eds.html#_4195_db_table_list">db_table_list</a></p>
+
+<p> 
+<a name="edsdb_delete_table"></a><a name="delete_table"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4177_db_delete_table"></a><a name="db_delete_table"></a><h4>8.29.9.4 db_delete_table</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public procedure </font><font color="#330033">db_delete_table</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">name</font><font color="#880033">)</font>
+</pre>
+
+<p>   l&ouml;scht eine Tabelle in der aktuellen Datenbank.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4178_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>name</tt> : eine Sequenz, der Name der zu l&ouml;schenden Tabelle.
+</li></ol>
+<!-- ..\include\std\eds.e -->
+
+<a name="_4179_errors"></a><a name="errors"></a><h5>Fehler:</h5>
+<p> Es tritt ein Fehler auf, wenn die aktuelle Datenbank nicht festgelegt ist.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4180_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Gibt es keine Tabelle mit dem in name angegebenen Namen, geschieht nichts. Bei Erfolg werden alle Datens&auml;tze gel&ouml;scht und der gesamte Platz der Tabelle freigegeben. War sie die aktuelle Tabelle, ist danach keine aktuelle Tabelle mehr festgelegt.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4181_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_eds.html#_4195_db_table_list">db_table_list</a>, <a href="std_eds.html#_4155_db_select_table">db_select_table</a>, <a href="std_eds.html#_4183_db_clear_table">db_clear_table</a></p>
+
+<p> 
+<a name="edsdb_clear_table"></a><a name="clear_table"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4183_db_clear_table"></a><a name="db_clear_table"></a><h4>8.29.9.5 db_clear_table</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public procedure </font><font color="#330033">db_clear_table</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">name, </font><font color="#0000FF">integer </font><font color="#330033">init_records = DEF_INIT_RECORDS</font><font color="#880033">)</font>
+</pre>
+
+<p>   l&ouml;scht alle Datens&auml;tze einer Tabelle in der aktuellen Datenbank.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4184_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>name</tt> : eine Sequenz, der Name der zu leerenden Tabelle.
+</li></ol>
+<!-- ..\include\std\eds.e -->
+
+<a name="_4185_errors"></a><a name="errors"></a><h5>Fehler:</h5>
+<p> Es tritt ein Fehler auf, wenn die aktuelle Datenbank nicht festgelegt ist.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4186_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Gibt es keine Tabelle mit dem in name angegebenen Namen, geschieht nichts. Bei Erfolg werden alle Datens&auml;tze gel&ouml;scht und der gesamte Platz der Tabelle freigegeben. War sie die aktuelle Tabelle, bleibt sie es auch danach.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4187_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_eds.html#_4195_db_table_list">db_table_list</a>, <a href="std_eds.html#_4155_db_select_table">db_select_table</a>, <a href="std_eds.html#_4177_db_delete_table">db_delete_table</a></p>
+
+<p> 
+<a name="edsdb_rename_table"></a><a name="rename_table"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4189_db_rename_table"></a><a name="db_rename_table"></a><h4>8.29.9.6 db_rename_table</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public procedure </font><font color="#330033">db_rename_table</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">name, </font><font color="#0000FF">sequence </font><font color="#330033">new_name</font><font color="#880033">)</font>
+</pre>
+
+<p>   benennt eine Tabelle in der aktuellen Datenbank um.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4190_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>name</tt> : eine Sequenz, der Name der umzubenennenden Tabelle
+</li><li><tt>new_name</tt> : eine Sequenz, der neue Name der Tabelle
+</li></ol>
+<!-- ..\include\std\eds.e -->
+
+<a name="_4191_errors"></a><a name="errors"></a><h5>Fehler:</h5><ul><li>Es tritt ein Fehler auf, wenn die aktuelle Datenbank nicht festgelegt ist.
+</li><li>Existiert <tt>name</tt> in der aktuellen Datenbank nicht oder existiert <tt>new_name</tt> dort bereits, tritt ein Fehler auf.
+</li></ul>
+<!-- ..\include\std\eds.e -->
+
+<a name="_4192_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Die umzubenennende Tabelle kann die aktuelle oder eine andere Tabelle der aktuellen Datenbank sein.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4193_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_eds.html#_4195_db_table_list">db_table_list</a></p>
+
+<p> 
+<a name="edsdb_table_list"></a><a name="table_list"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4195_db_table_list"></a><a name="db_table_list"></a><h4>8.29.9.7 db_table_list</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public function </font><font color="#330033">db_table_list</font><font color="#880033">()</font>
+</pre>
+
+<p>   listet alle Tabellen der aktuellen Datenbank auf.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4196_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong> aller Tabellennamen der aktuellen Datenbank. Jedes Element ist eine Sequenz, der Name einer Tabelle.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4197_errors"></a><a name="errors"></a><h5>Fehler:</h5>
+<p> Es tritt ein Fehler auf, wenn keine aktuelle Datenbank festgelegt ist.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4198_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">sequence </font><font color="#330033">names = db_table_list</font><font color="#880033">()</font>
+<font color="#0000FF">for </font><font color="#330033">i = 1 </font><font color="#0000FF">to length</font><font color="#880033">(</font><font color="#330033">names</font><font color="#880033">) </font><font color="#0000FF">do </font>
+<font color="#0000FF">    puts</font><font color="#880033">(</font><font color="#330033">1, names</font><font color="#993333">[</font><font color="#330033">i</font><font color="#993333">] </font><font color="#330033">&amp; </font><font color="#330033">'\n'</font><font color="#880033">) </font>
+<font color="#0000FF">end for </font>
+</pre>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4199_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_eds.html#_4155_db_select_table">db_select_table</a>, <a href="std_eds.html#_4169_db_create_table">db_create_table</a></p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4200_managingrecords"></a><a name="managingrecords"></a><h3>8.29.10 Datens&auml;tze verwalten</h3>
+<p> 
+<a name="edsdb_find_key"></a><a name="find_key"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4202_db_find_key"></a><a name="db_find_key"></a><h4>8.29.10.1 db_find_key</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public function </font><font color="#330033">db_find_key</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">key, </font><font color="#0000FF">object </font><font color="#330033">table_name = current_table_name</font><font color="#880033">)</font>
+</pre>
+
+<p>   findet in der aktuellen Tabelle den Datensatz mit dem angegebenen Schl&uuml;ssel.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4203_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>key</tt> : die Kennung des gesuchten Datensatzes.
+</li><li><tt>table_name</tt> : optionaler Name der Tabelle, in der der Schl&uuml;ssel gesucht wird
+</li></ol>
+<!-- ..\include\std\eds.e -->
+
+<a name="_4204_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>integer</strong>, gr&ouml;&szlig;er oder kleiner als null: </p>
+<ul><li>Gr&ouml;&szlig;er als null: Der durch <tt>key</tt> bezeichnete Datensatz wurde in der aktuellen Tabelle gefunden, und der R&uuml;ckgabewert ist seine Datensatznummer.
+</li><li>Kleiner als null: Der Datensatz wurde nicht gefunden. Der R&uuml;ckgabewert ist die negative Datensatznummer, die er gehabt h&auml;tte.
+</li><li>Gleich null: Es ist ein Fehler aufgetreten.
+</li></ul>
+<!-- ..\include\std\eds.e -->
+
+<a name="_4205_errors"></a><a name="errors"></a><h5>Fehler:</h5>
+<p> Ist die aktuelle Tabelle nicht festgelegt, wird <tt>0</tt> zur&uuml;ckgegeben.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4206_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Der Schl&uuml;ssel wird in der aktuellen Tabelle mit einer schnellen Bin&auml;rsuche gefunden. Die Anzahl der Vergleiche ist proportional zum Logarithmus der Anzahl der Datens&auml;tze. Der Schl&uuml;ssel ist eindeutig; eine Tabelle &auml;hnelt eher einem W&ouml;rterbuch als einer Tabellenkalkulation.</p>
+
+<p> Einen Bereich von Datens&auml;tzen w&auml;hlen Sie aus, indem Sie nach dem ersten und letzten Schl&uuml;sselwert des Bereichs suchen. Existieren diese Schl&uuml;ssel nicht, erhalten Sie zumindest einen negativen Wert, der zeigt, wo (<tt>io:where</tt>) sie st&uuml;nden.</p>
+
+<p> Angenommen, Sie m&ouml;chten wissen, welche Datens&auml;tze Schl&uuml;ssel gr&ouml;&szlig;er als <tt>"GGG"</tt> und kleiner als <tt>"MMM"</tt> haben. Wird f&uuml;r den Schl&uuml;ssel <tt>"GGG"</tt> <tt>-5</tt> zur&uuml;ckgegeben, w&uuml;rde ein Datensatz mit dem Schl&uuml;ssel <tt>"GGG"</tt> als Nummer <tt>5</tt> eingef&uuml;gt. <tt>-27</tt> f&uuml;r <tt>"MMM"</tt> bedeutet, dass ein Datensatz mit dem Schl&uuml;ssel <tt>"MMM"</tt> als Nummer <tt>27</tt> eingef&uuml;gt w&uuml;rde. So sehen Sie schnell, dass alle Datens&auml;tze <tt>&gt;= 5</tt> und <tt>&lt; 27</tt> infrage kommen.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4207_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">rec_num = db_find_key</font><font color="#880033">(</font><font color="#330033">"Millennium"</font><font color="#880033">)</font>
+<font color="#0000FF">if </font><font color="#330033">rec_num &gt; 0 </font><font color="#0000FF">then </font>
+<font color="#330033">    ? db_record_key</font><font color="#880033">(</font><font color="#330033">rec_num</font><font color="#880033">) </font>
+<font color="#330033">    ? db_record_data</font><font color="#880033">(</font><font color="#330033">rec_num</font><font color="#880033">) </font>
+<font color="#0000FF">else </font>
+<font color="#0000FF">    puts</font><font color="#880033">(</font><font color="#330033">2, </font><font color="#330033">"Not found, but if you insert it,\n"</font><font color="#880033">) </font>
+
+<font color="#0000FF">    printf</font><font color="#880033">(</font><font color="#330033">2, </font><font color="#330033">"it will be #%d\n"</font><font color="#330033">, -rec_num</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+</pre>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4208_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_eds.html#_4210_db_insert">db_insert</a>, <a href="std_eds.html#_4223_db_replace_data">db_replace_data</a>, <a href="std_eds.html#_4217_db_delete_record">db_delete_record</a>, <a href="std_eds.html#_4297_db_get_recid">db_get_recid</a></p>
+
+<p> 
+<a name="edsdb_insert"></a><a name="insert"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4210_db_insert"></a><a name="db_insert"></a><h4>8.29.10.2 db_insert</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public function </font><font color="#330033">db_insert</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">key, </font><font color="#0000FF">object </font><font color="#330033">data, </font><font color="#0000FF">object </font><font color="#330033">table_name = current_table_name</font><font color="#880033">)</font>
+</pre>
+
+<p>   f&uuml;gt einen neuen Datensatz in die aktuelle Tabelle ein.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4211_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>key</tt> : ein Objekt, der Schl&uuml;ssel des Datensatzes, der ihn in der aktuellen Tabelle eindeutig kennzeichnet
+</li><li><tt>data</tt> : ein Objekt, das zu <tt>key</tt> geh&ouml;rt.
+</li><li><tt>table_name</tt> : optionaler Name der Tabelle, in die der Datensatz eingef&uuml;gt wird
+</li></ol>
+<!-- ..\include\std\eds.e -->
+
+<a name="_4212_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>integer</strong>: <tt>DB_OK</tt> bei Erfolg oder ein Fehlercode.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4213_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Innerhalb einer Tabelle m&uuml;ssen alle Schl&uuml;ssel eindeutig sein. <tt>db_insert</tt> schl&auml;gt mit <tt>DB_EXISTS_ALREADY</tt> fehl, wenn in der aktuellen Tabelle bereits ein Datensatz mit demselben Schl&uuml;ssel existiert.</p>
+
+<p> Schl&uuml;ssel und Daten k&ouml;nnen beliebige Euphoria-Objekte sein, Atome oder Sequenzen.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4214_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">if </font><font color="#330033">db_insert</font><font color="#880033">(</font><font color="#330033">"Smith"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">"Peter"</font><font color="#330033">, 100, 34.5</font><font color="#993333">}</font><font color="#880033">) </font><font color="#330033">!= DB_OK </font><font color="#0000FF">then</font>
+<font color="#0000FF">    puts</font><font color="#880033">(</font><font color="#330033">2, </font><font color="#330033">"insert failed!\n"</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+</pre>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4215_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_eds.html#_4223_db_replace_data">db_replace_data</a>, <a href="std_eds.html#_4217_db_delete_record">db_delete_record</a></p>
+
+<p> 
+<a name="edsdb_delete_record"></a><a name="delete_record"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4217_db_delete_record"></a><a name="db_delete_record"></a><h4>8.29.10.3 db_delete_record</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public procedure </font><font color="#330033">db_delete_record</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">key_location, </font><font color="#0000FF">object </font><font color="#330033">table_name = current_table_name</font><font color="#880033">)</font>
+</pre>
+
+<p>   l&ouml;scht den Datensatz mit der Nummer <tt>key_location</tt> aus der aktuellen Tabelle.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4218_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>key_location</tt> : ein positiver integer, der den zu l&ouml;schenden Datensatz bezeichnet.
+</li><li><tt>table_name</tt> : optionaler Name der Tabelle, aus der der Datensatz gel&ouml;scht wird.
+</li></ol>
+<!-- ..\include\std\eds.e -->
+
+<a name="_4219_errors"></a><a name="errors"></a><h5>Fehler:</h5>
+<p> Ist die aktuelle Tabelle nicht festgelegt oder <tt>key_location</tt> kein g&uuml;ltiger Datensatzindex, tritt ein Fehler auf. G&uuml;ltige Indizes reichen von 1 bis zur Anzahl der Datens&auml;tze der Tabelle.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4220_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">db_delete_record</font><font color="#880033">(</font><font color="#330033">55</font><font color="#880033">)</font>
+</pre>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4221_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_eds.html#_4202_db_find_key">db_find_key</a></p>
+
+<p> 
+<a name="edsdb_replace_data"></a><a name="replace_data"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4223_db_replace_data"></a><a name="db_replace_data"></a><h4>8.29.10.4 db_replace_data</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public procedure </font><font color="#330033">db_replace_data</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">key_location, </font><font color="#0000FF">object </font><font color="#330033">data,</font>
+<font color="#0000FF">        object </font><font color="#330033">table_name = current_table_name</font><font color="#880033">)</font>
+</pre>
+
+<p>   ersetzt in der aktuellen Tabelle den Datenteil eines Datensatzes durch neue Daten.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4224_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>key_location</tt>: ein integer, der Index des Datensatzes, dessen Daten ge&auml;ndert werden.
+</li><li><tt>data</tt>: ein Objekt, der neue Wert zum Schl&uuml;ssel des Datensatzes.
+</li><li><tt>table_name</tt>: optionaler Name der Tabelle, in der die Daten ersetzt werden.
+</li></ol>
+<!-- ..\include\std\eds.e -->
+
+<a name="_4225_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> <tt>key_location</tt> muss zwischen <tt>1</tt> und der Anzahl der Datens&auml;tze der aktuellen Tabelle liegen. <tt>data</tt> ist ein beliebiges Euphoria-Objekt, Atom oder Sequenz.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4226_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">db_replace_data</font><font color="#880033">(</font><font color="#330033">67, </font><font color="#993333">{</font><font color="#330033">"Peter"</font><font color="#330033">, 150, 34.5</font><font color="#993333">}</font><font color="#880033">)</font>
+</pre>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4227_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_eds.html#_4202_db_find_key">db_find_key</a></p>
+
+<p> 
+<a name="edsdb_table_size"></a><a name="table_size"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4229_db_table_size"></a><a name="db_table_size"></a><h4>8.29.10.5 db_table_size</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public function </font><font color="#330033">db_table_size</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">table_name = current_table_name</font><font color="#880033">)</font>
+</pre>
+
+<p>   ermittelt die Gr&ouml;&szlig;e (Anzahl der Datens&auml;tze) der Standardtabelle.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4230_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>table_name</tt> : optionaler Name der Tabelle, deren Gr&ouml;&szlig;e ermittelt wird.
+</li></ol>
+<p>Gibt einen <strong>integer</strong> zur&uuml;ck, die aktuelle Anzahl der Datens&auml;tze der aktuellen Tabelle. Ein Wert kleiner als null bedeutet, dass ein Fehler aufgetreten ist.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4231_errors"></a><a name="errors"></a><h5>Fehler:</h5>
+<p> Ist keine aktuelle Tabelle festgelegt, tritt ein Fehler auf.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4232_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#FF0055">-- look at all records in the current table</font>
+<font color="#0000FF">for </font><font color="#330033">i = 1 </font><font color="#0000FF">to </font><font color="#330033">db_table_size</font><font color="#880033">() </font><font color="#0000FF">do </font>
+<font color="#0000FF">    if </font><font color="#330033">db_record_key</font><font color="#880033">(</font><font color="#330033">i</font><font color="#880033">) </font><font color="#330033">= 0 </font><font color="#0000FF">then </font>
+<font color="#0000FF">    	puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"0 key found\n"</font><font color="#880033">) </font>
+<font color="#0000FF">    	exit </font>
+<font color="#0000FF">    end if </font>
+<font color="#0000FF">end for </font>
+</pre>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4233_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_eds.html#_4223_db_replace_data">db_replace_data</a></p>
+
+<p> 
+<a name="edsdb_record_data"></a><a name="record_data"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4235_db_record_data"></a><a name="db_record_data"></a><h4>8.29.10.6 db_record_data</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public function </font><font color="#330033">db_record_data</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">key_location, </font><font color="#0000FF">object </font><font color="#330033">table_name = current_table_name</font><font color="#880033">)</font>
+</pre>
+
+<p>   gibt die Daten eines &uuml;ber seine Position abgefragten Datensatzes zur&uuml;ck.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4236_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>key_location</tt> : der Index des Datensatzes, dessen Daten abgerufen werden.
+</li><li><tt>table_name</tt> : optionaler Name der Tabelle, aus der die Daten stammen.
+</li></ol>
+<!-- ..\include\std\eds.e -->
+
+<a name="_4237_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>Objekt</strong>, der Datenteil des gew&uuml;nschten Datensatzes.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4238_note"></a><a name="note"></a><h5>Hinweis:</h5>
+<p> Diese Funktion ruft <tt>fatal</tt> auf und gibt <tt>-1</tt> zur&uuml;ck, wenn ein Fehler die R&uuml;ckgabe der richtigen Daten verhinderte.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4239_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Jeder Datensatz einer Euphoria-Datenbank besteht aus einem Schl&uuml;ssel und einem Datenteil. Beide k&ouml;nnen beliebige Euphoria-Atome oder -Sequenzen sein.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4240_errors"></a><a name="errors"></a><h5>Fehler:</h5>
+<p> Ist die aktuelle Tabelle nicht festgelegt oder der Datensatzindex ung&uuml;ltig, tritt ein Fehler auf.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4241_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"The 6th record has data value: "</font><font color="#880033">)</font>
+<font color="#330033">? db_record_data</font><font color="#880033">(</font><font color="#330033">6</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4242_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_eds.html#_4202_db_find_key">db_find_key</a>, <a href="std_eds.html#_4223_db_replace_data">db_replace_data</a></p>
+
+<p> 
+<a name="edsdb_fetch_record"></a><a name="fetch_record"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4244_db_fetch_record"></a><a name="db_fetch_record"></a><h4>8.29.10.7 db_fetch_record</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public function </font><font color="#330033">db_fetch_record</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">key, </font><font color="#0000FF">object </font><font color="#330033">table_name = current_table_name</font><font color="#880033">)</font>
+</pre>
+
+<p>   gibt die Daten zum Datensatz mit dem angegebenen Schl&uuml;ssel zur&uuml;ck.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4245_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>key</tt> : die Kennung des gesuchten Datensatzes.
+</li><li><tt>table_name</tt> : optionaler Name der Tabelle, in der der Schl&uuml;ssel gesucht wird
+</li></ol>
+<!-- ..\include\std\eds.e -->
+
+<a name="_4246_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>integer</strong>: </p>
+<ul><li>Kleiner als null: Der Datensatz wurde nicht gefunden. Der R&uuml;ckgabewert ist die negative Datensatznummer, die er gehabt h&auml;tte.
+</li><li>Gleich null: Es ist ein Fehler aufgetreten. Eine Sequenz: die Daten des Datensatzes.
+</li></ul>
+<!-- ..\include\std\eds.e -->
+
+<a name="_4247_errors"></a><a name="errors"></a><h5>Fehler:</h5>
+<p> Ist die aktuelle Tabelle nicht festgelegt, wird 0 zur&uuml;ckgegeben.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4248_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Jeder Datensatz einer Euphoria-Datenbank besteht aus einem Schl&uuml;ssel und einem Datenteil. Beide k&ouml;nnen beliebige Euphoria-Atome oder -Sequenzen sein.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4249_note"></a><a name="note"></a><h5>Hinweis:</h5>
+<p> Diese Funktion unterst&uuml;tzt keine Datens&auml;tze, deren Daten aus einem einzelnen Wert bestehen, der keine Sequenz ist. Dann m&uuml;ssen Sie <a href="std_eds.html#_4202_db_find_key">db_find_key</a> und <a href="std_eds.html#_4235_db_record_data">db_record_data</a> verwenden.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4250_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"The record['%s'] has data value:\n"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">"foo"</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#330033">? db_fetch_record</font><font color="#880033">(</font><font color="#330033">"foo"</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4251_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_eds.html#_4202_db_find_key">db_find_key</a>, <a href="std_eds.html#_4235_db_record_data">db_record_data</a></p>
+
+<p> 
+<a name="edsdb_record_key"></a><a name="record_key"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4253_db_record_key"></a><a name="db_record_key"></a><h4>8.29.10.8 db_record_key</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public function </font><font color="#330033">db_record_key</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">key_location, </font><font color="#0000FF">object </font><font color="#330033">table_name = current_table_name</font><font color="#880033">)</font>
+</pre>
+
+<p>   gibt den Schl&uuml;ssel eines Datensatzes zu einem Index zur&uuml;ck. </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4254_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>key_location</tt> : ein integer, der Index des Datensatzes, dessen Schl&uuml;ssel gew&uuml;nscht wird.
+</li><li><tt>table_name</tt> : optionaler Name der Tabelle, aus der der Schl&uuml;ssel stammt.
+</li></ol>
+<p>Gibt ein <strong>Objekt</strong> zur&uuml;ck, den Schl&uuml;ssel des &uuml;ber den Index abgefragten Datensatzes.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4255_note"></a><a name="note"></a><h5>Hinweis:</h5>
+<p> Diese Funktion ruft <tt>fatal</tt> auf und gibt <tt>-1</tt> zur&uuml;ck, wenn ein Fehler die R&uuml;ckgabe der richtigen Daten verhinderte.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4256_errors"></a><a name="errors"></a><h5>Fehler:</h5>
+<p> Ist die aktuelle Tabelle nicht festgelegt oder der Datensatzindex ung&uuml;ltig, tritt ein Fehler auf.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4257_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Jeder Datensatz einer Euphoria-Datenbank besteht aus einem Schl&uuml;ssel und einem Datenteil. Beide k&ouml;nnen beliebige Euphoria-Atome oder -Sequenzen sein.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4258_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"The 6th record has key value: "</font><font color="#880033">)</font>
+<font color="#330033">? db_record_key</font><font color="#880033">(</font><font color="#330033">6</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4259_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_eds.html#_4235_db_record_data">db_record_data</a></p>
+
+<p> 
+<a name="edsdb_compress"></a><a name="compress"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4261_db_compress"></a><a name="db_compress"></a><h4>8.29.10.9 db_compress</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public function </font><font color="#330033">db_compress</font><font color="#880033">()</font>
+</pre>
+
+<p>   komprimiert die aktuelle Datenbank.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4262_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>integer</strong>: DB_OK bei Erfolg oder ein Fehlercode.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4263_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Die aktuelle Datenbank wird in eine neue Datei kopiert, wobei ungenutzte Bl&ouml;cke entfallen. Bei Erfolg wird <tt>DB_OK</tt> zur&uuml;ckgegeben, und die neue, komprimierte Datenbankdatei beh&auml;lt denselben Namen. Danach ist keine aktuelle Tabelle festgelegt. Die urspr&uuml;ngliche, unkomprimierte Datei wird als Sicherungskopie mit der Endung <tt>.t0 (or .t1, .t2, ..., .t99)</tt> umbenannt. Im h&ouml;chst ungew&ouml;hnlichen Fall, dass die Komprimierung misslingt, bleibt die Datenbank unver&auml;ndert, und es wird keine Sicherungskopie angelegt.</p>
+
+<p> Wenn Sie Elemente aus einer Datenbank l&ouml;schen, entstehen in der Datei freie Bl&ouml;cke. Das System verwaltet sie und versucht, sie f&uuml;r neue Daten zu verwenden. <tt>db_compress</tt> kopiert die aktuelle Datenbank ohne diese freien Bereiche. Die Datei kann dadurch kleiner werden. Erreichen die Sicherungskopien <tt>.t99</tt>, m&uuml;ssen Sie einige davon l&ouml;schen.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4264_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">if </font><font color="#330033">db_compress</font><font color="#880033">() </font><font color="#330033">!= DB_OK </font><font color="#0000FF">then</font>
+<font color="#0000FF">    puts</font><font color="#880033">(</font><font color="#330033">2, </font><font color="#330033">"compress failed!\n"</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+</pre>
+
+<p> 
+<a name="edsdb_current"></a><a name="current"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4266_db_current"></a><a name="db_current"></a><h4>8.29.10.10 db_current</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public function </font><font color="#330033">db_current</font><font color="#880033">()</font>
+</pre>
+
+<p>   ermittelt den Namen der aktuell ausgew&auml;hlten Datenbank.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4267_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li>Keiner.
+</li></ol>
+<!-- ..\include\std\eds.e -->
+
+<a name="_4268_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong>, der Name der aktuellen Datenbank. Eine leere Zeichenkette bedeutet, dass keine Datenbank ausgew&auml;hlt ist.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4269_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Zur&uuml;ckgegeben wird der <em>Pfad</em>, wie er an die Routine <tt>db_open</tt> &uuml;bergeben wurde.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4270_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">s = db_current_database</font><font color="#880033">()</font>
+</pre>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4271_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_eds.html#_4143_db_select">db_select</a></p>
+
+<p> 
+<a name="edsdb_cache_clear"></a><a name="cache_clear"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4273_db_cache_clear"></a><a name="db_cache_clear"></a><h4>8.29.10.11 db_cache_clear</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public procedure </font><font color="#330033">db_cache_clear</font><font color="#880033">()</font>
+</pre>
+
+<p>   erzwingt das Leeren des Index-Caches der Datenbank.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4274_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li>Keiner
+</li></ol>
+<!-- ..\include\std\eds.e -->
+
+<a name="_4275_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5><ul><li>Normalerweise ist das nicht n&ouml;tig. Sie k&ouml;nnen es verwenden, um f&uuml;r Leistungsmessungen einen definierten Zustand herzustellen oder der Anwendung etwas Speicher zur&uuml;ckzugeben.
+</li></ul>
+<!-- ..\include\std\eds.e -->
+
+<a name="_4276_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">db_cache_clear</font><font color="#880033">() </font><font color="#FF0055">-- Clear the cache.</font>
+</pre>
+
+<p> 
+<a name="edsdb_set_caching"></a><a name="set_caching"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4278_db_set_caching"></a><a name="db_set_caching"></a><h4>8.29.10.12 db_set_caching</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public function </font><font color="#330033">db_set_caching</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">new_setting</font><font color="#880033">)</font>
+</pre>
+
+<p>   legt das Verhalten des Schl&uuml;ssel-Caches fest.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4279_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>integer</tt> : <tt>0</tt> schaltet das Zwischenspeichern aus, <tt>1</tt> wieder ein.
+</li></ol>
+<!-- ..\include\std\eds.e -->
+
+<a name="_4280_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>integer</strong>, die vorherige Einstellung der Option.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4281_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Anfangs ist der Cache eingeschaltet. Die Schl&uuml;ssel einer Tabelle werden dann nach M&ouml;glichkeit im RAM gehalten, statt bei jedem Aufruf von <tt>db_select_table</tt> von der Festplatte gelesen zu werden. Bei den meisten Datenbanken mit mehr als einer Tabelle verbessert das die Leistung.</p>
+
+<p> Beim Ausschalten wird der aktuelle Cache-Inhalt vollst&auml;ndig gel&ouml;scht.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4282_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">x = db_set_caching</font><font color="#880033">(</font><font color="#330033">0</font><font color="#880033">) </font><font color="#FF0055">-- Turn off key caching.</font>
+</pre>
+
+<p> 
+<a name="edsdb_replace_recid"></a><a name="replace_recid"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4284_db_replace_recid"></a><a name="db_replace_recid"></a><h4>8.29.10.13 db_replace_recid</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public procedure </font><font color="#330033">db_replace_recid</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">recid, </font><font color="#0000FF">object </font><font color="#330033">data</font><font color="#880033">)</font>
+</pre>
+
+<p>   ersetzt in der aktuellen Datenbank den Datenteil eines Datensatzes durch neue Daten.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4285_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>recid</tt> : ein Atom, die <tt>recid</tt> des zu aktualisierenden Datensatzes.
+</li><li><tt>data</tt> : ein Objekt, der neue Wert des Datensatzes.
+</li></ol>
+<!-- ..\include\std\eds.e -->
+
+<a name="_4286_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Damit lassen sich Datens&auml;tze schnell aktualisieren, die bereits mit <a href="std_eds.html#_4297_db_get_recid">db_get_recid</a> gefunden wurden. Diese Operation ist schneller als <a href="std_eds.html#_4223_db_replace_data">db_replace_data</a></p>
+<ul><li><tt>recid</tt> muss zuerst mit <a href="std_eds.html#_4297_db_get_recid">db_get_recid</a> abgerufen werden.
+</li><li><tt>data</tt> ist ein beliebiges Euphoria-Objekt, Atom oder Sequenz.
+</li><li>Die <tt>recid</tt> muss nicht aus der aktuellen Tabelle stammen.
+</li><li>Es findet keine Fehlerpr&uuml;fung statt. Es wird angenommen, dass die Datenbank ge&ouml;ffnet und g&uuml;ltig ist.
+</li></ul>
+<!-- ..\include\std\eds.e -->
+
+<a name="_4287_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">rid = db_get_recid</font><font color="#880033">(</font><font color="#330033">"Peter"</font><font color="#880033">)</font>
+<font color="#330033">rec = db_record_recid</font><font color="#880033">(</font><font color="#330033">rid</font><font color="#880033">) </font>
+<font color="#330033">rec</font><font color="#880033">[</font><font color="#330033">2</font><font color="#880033">][</font><font color="#330033">3</font><font color="#880033">] </font><font color="#330033">*= 1.10 </font>
+<font color="#330033">db_replace_recid</font><font color="#880033">(</font><font color="#330033">rid, rec</font><font color="#993333">[</font><font color="#330033">2</font><font color="#993333">]</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4288_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_eds.html#_4223_db_replace_data">db_replace_data</a>, <a href="std_eds.html#_4202_db_find_key">db_find_key</a>, <a href="std_eds.html#_4297_db_get_recid">db_get_recid</a></p>
+
+<p> 
+<a name="edsdb_record_recid"></a><a name="record_recid"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4290_db_record_recid"></a><a name="db_record_recid"></a><h4>8.29.10.14 db_record_recid</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public function </font><font color="#330033">db_record_recid</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">recid</font><font color="#880033">)</font>
+</pre>
+
+<p>   gibt Schl&uuml;ssel und Daten eines &uuml;ber seine <tt>recid</tt> abgefragten Datensatzes zur&uuml;ck.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4291_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>recid</tt> : die zuvor mit <a href="std_eds.html#_4297_db_get_recid">db_get_recid</a> abgerufene <tt>recid</tt> des gew&uuml;nschten Datensatzes.
+</li></ol>
+<!-- ..\include\std\eds.e -->
+
+<a name="_4292_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong>; das erste Element ist der Schl&uuml;ssel, das zweite der Datenteil des gew&uuml;nschten Datensatzes.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4293_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5><ul><li>Das ist viel schneller als der Aufruf von <a href="std_eds.html#_4253_db_record_key">db_record_key</a> und <a href="std_eds.html#_4235_db_record_data">db_record_data</a>.
+</li><li>Es findet keine Fehlerpr&uuml;fung statt. Es wird angenommen, dass die Datenbank ge&ouml;ffnet und g&uuml;ltig ist.
+</li><li>Der gew&uuml;nschte Datensatz muss nicht aus der aktuellen Tabelle stammen. Die <tt>recid</tt> kann sich auf einen Datensatz einer beliebigen Tabelle beziehen.
+</li></ul>
+<!-- ..\include\std\eds.e -->
+
+<a name="_4294_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">rid = db_get_recid</font><font color="#880033">(</font><font color="#330033">"SomeKey"</font><font color="#880033">)</font>
+<font color="#330033">? db_record_recid</font><font color="#880033">(</font><font color="#330033">rid</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4295_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_eds.html#_4297_db_get_recid">db_get_recid</a>, <a href="std_eds.html#_4284_db_replace_recid">db_replace_recid</a></p>
+
+<p> 
+<a name="edsdb_get_recid"></a><a name="get_recid"></a> </p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4297_db_get_recid"></a><a name="db_get_recid"></a><h4>8.29.10.15 db_get_recid</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eds.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eds</font>
+<font color="#0000FF">public function </font><font color="#330033">db_get_recid</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">key, </font><font color="#0000FF">object </font><font color="#330033">table_name = current_table_name</font><font color="#880033">)</font>
+</pre>
+
+<p>   gibt die eindeutige Datensatzkennung (<tt>recid</tt>) des Datensatzes zur&uuml;ck.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4298_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>key</tt> : die Kennung des gesuchten Datensatzes.
+</li><li><tt>table_name</tt> : optionaler Name der Tabelle, in der der Schl&uuml;ssel gesucht wird
+</li></ol>
+<!-- ..\include\std\eds.e -->
+
+<a name="_4299_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>Atom</strong>, gr&ouml;&szlig;er oder gleich null: </p>
+<ul><li>Gr&ouml;&szlig;er als null: Es ist eine <tt>recid</tt>.
+</li><li>Kleiner als null: Der Datensatz wurde nicht gefunden.
+</li><li>Gleich null: Es ist ein Fehler aufgetreten.
+</li></ul>
+<!-- ..\include\std\eds.e -->
+
+<a name="_4300_errors"></a><a name="errors"></a><h5>Fehler:</h5>
+<p> Ist die Tabelle nicht festgelegt, tritt ein Fehler auf.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4301_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> Eine <strong><tt>recid</tt></strong> ist eine Zahl, die einen Datensatz in der Datenbank eindeutig kennzeichnet. Keine zwei Datens&auml;tze einer Datenbank haben dieselbe <tt>recid</tt>. Sie kann anstelle des Schl&uuml;ssels verwendet werden, um einen Datensatz <em>schnell</em> erneut abzurufen, da die Suche nach dem passenden Schl&uuml;ssel entf&auml;llt. Auch muss vorher keine Tabelle ausgew&auml;hlt werden, da die <tt>recid</tt> in der gesamten Datenbank eindeutig ist und nicht nur in einer Tabelle. Sie bleibt jedoch nur g&uuml;ltig, solange die Datenbank ge&ouml;ffnet ist und nicht komprimiert wird. Beim Komprimieren erh&auml;lt jeder Datensatz eine neue <tt>recid</tt>.</p>
+
+<p> Da der Abruf &uuml;ber die <tt>recid</tt> schneller ist als &uuml;ber den Schl&uuml;ssel, verwendet man sie, wenn man wei&szlig;, dass ein Datensatz <em>erneut</em> abgerufen werden muss.</p>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4302_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#330033">rec_num = db_get_recid</font><font color="#880033">(</font><font color="#330033">"Millennium"</font><font color="#880033">)</font>
+<font color="#0000FF">if </font><font color="#330033">rec_num &gt; 0 </font><font color="#0000FF">then </font>
+<font color="#330033">    ? db_record_recid</font><font color="#880033">(</font><font color="#330033">rec_num</font><font color="#880033">) </font><font color="#FF0055">-- fetch key and data. </font>
+<font color="#0000FF">else </font>
+<font color="#0000FF">    puts</font><font color="#880033">(</font><font color="#330033">2, </font><font color="#330033">"Not found\n"</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+</pre>
+
+<!-- ..\include\std\eds.e -->
+
+<a name="_4303_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="std_eds.html#_4210_db_insert">db_insert</a>, <a href="std_eds.html#_4223_db_replace_data">db_replace_data</a>, <a href="std_eds.html#_4217_db_delete_record">db_delete_record</a>, <a href="std_eds.html#_4202_db_find_key">db_find_key</a></p>
+
+<p> 
+<!-- ..\include\std\primes.e -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_stats.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Nach oben</a></td>
+									<td><a href="std_primes.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Mitgelieferte Werkzeuge</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_stats.html">8.28 Statistik</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="apiref.html">8 API-Referenz</a>
+									</td>
+									<td width="20%">
+										<a href="std_primes.html">8.30 Primzahlen</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Versionshinweise</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

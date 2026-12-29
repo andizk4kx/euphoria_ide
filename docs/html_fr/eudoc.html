@@ -1,0 +1,298 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="fr">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria&nbsp;: le manuel</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			recherche par nom de <b>routine</b> ou de <b>constante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="eutest.html"><img src="images/prev.png" /></a></td>
+									<td><a href="tools.html">Haut</a></td>
+									<td><a href="edx.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="miniguide.html">6 Petits guides</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="eutest.html">7.1 eutest, tests unitaires</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="tools.html">7 Outils fournis</a>
+									</td>
+									<td width="20%">
+										<a href="edx.html">7.3 Edx, &eacute;diteur de code de d&eacute;monstration</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="apiref.html">8 R&eacute;f&eacute;rence de l'API</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\docs\eudoc.txt -->
+
+<a name="_643_eudocsourcedocumentationtool"></a><a name="eudocsourcedocumentationtool"></a><h2>7.2 EuDOC, outil de documentation du code source</h2>
+<p> <div style="margin-left:2em"><div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="eudoc.html#_643_eudocsourcedocumentationtool">7.2 EuDOC, outil de documentation du code source</a></div>
+<div class="toc_3"><a href="eudoc.html#_644_documentationtags">7.2.1 Balises de documentation</a></div>
+<div class="toc_3"><a href="eudoc.html#_645_genericdocumentation">7.2.2 Documentation g&eacute;n&eacute;rique</a></div>
+<div class="toc_3"><a href="eudoc.html#_646_sourcedocumentation">7.2.3 Documentation du source</a></div>
+<div class="toc_3"><a href="eudoc.html#_647_assemblyfile">7.2.4 Fichier d'assemblage</a></div>
+<div class="toc_3"><a href="eudoc.html#_648_creolemarkup">7.2.5 Balisage Creole</a></div>
+<div class="toc_3"><a href="eudoc.html#_649_documentationsoftware">7.2.6 Logiciels de documentation</a></div>
+</div>
+</div>
+</p>
+</div>
+<p> &Eacute;crire et g&eacute;rer la documentation de vos programmes est plus facile avec l'outil <strong><tt>eudoc</tt></strong>. <tt>eudoc</tt>, enti&egrave;rement &eacute;crit en Euphoria, convertit les commentaires de votre programme et les informations sur les routines et identificateurs en une documentation enregistrable dans divers formats, dont le texte brut et le HTML.</p>
+
+<p> Comme les commentaires Euphoria ne ralentissent pas l'ex&eacute;cution, une documentation &eacute;crite dans le code source ne co&ucirc;te rien en vitesse et est tr&egrave;s commode.</p>
+
+<p> <tt>eudoc</tt> peut aussi int&eacute;grer une documentation &eacute;crite hors de votre code source.</p>
+
+<p> Vous &eacute;crivez votre texte avec un balisage de style <em>Creole</em>. Vous disposez ainsi de titres, polices, renvois, tableaux, etc. Le programme <strong><tt>creole</tt></strong> prend la sortie de <tt>eudoc</tt> et produit une documentation en HTML.</p>
+
+<p> Un programme tiers comme <tt>htmldoc</tt> ou <tt>wkhtmltopdf</tt> peut ensuite convertir le HTML en PDF. <tt>creole</tt> produit aussi directement des fichiers LaTeX, dont on peut tirer des PDF de qualit&eacute; professionnelle &agrave; lire en ligne ou &agrave; publier.</p>
+
+<!-- ..\docs\eudoc.txt -->
+
+<a name="_644_documentationtags"></a><a name="documentationtags"></a><h3>7.2.1 Balises de documentation</h3>
+<p> La documentation est ins&eacute;r&eacute;e dans le code source avec les commentaires de ligne d'Euphoria <em>(</em> <strong>--</strong> <em>)</em>. Deux balises sp&eacute;ciales, --**** et --**, distinguent la documentation des commentaires &agrave; ne pas extraire.</p>
+
+<!-- ..\docs\eudoc.txt -->
+
+<a name="_645_genericdocumentation"></a><a name="genericdocumentation"></a><h3>7.2.2 Documentation g&eacute;n&eacute;rique</h3>
+<p> La documentation &laquo;&nbsp;g&eacute;n&eacute;rique&nbsp;&raquo; commence par la balise <em>(</em> --**** <em>)</em>, se poursuit par des lignes commen&ccedil;ant par -- dans la premi&egrave;re colonne et se termine &agrave; la premi&egrave;re ligne vide. Les balises et -- n'apparaissent pas dans la documentation.</p>
+
+<pre class="examplecode"><font color="#FF0055">--****</font>
+<font color="#FF0055">-- generic text, thus tagged, will be extracted by eudoc</font>
+<font color="#FF0055">-- write your documentation here...</font>
+<font color="#FF0055">--</font>
+
+<font color="#FF0055">-- blank line is a terminator, this line is not included</font>
+</pre>
+
+<p> Produit ...</p>
+
+<p> 
+<pre>generic text, thus tagged, will be extracted by eudoc
+write your documentation here...
+
+</pre>
+ </p>
+
+<!-- ..\docs\eudoc.txt -->
+
+<a name="_646_sourcedocumentation"></a><a name="sourcedocumentation"></a><h3>7.2.3 Documentation du source</h3>
+<p> La documentation &laquo;&nbsp;du source&nbsp;&raquo; commence par la balise <em>(</em> --** <em>)</em>. Placez-la avant la routine ou l'identificateur &agrave; d&eacute;crire. Le programme <tt>eudoc</tt> extrait la &laquo;&nbsp;signature&nbsp;&raquo; de la routine et y joint les commentaires &eacute;crits apr&egrave;s cette balise. </p>
+
+<p> &Agrave; partir du fichier de code source <tt>favorite.ex</tt>&nbsp;:</p>
+
+<pre class="examplecode"><font color="#FF0055">--**</font>
+<font color="#FF0055">-- this is my favorite routine</font>
+
+<font color="#0000FF">public procedure </font><font color="#330033">hello</font><font color="#880033">( </font><font color="#0000FF">sequence </font><font color="#330033">name </font><font color="#880033">)</font>
+<font color="#0000FF">   printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"Hello %s!"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">name</font><font color="#993333">} </font><font color="#880033">)</font>
+<font color="#0000FF">end procedure</font>
+</pre>
+
+<p> L'ex&eacute;cution de <tt>eui eudoc -o foo.txt favorite.ex</tt> produit&nbsp;:</p>
+
+<p> 
+<pre>%%disallow={camelcase}
+
+!!CONTEXT:favorite.ex
+
+@[hello|]
+==== hello
+&lt;eucode&gt;
+include favorite.ex
+public procedure hello(sequence name)
+&lt;/eucode&gt;
+
+  This is my favorite routine.
+</pre>
+
+<p> Traitez avec <tt>eui creole foo.txt</tt>&nbsp;:</p>
+
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">favorite.ex</font>
+<font color="#0000FF">public procedure </font><font color="#330033">hello</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">name</font><font color="#880033">)</font>
+</pre>
+
+<p>   Voici ma routine pr&eacute;f&eacute;r&eacute;e.</p>
+
+<p> En examinant le code source fourni avec Euphoria, vous verrez comment ces &eacute;tapes ont servi &agrave; cr&eacute;er la documentation que vous lisez. </p>
+
+<!-- ..\docs\eudoc.txt -->
+
+<a name="_647_assemblyfile"></a><a name="assemblyfile"></a><h3>7.2.4 Fichier d'assemblage</h3>
+<p> Les gros projets se g&egrave;rent avec un <strong>fichier d'assemblage</strong>, une liste de fichiers (code source et externes) r&eacute;unis en un seul fichier de sortie. Voir <tt>euphoria/docs/manual.af</tt>, le fichier utilis&eacute; pour cette documentation.</p>
+
+<!-- ..\docs\eudoc.txt -->
+
+<a name="_648_creolemarkup"></a><a name="creolemarkup"></a><h3>7.2.5 Balisage Creole</h3>
+<p> Creole est un langage de balisage de texte utilis&eacute; dans les wikis, comme le <a class="external" href="http://openeuphoria.org/wiki/view/home.wc">wiki Euphoria</a>, et pour documenter du code source. </p>
+<ul><li>Les balises Creole courantes sont&nbsp;:
+</li></ul>
+<p>
+<pre>= Title
+
+== Section
+
+//italic// **bold** ##fixed##
+
+* bullet
+* lists are
+* easy to produce
+
+
+||  tables || are |
+| easy to produce |  //with bold headers// |
+
+&lt;eucode&gt;
+-- euphoria code is colorized
+for i=1 to 5 do	 
+   ? i
+end for
+&lt;/eucode&gt;
+</pre>
+<ul><li>Ces balises produisent un HTML qui ressemble &agrave; ceci...
+</li></ul><ul><li><ul><li>Titre ** <br />
+
+</li><li>Section **
+</li></ul>
+</li></ul>
+<p><em>italique</em> <strong>gras</strong> <tt>fixed</tt></p>
+<ul><li>listes
+</li><li>les listes sont
+</li><li>faciles &agrave; produire
+</li></ul><table><tr><th>  tableaux        </th>
+<th> sont                   </th>
+</tr>
+<tr><td> faciles &agrave; produire </td>
+<td>  <em>avec des en-t&ecirc;tes gras</em> </td>
+</tr>
+</table>
+
+<pre class="examplecode"><font color="#FF0055">-- euphoria code is colorized</font>
+<font color="#0000FF">for </font><font color="#330033">i=1 </font><font color="#0000FF">to </font><font color="#330033">5 </font><font color="#0000FF">do	 </font>
+<font color="#330033">   ? i</font>
+<font color="#0000FF">end for</font>
+</pre>
+<ul><li>Plus de d&eacute;tails sur le wiki Euphoria, sous <a class="external" href="/wiki/view.wc?page=CreoleHelp">CreoleHelp</a>.
+</li></ul>
+<!-- ..\docs\eudoc.txt -->
+
+<a name="_649_documentationsoftware"></a><a name="documentationsoftware"></a><h3>7.2.6 Logiciels de documentation</h3>
+<p> Les programmes n&eacute;cessaires &agrave; la documentation sont h&eacute;berg&eacute;s sur notre serveur Mercurial&nbsp;: <a class="external" href="http://scm.openeuphoria.org">http://scm.openeuphoria.org</a>.</p>
+
+<p> eudoc&nbsp;: <a class="external" href="http://scm.openeuphoria.org/hg/eudoc">http://scm.openeuphoria.org/hg/eudoc</a></p>
+
+<p> creole&nbsp;: <a class="external" href="http://scm.openeuphoria.org/hg/creole">http://scm.openeuphoria.org/hg/creole</a></p>
+
+<p> <a class="external" href="/wiki/view.wc?page=Documenting40">Plus sur l'utilisation de eudoc</a></p>
+
+<p> <a class="external" href="/wiki/view.wc?page=CreoleHelp">Plus sur l'utilisation du balisage Creole</a></p>
+
+<p> Le programme htmldoc se trouve &agrave;... <a class="external" href="http://www.htmldoc.org/">http://www.htmldoc.org/</a> et <a class="external" href="http://htmldoc-binaries.org/">http://htmldoc-binaries.org/</a>.</p>
+
+<p> Pour LaTeX sous Windows, nous sugg&eacute;rons MiKTeX, disponible &agrave;... <a class="external" href="http://miktex.org/">http://miktex.org/</a> Sous Linux, vous devriez pouvoir l'installer avec votre gestionnaire de paquets.</p>
+
+<p> 
+<!-- ..\docs\edx.txt -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="eutest.html"><img src="images/prev.png" /></a></td>
+									<td><a href="tools.html">Haut</a></td>
+									<td><a href="edx.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="miniguide.html">6 Petits guides</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="eutest.html">7.1 eutest, tests unitaires</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="tools.html">7 Outils fournis</a>
+									</td>
+									<td width="20%">
+										<a href="edx.html">7.3 Edx, &eacute;diteur de code de d&eacute;monstration</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="apiref.html">8 R&eacute;f&eacute;rence de l'API</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

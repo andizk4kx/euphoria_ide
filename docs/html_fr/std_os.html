@@ -1,0 +1,695 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="fr">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria&nbsp;: le manuel</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			recherche par nom de <b>routine</b> ou de <b>constante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_io.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Haut</a></td>
+									<td><a href="std_pipeio.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Outils fournis</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_io.html">8.6 I/O</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="apiref.html">8 R&eacute;f&eacute;rence de l'API</a>
+									</td>
+									<td width="20%">
+										<a href="std_pipeio.html">8.8 Entr&eacute;es et sorties par tubes</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notes de version</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1670_operatingsystemhelpers"></a><a name="operatingsystemhelpers"></a><h2>8.7 Fonctions d'aide du syst&egrave;me d'exploitation</h2>
+<p> <div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="std_os.html#_1670_operatingsystemhelpers">8.7 Fonctions d'aide du syst&egrave;me d'exploitation</a></div>
+<div class="toc_4"><a href="std_os.html#_1672_cmd_switches">8.7.0.1 CMD_SWITCHES</a></div>
+<div class="toc_3"><a href="std_os.html#_1673_operatingsystemconstants">8.7.1 Constantes de syst&egrave;me d'exploitation</a></div>
+<div class="toc_4"><a href="std_os.html#_1675_win32">8.7.1.1 WIN32</a></div>
+<div class="toc_4"><a href="std_os.html#_1677_windows">8.7.1.2 WINDOWS</a></div>
+<div class="toc_4"><a href="std_os.html#_1679_linux">8.7.1.3 LINUX</a></div>
+<div class="toc_4"><a href="std_os.html#_1681_osx">8.7.1.4 OSX</a></div>
+<div class="toc_4"><a href="std_os.html#_1683_openbsd">8.7.1.5 OPENBSD</a></div>
+<div class="toc_4"><a href="std_os.html#_1685_netbsd">8.7.1.6 NETBSD</a></div>
+<div class="toc_4"><a href="std_os.html#_1687_freebsd">8.7.1.7 FREEBSD</a></div>
+<div class="toc_3"><a href="std_os.html#_1689_environment">8.7.2 Environnement</a></div>
+<div class="toc_4"><a href="std_os.html#_1691_instance">8.7.2.1 instance</a></div>
+<div class="toc_4"><a href="std_os.html#_1694_get_pid">8.7.2.2 get_pid</a></div>
+<div class="toc_4"><a href="std_os.html#_1698_uname">8.7.2.3 uname</a></div>
+<div class="toc_4"><a href="std_os.html#_1702_is_win_nt">8.7.2.4 is_win_nt</a></div>
+<div class="toc_4"><a href="std_os.html#_1705_getenv">8.7.2.5 getenv</a></div>
+<div class="toc_4"><a href="std_os.html#_1712_setenv">8.7.2.6 setenv</a></div>
+<div class="toc_4"><a href="std_os.html#_1717_unsetenv">8.7.2.7 unsetenv</a></div>
+<div class="toc_4"><a href="std_os.html#_1722_platform">8.7.2.8 platform</a></div>
+<div class="toc_3"><a href="std_os.html#_1727_interactingwiththeos">8.7.3 Interagir avec le syst&egrave;me d'exploitation</a></div>
+<div class="toc_4"><a href="std_os.html#_1729_system">8.7.3.1 system</a></div>
+<div class="toc_4"><a href="std_os.html#_1737_system_exec">8.7.3.2 system_exec</a></div>
+<div class="toc_3"><a href="std_os.html#_1745_miscellaneous">8.7.4 Divers</a></div>
+<div class="toc_4"><a href="std_os.html#_1747_sleep">8.7.4.1 sleep</a></div>
+</div>
+</div>
+</p>
+
+<p> 
+<a name="oscmd_switches"></a><a name="switches"></a> </p>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1672_cmd_switches"></a><a name="cmd_switches"></a><h4>8.7.0.1 CMD_SWITCHES</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/os.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">os</font>
+<font color="#0000FF">public constant </font><font color="#330033">CMD_SWITCHES</font>
+</pre>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1673_operatingsystemconstants"></a><a name="operatingsystemconstants"></a><h3>8.7.1 Constantes de syst&egrave;me d'exploitation</h3>
+<p> 
+<a name="oswin32"></a> </p>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1675_win32"></a><a name="win32"></a><h4>8.7.1.1 WIN32</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/os.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">os</font>
+<font color="#0000FF">public enum </font><font color="#330033">WIN32</font>
+</pre>
+
+<p> 
+<a name="oswindows"></a> </p>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1677_windows"></a><a name="windows"></a><h4>8.7.1.2 WINDOWS</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/os.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">os</font>
+<font color="#0000FF">public enum </font><font color="#330033">WINDOWS</font>
+</pre>
+
+<p> 
+<a name="oslinux"></a> </p>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1679_linux"></a><a name="linux"></a><h4>8.7.1.3 LINUX</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/os.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">os</font>
+<font color="#0000FF">public enum </font><font color="#330033">LINUX</font>
+</pre>
+
+<p> 
+<a name="ososx"></a> </p>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1681_osx"></a><a name="osx"></a><h4>8.7.1.4 OSX</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/os.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">os</font>
+<font color="#0000FF">public enum </font><font color="#330033">OSX</font>
+</pre>
+
+<p> 
+<a name="osopenbsd"></a> </p>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1683_openbsd"></a><a name="openbsd"></a><h4>8.7.1.5 OPENBSD</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/os.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">os</font>
+<font color="#0000FF">public enum </font><font color="#330033">OPENBSD</font>
+</pre>
+
+<p> 
+<a name="osnetbsd"></a> </p>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1685_netbsd"></a><a name="netbsd"></a><h4>8.7.1.6 NETBSD</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/os.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">os</font>
+<font color="#0000FF">public enum </font><font color="#330033">NETBSD</font>
+</pre>
+
+<p> 
+<a name="osfreebsd"></a> </p>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1687_freebsd"></a><a name="freebsd"></a><h4>8.7.1.7 FREEBSD</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/os.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">os</font>
+<font color="#0000FF">public enum </font><font color="#330033">FREEBSD</font>
+</pre>
+
+<p> Ces constantes sont renvoy&eacute;es par la fonction <a href="std_os.html#_1722_platform">platform</a>.</p>
+<ul><li><tt>WIN32</tt> -- le syst&egrave;me h&ocirc;te est Windows
+</li><li><tt>LINUX</tt> -- le syst&egrave;me h&ocirc;te est Linux
+</li><li><tt>FREEBSD</tt> -- le syst&egrave;me h&ocirc;te est FreeBSD
+</li><li><tt>OSX</tt> -- le syst&egrave;me h&ocirc;te est Mac OS X
+</li><li><tt>OPENBSD</tt> -- le syst&egrave;me h&ocirc;te est OpenBSD
+</li><li><tt>NETBSD</tt> -- le syst&egrave;me h&ocirc;te est NetBSD
+</li></ul>
+<!-- ..\include\std\os.e -->
+
+<a name="_1688_note"></a><a name="note"></a><h5>Remarque&nbsp;:</h5>
+<p> Le plus souvent, mieux vaut tester la plateforme h&ocirc;te avec l'<a href="lang_branch.html#_152_ifdefstatement">instruction ifdef</a>. C'est plus rapide.</p>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1689_environment"></a><a name="environment"></a><h3>8.7.2 Environnement</h3>
+<p> 
+<a name="osinstance"></a> </p>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1691_instance"></a><a name="instance"></a><h4>8.7.2.1 instance</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/os.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">os</font>
+<font color="#0000FF">public function </font><font color="#330033">instance</font><font color="#880033">()</font>
+</pre>
+
+<p>   renvoie <tt>hInstance</tt> sous <em>Windows</em> et l'identifiant de processus (pid) sous <em>Unix</em>.</p>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1692_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Sous <em>Windows</em>, <tt>hInstance</tt> peut &ecirc;tre transmis &agrave; diverses routines <em>Windows</em>.</p>
+
+<p> 
+<a name="osget_pid"></a><a name="pid"></a> </p>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1694_get_pid"></a><a name="get_pid"></a><h4>8.7.2.2 get_pid</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/os.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">os</font>
+<font color="#0000FF">public function </font><font color="#330033">get_pid</font><font color="#880033">()</font>
+</pre>
+
+<p>   renvoie l'identifiant du processus actuel (pid).</p>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1695_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un atome&nbsp;: l'identifiant actuel du processus.</p>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1696_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">mypid = get_pid</font><font color="#880033">()</font>
+</pre>
+
+<p> 
+<a name="osuname"></a> </p>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1698_uname"></a><a name="uname"></a><h4>8.7.2.3 uname</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/os.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">os</font>
+<font color="#0000FF">public function </font><font color="#330033">uname</font><font color="#880033">()</font>
+</pre>
+
+<p>   donne le nom du syst&egrave;me h&ocirc;te.</p>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1699_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Une <strong>s&eacute;quence</strong> commen&ccedil;ant par le nom du syst&egrave;me. Si l'identification &eacute;choue, le nom est <tt>UNKNOWN</tt>. Les informations suppl&eacute;mentaires d&eacute;pendent du syst&egrave;me.</p>
+
+<p> Sous <em>Unix</em>, renvoie les m&ecirc;mes informations que l'appel syst&egrave;me <tt>uname</tt>, dans l'ordre de la structure <tt>utsname</tt>&nbsp;: 
+<pre>OS Name/Kernel Name
+Local Hostname
+Kernel Version/Kernel Release
+Kernel Specific Version information (This is usually the date that the
+kernel was compiled on and the name of the host that performed the compiling.)
+Architecture Name (Usually a string of i386 vs x86_64 vs ARM vs etc)
+</pre>
+
+<p> Sous <em>Windows</em>, renvoie dans l'ordre&nbsp;: 
+<pre>Windows Platform (out of WinCE, Win9x, WinNT, Win32s, or Unknown Windows)
+Name of Windows OS (Windows 3.1, Win95, WinXP, etc)
+Platform Number
+Build Number
+Minor OS version number
+Major OS version number
+</pre>
+
+<p> Avec <tt>UNKNOWN</tt>, renvoie le nom de syst&egrave;me <tt>"UNKNOWN"</tt>, sans autre information.</p>
+
+<p> Renvoie une cha&icirc;ne vide "" en cas d'erreur interne.</p>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1700_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Sous <em>Unix</em>, <tt>M_UNAME</tt> est d&eacute;fini comme <tt>machine_func</tt> et transmis au backend C. Si l'appel <tt>M_UNAME</tt> &eacute;choue, <tt>machine_func</tt> renvoie -1. Sur les autres plateformes que <em>Unix</em>, un appel direct de <tt>machine_func</tt> renvoie 0.</p>
+
+<p> 
+<a name="osis_win_nt"></a><a name="win_nt"></a> </p>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1702_is_win_nt"></a><a name="is_win_nt"></a><h4>8.7.2.4 is_win_nt</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/os.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">os</font>
+<font color="#0000FF">public function </font><font color="#330033">is_win_nt</font><font color="#880033">()</font>
+</pre>
+
+<p>   indique si le syst&egrave;me h&ocirc;te est une version r&eacute;cente de Windows (NT/2K/XP/Vista).</p>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1703_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>entier</strong>&nbsp;: 1 si le syst&egrave;me h&ocirc;te est un Windows r&eacute;cent (NT/2K/XP/Vista), sinon 0.</p>
+
+<p> 
+<a name="eugetenv"></a> </p>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1705_getenv"></a><a name="getenv"></a><h4>8.7.2.5 getenv</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function getenv</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">var_name</font><font color="#880033">)</font>
+</pre>
+
+<p> renvoie la valeur d'une variable d'environnement.</p>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1706_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>var_name</tt>&nbsp;: une cha&icirc;ne, le nom de la variable interrog&eacute;e.
+</li></ol>
+<!-- ..\include\std\os.e -->
+
+<a name="_1707_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>objet</strong>&nbsp;: -1 si la variable n'existe pas, sinon une s&eacute;quence contenant sa valeur.</p>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1708_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> L'argument et la valeur renvoy&eacute;e peuvent &ecirc;tre ou non sensibles &agrave; la casse. V&eacute;rifiez au besoin sur votre syst&egrave;me.</p>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1709_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">e = </font><font color="#0000FF">getenv</font><font color="#880033">(</font><font color="#330033">"EUDIR"</font><font color="#880033">)</font>
+<font color="#FF0055">-- e will be "C:\EUPHORIA" -- or perhaps D:, E: etc. </font>
+</pre>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1710_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_os.html#_1712_setenv">setenv</a>, <a href="std_cmdline.html#_733_command_line">command_line</a></p>
+
+<p> 
+<a name="ossetenv"></a> </p>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1712_setenv"></a><a name="setenv"></a><h4>8.7.2.6 setenv</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/os.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">os</font>
+<font color="#0000FF">public function </font><font color="#330033">setenv</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">name, </font><font color="#0000FF">sequence </font><font color="#330033">val, </font><font color="#0000FF">integer </font><font color="#330033">overwrite = 1</font><font color="#880033">)</font>
+</pre>
+
+<p>   d&eacute;finit une variable d'environnement.</p>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1713_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>name</tt>&nbsp;: une cha&icirc;ne, le nom de la variable d'environnement
+</li><li><tt>val</tt>&nbsp;: une cha&icirc;ne, la valeur &agrave; donner
+</li><li><tt>overwrite</tt>&nbsp;: un entier&nbsp;; non nul pour remplacer une variable existante, 0 pour l'interdire.
+</li></ol>
+<!-- ..\include\std\os.e -->
+
+<a name="_1714_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">? setenv</font><font color="#880033">(</font><font color="#330033">"NAME"</font><font color="#330033">, </font><font color="#330033">"John Doe"</font><font color="#880033">)</font>
+<font color="#330033">? setenv</font><font color="#880033">(</font><font color="#330033">"NAME"</font><font color="#330033">, </font><font color="#330033">"Jane Doe"</font><font color="#880033">) </font>
+<font color="#330033">? setenv</font><font color="#880033">(</font><font color="#330033">"NAME"</font><font color="#330033">, </font><font color="#330033">"Jim Doe"</font><font color="#330033">, 0</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1715_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_os.html#_1705_getenv">getenv</a>, <a href="std_os.html#_1717_unsetenv">unsetenv</a></p>
+
+<p> 
+<a name="osunsetenv"></a> </p>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1717_unsetenv"></a><a name="unsetenv"></a><h4>8.7.2.7 unsetenv</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/os.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">os</font>
+<font color="#0000FF">public function </font><font color="#330033">unsetenv</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">env</font><font color="#880033">)</font>
+</pre>
+
+<p>   supprime une variable d'environnement.</p>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1718_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>name</tt>&nbsp;: nom de la variable d'environnement &agrave; supprimer
+</li></ol>
+<!-- ..\include\std\os.e -->
+
+<a name="_1719_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">? unsetenv</font><font color="#880033">(</font><font color="#330033">"NAME"</font><font color="#880033">)</font>
+</pre>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1720_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_os.html#_1712_setenv">setenv</a>, <a href="std_os.html#_1705_getenv">getenv</a></p>
+
+<p> 
+<a name="euplatform"></a> </p>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1722_platform"></a><a name="platform"></a><h4>8.7.2.8 platform</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function platform</font><font color="#880033">()</font>
+</pre>
+
+<p> indique la plateforme sur laquelle le programme s'ex&eacute;cute.</p>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1723_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>entier</strong>&nbsp;: </p>
+
+<pre class="examplecode"><font color="#0000FF">public constant</font>
+<font color="#330033">    WIN32 = WINDOWS, </font>
+<font color="#330033">    LINUX, </font>
+<font color="#330033">    FREEBSD, </font>
+<font color="#330033">    OSX, </font>
+<font color="#330033">   OPENBSD, </font>
+<font color="#330033">    NETBSD, </font>
+<font color="#330033">    FREEBSD </font>
+</pre>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1724_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> L'<a href="lang_branch.html#_152_ifdefstatement">instruction ifdef</a> est bien plus polyvalente et remplace <tt>platform</tt> dans la plupart des cas.</p>
+
+<p> <tt>platform</tt> servait autrefois &agrave; ex&eacute;cuter un code diff&eacute;rent selon la plateforme. D'autres plateformes s'ajouteront &agrave; mesure qu'Euphoria sera port&eacute; sur de nouvelles machines et de nouveaux environnements.</p>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1725_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">ifdef </font><font color="#330033">WINDOWS </font><font color="#0000FF">then</font>
+<font color="#FF0055">    -- call system Beep routine </font>
+<font color="#330033">    err = </font><font color="#0000FF">c_func</font><font color="#880033">(</font><font color="#330033">Beep, </font><font color="#993333">{</font><font color="#330033">0,0</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#0000FF">elsedef </font>
+<font color="#FF0055">    -- do nothing (Linux/FreeBSD) </font>
+<font color="#0000FF">end if </font>
+</pre>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1726_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="platform.html#_594_platformspecificissues">Particularit&eacute;s des plateformes</a>, <a href="lang_branch.html#_152_ifdefstatement">instruction ifdef</a></p>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1727_interactingwiththeos"></a><a name="interactingwiththeos"></a><h3>8.7.3 Interagir avec le syst&egrave;me d'exploitation</h3>
+<p> 
+<a name="eusystem"></a> </p>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1729_system"></a><a name="system"></a><h4>8.7.3.1 system</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">procedure system</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">command, </font><font color="#0000FF">integer </font><font color="#330033">mode=0</font><font color="#880033">)</font>
+</pre>
+
+<p> transmet une commande &agrave; l'interpr&eacute;teur de commandes du syst&egrave;me.</p>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1730_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>command</tt>&nbsp;: une cha&icirc;ne &agrave; transmettre au shell
+</li><li><tt>mode</tt>&nbsp;: un entier indiquant comment revenir de l'appel.
+</li></ol>
+<!-- ..\include\std\os.e -->
+
+<a name="_1731_errors"></a><a name="errors"></a><h5>Erreurs&nbsp;:</h5>
+<p> <tt>command</tt> ne devrait pas d&eacute;passer 1_024 caract&egrave;res.</p>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1732_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Valeurs permises pour <tt>mode</tt>&nbsp;: </p>
+<ul><li>0&nbsp;: le mode graphique pr&eacute;c&eacute;dent est r&eacute;tabli et l'&eacute;cran effac&eacute;.
+</li><li>1&nbsp;: un bip retentit et le programme attend qu'une touche soit press&eacute;e avant de r&eacute;tablir le mode graphique pr&eacute;c&eacute;dent.
+</li><li>2&nbsp;: le mode graphique n'est pas r&eacute;tabli et l'&eacute;cran n'est pas effac&eacute;.
+</li></ul>
+<p><tt>mode</tt> = 2 ne doit &ecirc;tre utilis&eacute; que si la commande ex&eacute;cut&eacute;e par <tt>system</tt> ne change certainement pas le mode graphique.</p>
+
+<p> En appelant <tt>system</tt> et <tt>system_exec</tt>, vous pouvez utiliser Euphoria comme un langage &laquo;&nbsp;batch&nbsp;&raquo; (.bat) &eacute;volu&eacute;.</p>
+
+<p> <tt>system</tt> lance un nouveau shell.</p>
+
+<p> <tt>system</tt> permet la redirection de l'entr&eacute;e et de la sortie standard dans <tt>command</tt>.</p>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1733_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">system</font><font color="#880033">(</font><font color="#330033">"copy temp.txt a:\\temp.bak"</font><font color="#330033">, 2</font><font color="#880033">)</font>
+<font color="#FF0055">-- note use of double backslash in literal string to get </font>
+<font color="#FF0055">-- single backslash </font>
+</pre>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1734_example2"></a><a name="example2"></a><h5>Exemple 2&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">system</font><font color="#880033">(</font><font color="#330033">"eui \\test\\myprog.ex &lt; indata &gt; outdata"</font><font color="#330033">, 2</font><font color="#880033">)</font>
+<font color="#FF0055">-- executes myprog by redirecting standard input and </font>
+<font color="#FF0055">-- standard output </font>
+</pre>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1735_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_os.html#_1737_system_exec">system_exec</a>, <a href="std_cmdline.html#_733_command_line">command_line</a>, <a href="std_filesys.html#_1153_current_dir">current_dir</a>, <a href="std_os.html#_1705_getenv">getenv</a></p>
+
+<p> 
+<a name="eusystem_exec"></a><a name="exec"></a> </p>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1737_system_exec"></a><a name="system_exec"></a><h4>8.7.3.2 system_exec</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function system_exec</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">command, </font><font color="#0000FF">integer </font><font color="#330033">mode=0</font><font color="#880033">)</font>
+</pre>
+
+<p> tente d'ex&eacute;cuter une commande ex&eacute;cutable du shell.</p>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1738_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>command</tt>&nbsp;: une cha&icirc;ne &agrave; transmettre au shell, repr&eacute;sentant une commande ex&eacute;cutable
+</li><li><tt>mode</tt>&nbsp;: un entier indiquant comment revenir de l'appel.
+</li></ol>
+<!-- ..\include\std\os.e -->
+
+<a name="_1739_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>entier</strong>, essentiellement le code de sortie du processus appel&eacute;.</p>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1740_errors"></a><a name="errors"></a><h5>Erreurs&nbsp;:</h5>
+<p> <tt>command</tt> ne devrait pas d&eacute;passer 1_024 caract&egrave;res.</p>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1741_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Valeurs permises pour <tt>mode</tt>&nbsp;: </p>
+<ul><li>0 -- le mode graphique pr&eacute;c&eacute;dent est r&eacute;tabli et l'&eacute;cran effac&eacute;.
+</li><li>1 -- un bip retentit et le programme attend qu'une touche soit press&eacute;e avant de r&eacute;tablir le mode graphique pr&eacute;c&eacute;dent.
+</li><li>2 -- le mode graphique n'est pas r&eacute;tabli et l'&eacute;cran n'est pas effac&eacute;.
+</li></ul>
+<p>S'il est impossible d'ex&eacute;cuter le programme, <tt>system_exec</tt> renvoie -1.</p>
+
+<p> Sous <em>Windows</em>, <tt>system_exec</tt> n'ex&eacute;cute que des programmes <tt>.exe</tt> et <tt>.com</tt>. Pour les fichiers <tt>.bat</tt> ou les commandes int&eacute;gr&eacute;es au shell, il faut <a href="std_os.html#_1729_system">system</a>. Certaines commandes, comme <tt>DEL</tt>, ne sont pas des programmes mais font partie de l'interpr&eacute;teur de commandes.</p>
+
+<p> Sous <em>Windows</em>, <tt>system_exec</tt> ne permet pas la redirection dans <tt>command</tt>, ni de mettre entre guillemets des cha&icirc;nes contenant des espaces, comme des noms de fichiers.</p>
+
+<p> les codes de sortie des programmes <em>Windows</em> vont normalement de 0 &agrave; 255, 0 signifiant &laquo;&nbsp;succ&egrave;s&nbsp;&raquo;.</p>
+
+<p> <tt>system_exec</tt> permet d'ex&eacute;cuter un programme Euphoria. Celui-ci peut renvoyer un code de sortie avec <a href="std_error.html#_5476_abort">abort</a>.</p>
+
+<p> <tt>system_exec</tt> ne lance pas de nouveau shell.</p>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1742_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">integer </font><font color="#330033">exit_code</font>
+<font color="#330033">exit_code = </font><font color="#0000FF">system_exec</font><font color="#880033">(</font><font color="#330033">"xcopy temp1.dat temp2.dat"</font><font color="#330033">, 2</font><font color="#880033">) </font>
+
+<font color="#0000FF">if </font><font color="#330033">exit_code = -1 </font><font color="#0000FF">then </font>
+<font color="#0000FF">    puts</font><font color="#880033">(</font><font color="#330033">2, </font><font color="#330033">"\n couldn't run xcopy.exe\n"</font><font color="#880033">) </font>
+<font color="#0000FF">elsif </font><font color="#330033">exit_code = 0 </font><font color="#0000FF">then </font>
+<font color="#0000FF">    puts</font><font color="#880033">(</font><font color="#330033">2, </font><font color="#330033">"\n xcopy succeeded\n"</font><font color="#880033">) </font>
+<font color="#0000FF">else </font>
+<font color="#0000FF">    printf</font><font color="#880033">(</font><font color="#330033">2, </font><font color="#330033">"\n xcopy failed with code %d\n"</font><font color="#330033">, exit_code</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+</pre>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1743_example2"></a><a name="example2"></a><h5>Exemple 2&nbsp;:</h5>
+<pre class="examplecode"><font color="#FF0055">-- executes myprog with two file names as arguments</font>
+<font color="#0000FF">if system_exec</font><font color="#880033">(</font><font color="#330033">"eui \\test\\myprog.ex indata outdata"</font><font color="#330033">, 2</font><font color="#880033">) </font><font color="#0000FF">then </font>
+<font color="#0000FF">    puts</font><font color="#880033">(</font><font color="#330033">2, </font><font color="#330033">"failure!\n"</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+</pre>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1744_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_os.html#_1729_system">system</a>, <a href="std_error.html#_5476_abort">abort</a></p>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1745_miscellaneous"></a><a name="miscellaneous"></a><h3>8.7.4 Divers</h3>
+<p> 
+<a name="ossleep"></a> </p>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1747_sleep"></a><a name="sleep"></a><h4>8.7.4.1 sleep</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/os.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">os</font>
+<font color="#0000FF">public procedure </font><font color="#330033">sleep</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">t</font><font color="#880033">)</font>
+</pre>
+
+<p>   suspend l'ex&eacute;cution du thread pendant <tt>t</tt> secondes.</p>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1748_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>t</tt>&nbsp;: un atome, le nombre de secondes d'attente.
+</li></ol>
+<!-- ..\include\std\os.e -->
+
+<a name="_1749_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Le syst&egrave;me suspend votre processus et en ex&eacute;cute d'autres.</p>
+
+<p> Avec plusieurs t&acirc;ches, tout le programme s'endort, pas seulement la t&acirc;che courante. Pour n'endormir que celle-ci, appelez <tt><a href="std_task.html#_1874_task_schedule">task_schedule</a>(<a href="std_task.html#_1880_task_self">task_self</a>(), {i, i})</tt> puis <a href="std_task.html#_1898_task_yield">task_yield</a>. Vous pouvez aussi appeler <a href="std_task.html#_1846_task_delay">task_delay</a>.</p>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1750_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"Waiting 15 seconds and a quarter...\n"</font><font color="#880033">)</font>
+<font color="#330033">sleep</font><font color="#880033">(</font><font color="#330033">15.25</font><font color="#880033">) </font>
+<font color="#0000FF">puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"Done.\n"</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\os.e -->
+
+<a name="_1751_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_task.html#_1874_task_schedule">task_schedule</a>, <a href="std_task.html#_1898_task_yield">task_yield</a>, <a href="std_task.html#_1846_task_delay">task_delay</a></p>
+
+<p> 
+<!-- ..\include\std\pipeio.e -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_io.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Haut</a></td>
+									<td><a href="std_pipeio.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Outils fournis</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_io.html">8.6 I/O</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="apiref.html">8 R&eacute;f&eacute;rence de l'API</a>
+									</td>
+									<td width="20%">
+										<a href="std_pipeio.html">8.8 Entr&eacute;es et sorties par tubes</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notes de version</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

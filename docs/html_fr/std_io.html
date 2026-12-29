@@ -1,0 +1,1790 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="fr">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria&nbsp;: le manuel</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			recherche par nom de <b>routine</b> ou de <b>constante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_filesys.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Haut</a></td>
+									<td><a href="std_os.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Outils fournis</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_filesys.html">8.5 Syst&egrave;me de fichiers</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="apiref.html">8 R&eacute;f&eacute;rence de l'API</a>
+									</td>
+									<td width="20%">
+										<a href="std_os.html">8.7 Fonctions d'aide du syst&egrave;me d'exploitation</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notes de version</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1438_io"></a><a name="io"></a><h2>8.6 I/O</h2>
+<p> <div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="std_io.html#_1438_io">8.6 I/O</a></div>
+<div class="toc_3"><a href="std_io.html#_1439_constants">8.6.1 Constantes</a></div>
+<div class="toc_4"><a href="std_io.html#_1441_stdin">8.6.1.1 STDIN</a></div>
+<div class="toc_4"><a href="std_io.html#_1443_stdout">8.6.1.2 STDOUT</a></div>
+<div class="toc_4"><a href="std_io.html#_1445_stderr">8.6.1.3 STDERR</a></div>
+<div class="toc_4"><a href="std_io.html#_1447_screen">8.6.1.4 SCREEN</a></div>
+<div class="toc_4"><a href="std_io.html#_1449_eof">8.6.1.5 EOF</a></div>
+<div class="toc_3"><a href="std_io.html#_1450_readandwriteroutines">8.6.2 Routines de lecture et d'&eacute;criture</a></div>
+<div class="toc_4"><a href="std_io.html#_1453_">8.6.2.1 ##?##</a></div>
+<div class="toc_4"><a href="std_io.html#_1459_print">8.6.2.2 print</a></div>
+<div class="toc_4"><a href="std_io.html#_1468_printf">8.6.2.3 printf</a></div>
+<div class="toc_4"><a href="std_io.html#_1479_puts">8.6.2.4 puts</a></div>
+<div class="toc_4"><a href="std_io.html#_1487_getc">8.6.2.5 getc</a></div>
+<div class="toc_4"><a href="std_io.html#_1494_gets">8.6.2.6 gets</a></div>
+<div class="toc_4"><a href="std_io.html#_1503_get_bytes">8.6.2.7 get_bytes</a></div>
+<div class="toc_4"><a href="std_io.html#_1510_get_integer32">8.6.2.8 get_integer32</a></div>
+<div class="toc_4"><a href="std_io.html#_1517_get_integer16">8.6.2.9 get_integer16</a></div>
+<div class="toc_4"><a href="std_io.html#_1524_put_integer32">8.6.2.10 put_integer32</a></div>
+<div class="toc_4"><a href="std_io.html#_1530_put_integer16">8.6.2.11 put_integer16</a></div>
+<div class="toc_4"><a href="std_io.html#_1536_get_dstring">8.6.2.12 get_dstring</a></div>
+<div class="toc_3"><a href="std_io.html#_1542_lowlevelfileanddevicehandling">8.6.3 Gestion de fichiers et de p&eacute;riph&eacute;riques &agrave; bas niveau</a></div>
+<div class="toc_4"><a href="std_io.html#_1544_lock_shared">8.6.3.1 LOCK_SHARED</a></div>
+<div class="toc_4"><a href="std_io.html#_1546_lock_exclusive">8.6.3.2 LOCK_EXCLUSIVE</a></div>
+<div class="toc_4"><a href="std_io.html#_1548_file_number">8.6.3.3 file_number</a></div>
+<div class="toc_4"><a href="std_io.html#_1550_file_position">8.6.3.4 file_position</a></div>
+<div class="toc_4"><a href="std_io.html#_1552_lock_type">8.6.3.5 lock_type</a></div>
+<div class="toc_4"><a href="std_io.html#_1554_byte_range">8.6.3.6 byte_range</a></div>
+<div class="toc_4"><a href="std_io.html#_1556_open">8.6.3.7 open</a></div>
+<div class="toc_4"><a href="std_io.html#_1563_close">8.6.3.8 close</a></div>
+<div class="toc_4"><a href="std_io.html#_1568_seek">8.6.3.9 seek</a></div>
+<div class="toc_4"><a href="std_io.html#_1576_where">8.6.3.10 where</a></div>
+<div class="toc_4"><a href="std_io.html#_1582_flush">8.6.3.11 flush</a></div>
+<div class="toc_4"><a href="std_io.html#_1589_lock_file">8.6.3.12 lock_file</a></div>
+<div class="toc_4"><a href="std_io.html#_1597_unlock_file">8.6.3.13 unlock_file</a></div>
+<div class="toc_3"><a href="std_io.html#_1602_filereadingandwriting">8.6.4 Lecture et &eacute;criture de fichiers</a></div>
+<div class="toc_4"><a href="std_io.html#_1604_read_lines">8.6.4.1 read_lines</a></div>
+<div class="toc_4"><a href="std_io.html#_1612_process_lines">8.6.4.2 process_lines</a></div>
+<div class="toc_4"><a href="std_io.html#_1619_write_lines">8.6.4.3 write_lines</a></div>
+<div class="toc_4"><a href="std_io.html#_1627_append_lines">8.6.4.4 append_lines</a></div>
+<div class="toc_4"><a href="std_io.html#_1635_binary_mode">8.6.4.5 BINARY_MODE</a></div>
+<div class="toc_4"><a href="std_io.html#_1637_text_mode">8.6.4.6 TEXT_MODE</a></div>
+<div class="toc_4"><a href="std_io.html#_1639_unix_text">8.6.4.7 UNIX_TEXT</a></div>
+<div class="toc_4"><a href="std_io.html#_1641_dos_text">8.6.4.8 DOS_TEXT</a></div>
+<div class="toc_4"><a href="std_io.html#_1643_read_file">8.6.4.9 read_file</a></div>
+<div class="toc_4"><a href="std_io.html#_1650_write_file">8.6.4.10 write_file</a></div>
+<div class="toc_4"><a href="std_io.html#_1658_writef">8.6.4.11 writef</a></div>
+<div class="toc_4"><a href="std_io.html#_1664_writefln">8.6.4.12 writefln</a></div>
+</div>
+</div>
+</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1439_constants"></a><a name="constants"></a><h3>8.6.1 Constantes</h3>
+<p> 
+<a name="iostdin"></a> </p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1441_stdin"></a><a name="stdin"></a><h4>8.6.1.1 STDIN</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">io</font>
+<font color="#0000FF">public constant </font><font color="#330033">STDIN</font>
+</pre>
+
+<p>   Entr&eacute;e standard</p>
+
+<p> 
+<a name="iostdout"></a> </p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1443_stdout"></a><a name="stdout"></a><h4>8.6.1.2 STDOUT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">io</font>
+<font color="#0000FF">public constant </font><font color="#330033">STDOUT</font>
+</pre>
+
+<p>   Sortie standard</p>
+
+<p> 
+<a name="iostderr"></a> </p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1445_stderr"></a><a name="stderr"></a><h4>8.6.1.3 STDERR</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">io</font>
+<font color="#0000FF">public constant </font><font color="#330033">STDERR</font>
+</pre>
+
+<p>   Erreur standard</p>
+
+<p> 
+<a name="ioscreen"></a> </p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1447_screen"></a><a name="screen"></a><h4>8.6.1.4 SCREEN</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">io</font>
+<font color="#0000FF">public constant </font><font color="#330033">SCREEN</font>
+</pre>
+
+<p>   &Eacute;cran (sortie standard)</p>
+
+<p> 
+<a name="ioeof"></a> </p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1449_eof"></a><a name="eof"></a><h4>8.6.1.5 EOF</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">io</font>
+<font color="#0000FF">public constant </font><font color="#330033">EOF</font>
+</pre>
+
+<p>   Fin de fichier</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1450_readandwriteroutines"></a><a name="readandwriteroutines"></a><h3>8.6.2 Routines de lecture et d'&eacute;criture</h3>
+<p> 
+<a name="q_print"></a><a name="print"></a> 
+<a name="eu"></a> </p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1453_"></a><a name=""></a><h4>8.6.2.1 ##?##</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">procedure </font><font color="#330033">##?##</font>
+</pre>
+
+<p> affiche un objet avec des nombres et des accolades.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1454_note"></a><a name="note"></a><h5>Remarque&nbsp;:</h5>
+<p> L'unique argument de cette proc&eacute;dure n'est pas entre parenth&egrave;ses. C'est une abr&eacute;viation unique dans la syntaxe d'Euphoria.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1455_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> C'est une abr&eacute;viation de <tt>pretty_print(STDOUT, x, {})</tt>. Un objet ou une expression est &eacute;crit sur la sortie standard avec accolades et retraits montrant sa structure.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1456_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">? </font><font color="#880033">{</font><font color="#330033">1, 2</font><font color="#880033">} </font><font color="#330033">+ </font><font color="#880033">{</font><font color="#330033">3, 4</font><font color="#880033">}  </font><font color="#FF0055">-- will display {4, 6}</font>
+</pre>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1457_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_io.html#_1459_print">print</a></p>
+
+<p> 
+<a name="euprint"></a> </p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1459_print"></a><a name="print"></a><h4>8.6.2.2 print</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">procedure print</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">fn, </font><font color="#0000FF">object </font><font color="#330033">x</font><font color="#880033">)</font>
+</pre>
+
+<p> affiche un objet avec des nombres et des accolades.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1460_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Dans l'ordinateur, toutes les donn&eacute;es sont au format <em>binaire</em>, ce que l'on oublie facilement. Une routine de sortie doit convertir ces valeurs en &laquo;&nbsp;texte&nbsp;&raquo; lisible. Les proc&eacute;dures <tt>print</tt> et <tt>?</tt> produisent une repr&eacute;sentation &laquo;&nbsp;textuelle&nbsp;&raquo; d'un objet, &eacute;crite dans un fichier ou sur un p&eacute;riph&eacute;rique. Elle montre la <u>forme num&eacute;rique</u> de l'objet. Si l'objet <tt>x</tt> est une s&eacute;quence, des accolades <strong><tt>{ , , , }</tt></strong> montrent sa structure.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1461_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>fn</tt>&nbsp;: un entier, le descripteur du fichier ou p&eacute;riph&eacute;rique de sortie
+</li><li><tt>x</tt>&nbsp;: l'objet &agrave; &eacute;crire
+</li></ol>
+<!-- ..\include\std\io.e -->
+
+<a name="_1462_errors"></a><a name="errors"></a><h5>Erreurs&nbsp;:</h5>
+<p> Le fichier ou p&eacute;riph&eacute;rique cible doit &ecirc;tre ouvert et accessible en &eacute;criture.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1463_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Ne convient pas aux fichiers &laquo;&nbsp;binaires&nbsp;&raquo;, car seule du texte est produit.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1464_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+<font color="#0000FF">print</font><font color="#880033">(</font><font color="#330033">STDOUT, </font><font color="#330033">"ABC"</font><font color="#880033">)   </font><font color="#FF0055">-- output is:  "{65,66,67}" </font>
+<font color="#0000FF">puts </font><font color="#880033">(</font><font color="#330033">STDOUT, </font><font color="#330033">"ABC"</font><font color="#880033">)    </font><font color="#FF0055">-- output is:  "ABC" </font>
+<font color="#0000FF">print</font><font color="#880033">(</font><font color="#330033">STDOUT, </font><font color="#330033">"65"</font><font color="#880033">)    </font><font color="#FF0055">-- output is:  "65" </font>
+<font color="#0000FF">puts </font><font color="#880033">(</font><font color="#330033">STDOUT, 65</font><font color="#880033">)       </font><font color="#FF0055">-- output is:  "A"  (ASCII-65 ==&gt; 'A') </font>
+<font color="#0000FF">print</font><font color="#880033">(</font><font color="#330033">STDOUT, 65.1234</font><font color="#880033">) </font><font color="#FF0055">-- output is:  "65.1234" </font>
+<font color="#0000FF">puts </font><font color="#880033">(</font><font color="#330033">STDOUT, 65.1234</font><font color="#880033">)  </font><font color="#FF0055">-- output is:  "A" (Converts to integer first) </font>
+</pre>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1465_example2"></a><a name="example2"></a><h5>Exemple 2&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+<font color="#0000FF">print</font><font color="#880033">(</font><font color="#330033">STDOUT, </font><font color="#0000FF">repeat</font><font color="#993333">(</font><font color="#0000FF">{</font><font color="#330033">10,20</font><font color="#0000FF">}</font><font color="#330033">, 3</font><font color="#993333">)</font><font color="#880033">) </font><font color="#FF0055">-- output is: {{10,20},{10,20},{10,20}} </font>
+</pre>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1466_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_io.html#q_print">?</a>, <a href="std_io.html#_1479_puts">puts</a></p>
+
+<p> 
+<a name="euprintf"></a> </p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1468_printf"></a><a name="printf"></a><h4>8.6.2.3 printf</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">procedure printf</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">fn, </font><font color="#0000FF">sequence </font><font color="#330033">format, </font><font color="#0000FF">object </font><font color="#330033">values</font><font color="#880033">)</font>
+</pre>
+
+<p> &eacute;crit une ou plusieurs valeurs dans un fichier ou sur un p&eacute;riph&eacute;rique, selon une cha&icirc;ne de format qui les ins&egrave;re et d&eacute;finit leur repr&eacute;sentation.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1469_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>fn</tt>&nbsp;: un entier, le descripteur du fichier ou p&eacute;riph&eacute;rique de sortie
+</li><li><tt>format</tt>&nbsp;: une s&eacute;quence, le texte &agrave; &eacute;crire. Il peut contenir des sp&eacute;cificateurs de format.
+</li><li><tt>values</tt>&nbsp;: en g&eacute;n&eacute;ral, une s&eacute;quence de valeurs. Elle doit avoir autant d'&eacute;l&eacute;ments que <tt>format</tt> a de sp&eacute;cificateurs, puisque ces valeurs les remplacent.
+</li></ol>
+<!-- ..\include\std\io.e -->
+
+<a name="_1470_errors"></a><a name="errors"></a><h5>Erreurs&nbsp;:</h5>
+<p> S'il y a moins de valeurs que de sp&eacute;cificateurs de format, une erreur d'ex&eacute;cution se produit.</p>
+
+<p> Le fichier ou p&eacute;riph&eacute;rique cible doit &ecirc;tre ouvert.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1471_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Un <strong>sp&eacute;cificateur de format</strong> est une cha&icirc;ne commen&ccedil;ant par un signe pour cent (&nbsp;% ) et se terminant par une lettre, avec &eacute;ventuellement d'autres informations entre les deux.</p>
+
+<p> Cette proc&eacute;dure &eacute;crit le texte <tt>format</tt> dans le fichier <tt>fn</tt> en rempla&ccedil;ant les sp&eacute;cificateurs par les donn&eacute;es correspondantes de <tt>values</tt>. Le n-i&egrave;me &eacute;l&eacute;ment de <tt>values</tt> est converti en cha&icirc;ne selon le n-i&egrave;me sp&eacute;cificateur de <tt>format</tt>, qu'il remplace. Le premier sp&eacute;cificateur utilise donc le premier &eacute;l&eacute;ment de <tt>values</tt>, le deuxi&egrave;me le deuxi&egrave;me, et ainsi de suite.</p>
+
+<p> <tt>values</tt> doit avoir au moins autant d'&eacute;l&eacute;ments que <tt>format</tt> a de sp&eacute;cificateurs. S'il n'y en a qu'un, <tt>values</tt> peut &ecirc;tre un atome, un entier ou une s&eacute;quence non vide. S'il y en a plusieurs dans <tt>format</tt>, <tt>values</tt> doit &ecirc;tre une s&eacute;quence de longueur au moins &eacute;gale au nombre de sp&eacute;cificateurs.</p>
+
+<p> Ainsi, <tt>printf</tt> prend toujours exactement trois arguments, quel que soit le nombre de valeurs &agrave; &eacute;crire.</p>
+
+<p> Les sp&eacute;cificateurs de base sont&nbsp;:</p>
+<ul><li><tt>%d</tt> -- &eacute;crit un atome comme entier d&eacute;cimal
+</li><li><tt>%x</tt> -- &eacute;crit un atome comme entier hexad&eacute;cimal. Les nombres n&eacute;gatifs sont &eacute;crits en compl&eacute;ment &agrave; deux&nbsp;; -1 donne donc <tt>FFFFFFFF</tt>
+</li><li><tt>%o</tt> -- &eacute;crit un atome comme entier octal
+</li><li><tt>%s</tt> -- &eacute;crit une s&eacute;quence comme cha&icirc;ne de caract&egrave;res, ou un atome comme un seul caract&egrave;re
+</li><li><tt>%e</tt> -- &eacute;crit un atome comme nombre &agrave; virgule flottante en notation exponentielle
+</li><li><tt>%f</tt> -- &eacute;crit un atome comme nombre &agrave; virgule flottante avec point d&eacute;cimal, sans exposant
+</li><li><tt>%g</tt> -- &eacute;crit un atome comme nombre &agrave; virgule flottante dans le format qui semble appropri&eacute; &agrave; son ordre de grandeur
+</li><li><tt>%%</tt> -- &eacute;crit le caract&egrave;re <tt>'%'</tt> lui-m&ecirc;me. Ce n'est pas un v&eacute;ritable sp&eacute;cificateur.
+</li></ul>
+<p>Une largeur de champ peut &ecirc;tre ajout&eacute;e aux formats de base (par exemple&nbsp;: <tt> %5d, %8.2f, %10.4s</tt>). Le nombre avant le point est la largeur minimale du champ, celui apr&egrave;s le point la pr&eacute;cision des valeurs num&eacute;riques.</p>
+
+<p> Si la largeur est n&eacute;gative (par exemple <tt>%-5d</tt>), la valeur est align&eacute;e &agrave; gauche dans le champ. Normalement, elle l'est &agrave; droite, m&ecirc;me pour les cha&icirc;nes. Si la largeur commence par 0 (par exemple <tt>%08d</tt>), le champ est compl&eacute;t&eacute; par des z&eacute;ros. Si elle commence par <tt>'+'</tt> (par exemple <tt>%+7d</tt> ), un signe plus pr&eacute;c&egrave;de les valeurs positives.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1472_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Attention &agrave; cette erreur courante. On voudrait &eacute;crire tous les caract&egrave;res du troisi&egrave;me argument, mais seul le premier est &eacute;crit&nbsp;:</p>
+
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+<font color="#0000FF">sequence </font><font color="#330033">name=</font><font color="#330033">"John Smith" </font>
+<font color="#0000FF">printf</font><font color="#880033">(</font><font color="#330033">STDOUT, </font><font color="#330033">"My name is %s"</font><font color="#330033">, name</font><font color="#880033">) </font>
+<font color="#FF0055">   --&gt; My name is J </font>
+</pre>
+
+<p> La sortie est <em><tt>My name is J</tt></em>, car chaque sp&eacute;cificateur utilise exactement <em>un</em> &eacute;l&eacute;ment de <tt>values</tt>. Ici, il n'y en a qu'un&nbsp;; il utilise donc le premier &eacute;l&eacute;ment de <tt>values</tt>, le caract&egrave;re <tt>'J'</tt>. Il faut que le premier &eacute;l&eacute;ment de <tt>values</tt> soit toute la cha&icirc;ne et non un seul caract&egrave;re. &Eacute;crivez donc&nbsp;:</p>
+
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+<font color="#330033">name=</font><font color="#330033">"John Smith" </font>
+<font color="#0000FF">printf</font><font color="#880033">(</font><font color="#330033">STDOUT, </font><font color="#330033">"My name is %s"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">name</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#FF0055">   --&gt; My name is John Smith </font>
+</pre>
+
+<p> Maintenant, le troisi&egrave;me argument de <tt>printf</tt> est une s&eacute;quence d'un &eacute;l&eacute;ment contenant tout le texte &agrave; mettre en forme.</p>
+
+<p> Notez aussi qu'avec un seul sp&eacute;cificateur, <tt>values</tt> peut &ecirc;tre simplement un atome ou un entier.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1473_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+<font color="#0000FF">atom </font><font color="#330033">rate = 7.875 </font>
+<font color="#0000FF">printf</font><font color="#880033">(</font><font color="#330033">STDOUT, </font><font color="#330033">"The interest rate is: %8.2f\n"</font><font color="#330033">, rate</font><font color="#880033">) </font>
+
+<font color="#FF0055">--      The interest rate is:     7.88 </font>
+</pre>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1474_example2"></a><a name="example2"></a><h5>Exemple 2&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+<font color="#0000FF">sequence </font><font color="#330033">name=</font><font color="#330033">"John Smith" </font>
+<font color="#0000FF">integer </font><font color="#330033">score=97 </font>
+<font color="#0000FF">printf</font><font color="#880033">(</font><font color="#330033">STDOUT, </font><font color="#330033">"%15s, %5d\n"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">name, score</font><font color="#993333">}</font><font color="#880033">) </font>
+
+<font color="#FF0055">-- "     John Smith,    97" </font>
+</pre>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1475_example3"></a><a name="example3"></a><h5>Exemple 3&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+<font color="#0000FF">printf</font><font color="#880033">(</font><font color="#330033">STDOUT, </font><font color="#330033">"%-10.4s $ %s"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">"ABCDEFGHIJKLMNOP"</font><font color="#330033">, </font><font color="#330033">"XXX"</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#FF0055">--      ABCD       $ XXX </font>
+</pre>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1476_example4"></a><a name="example4"></a><h5>Exemple 4&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+<font color="#0000FF">printf</font><font color="#880033">(</font><font color="#330033">STDOUT, </font><font color="#330033">"%d  %e  %f  %g"</font><font color="#330033">, </font><font color="#0000FF">repeat</font><font color="#993333">(</font><font color="#330033">7.75, 4</font><font color="#993333">)</font><font color="#880033">)  </font>
+<font color="#FF0055">                  -- same value in different formats </font>
+
+<font color="#FF0055">--      7  7.750000e+000  7.750000  7.75 </font>
+</pre>
+
+<p> <strong><em>REMARQUE</em></strong>&nbsp;: <tt>printf</tt> ne peut pas utiliser un &eacute;l&eacute;ment de <tt>values</tt> contenant des s&eacute;quences imbriqu&eacute;es. Ceci est donc une erreur ... </p>
+
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+<font color="#0000FF">sequence </font><font color="#330033">name = </font><font color="#880033">{</font><font color="#330033">"John"</font><font color="#330033">, </font><font color="#330033">"Smith"</font><font color="#880033">} </font>
+<font color="#0000FF">printf</font><font color="#880033">(</font><font color="#330033">STDOUT, </font><font color="#330033">"%s"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">name</font><font color="#993333">} </font><font color="#880033">) </font>
+</pre>
+
+<p> car l'&eacute;l&eacute;ment utilis&eacute; de <tt>values</tt> contient deux sous-s&eacute;quences (ici des cha&icirc;nes). Pour obtenir la bonne sortie, &eacute;crivez plut&ocirc;t ...</p>
+
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+<font color="#0000FF">sequence </font><font color="#330033">name = </font><font color="#880033">{</font><font color="#330033">"John"</font><font color="#330033">, </font><font color="#330033">"Smith"</font><font color="#880033">} </font>
+<font color="#0000FF">printf</font><font color="#880033">(</font><font color="#330033">STDOUT, </font><font color="#330033">"%s %s"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">name</font><font color="#0000FF">[</font><font color="#330033">1</font><font color="#0000FF">]</font><font color="#330033">, name</font><font color="#0000FF">[</font><font color="#330033">2</font><font color="#0000FF">]</font><font color="#993333">} </font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1477_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_text.html#_3256_sprintf">sprintf</a>, <a href="std_text.html#_3263_sprint">sprint</a>, <a href="std_io.html#_1459_print">print</a></p>
+
+<p> 
+<a name="euputs"></a> </p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1479_puts"></a><a name="puts"></a><h4>8.6.2.4 puts</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">procedure puts</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">fn, </font><font color="#0000FF">object </font><font color="#330033">text</font><font color="#880033">)</font>
+</pre>
+
+<p> &eacute;crit des caract&egrave;res de texte &agrave; l'&eacute;cran ou dans un fichier.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1480_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>fn</tt>&nbsp;: un entier, le descripteur d'un fichier ou p&eacute;riph&eacute;rique ouvert
+</li><li><tt>text</tt>&nbsp;: un objet, un seul caract&egrave;re ou une s&eacute;quence de caract&egrave;res.
+</li></ol>
+<!-- ..\include\std\io.e -->
+
+<a name="_1481_errors"></a><a name="errors"></a><h5>Erreurs&nbsp;:</h5>
+<p> Le fichier ou p&eacute;riph&eacute;rique cible doit &ecirc;tre ouvert.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1482_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Cette proc&eacute;dure &eacute;crit dans un fichier ou sur un p&eacute;riph&eacute;rique un seul octet (atome) ou une s&eacute;quence d'octets. Seuls les 8 bits de poids faible de chaque valeur sont envoy&eacute;s. &Agrave; l'&eacute;cran, vous voyez des caract&egrave;res de texte.</p>
+
+<p> Une s&eacute;quence d'octets ne doit contenir aucune sous-s&eacute;quence, seulement des atomes. (Typiquement une cha&icirc;ne de codes ASCII).</p>
+
+<p> &Eacute;vitez d'&eacute;crire des 0 &agrave; l'&eacute;cran ou sur la sortie standard&nbsp;: la sortie pourrait &ecirc;tre tronqu&eacute;e.</p>
+
+<p> Si le fichier de sortie a &eacute;t&eacute; ouvert en mode texte, <em>Windows</em> change <tt>\n</tt> (10) en <tt>\r\n</tt> <tt>(13 10)</tt>. Ouvrez-le en mode binaire si vous ne le voulez pas.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1483_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+<font color="#0000FF">puts</font><font color="#880033">(</font><font color="#330033">SCREEN, </font><font color="#330033">"Enter your first name: "</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1484_example2"></a><a name="example2"></a><h5>Exemple 2&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">puts</font><font color="#880033">(</font><font color="#330033">output, </font><font color="#330033">'A'</font><font color="#880033">)  </font><font color="#FF0055">-- the single byte 65 will be sent to output</font>
+</pre>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1485_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_io.html#_1459_print">print</a></p>
+
+<p> 
+<a name="eugetc"></a> </p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1487_getc"></a><a name="getc"></a><h4>8.6.2.5 getc</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function getc</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">fn</font><font color="#880033">)</font>
+</pre>
+
+<p> lit le caract&egrave;re (octet) suivant d'un fichier ou p&eacute;riph&eacute;rique <tt>fn</tt>.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1488_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>fn</tt>&nbsp;: un entier, le descripteur du fichier ou p&eacute;riph&eacute;rique &agrave; lire.
+</li></ol>
+<!-- ..\include\std\io.e -->
+
+<a name="_1489_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>entier</strong>, le caract&egrave;re lu, dans l'intervalle 0..255. S'il n'y a plus de caract&egrave;re &agrave; lire, <a href="std_io.html#_1449_eof">EOF</a> est renvoy&eacute;.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1490_errors"></a><a name="errors"></a><h5>Erreurs&nbsp;:</h5>
+<p> Le fichier ou p&eacute;riph&eacute;rique cible doit &ecirc;tre ouvert.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1491_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> La lecture avec <tt>getc</tt> utilise un tampon&nbsp;: <tt>getc</tt> n'acc&egrave;de pas au disque pour chaque caract&egrave;re. Un gros bloc est lu en une fois, puis ses caract&egrave;res vous sont donn&eacute;s un par un depuis un tampon en m&eacute;moire.</p>
+
+<p> Lorsque <tt>getc</tt> lit le clavier, il ne voit aucun caract&egrave;re avant que l'utilisateur appuie sur Entr&eacute;e. L'utilisateur peut taper Control+Z, que le syst&egrave;me traite comme &laquo;&nbsp;fin de fichier&nbsp;&raquo;&nbsp;; <a href="std_io.html#_1449_eof">EOF</a> est alors renvoy&eacute;.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1492_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_io.html#_1494_gets">gets</a>, <a href="std_console.html#_807_get_key">get_key</a></p>
+
+<p> 
+<a name="eugets"></a> </p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1494_gets"></a><a name="gets"></a><h4>8.6.2.6 gets</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function gets</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">fn</font><font color="#880033">)</font>
+</pre>
+
+<p> lit une s&eacute;quence de caract&egrave;res.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1495_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>fn</tt>&nbsp;: un entier, le descripteur du fichier ou p&eacute;riph&eacute;rique &agrave; lire.
+</li></ol>
+<!-- ..\include\std\io.e -->
+
+<a name="_1496_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>objet</strong>&nbsp;: <a href="std_io.html#_1449_eof">EOF</a> en fin de fichier, sinon la ligne de texte suivante du fichier.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1497_errors"></a><a name="errors"></a><h5>Erreurs&nbsp;:</h5>
+<p> Le fichier ou p&eacute;riph&eacute;rique doit &ecirc;tre ouvert.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1498_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Cette fonction lit la s&eacute;quence de caract&egrave;res suivante (une ligne, <tt>'\n'</tt> compris) d'un fichier ou p&eacute;riph&eacute;rique. Les caract&egrave;res ont des valeurs de 0 &agrave; 255.</p>
+
+<p> Si la ligne avait une marque de fin, elle se termine par <tt>~'\n'~</tt>. La derni&egrave;re ligne d'un fichier n'en a pas forc&eacute;ment.</p>
+
+<p> Apr&egrave;s avoir lu une ligne au clavier, il faut normalement &eacute;crire un caract&egrave;re <tt>\n</tt> (par exemple <tt>puts(1, '\n')</tt> ) avant d'afficher quelque chose. Le syst&egrave;me ne fait d&eacute;filer l'&eacute;cran et ne passe automatiquement &agrave; la ligne suivante que sur la derni&egrave;re ligne.</p>
+
+<p> Lorsque votre programme lit le clavier, l'utilisateur peut taper Control+Z, que le syst&egrave;me traite comme &laquo;&nbsp;fin de fichier&nbsp;&raquo;. <a href="std_io.html#_1449_eof">EOF</a> est alors renvoy&eacute;.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1499_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">sequence </font><font color="#330033">buffer</font>
+<font color="#0000FF">object </font><font color="#330033">line </font>
+<font color="#0000FF">integer </font><font color="#330033">fn </font>
+
+<font color="#FF0055">-- read a text file into a sequence </font>
+<font color="#330033">fn = </font><font color="#0000FF">open</font><font color="#880033">(</font><font color="#330033">"my_file.txt"</font><font color="#330033">, </font><font color="#330033">"r"</font><font color="#880033">) </font>
+<font color="#0000FF">if </font><font color="#330033">fn = -1 </font><font color="#0000FF">then </font>
+<font color="#0000FF">    puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"Couldn't open my_file.txt\n"</font><font color="#880033">) </font>
+<font color="#0000FF">    abort</font><font color="#880033">(</font><font color="#330033">1</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+
+<font color="#330033">buffer = </font><font color="#880033">{} </font>
+<font color="#0000FF">while </font><font color="#330033">1 </font><font color="#0000FF">do </font>
+<font color="#330033">    line = </font><font color="#0000FF">gets</font><font color="#880033">(</font><font color="#330033">fn</font><font color="#880033">) </font>
+<font color="#0000FF">    if atom</font><font color="#880033">(</font><font color="#330033">line</font><font color="#880033">) </font><font color="#0000FF">then </font>
+<font color="#0000FF">        exit   </font><font color="#FF0055">-- EOF is returned at end of file </font>
+<font color="#0000FF">    end if </font>
+<font color="#330033">    buffer = </font><font color="#0000FF">append</font><font color="#880033">(</font><font color="#330033">buffer, line</font><font color="#880033">) </font>
+<font color="#0000FF">end while </font>
+</pre>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1500_example2"></a><a name="example2"></a><h5>Exemple 2&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">object </font><font color="#330033">line</font>
+
+<font color="#0000FF">puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"What is your name?\n"</font><font color="#880033">) </font>
+<font color="#330033">line = </font><font color="#0000FF">gets</font><font color="#880033">(</font><font color="#330033">0</font><font color="#880033">)  </font><font color="#FF0055">-- read standard input (keyboard) </font>
+<font color="#330033">line = line</font><font color="#880033">[</font><font color="#330033">1..$-1</font><font color="#880033">] </font><font color="#FF0055">-- get rid of \n character at end </font>
+<font color="#0000FF">puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">'\n'</font><font color="#880033">)   </font><font color="#FF0055">-- necessary </font>
+<font color="#0000FF">puts</font><font color="#880033">(</font><font color="#330033">1, line &amp; </font><font color="#330033">" is a nice name.\n"</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1501_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_io.html#_1487_getc">getc</a>, <a href="std_io.html#_1604_read_lines">read_lines</a></p>
+
+<p> 
+<a name="ioget_bytes"></a><a name="bytes"></a> </p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1503_get_bytes"></a><a name="get_bytes"></a><h4>8.6.2.7 get_bytes</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">io</font>
+<font color="#0000FF">public function </font><font color="#330033">get_bytes</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">fn, </font><font color="#0000FF">integer </font><font color="#330033">n</font><font color="#880033">)</font>
+</pre>
+
+<p>   lit les octets suivants d'un fichier.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1504_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>fn</tt>&nbsp;: un entier, le descripteur d'un fichier ouvert &agrave; lire.
+</li><li><tt>n</tt>&nbsp;: un entier positif, le nombre d'octets &agrave; lire.
+</li></ol>
+<!-- ..\include\std\io.e -->
+
+<a name="_1505_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Une <strong>s&eacute;quence</strong> de longueur au plus <tt>n</tt>, les octets qui ont pu &ecirc;tre lus.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1506_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Si <tt>n</tt> <tt>&gt; 0</tt> et que la s&eacute;quence renvoy&eacute;e est plus courte que <tt>n</tt>, la fin du fichier est atteinte. Finalement, une s&eacute;quence vide est renvoy&eacute;e.</p>
+
+<p> Cette fonction s'utilise normalement avec des fichiers ouverts en mode binaire, <tt>"rb"</tt>. On &eacute;vite ainsi la confusion du mode texte, o&ugrave; <em>Windows</em> convertit les paires CR LF en LF.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1507_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">integer </font><font color="#330033">fn </font>
+<font color="#330033">fn = </font><font color="#0000FF">open</font><font color="#880033">(</font><font color="#330033">"temp"</font><font color="#330033">, </font><font color="#330033">"rb"</font><font color="#880033">)  </font><font color="#FF0055">-- an existing file </font>
+
+<font color="#0000FF">sequence </font><font color="#330033">whole_file </font>
+<font color="#330033">whole_file = </font><font color="#880033">{} </font>
+
+<font color="#0000FF">sequence </font><font color="#330033">chunk </font>
+
+<font color="#0000FF">while </font><font color="#330033">1 </font><font color="#0000FF">do </font>
+<font color="#330033">    chunk = get_bytes</font><font color="#880033">(</font><font color="#330033">fn, 100</font><font color="#880033">) </font><font color="#FF0055">-- read 100 bytes at a time </font>
+<font color="#330033">    whole_file &amp;= chunk        </font><font color="#FF0055">-- chunk might be empty, that's ok </font>
+<font color="#0000FF">    if length</font><font color="#880033">(</font><font color="#330033">chunk</font><font color="#880033">) </font><font color="#330033">&lt; 100 </font><font color="#0000FF">then </font>
+<font color="#0000FF">        exit </font>
+<font color="#0000FF">    end if </font>
+<font color="#0000FF">end while </font>
+
+<font color="#0000FF">close</font><font color="#880033">(</font><font color="#330033">fn</font><font color="#880033">) </font>
+<font color="#330033">? </font><font color="#0000FF">length</font><font color="#880033">(</font><font color="#330033">whole_file</font><font color="#880033">)  </font><font color="#FF0055">-- should match DIR size of "temp" </font>
+</pre>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1508_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_io.html#_1487_getc">getc</a>, <a href="std_io.html#_1494_gets">gets</a>, <a href="std_io.html#_1510_get_integer32">get_integer32</a>, <a href="std_io.html#_1536_get_dstring">get_dstring</a></p>
+
+<p> 
+<a name="ioget_integer32"></a><a name="integer32"></a> </p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1510_get_integer32"></a><a name="get_integer32"></a><h4>8.6.2.8 get_integer32</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">io</font>
+<font color="#0000FF">public function </font><font color="#330033">get_integer32</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">fh</font><font color="#880033">)</font>
+</pre>
+
+<p>   lit les quatre octets suivants d'un fichier et les renvoie comme un seul entier.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1511_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>fh</tt>&nbsp;: un entier, le descripteur d'un fichier ouvert &agrave; lire.
+</li></ol>
+<!-- ..\include\std\io.e -->
+
+<a name="_1512_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>atome</strong> de <tt>-1</tt> &agrave; <tt>power(2,32)-1</tt>, form&eacute; des octets lus. En fin de fichier, <tt>-1</tt> est renvoy&eacute;.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1513_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5><ul><li>Cette fonction s'utilise normalement avec des fichiers ouverts en mode binaire, <tt>"rb"</tt>.
+</li></ul>
+<!-- ..\include\std\io.e -->
+
+<a name="_1514_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">integer </font><font color="#330033">fn </font>
+<font color="#330033">fn = </font><font color="#0000FF">open</font><font color="#880033">(</font><font color="#330033">"temp"</font><font color="#330033">, </font><font color="#330033">"rb"</font><font color="#880033">)  </font><font color="#FF0055">-- an existing file </font>
+
+<font color="#0000FF">atom </font><font color="#330033">file_type_code </font>
+<font color="#330033">file_type_code = get_integer32</font><font color="#880033">(</font><font color="#330033">fn</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1515_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_io.html#_1487_getc">getc</a>, <a href="std_io.html#_1494_gets">gets</a>, <a href="std_io.html#_1503_get_bytes">get_bytes</a>, <a href="std_io.html#_1536_get_dstring">get_dstring</a></p>
+
+<p> 
+<a name="ioget_integer16"></a><a name="integer16"></a> </p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1517_get_integer16"></a><a name="get_integer16"></a><h4>8.6.2.9 get_integer16</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">io</font>
+<font color="#0000FF">public function </font><font color="#330033">get_integer16</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">fh</font><font color="#880033">)</font>
+</pre>
+
+<p>   lit les deux octets suivants d'un fichier et les renvoie comme un seul entier.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1518_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>fh</tt>&nbsp;: un entier, le descripteur d'un fichier ouvert &agrave; lire.
+</li></ol>
+<!-- ..\include\std\io.e -->
+
+<a name="_1519_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>entier</strong> form&eacute; des octets lus. En fin de fichier, <tt>-1</tt> est renvoy&eacute;.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1520_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5><ul><li>Cette fonction s'utilise normalement avec des fichiers ouverts en mode binaire, <tt>"rb"</tt>.
+</li></ul>
+<!-- ..\include\std\io.e -->
+
+<a name="_1521_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">integer </font><font color="#330033">fn </font>
+<font color="#330033">fn = </font><font color="#0000FF">open</font><font color="#880033">(</font><font color="#330033">"temp"</font><font color="#330033">, </font><font color="#330033">"rb"</font><font color="#880033">)  </font><font color="#FF0055">-- an existing file </font>
+
+<font color="#0000FF">atom </font><font color="#330033">file_type_code </font>
+<font color="#330033">file_type_code = get_integer16</font><font color="#880033">(</font><font color="#330033">fn</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1522_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_io.html#_1487_getc">getc</a>, <a href="std_io.html#_1494_gets">gets</a>, <a href="std_io.html#_1503_get_bytes">get_bytes</a>, <a href="std_io.html#_1536_get_dstring">get_dstring</a></p>
+
+<p> 
+<a name="ioput_integer32"></a><a name="integer32"></a> </p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1524_put_integer32"></a><a name="put_integer32"></a><h4>8.6.2.10 put_integer32</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">io</font>
+<font color="#0000FF">public procedure </font><font color="#330033">put_integer32</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">fh, </font><font color="#0000FF">atom </font><font color="#330033">val</font><font color="#880033">)</font>
+</pre>
+
+<p>   &eacute;crit l'entier fourni dans un fichier, sur quatre octets.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1525_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>fh</tt>&nbsp;: un entier, le descripteur d'un fichier ouvert en &eacute;criture.
+</li><li><tt>val</tt>&nbsp;: un entier
+</li></ol>
+<!-- ..\include\std\io.e -->
+
+<a name="_1526_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5><ul><li>Cette fonction s'utilise normalement avec des fichiers ouverts en mode binaire, <tt>"wb"</tt>.
+</li></ul>
+<!-- ..\include\std\io.e -->
+
+<a name="_1527_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">integer </font><font color="#330033">fn </font>
+<font color="#330033">fn = </font><font color="#0000FF">open</font><font color="#880033">(</font><font color="#330033">"temp"</font><font color="#330033">, </font><font color="#330033">"wb"</font><font color="#880033">) </font>
+
+<font color="#330033">put_integer32</font><font color="#880033">(</font><font color="#330033">fn, 1234</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1528_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_io.html#_1487_getc">getc</a>, <a href="std_io.html#_1494_gets">gets</a>, <a href="std_io.html#_1503_get_bytes">get_bytes</a>, <a href="std_io.html#_1536_get_dstring">get_dstring</a></p>
+
+<p> 
+<a name="ioput_integer16"></a><a name="integer16"></a> </p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1530_put_integer16"></a><a name="put_integer16"></a><h4>8.6.2.11 put_integer16</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">io</font>
+<font color="#0000FF">public procedure </font><font color="#330033">put_integer16</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">fh, </font><font color="#0000FF">atom </font><font color="#330033">val</font><font color="#880033">)</font>
+</pre>
+
+<p>   &eacute;crit l'entier fourni dans un fichier, sur deux octets.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1531_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>fh</tt>&nbsp;: un entier, le descripteur d'un fichier ouvert en &eacute;criture.
+</li><li><tt>val</tt>&nbsp;: un entier
+</li></ol>
+<!-- ..\include\std\io.e -->
+
+<a name="_1532_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5><ul><li>Cette fonction s'utilise normalement avec des fichiers ouverts en mode binaire, <tt>"wb"</tt>.
+</li></ul>
+<!-- ..\include\std\io.e -->
+
+<a name="_1533_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">integer </font><font color="#330033">fn </font>
+<font color="#330033">fn = </font><font color="#0000FF">open</font><font color="#880033">(</font><font color="#330033">"temp"</font><font color="#330033">, </font><font color="#330033">"wb"</font><font color="#880033">) </font>
+
+<font color="#330033">put_integer16</font><font color="#880033">(</font><font color="#330033">fn, 1234</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1534_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_io.html#_1487_getc">getc</a>, <a href="std_io.html#_1494_gets">gets</a>, <a href="std_io.html#_1503_get_bytes">get_bytes</a>, <a href="std_io.html#_1536_get_dstring">get_dstring</a></p>
+
+<p> 
+<a name="ioget_dstring"></a><a name="dstring"></a> </p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1536_get_dstring"></a><a name="get_dstring"></a><h4>8.6.2.12 get_dstring</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">io</font>
+<font color="#0000FF">public function </font><font color="#330033">get_dstring</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">fh, </font><font color="#0000FF">integer </font><font color="#330033">delim = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   lit dans un fichier ouvert une cha&icirc;ne d'octets d&eacute;limit&eacute;e.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1537_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>fh</tt>&nbsp;: un entier, le descripteur d'un fichier ouvert &agrave; lire.
+</li><li><tt>delim</tt>&nbsp;: un entier, le d&eacute;limiteur marquant la fin de la cha&icirc;ne. Z&eacute;ro par d&eacute;faut.
+</li></ol>
+<!-- ..\include\std\io.e -->
+
+<a name="_1538_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Une <strong>s&eacute;quence</strong> form&eacute;e des octets lus.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1539_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5><ul><li>Si la fin du fichier est atteinte avant le d&eacute;limiteur, celui-ci est ajout&eacute; &agrave; la cha&icirc;ne renvoy&eacute;e.
+</li></ul>
+<!-- ..\include\std\io.e -->
+
+<a name="_1540_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">integer </font><font color="#330033">fn </font>
+<font color="#330033">fn = </font><font color="#0000FF">open</font><font color="#880033">(</font><font color="#330033">"temp"</font><font color="#330033">, </font><font color="#330033">"rb"</font><font color="#880033">)  </font><font color="#FF0055">-- an existing file </font>
+
+<font color="#0000FF">sequence </font><font color="#330033">text </font>
+<font color="#330033">text = get_dstring</font><font color="#880033">(</font><font color="#330033">fn</font><font color="#880033">)	</font><font color="#FF0055">-- Get a zero-delimited string </font>
+<font color="#330033">text = get_dstring</font><font color="#880033">(</font><font color="#330033">fn, </font><font color="#330033">'$'</font><font color="#880033">)	</font><font color="#FF0055">-- Get a '$'-delimited string </font>
+</pre>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1541_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_io.html#_1487_getc">getc</a>, <a href="std_io.html#_1494_gets">gets</a>, <a href="std_io.html#_1503_get_bytes">get_bytes</a>, <a href="std_io.html#_1510_get_integer32">get_integer32</a></p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1542_lowlevelfileanddevicehandling"></a><a name="lowlevelfileanddevicehandling"></a><h3>8.6.3 Gestion de fichiers et de p&eacute;riph&eacute;riques &agrave; bas niveau</h3>
+<p> 
+<a name="iolock_shared"></a><a name="shared"></a> </p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1544_lock_shared"></a><a name="lock_shared"></a><h4>8.6.3.1 LOCK_SHARED</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">io</font>
+<font color="#0000FF">public enum </font><font color="#330033">LOCK_SHARED</font>
+</pre>
+
+<p> 
+<a name="iolock_exclusive"></a><a name="exclusive"></a> </p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1546_lock_exclusive"></a><a name="lock_exclusive"></a><h4>8.6.3.2 LOCK_EXCLUSIVE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">io</font>
+<font color="#0000FF">public enum </font><font color="#330033">LOCK_EXCLUSIVE</font>
+</pre>
+
+<p> 
+<a name="iofile_number"></a><a name="number"></a> </p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1548_file_number"></a><a name="file_number"></a><h4>8.6.3.3 file_number</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">io</font>
+<font color="#0000FF">public type </font><font color="#330033">file_number</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">f</font><font color="#880033">)</font>
+</pre>
+
+<p>   Type de num&eacute;ro de fichier</p>
+
+<p> 
+<a name="iofile_position"></a><a name="position"></a> </p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1550_file_position"></a><a name="file_position"></a><h4>8.6.3.4 file_position</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">io</font>
+<font color="#0000FF">public type </font><font color="#330033">file_position</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">p</font><font color="#880033">)</font>
+</pre>
+
+<p>   Type de position dans un fichier</p>
+
+<p> 
+<a name="iolock_type"></a><a name="type"></a> </p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1552_lock_type"></a><a name="lock_type"></a><h4>8.6.3.5 lock_type</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">io</font>
+<font color="#0000FF">public type </font><font color="#330033">lock_type</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">t</font><font color="#880033">)</font>
+</pre>
+
+<p>   Type de verrou</p>
+
+<p> 
+<a name="iobyte_range"></a><a name="range"></a> </p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1554_byte_range"></a><a name="byte_range"></a><h4>8.6.3.6 byte_range</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">io</font>
+<font color="#0000FF">public type </font><font color="#330033">byte_range</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">r</font><font color="#880033">)</font>
+</pre>
+
+<p>   Type d'intervalle d'octets</p>
+
+<p> 
+<a name="euopen"></a> </p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1556_open"></a><a name="open"></a><h4>8.6.3.7 open</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function open</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">path, </font><font color="#0000FF">sequence </font><font color="#330033">mode, </font><font color="#0000FF">integer </font><font color="#330033">cleanup = 0</font><font color="#880033">)</font>
+</pre>
+
+<p> ouvre un fichier ou p&eacute;riph&eacute;rique et donne son num&eacute;ro de fichier.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1557_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>path</tt>&nbsp;: une cha&icirc;ne, le chemin du fichier ou p&eacute;riph&eacute;rique &agrave; ouvrir.
+</li><li><tt>mode</tt>&nbsp;: une cha&icirc;ne, le mode d'ouverture.
+</li><li><tt>cleanup</tt>&nbsp;: un entier&nbsp;; 0&nbsp;: le programmeur doit fermer lui-m&ecirc;me le fichier&nbsp;; 1&nbsp;: le fichier est ferm&eacute; lorsque le nombre de r&eacute;f&eacute;rences de son descripteur tombe &agrave; 0 ou lorsque celui-ci est transmis &agrave; <tt>delete</tt>.
+</li></ol>
+<!-- ..\include\std\io.e -->
+
+<a name="_1558_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un petit <strong>entier</strong>&nbsp;: -1 en cas d'&eacute;chec, sinon 0 ou plus.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1559_errors"></a><a name="errors"></a><h5>Erreurs&nbsp;:</h5>
+<p> Le nombre de fichiers ouverts simultan&eacute;ment est limit&eacute;, actuellement &agrave; 40. Au-del&agrave;, l'appel suivant de <tt>open</tt> produit une erreur.</p>
+
+<p> La longueur de <tt>path</tt> ne devrait pas d&eacute;passer 1_024 caract&egrave;res.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1560_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Les modes possibles sont&nbsp;:</p>
+<ul><li><tt>"r"</tt> -- ouvrir un fichier texte en lecture
+</li><li><tt>"rb"</tt> -- ouvrir un fichier binaire en lecture
+</li><li><tt>"w"</tt> -- cr&eacute;er un fichier texte en &eacute;criture
+</li><li><tt>"wb"</tt> -- cr&eacute;er un fichier binaire en &eacute;criture
+</li><li><tt>"u"</tt> -- ouvrir un fichier texte pour mise &agrave; jour (lecture et &eacute;criture)
+</li><li><tt>"ub"</tt> -- ouvrir un fichier binaire pour mise &agrave; jour
+</li><li><tt>"a"</tt> -- ouvrir un fichier texte pour ajout
+</li><li><tt>"ab"</tt> -- ouvrir un fichier binaire pour ajout
+</li></ul>
+<p>Les fichiers ouverts en lecture ou mise &agrave; jour doivent d&eacute;j&agrave; exister. Ceux ouverts en &eacute;criture ou ajout sont cr&eacute;&eacute;s si n&eacute;cessaire. Un fichier ouvert en &eacute;criture est ramen&eacute; &agrave; 0 octet. Dans un fichier ouvert pour ajout, l'&eacute;criture commence &agrave; la fin.</p>
+
+<p> Sous <em>Windows</em>, un retour chariot est ajout&eacute; automatiquement avant chaque saut de ligne dans les fichiers texte. &Agrave; la lecture, ces retours chariot sont retir&eacute;s. Un caract&egrave;re Control+Z (ASCII 26) signale imm&eacute;diatement la fin du fichier.</p>
+
+<p> Les entr&eacute;es/sorties de fichiers binaires ne sont modifi&eacute;es en rien. Toutes les valeurs d'octets de 0 &agrave; 255 peuvent &ecirc;tre lues ou &eacute;crites. Sous <em>Unix</em>, tous les fichiers sont binaires&nbsp;; les modes <tt>"r"</tt> et <tt>"rb"</tt> sont donc &eacute;quivalents, de m&ecirc;me que <tt>"w"</tt> et <tt>"wb"</tt>, <tt>"u"</tt> et <tt>"ub"</tt>, <tt>"a"</tt> et <tt>"ab"</tt>.</p>
+
+<p> Quelques p&eacute;riph&eacute;riques typiques que vous pouvez ouvrir sous <em>Windows</em>&nbsp;:</p>
+<ul><li><tt>"CON"</tt> -- la console (&eacute;cran)
+</li><li><tt>"AUX"</tt> -- le port s&eacute;rie auxiliaire
+</li><li><tt>"COM1"</tt> -- port s&eacute;rie 1
+</li><li><tt>"COM2"</tt> -- port s&eacute;rie 2
+</li><li><tt>"PRN"</tt> -- l'imprimante sur le port parall&egrave;le
+</li><li><tt>"NUL"</tt> -- un p&eacute;riph&eacute;rique inexistant qui accepte et ignore la sortie
+</li></ul>
+<p>Fermez un fichier ou p&eacute;riph&eacute;rique lorsque vous n'en avez plus besoin&nbsp;; les caract&egrave;res encore en tampon sont d'abord &eacute;crits.</p>
+
+<p> <em>Windows</em> et <em>Unix</em>&nbsp;: les noms de fichiers longs sont pleinement pris en charge en lecture, &eacute;criture et cr&eacute;ation.</p>
+
+<p> <em>Windows</em>&nbsp;: n'utilisez pas les noms de p&eacute;riph&eacute;riques sp&eacute;ciaux dans un nom de fichier, m&ecirc;me avec une extension. <tt>CON.TXT</tt>, <tt>CON.DAT</tt>, <tt>CON.JPG</tt> d&eacute;signent tous le p&eacute;riph&eacute;rique <tt>CON</tt> et <em>non</em> un fichier.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1561_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">integer </font><font color="#330033">file_num, file_num95</font>
+<font color="#0000FF">sequence </font><font color="#330033">first_line </font>
+<font color="#0000FF">constant </font><font color="#330033">ERROR = 2 </font>
+
+<font color="#330033">file_num = </font><font color="#0000FF">open</font><font color="#880033">(</font><font color="#330033">"my_file"</font><font color="#330033">, </font><font color="#330033">"r"</font><font color="#880033">) </font>
+<font color="#0000FF">if </font><font color="#330033">file_num = -1 </font><font color="#0000FF">then </font>
+<font color="#0000FF">    puts</font><font color="#880033">(</font><font color="#330033">ERROR, </font><font color="#330033">"couldn't open my_file\n"</font><font color="#880033">) </font>
+<font color="#0000FF">else </font>
+<font color="#330033">    first_line = </font><font color="#0000FF">gets</font><font color="#880033">(</font><font color="#330033">file_num</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+
+<font color="#330033">file_num = </font><font color="#0000FF">open</font><font color="#880033">(</font><font color="#330033">"PRN"</font><font color="#330033">, </font><font color="#330033">"w"</font><font color="#880033">) </font><font color="#FF0055">-- open printer for output </font>
+
+<font color="#FF0055">-- on Windows 95: </font>
+<font color="#330033">file_num95 = </font><font color="#0000FF">open</font><font color="#880033">(</font><font color="#330033">"big_directory_name\\very_long_file_name.abcdefg"</font><font color="#330033">, </font>
+<font color="#330033">                  "r"</font><font color="#880033">) </font>
+<font color="#0000FF">if </font><font color="#330033">file_num95 != -1 </font><font color="#0000FF">then </font>
+<font color="#0000FF">    puts</font><font color="#880033">(</font><font color="#330033">STDOUT, </font><font color="#330033">"it worked!\n"</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+</pre>
+
+<p> 
+<a name="euclose"></a> </p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1563_close"></a><a name="close"></a><h4>8.6.3.8 close</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">procedure close</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">fn</font><font color="#880033">)</font>
+</pre>
+
+<p> ferme un fichier ou p&eacute;riph&eacute;rique et &eacute;crit les caract&egrave;res encore en tampon.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1564_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>fn</tt>&nbsp;: un entier, le descripteur du fichier ou p&eacute;riph&eacute;rique &agrave; interroger.
+</li></ol>
+<!-- ..\include\std\io.e -->
+
+<a name="_1565_errors"></a><a name="errors"></a><h5>Erreurs&nbsp;:</h5>
+<p> Le fichier ou p&eacute;riph&eacute;rique cible doit &ecirc;tre ouvert.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1566_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Les fichiers encore ouverts sont ferm&eacute;s automatiquement &agrave; la fin de votre programme.</p>
+
+<p> 
+<a name="ioseek"></a> </p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1568_seek"></a><a name="seek"></a><h4>8.6.3.9 seek</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">io</font>
+<font color="#0000FF">public function </font><font color="#330033">seek</font><font color="#880033">(</font><font color="#330033">file_number fn, file_position pos</font><font color="#880033">)</font>
+</pre>
+
+<p>   Se place &agrave; n'importe quelle position d'octet d'un fichier.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1569_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>fn</tt>&nbsp;: un entier, le descripteur du fichier ou p&eacute;riph&eacute;rique pour <tt>seek</tt>
+</li><li><tt>pos</tt>&nbsp;: un atome, soit une position absolue &agrave; partir de 0, soit -1 pour aller &agrave; la fin du fichier.
+</li></ol>
+<!-- ..\include\std\io.e -->
+
+<a name="_1570_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>entier</strong>&nbsp;: 0 en cas de succ&egrave;s, 1 en cas d'&eacute;chec.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1571_errors"></a><a name="errors"></a><h5>Erreurs&nbsp;:</h5>
+<p> Le fichier ou p&eacute;riph&eacute;rique cible doit &ecirc;tre ouvert.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1572_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Chaque fichier ouvert a une position courante, mise &agrave; jour par les entr&eacute;es/sorties. Elle vaut 0 au d&eacute;part pour les fichiers ouverts en lecture, &eacute;criture ou mise &agrave; jour, et la fin du fichier pour ceux ouverts en ajout. Il est possible d'aller au-del&agrave; de la fin. Si vous y &eacute;crivez, des octets ind&eacute;finis comblent le vide entre l'ancienne fin et vos nouvelles donn&eacute;es.</p>
+
+<p> Apr&egrave;s un d&eacute;placement et la lecture (&eacute;criture) d'une s&eacute;rie d'octets, il peut &ecirc;tre n&eacute;cessaire d'appeler explicitement <tt>seek</tt> avant de passer &agrave; l'&eacute;criture (lecture), m&ecirc;me si la position devrait d&eacute;j&agrave; &ecirc;tre la bonne.</p>
+
+<p> Cette fonction s'utilise normalement avec des fichiers ouverts en mode binaire. En mode texte, <em>Windows</em> convertit CR LF en LF en lecture et LF en CR LF en &eacute;criture, ce qui complique beaucoup le d&eacute;compte des octets&nbsp;: <tt>seek</tt> compte les fins de ligne <em>Windows</em> comme deux octets, m&ecirc;me si le fichier a &eacute;t&eacute; ouvert en mode texte.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1573_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+
+<font color="#0000FF">integer </font><font color="#330033">fn </font>
+<font color="#330033">fn = </font><font color="#0000FF">open</font><font color="#880033">(</font><font color="#330033">"my.data"</font><font color="#330033">, </font><font color="#330033">"rb"</font><font color="#880033">) </font>
+<font color="#FF0055">-- read and display first line of file 3 times: </font>
+<font color="#0000FF">for </font><font color="#330033">i = 1 </font><font color="#0000FF">to </font><font color="#330033">3 </font><font color="#0000FF">do </font>
+<font color="#0000FF">    puts</font><font color="#880033">(</font><font color="#330033">STDOUT, </font><font color="#0000FF">gets</font><font color="#993333">(</font><font color="#330033">fn</font><font color="#993333">)</font><font color="#880033">) </font>
+<font color="#0000FF">    if </font><font color="#330033">seek</font><font color="#880033">(</font><font color="#330033">fn, 0</font><font color="#880033">) </font><font color="#0000FF">then </font>
+<font color="#0000FF">        puts</font><font color="#880033">(</font><font color="#330033">STDOUT, </font><font color="#330033">"rewind failed!\n"</font><font color="#880033">) </font>
+<font color="#0000FF">    end if </font>
+<font color="#0000FF">end for </font>
+</pre>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1574_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_io.html#_1503_get_bytes">get_bytes</a>, <a href="std_io.html#_1479_puts">puts</a>, <a href="std_io.html#_1576_where">where</a></p>
+
+<p> 
+<a name="iowhere"></a> </p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1576_where"></a><a name="where"></a><h4>8.6.3.10 where</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">io</font>
+<font color="#0000FF">public function </font><font color="#330033">where</font><font color="#880033">(</font><font color="#330033">file_number fn</font><font color="#880033">)</font>
+</pre>
+
+<p>   donne la position courante dans un fichier ou p&eacute;riph&eacute;rique ouvert.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1577_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>fn</tt>&nbsp;: un entier, le descripteur du fichier ou p&eacute;riph&eacute;rique &agrave; interroger.
+</li></ol>
+<!-- ..\include\std\io.e -->
+
+<a name="_1578_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>atome</strong>, la position d'octet courante dans le fichier.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1579_errors"></a><a name="errors"></a><h5>Erreurs&nbsp;:</h5>
+<p> Le fichier ou p&eacute;riph&eacute;rique cible doit &ecirc;tre ouvert.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1580_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> C'est l'endroit o&ugrave; le prochain octet sera lu ou &eacute;crit. Elle est mise &agrave; jour par les lectures, &eacute;critures et d&eacute;placements. Les fins de ligne <em>Windows</em> (CR LF) comptent toujours pour deux octets, m&ecirc;me si le fichier a &eacute;t&eacute; ouvert en mode texte.</p>
+
+<p> 
+<a name="ioflush"></a> </p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1582_flush"></a><a name="flush"></a><h4>8.6.3.11 flush</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">io</font>
+<font color="#0000FF">public procedure </font><font color="#330033">flush</font><font color="#880033">(</font><font color="#330033">file_number fn</font><font color="#880033">)</font>
+</pre>
+
+<p>   force l'&eacute;criture des donn&eacute;es en tampon dans un fichier ou p&eacute;riph&eacute;rique ouvert.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1583_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>fn</tt>&nbsp;: un entier, le descripteur du fichier ou p&eacute;riph&eacute;rique &agrave; fermer.
+</li></ol>
+<!-- ..\include\std\io.e -->
+
+<a name="_1584_errors"></a><a name="errors"></a><h5>Erreurs&nbsp;:</h5>
+<p> Le fichier ou p&eacute;riph&eacute;rique cible doit &ecirc;tre ouvert.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1585_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Lorsque vous &eacute;crivez dans un fichier, Euphoria garde normalement les donn&eacute;es dans un tampon jusqu'&agrave; ce qu'il y en ait assez pour les &eacute;crire efficacement sur le disque. Pour forcer l'&eacute;criture imm&eacute;diate m&ecirc;me si le tampon n'est pas plein, appelez <tt>flush(fn)</tt>, o&ugrave; fn est le num&eacute;ro d'un fichier ouvert en &eacute;criture ou en ajout.</p>
+
+<p> &Agrave; la fermeture d'un fichier (voir <tt><a href="std_io.html#_1563_close">close</a></tt>), toutes les donn&eacute;es en tampon sont &eacute;crites. &Agrave; la fin d'un programme, tous les fichiers ouverts sont vid&eacute;s et ferm&eacute;s automatiquement. Utilisez <tt>flush</tt> lorsqu'un autre processus doit voir toutes les donn&eacute;es d&eacute;j&agrave; &eacute;crites alors que vous n'&ecirc;tes pas pr&ecirc;t &agrave; fermer le fichier. <tt>flush</tt> sert aussi dans les routines de plantage, o&ugrave; les fichiers ne sont pas toujours ferm&eacute;s proprement.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1586_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">f = </font><font color="#0000FF">open</font><font color="#880033">(</font><font color="#330033">"file.log"</font><font color="#330033">, </font><font color="#330033">"w"</font><font color="#880033">)</font>
+<font color="#0000FF">puts</font><font color="#880033">(</font><font color="#330033">f, </font><font color="#330033">"Record#1\n"</font><font color="#880033">) </font>
+<font color="#0000FF">puts</font><font color="#880033">(</font><font color="#330033">STDOUT, </font><font color="#330033">"Press Enter when ready\n"</font><font color="#880033">) </font>
+
+<font color="#330033">flush</font><font color="#880033">(</font><font color="#330033">f</font><font color="#880033">)  </font><font color="#FF0055">-- This forces "Record #1" into "file.log" on disk. </font>
+<font color="#FF0055">          -- Without this, "file.log" will appear to have </font>
+<font color="#FF0055">          -- 0 characters when we stop for keyboard input. </font>
+
+<font color="#330033">s = </font><font color="#0000FF">gets</font><font color="#880033">(</font><font color="#330033">0</font><font color="#880033">) </font><font color="#FF0055">-- wait for keyboard input </font>
+</pre>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1587_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_io.html#_1563_close">close</a>, <a href="std_error.html#_5494_crash_routine">crash_routine</a></p>
+
+<p> 
+<a name="iolock_file"></a><a name="file"></a> </p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1589_lock_file"></a><a name="lock_file"></a><h4>8.6.3.12 lock_file</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">io</font>
+<font color="#0000FF">public function </font><font color="#330033">lock_file</font><font color="#880033">(</font><font color="#330033">file_number fn, lock_type t, byte_range r = </font><font color="#993333">{}</font><font color="#880033">)</font>
+</pre>
+
+<p>   verrouille un fichier pour en restreindre l'acc&egrave;s.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1590_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>fn</tt>&nbsp;: un entier, le descripteur du fichier ou p&eacute;riph&eacute;rique &agrave; verrouiller (en partie).
+</li><li><tt>t</tt>&nbsp;: un entier d&eacute;finissant le type de verrou.
+</li><li><tt>r</tt>&nbsp;: une s&eacute;quence d&eacute;finissant la partie du fichier &agrave; verrouiller, ou <tt>{}</tt> pour tout le fichier (par d&eacute;faut).
+</li></ol>
+<!-- ..\include\std\io.e -->
+
+<a name="_1591_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>entier</strong>&nbsp;: 0 en cas d'&eacute;chec, 1 en cas de succ&egrave;s.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1592_errors"></a><a name="errors"></a><h5>Erreurs&nbsp;:</h5>
+<p> Le fichier ou p&eacute;riph&eacute;rique cible doit &ecirc;tre ouvert.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1593_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Lorsque plusieurs processus peuvent acc&eacute;der en m&ecirc;me temps &agrave; un fichier, un verrouillage peut &ecirc;tre n&eacute;cessaire pour ne pas ab&icirc;mer son contenu ni lire des donn&eacute;es erron&eacute;es.</p>
+
+<p> <tt>lock_file</tt> tente de poser un verrou sur un fichier ouvert, <tt>fn</tt>, pour emp&ecirc;cher les autres processus de l'utiliser pendant que votre programme le lit ou l'&eacute;crit.</p>
+
+<p> Le param&egrave;tre <tt>t</tt> permet de demander deux types de verrous. Demandez un verrou <strong>partag&eacute;</strong> pour lire un fichier en emp&ecirc;chant temporairement les autres d'y &eacute;crire, un verrou <strong>exclusif</strong> pour y &eacute;crire en emp&ecirc;chant temporairement les autres de le lire ou d'y &eacute;crire. Plusieurs processus peuvent avoir &agrave; la fois un verrou partag&eacute; sur un m&ecirc;me fichier, mais un seul peut avoir un verrou exclusif, et seulement si aucun autre n'a de verrou. <tt>io.e</tt> contient les d&eacute;clarations suivantes&nbsp;:</p>
+
+<pre class="examplecode"><font color="#0000FF">public enum</font>
+<font color="#330033">    LOCK_SHARED, </font>
+<font color="#330033">    LOCK_EXCLUSIVE </font>
+</pre>
+
+<p> Sous <em>/Windows</em>, le param&egrave;tre <tt>r</tt> permet de ne verrouiller qu'une partie du fichier. <tt>r</tt> est une s&eacute;quence de la forme <tt>{first_byte, last_byte}</tt>, le premier et le dernier octet concern&eacute;s. Pour verrouiller tout le fichier, indiquez la s&eacute;quence vide <tt>{}</tt> ou omettez-le, c'est la valeur par d&eacute;faut. Dans la version actuelle pour <em>Unix</em>, les verrous portent toujours sur tout le fichier&nbsp;; utilisez cette valeur.</p>
+
+<p> <tt>lock_file</tt> n'attend pas que d'autres processus lib&egrave;rent leurs verrous. Il peut falloir l'appeler plusieurs fois avant d'obtenir le verrou.</p>
+
+<p> Sous <em>Unix</em>, ces verrous sont dits consultatifs&nbsp;: le syst&egrave;me ne les impose pas. C'est aux processus utilisant un fichier de coop&eacute;rer&nbsp;; l'un d'eux peut y acc&eacute;der sans avoir obtenu de verrou. Sous <em>Windows</em>, le syst&egrave;me impose les verrous.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1594_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+<font color="#0000FF">integer </font><font color="#330033">v </font>
+<font color="#0000FF">atom </font><font color="#330033">t </font>
+<font color="#330033">v = </font><font color="#0000FF">open</font><font color="#880033">(</font><font color="#330033">"visitor_log"</font><font color="#330033">, </font><font color="#330033">"a"</font><font color="#880033">)  </font><font color="#FF0055">-- open for append </font>
+<font color="#330033">t = </font><font color="#0000FF">time</font><font color="#880033">() </font>
+<font color="#0000FF">while not </font><font color="#330033">lock_file</font><font color="#880033">(</font><font color="#330033">v, LOCK_EXCLUSIVE, </font><font color="#993333">{}</font><font color="#880033">) </font><font color="#0000FF">do </font>
+<font color="#0000FF">    if time</font><font color="#880033">() </font><font color="#330033">&gt; t + 60 </font><font color="#0000FF">then </font>
+<font color="#0000FF">        puts</font><font color="#880033">(</font><font color="#330033">STDOUT, </font><font color="#330033">"One minute already ... I can't wait forever!\n"</font><font color="#880033">) </font>
+<font color="#0000FF">        abort</font><font color="#880033">(</font><font color="#330033">1</font><font color="#880033">) </font>
+<font color="#0000FF">    end if </font>
+<font color="#330033">    sleep</font><font color="#880033">(</font><font color="#330033">5</font><font color="#880033">) </font><font color="#FF0055">-- let other processes run </font>
+<font color="#0000FF">end while </font>
+<font color="#0000FF">puts</font><font color="#880033">(</font><font color="#330033">v, </font><font color="#330033">"Yet another visitor\n"</font><font color="#880033">) </font>
+<font color="#330033">unlock_file</font><font color="#880033">(</font><font color="#330033">v, </font><font color="#993333">{}</font><font color="#880033">) </font>
+<font color="#0000FF">close</font><font color="#880033">(</font><font color="#330033">v</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1595_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_io.html#_1597_unlock_file">unlock_file</a></p>
+
+<p> 
+<a name="iounlock_file"></a><a name="file"></a> </p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1597_unlock_file"></a><a name="unlock_file"></a><h4>8.6.3.13 unlock_file</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">io</font>
+<font color="#0000FF">public procedure </font><font color="#330033">unlock_file</font><font color="#880033">(</font><font color="#330033">file_number fn, byte_range r = </font><font color="#993333">{}</font><font color="#880033">)</font>
+</pre>
+
+<p>   d&eacute;verrouille (une partie d')un fichier ouvert.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1598_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>fn</tt>&nbsp;: un entier, le descripteur du fichier ou p&eacute;riph&eacute;rique &agrave; verrouiller (en partie).
+</li><li><tt>r</tt>&nbsp;: une s&eacute;quence d&eacute;finissant la partie du fichier &agrave; verrouiller, ou <tt>{}</tt> pour tout le fichier (par d&eacute;faut).
+</li></ol>
+<!-- ..\include\std\io.e -->
+
+<a name="_1599_errors"></a><a name="errors"></a><h5>Erreurs&nbsp;:</h5>
+<p> Le fichier ou p&eacute;riph&eacute;rique cible doit &ecirc;tre ouvert.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1600_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Le fichier doit avoir &eacute;t&eacute; verrouill&eacute; avec <tt>lock_file</tt>. Sous <em>Windows</em>, vous pouvez d&eacute;verrouiller un intervalle d'octets avec <tt>r</tt> de la forme <tt>{first_byte, last_byte}</tt>. Le m&ecirc;me intervalle doit avoir &eacute;t&eacute; verrouill&eacute; par un appel pr&eacute;c&eacute;dent de <a href="std_io.html#_1589_lock_file">lock_file</a>. Sous <em>Unix</em>, on ne peut actuellement verrouiller ou d&eacute;verrouiller que le fichier entier. <tt>r</tt> doit &ecirc;tre <tt>{}</tt> pour d&eacute;verrouiller tout un fichier. Sous <em>Unix</em>, <tt>r</tt> doit toujours &ecirc;tre <tt>{}</tt>, valeur par d&eacute;faut.</p>
+
+<p> D&eacute;verrouillez un fichier d&egrave;s que possible pour que d'autres processus puissent l'utiliser.</p>
+
+<p> Les fichiers que vous avez verrouill&eacute;s sont automatiquement d&eacute;verrouill&eacute;s &agrave; la fin de votre programme.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1601_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_io.html#_1589_lock_file">lock_file</a></p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1602_filereadingandwriting"></a><a name="filereadingandwriting"></a><h3>8.6.4 Lecture et &eacute;criture de fichiers</h3>
+<p> 
+<a name="ioread_lines"></a><a name="lines"></a> </p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1604_read_lines"></a><a name="read_lines"></a><h4>8.6.4.1 read_lines</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">io</font>
+<font color="#0000FF">public function </font><font color="#330033">read_lines</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">file</font><font color="#880033">)</font>
+</pre>
+
+<p>   lit le contenu d'un fichier comme une s&eacute;quence de lignes.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1605_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5>
+<p> <tt>file</tt>&nbsp;: un objet, un chemin de fichier ou le descripteur d'un fichier ouvert. Une cha&icirc;ne vide d&eacute;signe STDIN (la console).</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1606_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> -1 en cas d'erreur, sinon une <strong>s&eacute;quence</strong> des lignes du fichier, telles que <a href="std_io.html#_1494_gets">gets</a> les lirait.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1607_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Si <tt>file</tt> est une s&eacute;quence, le fichier est ferm&eacute; &agrave; la fin. Sinon, il reste ouvert, positionn&eacute; &agrave; la fin.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1608_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">data = read_lines</font><font color="#880033">(</font><font color="#330033">"my_file.txt"</font><font color="#880033">)</font>
+<font color="#FF0055">-- data contains the entire contents of ##my_file.txt##, 1 sequence per line: </font>
+<font color="#FF0055">-- {"Line 1", "Line 2", "Line 3"} </font>
+</pre>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1609_example2"></a><a name="example2"></a><h5>Exemple 2&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">fh = </font><font color="#0000FF">open</font><font color="#880033">(</font><font color="#330033">"my_file.txt"</font><font color="#330033">, </font><font color="#330033">"r"</font><font color="#880033">)</font>
+<font color="#330033">data = read_lines</font><font color="#880033">(</font><font color="#330033">fh</font><font color="#880033">) </font>
+<font color="#0000FF">close</font><font color="#880033">(</font><font color="#330033">fh</font><font color="#880033">) </font>
+
+<font color="#FF0055">-- data contains the entire contents of ##my_file.txt##, 1 sequence per line: </font>
+<font color="#FF0055">-- {"Line 1", "Line 2", "Line 3"} </font>
+</pre>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1610_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_io.html#_1494_gets">gets</a>, <a href="std_io.html#_1619_write_lines">write_lines</a>, <a href="std_io.html#_1643_read_file">read_file</a></p>
+
+<p> 
+<a name="ioprocess_lines"></a><a name="lines"></a> </p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1612_process_lines"></a><a name="process_lines"></a><h4>8.6.4.2 process_lines</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">io</font>
+<font color="#0000FF">public function </font><font color="#330033">process_lines</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">file, </font><font color="#0000FF">integer </font><font color="#330033">proc, </font><font color="#0000FF">object </font><font color="#330033">user_data = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   traite le contenu d'un fichier, une ligne &agrave; la fois.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1613_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>file</tt>&nbsp;: un objet, un chemin de fichier ou le descripteur d'un fichier ouvert. Une cha&icirc;ne vide d&eacute;signe <tt>STDIN</tt> -- le clavier de la console.
+</li><li><tt>proc</tt>&nbsp;: un entier, le routine_id d'une fonction qui traite la ligne.
+</li><li><tt>user_data</tt>&nbsp;: un objet, transmis tel quel &agrave; <tt>proc</tt> pour chaque ligne.
+</li></ol>
+<!-- ..\include\std\io.e -->
+
+<a name="_1614_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un objet. 0 signifie que tout le fichier a &eacute;t&eacute; trait&eacute; avec succ&egrave;s. Toute autre valeur, celle renvoy&eacute;e par <tt>proc</tt>, signale un probl&egrave;me.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1615_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5><ul><li>La fonction <tt>proc</tt> doit accepter trois param&egrave;tres&nbsp;:<ul><li>Une s&eacute;quence&nbsp;: la ligne &agrave; traiter. Elle ne contient <strong>pas</strong> de caract&egrave;re de fin de ligne.
+</li><li>Un entier&nbsp;: le num&eacute;ro de ligne.
+</li><li>Un objet&nbsp;: le <tt>user_data</tt> transmis &agrave; <tt>process_lines</tt>.
+</li></ul>
+</li><li>Si <tt>file</tt> est une s&eacute;quence, le fichier est ferm&eacute; &agrave; la fin. Sinon, il reste ouvert &agrave; l'endroit o&ugrave; la lecture s'est arr&ecirc;t&eacute;e.
+</li></ul>
+<!-- ..\include\std\io.e -->
+
+<a name="_1616_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#FF0055">-- Format each supplied line according to the format pattern supplied as well.</font>
+<font color="#0000FF">function </font><font color="#330033">show</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">aLine, </font><font color="#0000FF">integer </font><font color="#330033">line_no, </font><font color="#0000FF">object </font><font color="#330033">data</font><font color="#880033">) </font>
+<font color="#330033">  writefln</font><font color="#880033">( </font><font color="#330033">data</font><font color="#993333">[</font><font color="#330033">1</font><font color="#993333">]</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">line_no, aLine</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#0000FF">  if </font><font color="#330033">data</font><font color="#880033">[</font><font color="#330033">2</font><font color="#880033">] </font><font color="#330033">&gt; 0 </font><font color="#0000FF">and </font><font color="#330033">line_no = data</font><font color="#880033">[</font><font color="#330033">2</font><font color="#880033">] </font><font color="#0000FF">then </font>
+<font color="#0000FF">  	return </font><font color="#330033">1 </font>
+<font color="#0000FF">  else </font>
+<font color="#0000FF">  	return </font><font color="#330033">0 </font>
+<font color="#0000FF">  end if </font>
+<font color="#0000FF">end function </font>
+<font color="#FF0055">-- Show the first 20 lines. </font>
+<font color="#330033">process_lines</font><font color="#880033">(</font><font color="#330033">"sample.txt"</font><font color="#330033">, </font><font color="#0000FF">routine_id</font><font color="#993333">(</font><font color="#330033">"show"</font><font color="#993333">)</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">"[1z:4] : [2]"</font><font color="#330033">, 20</font><font color="#993333">}</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1617_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_io.html#_1494_gets">gets</a>, <a href="std_io.html#_1604_read_lines">read_lines</a>, <a href="std_io.html#_1643_read_file">read_file</a></p>
+
+<p> 
+<a name="iowrite_lines"></a><a name="lines"></a> </p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1619_write_lines"></a><a name="write_lines"></a><h4>8.6.4.3 write_lines</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">io</font>
+<font color="#0000FF">public function </font><font color="#330033">write_lines</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">file, </font><font color="#0000FF">sequence </font><font color="#330033">lines</font><font color="#880033">)</font>
+</pre>
+
+<p>   &eacute;crit une s&eacute;quence de lignes dans un fichier.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1620_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>file</tt>&nbsp;: un objet, un chemin de fichier ou le descripteur d'un fichier ouvert.
+</li><li><tt>lines</tt>&nbsp;: la s&eacute;quence de lignes &agrave; &eacute;crire
+</li></ol>
+<!-- ..\include\std\io.e -->
+
+<a name="_1621_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>entier</strong>&nbsp;: 1 en cas de succ&egrave;s, -1 en cas d'&eacute;chec.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1622_errors"></a><a name="errors"></a><h5>Erreurs&nbsp;:</h5>
+<p> Si <a href="std_io.html#_1479_puts">puts</a> ne peut pas &eacute;crire une ligne, une erreur d'ex&eacute;cution se produit.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1623_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Si <tt>file</tt> est une s&eacute;quence, le fichier est ferm&eacute; &agrave; la fin. Sinon, il reste ouvert, positionn&eacute; &agrave; la fin.</p>
+
+<p> Les entiers contenus dans les lignes de <tt>lines</tt> sont r&eacute;duits &agrave; leurs 8 bits de poids faible, donc &agrave; l'intervalle 0..255.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1624_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">if </font><font color="#330033">write_lines</font><font color="#880033">(</font><font color="#330033">"data.txt"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">"This is important data"</font><font color="#330033">, </font><font color="#330033">"Goodbye"</font><font color="#993333">}</font><font color="#880033">) </font><font color="#330033">!= -1 </font><font color="#0000FF">then</font>
+<font color="#0000FF">    puts</font><font color="#880033">(</font><font color="#330033">STDERR, </font><font color="#330033">"Failed to write data\n"</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+</pre>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1625_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_io.html#_1604_read_lines">read_lines</a>, <a href="std_io.html#_1650_write_file">write_file</a>, <a href="std_io.html#_1479_puts">puts</a></p>
+
+<p> 
+<a name="ioappend_lines"></a><a name="lines"></a> </p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1627_append_lines"></a><a name="append_lines"></a><h4>8.6.4.4 append_lines</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">io</font>
+<font color="#0000FF">public function </font><font color="#330033">append_lines</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">file, </font><font color="#0000FF">sequence </font><font color="#330033">lines</font><font color="#880033">)</font>
+</pre>
+
+<p>   ajoute une s&eacute;quence de lignes &agrave; un fichier.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1628_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>file</tt>&nbsp;: un objet, un chemin de fichier ou le descripteur d'un fichier ouvert.
+</li><li><tt>lines</tt>&nbsp;: la s&eacute;quence de lignes &agrave; &eacute;crire
+</li></ol>
+<!-- ..\include\std\io.e -->
+
+<a name="_1629_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>entier</strong>&nbsp;: 1 en cas de succ&egrave;s, -1 en cas d'&eacute;chec.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1630_errors"></a><a name="errors"></a><h5>Erreurs&nbsp;:</h5>
+<p> Si <a href="std_io.html#_1479_puts">puts</a> ne peut pas &eacute;crire une ligne, une erreur d'ex&eacute;cution se produit.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1631_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> <tt>file</tt> est ouvert, &eacute;crit puis ferm&eacute;.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1632_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">if </font><font color="#330033">append_lines</font><font color="#880033">(</font><font color="#330033">"data.txt"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">"This is important data"</font><font color="#330033">, </font><font color="#330033">"Goodbye"</font><font color="#993333">}</font><font color="#880033">) </font><font color="#330033">!= -1 </font><font color="#0000FF">then</font>
+<font color="#0000FF">    puts</font><font color="#880033">(</font><font color="#330033">STDERR, </font><font color="#330033">"Failed to append data\n"</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+</pre>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1633_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_io.html#_1619_write_lines">write_lines</a>, <a href="std_io.html#_1479_puts">puts</a></p>
+
+<p> 
+<a name="iobinary_mode"></a><a name="mode"></a> </p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1635_binary_mode"></a><a name="binary_mode"></a><h4>8.6.4.5 BINARY_MODE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">io</font>
+<font color="#0000FF">public enum </font><font color="#330033">BINARY_MODE</font>
+</pre>
+
+<p> 
+<a name="iotext_mode"></a><a name="mode"></a> </p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1637_text_mode"></a><a name="text_mode"></a><h4>8.6.4.6 TEXT_MODE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">io</font>
+<font color="#0000FF">public enum </font><font color="#330033">TEXT_MODE</font>
+</pre>
+
+<p> 
+<a name="iounix_text"></a><a name="text"></a> </p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1639_unix_text"></a><a name="unix_text"></a><h4>8.6.4.7 UNIX_TEXT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">io</font>
+<font color="#0000FF">public enum </font><font color="#330033">UNIX_TEXT</font>
+</pre>
+
+<p> 
+<a name="iodos_text"></a><a name="text"></a> </p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1641_dos_text"></a><a name="dos_text"></a><h4>8.6.4.8 DOS_TEXT</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">io</font>
+<font color="#0000FF">public enum </font><font color="#330033">DOS_TEXT</font>
+</pre>
+
+<p> 
+<a name="ioread_file"></a><a name="file"></a> </p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1643_read_file"></a><a name="read_file"></a><h4>8.6.4.9 read_file</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">io</font>
+<font color="#0000FF">public function </font><font color="#330033">read_file</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">file, </font><font color="#0000FF">integer </font><font color="#330033">as_text = BINARY_MODE</font><font color="#880033">)</font>
+</pre>
+
+<p>   lit le contenu d'un fichier comme une seule s&eacute;quence d'octets.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1644_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>file</tt>&nbsp;: un objet, un chemin de fichier ou le descripteur d'un fichier ouvert.
+</li><li><tt>as_text</tt>&nbsp;: entier&nbsp;; <tt>BINARY_MODE</tt> (par d&eacute;faut) correspond au <em>mode binaire</em>, o&ugrave; chaque octet est lu&nbsp;; <tt>TEXT_MODE</tt> au <em>mode texte</em>, o&ugrave; chaque ligne se termine par le seul caract&egrave;re Control+J (NewLine) et o&ugrave; le premier octet 26 (Control+Z) marque la fin du fichier.
+</li></ol>
+<!-- ..\include\std\io.e -->
+
+<a name="_1645_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Une <strong>s&eacute;quence</strong> contenant tout le fichier.</p>
+
+<p> Commentaires </p>
+<ul><li>Avec <tt>BINARY_MODE</tt>, chaque octet du fichier est un &eacute;l&eacute;ment de la s&eacute;quence renvoy&eacute;e.
+</li><li>Sans <tt>BINARY_MODE</tt>, le fichier est interpr&eacute;t&eacute; comme texte&nbsp;: toutes les fins de ligne deviennent un seul caract&egrave;re <tt>0x0A</tt>, et le premier caract&egrave;re <tt>0x1A</tt> (Control+Z) marque la fin du fichier (ce qui suit n'est pas renvoy&eacute;).
+</li></ul>
+<!-- ..\include\std\io.e -->
+
+<a name="_1646_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">data = read_file</font><font color="#880033">(</font><font color="#330033">"my_file.txt"</font><font color="#880033">)</font>
+<font color="#FF0055">-- data contains the entire contents of ##my_file.txt## </font>
+</pre>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1647_example2"></a><a name="example2"></a><h5>Exemple 2&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">fh = </font><font color="#0000FF">open</font><font color="#880033">(</font><font color="#330033">"my_file.txt"</font><font color="#330033">, </font><font color="#330033">"r"</font><font color="#880033">)</font>
+<font color="#330033">data = read_file</font><font color="#880033">(</font><font color="#330033">fh</font><font color="#880033">) </font>
+<font color="#0000FF">close</font><font color="#880033">(</font><font color="#330033">fh</font><font color="#880033">) </font>
+
+<font color="#FF0055">-- data contains the entire contents of ##my_file.txt## </font>
+</pre>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1648_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_io.html#_1650_write_file">write_file</a>, <a href="std_io.html#_1604_read_lines">read_lines</a></p>
+
+<p> 
+<a name="iowrite_file"></a><a name="file"></a> </p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1650_write_file"></a><a name="write_file"></a><h4>8.6.4.10 write_file</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">io</font>
+<font color="#0000FF">public function </font><font color="#330033">write_file</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">file, </font><font color="#0000FF">sequence </font><font color="#330033">data, </font><font color="#0000FF">integer </font><font color="#330033">as_text = BINARY_MODE</font><font color="#880033">)</font>
+</pre>
+
+<p>   &eacute;crit une s&eacute;quence d'octets dans un fichier.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1651_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>file</tt>&nbsp;: un objet, un chemin de fichier ou le descripteur d'un fichier ouvert.
+</li><li><tt>data</tt>&nbsp;: la s&eacute;quence d'octets &agrave; &eacute;crire
+</li><li><tt>as_text</tt>&nbsp;: entier<ul><li><tt>BINARY_MODE</tt> (par d&eacute;faut) correspond au <em>mode binaire</em>&nbsp;: chaque octet est &eacute;crit tel quel,
+</li><li><tt>TEXT_MODE</tt> correspond au <em>mode texte</em>&nbsp;: un NewLine est &eacute;crit selon la convention de fin de ligne du syst&egrave;me. Sous <em>Unix</em>, c'est Control+J, sous <em>Windows</em> la paire <tt>{Ctrl-L, Ctrl-J}</tt>.
+</li><li><tt>UNIX_TEXT</tt> garantit des fins de ligne de style <em>Unix</em> (Control+J).
+</li><li><tt>DOS_TEXT</tt> garantit des fins de ligne de style <em>Windows</em> <tt>{Ctrl-L, Ctrl-J}</tt>.
+</li></ul>
+</li></ol>
+<!-- ..\include\std\io.e -->
+
+<a name="_1652_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>entier</strong>&nbsp;: 1 en cas de succ&egrave;s, -1 en cas d'&eacute;chec.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1653_errors"></a><a name="errors"></a><h5>Erreurs&nbsp;:</h5>
+<p> Si <a href="std_io.html#_1479_puts">puts</a> ne peut pas &eacute;crire <tt>data</tt>, une erreur d'ex&eacute;cution se produit.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1654_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5><ul><li>Si <tt>file</tt> est un descripteur, le fichier n'est pas ferm&eacute; apr&egrave;s l'&eacute;criture. Si <tt>file</tt> est un nom de fichier, il est ouvert, &eacute;crit puis ferm&eacute;.
+</li><li>Dans tous les modes texte, le fichier est tronqu&eacute; au premier caract&egrave;re Control+Z des donn&eacute;es.
+</li></ul>
+<!-- ..\include\std\io.e -->
+
+<a name="_1655_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">if </font><font color="#330033">write_file</font><font color="#880033">(</font><font color="#330033">"data.txt"</font><font color="#330033">, </font><font color="#330033">"This is important data\nGoodbye"</font><font color="#880033">) </font><font color="#330033">= -1 </font><font color="#0000FF">then</font>
+<font color="#0000FF">    puts</font><font color="#880033">(</font><font color="#330033">STDERR, </font><font color="#330033">"Failed to write data\n"</font><font color="#880033">) </font>
+<font color="#0000FF">end if </font>
+</pre>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1656_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_io.html#_1643_read_file">read_file</a>, <a href="std_io.html#_1619_write_lines">write_lines</a></p>
+
+<p> 
+<a name="iowritef"></a> </p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1658_writef"></a><a name="writef"></a><h4>8.6.4.11 writef</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">io</font>
+<font color="#0000FF">public procedure </font><font color="#330033">writef</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">fm, </font><font color="#0000FF">object </font><font color="#330033">data = </font><font color="#993333">{}</font><font color="#330033">, </font><font color="#0000FF">object </font><font color="#330033">fn = 1, </font><font color="#0000FF">object </font><font color="#330033">data_not_string = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   &eacute;crit du texte mis en forme dans un fichier.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1659_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5>
+<p> Il y a deux fa&ccedil;ons de transmettre les arguments &agrave; cette fonction&nbsp;:</p>
+<ol><li>Fa&ccedil;on traditionnelle, le premier argument &eacute;tant un descripteur de fichier.<ol><li>: entier, le descripteur de fichier.
+</li><li>: s&eacute;quence, le motif de format.
+</li><li>: objet, les donn&eacute;es &agrave; mettre en forme.
+</li><li><tt>data_not_string</tt>&nbsp;: objet. S'il n'est pas 0, <tt>data</tt> n'est pas une cha&icirc;ne. 0 par d&eacute;faut&nbsp;: <tt>data</tt> peut &ecirc;tre une seule cha&icirc;ne.
+</li></ol>
+</li></ol><ol><li>Autre fa&ccedil;on, le premier argument &eacute;tant le motif de format.<ol><li>: s&eacute;quence, motif de format.
+</li><li>: s&eacute;quence, les donn&eacute;es &agrave; mettre en forme,
+</li><li>: objet, le fichier destin&eacute; &agrave; la sortie. Par d&eacute;faut, le p&eacute;riph&eacute;rique STDOUT (console).
+</li><li><tt>data_not_string</tt>&nbsp;: objet. S'il n'est pas 0, <tt>data</tt> n'est pas une cha&icirc;ne. 0 par d&eacute;faut&nbsp;: <tt>data</tt> peut &ecirc;tre une seule cha&icirc;ne.
+</li></ol>
+</li></ol>
+<!-- ..\include\std\io.e -->
+
+<a name="_1660_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5><ul><li>Avec les arguments traditionnels, le premier doit &ecirc;tre un descripteur de fichier entier.
+</li><li>Avec l'autre fa&ccedil;on, le troisi&egrave;me argument peut &ecirc;tre un nom de fichier&nbsp;; celui-ci est alors ouvert en &eacute;criture, &eacute;crit puis ferm&eacute;.
+</li><li>Avec l'autre fa&ccedil;on, le troisi&egrave;me argument peut &ecirc;tre une s&eacute;quence de deux &eacute;l&eacute;ments, un nom de fichier et un type de sortie (<tt>"a"</tt> pour ajouter, <tt>"w"</tt> pour &eacute;crire)&nbsp;; le fichier est ouvert en cons&eacute;quence, &eacute;crit puis ferm&eacute;.
+</li><li>Avec l'autre fa&ccedil;on, le troisi&egrave;me argument peut &ecirc;tre un descripteur de fichier&nbsp;; il est alors seulement &eacute;crit
+</li><li>Le motif utilise les codes de format d&eacute;finis dans <a href="std_text.html#textformat">text:format</a>.
+</li><li>Si les donn&eacute;es &agrave; mettre en forme sont une seule cha&icirc;ne, les accolades ne sont pas n&eacute;cessaires,
+</li></ul>
+<!-- ..\include\std\io.e -->
+
+<a name="_1661_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#FF0055">-- To console</font>
+<font color="#330033">writef</font><font color="#880033">(</font><font color="#330033">"Today is [4], [u2:3] [3:02], [1:4]."</font><font color="#330033">,  </font>
+<font color="#993333">       {</font><font color="#330033">Year, MonthName, Day, DayName</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#FF0055">-- To "sample.txt" </font>
+<font color="#330033">writef</font><font color="#880033">(</font><font color="#330033">"Today is [4], [u2:3] [3:02], [1:4]."</font><font color="#330033">,  </font>
+<font color="#993333">       {</font><font color="#330033">Year, MonthName, Day, DayName</font><font color="#993333">}</font><font color="#330033">, </font><font color="#330033">"sample.txt"</font><font color="#880033">) </font>
+<font color="#FF0055">-- To "sample.dat" </font>
+<font color="#0000FF">integer </font><font color="#330033">dat = </font><font color="#0000FF">open</font><font color="#880033">(</font><font color="#330033">"sample.dat"</font><font color="#330033">, </font><font color="#330033">"w"</font><font color="#880033">) </font>
+<font color="#330033">writef</font><font color="#880033">(</font><font color="#330033">"Today is [4], [u2:3] [3:02], [1:4]."</font><font color="#330033">,  </font>
+<font color="#993333">       {</font><font color="#330033">Year, MonthName, Day, DayName</font><font color="#993333">}</font><font color="#330033">, dat</font><font color="#880033">) </font>
+<font color="#FF0055">-- Appended to "sample.log" </font>
+<font color="#330033">writef</font><font color="#880033">(</font><font color="#330033">"Today is [4], [u2:3] [3:02], [1:4]."</font><font color="#330033">,  </font>
+<font color="#993333">       {</font><font color="#330033">Year, MonthName, Day, DayName</font><font color="#993333">}</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">"sample.log"</font><font color="#330033">, </font><font color="#330033">"a"</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#FF0055">-- Simple message to console </font>
+<font color="#330033">writef</font><font color="#880033">(</font><font color="#330033">"A message"</font><font color="#880033">) </font>
+<font color="#FF0055">-- Another console message </font>
+<font color="#330033">writef</font><font color="#880033">(</font><font color="#330033">STDERR, </font><font color="#330033">"This is a []"</font><font color="#330033">, </font><font color="#330033">"message"</font><font color="#880033">) </font>
+<font color="#FF0055">-- Outputs two numbers </font>
+<font color="#330033">writef</font><font color="#880033">(</font><font color="#330033">STDERR, </font><font color="#330033">"First [], second []"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">65, 100</font><font color="#993333">}</font><font color="#330033">, 1</font><font color="#880033">) </font>
+<font color="#FF0055">     -- Note that {65, 100} is also "Ad" </font>
+</pre>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1662_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_text.html#textformat">text:format</a>, <a href="std_io.html#_1664_writefln">writefln</a>, <a href="std_io.html#_1619_write_lines">write_lines</a></p>
+
+<p> 
+<a name="iowritefln"></a> </p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1664_writefln"></a><a name="writefln"></a><h4>8.6.4.12 writefln</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/io.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">io</font>
+<font color="#0000FF">public procedure </font><font color="#330033">writefln</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">fm, </font><font color="#0000FF">object </font><font color="#330033">data = </font><font color="#993333">{}</font><font color="#330033">, </font><font color="#0000FF">object </font><font color="#330033">fn = 1,</font>
+<font color="#0000FF">        object </font><font color="#330033">data_not_string = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   &eacute;crit du texte mis en forme dans un fichier, suivi d'un saut de ligne.</p>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1665_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>fm</tt>&nbsp;: s&eacute;quence, motif de format.
+</li><li><tt>data</tt>&nbsp;: s&eacute;quence, les donn&eacute;es &agrave; mettre en forme,
+</li><li><tt>fn</tt>&nbsp;: objet, le fichier destin&eacute; &agrave; la sortie. Par d&eacute;faut, le p&eacute;riph&eacute;rique <tt>STDOUT</tt> (console).
+</li><li><tt>data_not_string</tt>&nbsp;: objet. S'il n'est pas 0, <tt>data</tt> n'est pas une cha&icirc;ne. 0 par d&eacute;faut&nbsp;: <tt>data</tt> peut &ecirc;tre une seule cha&icirc;ne.
+</li></ol>
+<!-- ..\include\std\io.e -->
+
+<a name="_1666_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5><ul><li>Identique &agrave; <a href="std_io.html#_1658_writef">writef</a>, sauf qu'un saut de ligne est toujours ajout&eacute;.
+</li><li>Si <tt>fn</tt> est un nom de fichier, celui-ci est ouvert en &eacute;criture, &eacute;crit puis ferm&eacute;.
+</li><li>Si <tt>fn</tt> est une s&eacute;quence de deux &eacute;l&eacute;ments, un nom de fichier et un type de sortie (<tt>"a"</tt> pour ajouter, <tt>"w"</tt> pour &eacute;crire), le fichier est ouvert en cons&eacute;quence, &eacute;crit puis ferm&eacute;.
+</li><li>Si <tt>fn</tt> est un descripteur de fichier, il est seulement &eacute;crit
+</li><li><tt>fm</tt> utilise les codes de format d&eacute;finis dans <a href="std_text.html#textformat">text:format</a>.
+</li></ul>
+<!-- ..\include\std\io.e -->
+
+<a name="_1667_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#FF0055">-- To console</font>
+<font color="#330033">writefln</font><font color="#880033">(</font><font color="#330033">"Today is [4], [u2:3] [3:02], [1:4]."</font><font color="#330033">,  </font>
+<font color="#993333">         {</font><font color="#330033">Year, MonthName, Day, DayName</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#FF0055">-- To "sample.txt" </font>
+<font color="#330033">writefln</font><font color="#880033">(</font><font color="#330033">"Today is [4], [u2:3] [3:02], [1:4]."</font><font color="#330033">,  </font>
+<font color="#993333">         {</font><font color="#330033">Year, MonthName, Day, DayName</font><font color="#993333">}</font><font color="#330033">, </font><font color="#330033">"sample.txt"</font><font color="#880033">) </font>
+<font color="#FF0055">-- Appended to "sample.log" </font>
+<font color="#330033">writefln</font><font color="#880033">(</font><font color="#330033">"Today is [4], [u2:3] [3:02], [1:4]."</font><font color="#330033">,  </font>
+<font color="#993333">         {</font><font color="#330033">Year, MonthName, Day, DayName</font><font color="#993333">}</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">"sample.log"</font><font color="#330033">, </font><font color="#330033">"a"</font><font color="#993333">}</font><font color="#880033">) </font>
+</pre>
+
+<!-- ..\include\std\io.e -->
+
+<a name="_1668_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_text.html#textformat">text:format</a>, <a href="std_io.html#_1658_writef">writef</a>, <a href="std_io.html#_1619_write_lines">write_lines</a></p>
+
+<p> 
+<!-- ..\include\std\os.e -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_filesys.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Haut</a></td>
+									<td><a href="std_os.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Outils fournis</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_filesys.html">8.5 Syst&egrave;me de fichiers</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="apiref.html">8 R&eacute;f&eacute;rence de l'API</a>
+									</td>
+									<td width="20%">
+										<a href="std_os.html">8.7 Fonctions d'aide du syst&egrave;me d'exploitation</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notes de version</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

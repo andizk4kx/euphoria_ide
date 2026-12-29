@@ -1,0 +1,484 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="fr">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria&nbsp;: le manuel</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			recherche par nom de <b>routine</b> ou de <b>constante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="lang_short_circuit.html"><img src="images/prev.png" /></a></td>
+									<td><a href="langref_index.html">Haut</a></td>
+									<td><a href=""><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="using.html">3 Utiliser Euphoria</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="lang_short_circuit.html">4.7 &Eacute;valuation en court-circuit</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="langref_index.html">4 R&eacute;f&eacute;rence du langage</a>
+									</td>
+									<td width="20%">
+										<a href=""></a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="syntax_toc.html">5 Syntaxe formelle</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							 </p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_176_specialtoplevelstatements"></a><a name="specialtoplevelstatements"></a><h2>4.8 Instructions sp&eacute;ciales de premier niveau</h2>
+<p> 
+<a name="specialstatements"></a> <div style="margin-left:2em"><div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="lang_toplevel.html#_176_specialtoplevelstatements">4.8 Instructions sp&eacute;ciales de premier niveau</a></div>
+<div class="toc_3"><a href="lang_toplevel.html#_178_includestatement">4.8.1 Instruction include</a></div>
+<div class="toc_3"><a href="lang_toplevel.html#_180_withwithout">4.8.2 with / without</a></div>
+<div class="toc_4"><a href="lang_toplevel.html#_181_onoffoptions">4.8.2.1 Options activ&eacute;es / d&eacute;sactiv&eacute;es</a></div>
+<div class="toc_4"><a href="lang_toplevel.html#_184_complexwithwithoutoptions">4.8.2.2 Options with / without complexes</a></div>
+<div class="toc_4"><a href="lang_toplevel.html#_189_withwithoutinline">4.8.2.3 with / without inline</a></div>
+</div>
+</div>
+</p>
+</div>
+<p> Avant d'ex&eacute;cuter la moindre instruction, le frontend d'Euphoria lit rapidement tout votre programme. La syntaxe de toutes les instructions est v&eacute;rifi&eacute;e, et elles sont converties en un langage interm&eacute;diaire de bas niveau (IL). L'interpr&eacute;teur ex&eacute;cute l'IL d&egrave;s qu'il est enti&egrave;rement g&eacute;n&eacute;r&eacute;. Le traducteur le convertit en C. Le binder/shrouder l'enregistre sur disque pour une ex&eacute;cution ult&eacute;rieure. Ces trois outils partagent le m&ecirc;me frontend (&eacute;crit en Euphoria).</p>
+
+<p> Si votre programme ne contient que des d&eacute;clarations de routines et de variables, sans instruction ex&eacute;cutable de premier niveau, rien ne se passe &agrave; l'ex&eacute;cution (hormis la v&eacute;rification de la syntaxe). Il faut une instruction de premier niveau pour appeler votre routine principale (voir <a href="examples.html#_52_exampleprograms">Programmes d'exemple</a>). Un programme peut tout &agrave; fait ne contenir que des instructions de premier niveau et aucune routine. Vous pouvez ainsi utiliser Euphoria comme simple calculatrice, en tapant quelques instructions <a href="std_io.html#_1459_print">print</a> ou <a href="std_io.html#q_print">?</a> dans un fichier, puis en l'ex&eacute;cutant.</p>
+
+<p> Comme nous l'avons vu, vous pouvez utiliser au premier niveau, c'est-&agrave;-dire <em>hors</em> de toute <a href="lang_decl.html#_114_functions">fonction</a> ou <a href="lang_decl.html#_113_procedures">proc&eacute;dure</a>, n'importe quelle instruction Euphoria, y compris l'<a href="lang_loop.html#_164_forstatement">instruction for</a>, l'<a href="lang_loop.html#_160_whilestatement">instruction while</a>, l'<a href="lang_branch.html#_146_ifstatement">instruction if</a>, etc. (mais pas <a href="lang_decl.html#_115_returnstatement">return</a>). En outre, les instructions sp&eacute;ciales suivantes ne peuvent appara&icirc;tre <em>qu'</em>au premier niveau&nbsp;:</p>
+<ul><li><tt>include</tt>
+</li><li><tt>with</tt> / <tt>without</tt>
+</li></ul>
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_178_includestatement"></a><a name="includestatement"></a><h3>4.8.1 Instruction include</h3>
+<p> Pour un gros programme, il est souvent utile de le d&eacute;couper en fichiers logiquement distincts au moyen d'<strong>instructions include</strong>. Vous voudrez parfois r&eacute;utiliser du code d&eacute;j&agrave; &eacute;crit par vous ou par quelqu'un d'autre. Au lieu de copier ce code dans votre programme principal, une <strong>instruction include</strong> permet de d&eacute;signer le fichier qui le contient. La premi&egrave;re forme de l'instruction include est&nbsp;:</p>
+
+<p> <dl>
+<dt><tt>include <em>filename</em></tt>
+</dt>
+<dd>Elle lit (compile) un fichier source Euphoria.</dd>
+</dl>
+Quelques exemples&nbsp;:</p>
+
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/graphics.e</font>
+<font color="#0000FF">include </font><font color="#330033">/mylib/myroutines.e</font>
+<font color="#0000FF">public include </font><font color="#330033">library.e</font>
+</pre>
+
+<p> Le code de premier niveau du fichier inclus est ex&eacute;cut&eacute; au d&eacute;marrage.</p>
+
+<p> Les identificateurs <tt>global</tt> d&eacute;clar&eacute;s dans le fichier qui inclut sont aussi visibles dans le fichier inclus. La situation est un peu diff&eacute;rente pour un identificateur d&eacute;clar&eacute; <strong>public</strong> ou <strong>export</strong>&nbsp;: le fichier inclus ne voit <strong>pas</strong> les symboles <tt>public/export</tt> d&eacute;clar&eacute;s dans le fichier qui inclut, sauf s'il inclut lui-m&ecirc;me explicitement ce dernier. Oui, mieux vaut relire cela, ce n'est pas &eacute;vident. Voici un exemple ...</p>
+
+<p> Soit deux fichiers, a.e et b.e ... </p>
+
+<pre class="examplecode"><font color="#FF0055">-- a.e --</font>
+<font color="#330033">? c </font><font color="#FF0055">-- declared as global in 'b.e'</font>
+</pre>
+
+<pre class="examplecode"><font color="#FF0055">-- b.e --</font>
+<font color="#0000FF">include </font><font color="#330033">a.e</font>
+<font color="#0000FF">global integer </font><font color="#330033">c = 0</font>
+</pre>
+
+<p> Cela fonctionne, car le symbole &laquo;&nbsp;c&nbsp;&raquo; de b.e, &eacute;tant <tt>global</tt>, est visible de tous les fichiers de cet <em>arbre d'inclusion</em>.</p>
+
+<p> En revanche ... </p>
+
+<pre class="examplecode"><font color="#FF0055">-- a.e --</font>
+<font color="#330033">? c </font><font color="#FF0055">-- declared as public in 'b.e'</font>
+</pre>
+
+<pre class="examplecode"><font color="#FF0055">-- b.e --</font>
+<font color="#0000FF">include </font><font color="#330033">a.e</font>
+<font color="#0000FF">public integer </font><font color="#330033">c = 0</font>
+</pre>
+
+<p> Ne fonctionne pas, car les symboles publics ne sont visibles que si leur fichier de d&eacute;claration est inclus explicitement. Il faut donc &eacute;crire a.e ainsi ... </p>
+
+<pre class="examplecode"><font color="#FF0055">-- a.e --</font>
+<font color="#0000FF">include </font><font color="#330033">b.e</font>
+<font color="#330033">? c </font><font color="#FF0055">-- declared as public in 'b.e'</font>
+</pre>
+
+<hr />
+<strong>N.B.</strong> Seuls les symboles d&eacute;clar&eacute;s <tt>global</tt> dans le fichier inclus sont visibles (accessibles) dans le reste du fichier qui inclut. Leur visibilit&eacute; dans d'autres fichiers inclus ou dans le fichier principal d&eacute;pend d'autres facteurs. Plus pr&eacute;cis&eacute;ment, un symbole global n'est accessible qu'aux fichiers du m&ecirc;me <em>arbre d'inclusion</em>. Par exemple ...</p>
+
+<p> Si danny.e d&eacute;clare un symbole global &laquo;&nbsp;foo&nbsp;&raquo; et que bob.e inclut danny.e, le code de bob.e a acc&egrave;s au &laquo;&nbsp;foo&nbsp;&raquo; de danny. Si cathy.e d&eacute;clare aussi un symbole global &laquo;&nbsp;foo&nbsp;&raquo; et que anne.e inclut cathy.e, le code de anne.e a acc&egrave;s au &laquo;&nbsp;foo&nbsp;&raquo; de cathy. Rien d'inhabituel. Si maintenant un programme inclut &agrave; la fois bob.e et anne.e, le code de ces deux fichiers doit continuer &agrave; fonctionner bien qu'il existe deux symboles globaux &laquo;&nbsp;foo&nbsp;&raquo;. En effet, l'arbre d'inclusion de bob.e contient <em>uniquement</em> danny.e, et celui de anne.e <em>uniquement</em> cathy.e. Les deux &laquo;&nbsp;foo&nbsp;&raquo; &eacute;tant dans des arbres distincts (du point de vue de bob.e et anne.e), le code de ces fichiers reste correct. Un probl&egrave;me peut survenir si le programme principal (celui qui inclut bob.e et anne.e) utilise &laquo;&nbsp;foo&nbsp;&raquo;. Pour qu'Euphoria sache lequel est voulu, le programmeur doit utiliser les espaces de noms. </p>
+
+<pre class="examplecode"><font color="#FF0055">--- mainprog.ex ---</font>
+<font color="#0000FF">include </font><font color="#330033">anne.e </font><font color="#0000FF">as </font><font color="#330033">anne</font>
+<font color="#0000FF">include </font><font color="#330033">bob.e  </font><font color="#0000FF">as </font><font color="#330033">bob</font>
+
+<font color="#330033">anne:foo</font><font color="#880033">() </font><font color="#FF0055">-- Specify the 'foo' from anne.e.</font>
+</pre>
+
+<p> Sans espaces de noms dans le code ci-dessus, Euphoria n'aurait pas su quel &laquo;&nbsp;foo&nbsp;&raquo; utiliser -- celui de bob.e ou celui de anne.e.</p>
+
+<p> Si public pr&eacute;c&egrave;de l'instruction include, tous les identificateurs publics du fichier inclus sont aussi visibles du fichier qui inclut, et de tout fichier incluant le fichier courant.</p>
+
+<p> Si un <em>nom de fichier</em> absolu est donn&eacute;, Euphoria ouvre ce fichier et commence &agrave; l'analyser. Si un <em>nom de fichier</em> relatif est donn&eacute;, Euphoria essaie de l'ouvrir par rapport aux r&eacute;pertoires suivants, dans cet ordre&nbsp;:</p>
+<ol><li>Le r&eacute;pertoire contenant le fichier source courant, c'est-&agrave;-dire celui qui contient l'instruction include en cours de traitement.
+</li><li>Le r&eacute;pertoire contenant le fichier principal indiqu&eacute; &agrave; l'interpr&eacute;teur, au traducteur ou au binder -- voir <a href="std_cmdline.html#_733_command_line">command_line</a>.
+</li><li>Si vous avez d&eacute;fini une variable d'environnement nomm&eacute;e <tt>EUINC</tt>, Euphoria examine chaque r&eacute;pertoire &eacute;num&eacute;r&eacute; dans <tt>EUINC</tt> (de gauche &agrave; droite). <tt>EUINC</tt> doit &ecirc;tre une liste de r&eacute;pertoires s&eacute;par&eacute;s par des points-virgules (des deux-points sous <em>Linux</em> / <em>FreeBSD</em>), de forme semblable &agrave; votre variable <tt>PATH</tt>. <tt>EUINC</tt> peut &ecirc;tre ajout&eacute;e &agrave; vos variables d'environnement <em>Linux</em> / <em>FreeBSD</em> ou <em>Windows</em>. (Via <tt>Control Panel / Performance &amp; Maintenance / System / Advanced</tt> sous <em>XP</em>, ou <tt>AUTOEXEC.BAT</tt> sous les versions plus anciennes de <em>Windows</em>), par ex. <tt>SET EUINC=C:\EU\MYFILES;C:\EU\WINDOWSLIB</tt> <tt>EUINC</tt> permet de ranger vos fichiers d'inclusion par domaine d'application et &eacute;vite d'ajouter de nombreux fichiers sans rapport dans <tt>euphoria\include</tt>.
+</li><li>Enfin, si le fichier n'est toujours pas trouv&eacute;, Euphoria cherche dans <tt>euphoria\include</tt>. Ce r&eacute;pertoire contient les fichiers d'inclusion standard d'Euphoria. La variable d'environnement <tt>EUDIR</tt> indique &agrave; Euphoria o&ugrave; se trouve votre r&eacute;pertoire <tt>euphoria</tt>.
+</li></ol>
+<p>Un fichier inclus peut inclure d'autres fichiers. L'imbrication peut atteindre 30 niveaux.</p>
+
+<p> Les noms de fichiers d'inclusion se terminent en g&eacute;n&eacute;ral par <tt>.e</tt>, parfois par <tt>.ew</tt> ou <tt>.eu</tt> (lorsqu'ils sont destin&eacute;s &agrave; <em>Windows</em> ou <em>Unix</em>). Ce n'est qu'une convention, pas une obligation.</p>
+
+<p> Si le nom ou le chemin contient des espaces ou des caract&egrave;res &agrave; &eacute;chapper, vous devez l'entourer de guillemets doubles&nbsp;; sinon, ils sont facultatifs. Entre guillemets doubles, vous pouvez aussi utiliser la notation d'&eacute;chappement standard pour les noms contenant des caract&egrave;res non ASCII.</p>
+
+<p> Sous Windows, vous pouvez aussi utiliser la barre oblique &laquo;&nbsp;/&nbsp;&raquo; au lieu de la barre oblique inverse habituelle &laquo;&nbsp;\&nbsp;&raquo;. Les chemins sont alors compatibles avec les syst&egrave;mes <em>Unix</em>, et il n'est pas n&eacute;cessaire d'&laquo;&nbsp;&eacute;chapper&nbsp;&raquo; les barres inverses. <br />
+Par exemple&nbsp;:</p>
+
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">"c:/program files/myfile.e"</font>
+</pre>
+
+<p> Hormis la d&eacute;finition &eacute;ventuelle d'un nouvel identificateur d'espace de noms (voir plus bas), une instruction include est ignor&eacute;e sans message si le m&ecirc;me fichier a d&eacute;j&agrave; &eacute;t&eacute; inclus.</p>
+
+<p> Une instruction include doit &ecirc;tre seule sur sa ligne. Seul un commentaire peut la suivre sur la m&ecirc;me ligne.</p>
+
+<p> 
+<a name="as"></a> La seconde forme de l'instruction include est&nbsp;:</p>
+
+<p> <dl>
+<dt><tt>include<strong> </strong><em>filename</em> as <em>namespace_identifier</em></tt>:
+</dt>
+<dd>Elle &eacute;quivaut &agrave; l'include simple, mais d&eacute;finit en plus un <em>identificateur d'espace de noms</em> que vous pouvez attacher aux identificateurs globaux du fichier inclus auxquels vous voulez vous r&eacute;f&eacute;rer dans le fichier principal. Cela peut &ecirc;tre n&eacute;cessaire pour lever une ambigu&iuml;t&eacute;, ou rendre votre code plus lisible. Cet espace de noms <tt>as identifier</tt> existe dans le fichier courant, &agrave; c&ocirc;t&eacute; d'un &eacute;ventuel <tt>namespace identifier</tt> d&eacute;fini par le fichier inclus.</dd>
+</dl>
+<div style="margin-left:2em">   Voir aussi&nbsp;: <a href="lang_decl.html#_132_usingnamespaces">Utiliser les espaces de noms</a>. </div></p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_180_withwithout"></a><a name="withwithout"></a><h3>4.8.2 with / without</h3>
+<p> Ces instructions sp&eacute;ciales influent sur la mani&egrave;re dont Euphoria traduit votre programme en forme interne. Les options des instructions <tt>with</tt> et <tt>without</tt> sont de deux sortes&nbsp;: les unes sont simplement activ&eacute;es ou d&eacute;sactiv&eacute;es, les autres ont plusieurs &eacute;tats.</p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_181_onoffoptions"></a><a name="onoffoptions"></a><h4>4.8.2.1 Options activ&eacute;es / d&eacute;sactiv&eacute;es</h4><table><tr><th> Par d&eacute;faut </th>
+<th> Option                      </th>
+</tr>
+<tr><td> without  </td>
+<td> <a href="debug.html#_475_profiling">profile</a>      </td>
+</tr>
+<tr><td> without  </td>
+<td> <a href="debug.html#_475_profiling">profile_time</a> </td>
+</tr>
+<tr><td> without  </td>
+<td> <a href="debug.html#trace">trace</a>                    </td>
+</tr>
+<tr><td> without  </td>
+<td> <a href="lang_toplevel.html#with_batch">batch</a>       </td>
+</tr>
+<tr><td> with     </td>
+<td> <a href="lang_decl.html#type_check">type_check</a>               </td>
+</tr>
+<tr><td> with     </td>
+<td> <a href="lang_toplevel.html#indirect_includes">indirect_includes</a>        </td>
+</tr>
+<tr><td> with     </td>
+<td> <a href="lang_toplevel.html#with_inline">inline</a>     </td>
+</tr>
+</table>
+
+<p> <tt>with</tt> <strong>active</strong> l'une des options et <tt>without</tt> <strong>d&eacute;sactive</strong> l'une des options.</p>
+
+<p> Pour plus d'informations sur les options <tt>profile</tt>, <tt>profile_time</tt> et <tt>trace</tt>, voir <a href="debug.html#_469_debuggingandprofiling">D&eacute;bogage et profilage</a>. Pour l'option <tt>type_check</tt>, voir <a href="perform.html#_607_performancetips">Conseils de performance</a>.</p>
+
+<p> Il existe aussi une option <tt>with</tt> sp&eacute;ciale, rarement utilis&eacute;e, o&ugrave; un num&eacute;ro de code suit <tt>with</tt>. Dans les versions ant&eacute;rieures, RDS l'utilisait pour exempter un fichier du d&eacute;compte d'instructions de l'ancienne &eacute;dition &laquo;&nbsp;Public Domain&nbsp;&raquo;. Elle n'est plus utilis&eacute;e, mais ne provoque pas d'erreur.</p>
+
+<p> Vous pouvez choisir n'importe quelle combinaison de r&eacute;glages et les modifier, mais seulement <em>entre</em> des sous-programmes, pas &agrave; l'int&eacute;rieur. Seule exception&nbsp;: un seul type de profilage peut &ecirc;tre activ&eacute; pour une m&ecirc;me ex&eacute;cution de votre programme.</p>
+
+<p> Un <strong>fichier inclus</strong> h&eacute;rite des r&eacute;glages <strong>with/without</strong> en vigueur &agrave; l'endroit o&ugrave; il est inclus. Il peut les modifier, mais ils reviennent &agrave; leur &eacute;tat d'origine &agrave; la fin du fichier inclus. Par exemple, un fichier inclus peut d&eacute;sactiver les avertissements pour lui-m&ecirc;me et (initialement) pour les fichiers qu'il inclut, sans les d&eacute;sactiver pour le fichier principal.</p>
+
+<p> <strong>
+<a name="indirect_includes"></a><a name="includes"></a>indirect_includes</strong>, Cette option <tt>with/without</tt> change la fa&ccedil;on dont les symboles globaux sont r&eacute;solus. Normalement, l'analyseur se fonde sur la mani&egrave;re dont les fichiers ont &eacute;t&eacute; inclus pour r&eacute;soudre l'usage d'un symbole global. Avec <tt>without indirect_includes</tt>, seuls les fichiers inclus directement sont pris en compte.</p>
+
+<p> Cette option est surtout utile lorsqu'un programme utilise du code d&eacute;velopp&eacute; pour une version ant&eacute;rieure d'Euphoria, avec la biblioth&egrave;que standard d'avant 4.0, o&ugrave; tous les symboles expos&eacute;s &eacute;taient globaux. Ils entrent souvent en conflit avec ceux de la nouvelle biblioth&egrave;que standard. Avec <tt>without indirect_includes</tt>, le programmeur n'est pas oblig&eacute; de recourir &agrave; des espaces de noms pour r&eacute;soudre ces conflits.</p>
+
+<p> Contrairement &agrave; la plupart des options <tt>with/without options</tt>, ce r&eacute;glage ne se transmet pas aux fichiers inclus. Chaque fichier commence avec <tt>indirect_includes</tt> activ&eacute;.</p>
+
+<p> <strong>
+<a name="with_batch"></a><a name="batch"></a>with batch</strong>, Le programme n'affiche pas l'invite &laquo;&nbsp;Press Enter&nbsp;&raquo; en cas d'erreur. Le code de sortie reste fix&eacute; &agrave; 1 en cas d'erreur. Utile pour les programmes avec lesquels personne n'interagit directement, par exemple une application CGI ou une t&acirc;che CRON.</p>
+
+<p> Vous pouvez aussi d&eacute;finir cette option par un <a href="command_switches.html#batch_command_line">param&egrave;tre de ligne de commande</a>.</p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_184_complexwithwithoutoptions"></a><a name="complexwithwithoutoptions"></a><h4>4.8.2.2 Options with / without complexes</h4>
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_185_withwithoutwarning"></a><a name="withwithoutwarning"></a><h5>with / without warning</h5>
+<p> Les avertissements &eacute;mis s'affichent &agrave; l'&eacute;cran une fois l'ex&eacute;cution du programme termin&eacute;e. Ils signalent des probl&egrave;mes mineurs. Un avertissement ne met jamais fin &agrave; l'ex&eacute;cution de votre programme. Il faut simplement appuyer sur Entr&eacute;e pour continuer -- ce qui peut bloquer le programme sur un ordinateur sans surveillance.</p>
+
+<p> Les formes possibles sont ...</p>
+
+<p> <dl>
+<dt><tt>with warning</tt>
+</dt>
+<dd>active tous les avertissements</dd>
+</dl>
+<dl>
+<dt><tt>without warning</tt>
+</dt>
+<dd>d&eacute;sactive tous les avertissements</dd>
+</dl>
+<dl>
+<dt><tt>with warning {<em>liste de noms d'avertissements</em>}<br />
+  with warning = {<em>liste de noms d'avertissements</em>}</tt>
+</dt>
+<dd>active uniquement ces avertissements et d&eacute;sactive tous les autres</dd>
+</dl>
+<dl>
+<dt><tt>without warning {<em>liste de noms d'avertissements</em>}<br />
+  without warning = {<em>liste de noms d'avertissements</em>}</tt>
+</dt>
+<dd>active tous les avertissements sauf ceux de la liste</dd>
+</dl>
+<dl>
+<dt><tt>with warning &amp;= {<em>liste de noms d'avertissements</em>}<br />
+  with warning += {<em>liste de noms d'avertissements</em>}</tt>
+</dt>
+<dd>active les avertissements de la liste en plus de ceux d&eacute;j&agrave; actifs</dd>
+</dl>
+<dl>
+<dt><tt>without warning &amp;= {<em>liste de noms d'avertissements</em>}<br />
+  without warning += {<em>liste de noms d'avertissements</em>}</tt>
+</dt>
+<dd>d&eacute;sactive les avertissements de la liste et laisse les autres dans leur &eacute;tat actuel.</dd>
+</dl>
+<dl>
+<dt><tt>with warning save</tt>
+</dt>
+<dd>enregistre l'&eacute;tat actuel des avertissements, c'est-&agrave;-dire la liste de tous ceux qui sont actifs. Un &eacute;tat enregistr&eacute; auparavant est perdu.</dd>
+</dl>
+<dl>
+<dt><tt>with warning restore</tt>
+</dt>
+<dd>r&eacute;tablit l'&eacute;tat enregistr&eacute; auparavant.</dd>
+</dl>
+<dl>
+<dt><tt>without warning strict</tt>
+</dt>
+<dd>neutralise certains des avertissements test&eacute;s par l'option -STRICT, mais seulement jusqu'&agrave; la fin de la prochaine fonction ou proc&eacute;dure. Les avertissements neutralis&eacute;s sont * default_arg_type * not_used * short_circuit * not_reached * empty_case * no_case_else</dd>
+</dl>
+
+<p> Les directives <strong>with/without warnings</strong> sont sans effet si l'option <tt>-STRICT</tt> est utilis&eacute;e. Celle-ci active tous les avertissements et ignore toute instruction <strong>with/without warnings</strong>. Elle avertit aussi lorsqu'un param&egrave;tre d'une routine n'est pas utilis&eacute;. La directive &laquo;&nbsp;<tt>without warning strict</tt>&nbsp;&raquo; peut toutefois l'influencer temporairement.</p>
+
+<hr />
+ <strong>Noms des avertissements</strong></p>
+
+<hr />
+<table><tr><th> Nom </th>
+<th> Signification</th>
+</tr>
+<tr><td> <tt>aucun</tt>     </td>
+<td> Avec l'option <tt>with</tt>, d&eacute;sactive tous les avertissements. Avec l'option <tt>without</tt>, active tous les avertissements.</td>
+</tr>
+<tr><td> <tt>resolution</tt> </td>
+<td> un identificateur est utilis&eacute; dans un fichier, mais d&eacute;fini dans un fichier que celui-ci n'inclut pas (r&eacute;cursivement).</td>
+</tr>
+<tr><td> <tt>short_circuit</tt> </td>
+<td> un appel de routine <strong>susceptible de modifier l'&eacute;tat de votre programme</strong> peut ne pas avoir lieu &agrave; cause de l'&eacute;valuation en <a href="lang_short_circuit.html#short_circuit">court-circuit</a> dans une condition.</td>
+</tr>
+<tr><td> <tt>override</tt> </td>
+<td> une routine int&eacute;gr&eacute;e est remplac&eacute;e</td>
+</tr>
+<tr><td> <tt>builtin_chosen</tt> </td>
+<td> un appel non qualifi&eacute; a amen&eacute; Euphoria &agrave; choisir entre une routine int&eacute;gr&eacute;e et une autre routine globale qui ne la remplace pas. Euphoria choisit la routine int&eacute;gr&eacute;e.</td>
+</tr>
+<tr><td> <tt>not_used</tt> </td>
+<td>  Une variable n'a pas &eacute;t&eacute; utilis&eacute;e et sort de sa port&eacute;e. <<<<<<&lt; HEAD</td>
+</tr>
+<tr><td> <tt>no_value</tt> </td>
+<td> Une variable n'a jamais re&ccedil;u de valeur et sort de sa port&eacute;e.</td>
+</tr>
+<tr><td> <tt>custom</tt> </td>
+<td>  Tout avertissement d&eacute;fini avec la proc&eacute;dure <tt>warning</tt>. =======</td>
+</tr>
+<tr><td> <tt>no_value</tt> </td>
+<td> Une variable est utilis&eacute;e mais ne re&ccedil;oit *jamais* de valeur.</td>
+</tr>
+<tr><td> <tt>custom</tt> </td>
+<td>  Tout avertissement d&eacute;fini avec la proc&eacute;dure warning(). &gt;&gt;&gt;&gt;&gt;&gt;&gt; origin/4.0</td>
+</tr>
+<tr><td> <tt>not_reached</tt> </td>
+<td> Apr&egrave;s un mot-cl&eacute; de branchement inconditionnel, seul peut suivre un mot-cl&eacute; de fin de bloc, ou &eacute;ventuellement une &eacute;tiquette vis&eacute;e par une instruction goto. Sinon, l'instruction ne peut jamais &ecirc;tre atteinte. Cet avertissement signale cette situation.</td>
+</tr>
+<tr><td> <tt>translator</tt> </td>
+<td> Une option a &eacute;t&eacute; donn&eacute;e au traducteur, mais elle n'est pas reconnue comme valide pour le compilateur C utilis&eacute;.</td>
+</tr>
+<tr><td> <tt>cmdline</tt> </td>
+<td> Une option de ligne de commande n'a pas &eacute;t&eacute; reconnue.</td>
+</tr>
+<tr><td> <tt>mixed_profile</tt> </td>
+<td> Pour des raisons techniques, <tt>with profile</tt> et <tt>with profile_time</tt> ne peuvent pas &ecirc;tre utilis&eacute;s tous deux dans la m&ecirc;me section de code. La derni&egrave;re instruction de profil lue est ignor&eacute;e, et cet avertissement est &eacute;mis.</td>
+</tr>
+<tr><td> <tt>empty_case</tt> </td>
+<td> Dans un <tt>switch</tt> avec <tt>without fallthru</tt>, un bloc case vide fait qu'aucun code n'est ex&eacute;cut&eacute; dans l'instruction switch.</td>
+</tr>
+<tr><td> <tt>default_case</tt> </td>
+<td> Un <tt>switch</tt> sans clause <tt>case else</tt>.</td>
+</tr>
+<tr><td> <tt>default_arg_type</tt> </td>
+<td> R&eacute;serv&eacute; (pas encore utilis&eacute;)</td>
+</tr>
+<tr><td> <tt>deprecated</tt> </td>
+<td> R&eacute;serv&eacute; (pas encore utilis&eacute;)</td>
+</tr>
+<tr><td> <tt>all</tt> </td>
+<td> Active tous les avertissements. Ils peuvent encore &ecirc;tre d&eacute;sactiv&eacute;s avec les directives with/without warning.</td>
+</tr>
+</table>
+
+<p> <strong>Exemple</strong> </p>
+
+<pre class="examplecode"><font color="#0000FF">with </font><font color="#330033">warning save</font>
+<font color="#0000FF">without </font><font color="#330033">warning &amp;= </font><font color="#880033">(</font><font color="#330033">builtin_chosen, not_used</font><font color="#880033">)</font>
+<font color="#330033"> . . . </font><font color="#FF0055">-- some code that might otherwise issue warnings</font>
+<font color="#0000FF">with </font><font color="#330033">warning restore</font>
+</pre>
+
+<p> Au d&eacute;part, seuls les avertissements suivants sont actifs&nbsp;:</p>
+<ul><li><tt>builtin_chosen</tt>
+</li><li><tt>cmdline</tt>
+</li><li><tt>custom</tt>
+</li><li><tt>mixed_profile</tt>
+</li><li><tt>not_reached</tt>
+</li><li><tt>override</tt>
+</li><li><tt>resolution</tt>
+</li><li><tt>translator</tt>
+</li></ul>
+<p>Cet ensemble peut &ecirc;tre modifi&eacute; avec les options de ligne de commande -W ou -X.</p>
+
+<p> 
+<a name="with_define"></a><a name="define"></a> </p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_187_withwithoutdefine"></a><a name="withwithoutdefine"></a><h5>with / without define</h5>
+<p> Comme indiqu&eacute; &agrave; propos de l'<a href="lang_branch.html#_152_ifdefstatement">instruction ifdef</a>, cette instruction de premier niveau d&eacute;finit ou supprime des mots que l'instruction ifdef peut utiliser.</p>
+
+<p> Les mots suivants ont un sens pr&eacute;d&eacute;fini en Euphoria&nbsp;:</p>
+<ul><li>WINDOWS&nbsp;: la plateforme est une version quelconque de Windows (tm), de 95 &agrave; Vista et au-del&agrave;
+</li><li>WINDOWS&nbsp;: la plateforme est un syst&egrave;me Windows quelconque
+</li><li>UNIX&nbsp;: la plateforme est un syst&egrave;me de type Unix quelconque
+</li><li>LINUX&nbsp;: la plateforme est Linux
+</li><li>FREEBSD&nbsp;: la plateforme est FreeBSD
+</li><li>OSX&nbsp;: la plateforme est OS X pour Macintosh
+</li><li>SAFE&nbsp;: s'il est d&eacute;fini, active une version de d&eacute;bogage plus lente de <tt>memory.e</tt>, appel&eacute;e <tt>safe.e</tt>. Changer de mode en renommant des fichiers <strong><em>ne fonctionne plus</em></strong>.
+</li><li>EU4&nbsp;: d&eacute;fini dans toutes les versions de l'interpr&eacute;teur version 4
+</li><li>EU4_0&nbsp;: d&eacute;fini dans toutes les versions de l'interpr&eacute;teur de 4.0.0 &agrave; 4.0.X
+</li><li>EU4_0_0&nbsp;: d&eacute;fini uniquement pour la version 4.0.0 de l'interpr&eacute;teur
+</li></ul>
+<p>Le nom peut contenir tout caract&egrave;re valide dans un identificateur, soit <tt>A-Za-z0-9_</tt>. Ce n'est pas obligatoire, mais par convention les mots d&eacute;finis sont en majuscules.</p>
+
+<p> 
+<a name="with_inline"></a><a name="inline"></a> </p>
+
+<!-- ..\docs\refman_2.txt -->
+
+<a name="_189_withwithoutinline"></a><a name="withwithoutinline"></a><h4>4.8.2.3 with / without inline</h4>
+<p> Cette directive offre une certaine souplesse pour l'int&eacute;gration en ligne des routines. Par d&eacute;faut, l'int&eacute;gration est activ&eacute;e. Une routine d&eacute;finie alors que <tt>without inline</tt> est en vigueur n'est jamais int&eacute;gr&eacute;e.</p>
+
+<p> <tt>with inline</tt> accepte un param&egrave;tre entier facultatif qui d&eacute;finit la plus grande routine (en taille de code IL) pouvant &ecirc;tre int&eacute;gr&eacute;e. 30 par d&eacute;faut. </p>
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="lang_short_circuit.html"><img src="images/prev.png" /></a></td>
+									<td><a href="langref_index.html">Haut</a></td>
+									<td><a href=""><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="using.html">3 Utiliser Euphoria</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="lang_short_circuit.html">4.7 &Eacute;valuation en court-circuit</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="langref_index.html">4 R&eacute;f&eacute;rence du langage</a>
+									</td>
+									<td width="20%">
+										<a href=""></a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="syntax_toc.html">5 Syntaxe formelle</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="fr">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria&nbsp;: le manuel</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			recherche par nom de <b>routine</b> ou de <b>constante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_win32_sounds.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Haut</a></td>
+									<td><a href=""><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Outils fournis</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_win32_sounds.html">8.57 Son sous Windows</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="apiref.html">8 R&eacute;f&eacute;rence de l'API</a>
+									</td>
+									<td width="20%">
+										<a href=""></a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notes de version</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\docs\unsupported.txt -->
+
+<a name="_6603_unsupportedfeatures"></a><a name="unsupportedfeatures"></a><h2>8.58 Fonctionnalit&eacute;s non prises en charge</h2>
+<p> <div style="margin-left:2em"><div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="unsupported.html#_6603_unsupportedfeatures">8.58 Fonctionnalit&eacute;s non prises en charge</a></div>
+<div class="toc_3"><a href="unsupported.html#_6604_utfencodedstringliterals">8.58.1 Litt&eacute;raux de cha&icirc;nes cod&eacute;s en UTF</a></div>
+</div>
+</div>
+</p>
+</div>
+<p> Ces fonctionnalit&eacute;s sont partiellement ou enti&egrave;rement r&eacute;alis&eacute;es, mais ne font pas officiellement partie du langage Euphoria. Elles pourraient un jour &ecirc;tre reconnues et donc pleinement prises en charge, mais ce n'est pas certain. Et m&ecirc;me alors, elles pourraient diff&eacute;rer de ce que d&eacute;crit cette section.</p>
+
+<p> Si vous utilisez <strong>l'une</strong> de ces fonctionnalit&eacute;s non prises en charge, sachez que votre code pourrait ne plus fonctionner dans de futures versions.</p>
+
+<!-- ..\docs\unsupported.txt -->
+
+<a name="_6604_utfencodedstringliterals"></a><a name="utfencodedstringliterals"></a><h3>8.58.1 Litt&eacute;raux de cha&icirc;nes cod&eacute;s en UTF</h3><ul><li>avec des cha&icirc;nes hexad&eacute;cimales de mots (pour utf-16) et de doubles mots (pour utf-32), par ex.
+</li></ul>
+<pre class="examplecode"><font color="#330033">u"" </font><font color="#FF0055">-- ==&gt; {#65,#66,#67,#AE}</font>
+<font color="#330033">U"" </font><font color="#FF0055">-- ==&gt; {#65,#66,#67,#AE}</font>
+</pre>
+
+<p> Les valeurs des cha&icirc;nes ci-dessus sont &eacute;quivalentes. Les espaces s&eacute;parent les &eacute;l&eacute;ments. Si vous accolez trop de caract&egrave;res hexad&eacute;cimaux pour le type de cha&icirc;ne, ils sont d&eacute;coup&eacute;s comme il convient&nbsp;:</p>
+
+<pre class="examplecode"><font color="#330033">x""  </font><font color="#FF0055">-- 8-bit  ==&gt; {#65,#66,#67,#AE}</font>
+<font color="#330033">u""  </font><font color="#FF0055">-- 16-bit ==&gt; {#6566,#67AE}</font>
+<font color="#330033">U""  </font><font color="#FF0055">-- 32-bit ==&gt; {#6566,#67AE}</font>
+<font color="#330033">U""  </font><font color="#FF0055">-- 32-bit ==&gt; {#656667AE} </font>
+<font color="#FF0055">              --            Uses '_' to aid readability for long values.</font>
+<font color="#330033">U""   </font><font color="#FF0055">-- 32-bit ==&gt; {#656667AE}</font>
+</pre>
+
+<p> Les litt&eacute;raux de cha&icirc;nes cod&eacute;s en ASCII, UTF-8, UTF-16, UTF-32, ou dans tout encodage dont les &eacute;l&eacute;ments ont au plus 32 bits, peuvent s'&eacute;crire avec la syntaxe U"". Pour des &eacute;l&eacute;ments d'au plus 16 bits ou 8 bits, utilisez respectivement u"" ou x"". Des s&eacute;parateurs, comme les espaces et les soulignements, l&egrave;vent les ambigu&iuml;t&eacute;s et am&eacute;liorent la lisibilit&eacute;. </p>
+
+<p> Voici du code contenant une cha&icirc;ne UTF8 valide&nbsp;:</p>
+
+<pre class="examplecode"><font color="#0000FF">sequence </font><font color="#330033">utf8_val = </font><font color="#330033">x"" </font><font color="#FF0055">-- This is "&gt;e"</font>
+</pre>
+
+<p> <strong>Toutefois,</strong> c'est au programmeur de conna&icirc;tre les points de code corrects dans l'encodage utilis&eacute;. Les syntaxes x"", u"" et U"" permettent donc de cr&eacute;er des litt&eacute;raux qui ne sont <strong>pas valides</strong> comme cha&icirc;nes UTF.</p>
+
+<p> Les cha&icirc;nes hexad&eacute;cimales permettent de coder des cha&icirc;nes UTF-8, m&ecirc;me si le r&eacute;sultat n'est pas forc&eacute;ment une cha&icirc;ne UTF-8 valide. </p>
+
+<p> <strong>Les r&egrave;gles des cha&icirc;nes unicode sont...</strong></p>
+<ol><li>elles commencent par la paire <tt>u"</tt> pour UTF-16 et <tt>U"</tt> pour UTF-32, et se terminent par un guillemet double (<tt>"</tt>)
+</li><li>elles ne peuvent contenir que des chiffres hexad&eacute;cimaux (0-9 A-F a-f), espace, soulignement, tabulation, saut de ligne et retour chariot. Tout le reste est invalide.
+</li><li>un soulignement est simplement ignor&eacute;, comme s'il n'existait pas. Il sert &agrave; la lisibilit&eacute;.
+</li><li>Pour les cha&icirc;nes UTF-16, chaque groupe de quatre chiffres hexad&eacute;cimaux contigus repr&eacute;sente un &eacute;l&eacute;ment de s&eacute;quence de 0x0000 &agrave; 0xFFFF
+</li><li>Pour les cha&icirc;nes UTF-32, chaque groupe de huit chiffres hexad&eacute;cimaux contigus repr&eacute;sente un &eacute;l&eacute;ment de s&eacute;quence de 0x0000 &agrave; 0xFFFFFFFF
+</li><li>elles peuvent s'&eacute;tendre sur plusieurs lignes
+</li><li>Les caract&egrave;res non hexad&eacute;cimaux sont trait&eacute;s comme de la ponctuation et s&eacute;parent les valeurs.
+</li><li>La cha&icirc;ne obtenue n'est pas forc&eacute;ment une cha&icirc;ne UTF-16/UTF-32 valide.
+</li></ol>
+<pre class="examplecode"><font color="#330033">u"" </font><font color="#330033">== </font><font color="#880033">{</font><font color="#330033">0x0001, 0x0002, 0x0034, 0x5678, 0x0ABC</font><font color="#880033">}</font>
+<font color="#330033">U"" </font><font color="#330033">== </font><font color="#880033">{</font><font color="#330033">0x0000_0001, 0x0000_0002, 0x0000_0034, 0x05678ABC</font><font color="#880033">}</font>
+<font color="#330033">U"" </font><font color="#330033">== </font><font color="#880033">{</font><font color="#330033">0x0000_0001, 0x0000_0002, 0x0000_0034, 0x0567_8ABC</font><font color="#880033">}</font>
+</pre>
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_win32_sounds.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Haut</a></td>
+									<td><a href=""><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Outils fournis</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_win32_sounds.html">8.57 Son sous Windows</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="apiref.html">8 R&eacute;f&eacute;rence de l'API</a>
+									</td>
+									<td width="20%">
+										<a href=""></a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notes de version</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

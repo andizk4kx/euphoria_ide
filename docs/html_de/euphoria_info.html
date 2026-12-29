@@ -1,0 +1,628 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="de">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria-Handbuch</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			Suche nach dem Namen einer <b>Routine</b> oder <b>Konstante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_image.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Nach oben</a></td>
+									<td><a href="euphoria_keywords.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Mitgelieferte Werkzeuge</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_image.html">8.49 Grafik - Bildroutinen</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="apiref.html">8 API-Referenz</a>
+									</td>
+									<td width="20%">
+										<a href="euphoria_keywords.html">8.51 Schl&uuml;sselwortdaten</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Versionshinweise</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6046_euphoriainformation"></a><a name="euphoriainformation"></a><h2>8.50 Informationen &uuml;ber Euphoria</h2>
+<p> <div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="euphoria_info.html#_6046_euphoriainformation">8.50 Informationen &uuml;ber Euphoria</a></div>
+<div class="toc_3"><a href="euphoria_info.html#_6047_buildtypeconstants">8.50.1 Konstanten f&uuml;r Build-Typen</a></div>
+<div class="toc_4"><a href="euphoria_info.html#_6049_is_developmental">8.50.1.1 is_developmental</a></div>
+<div class="toc_4"><a href="euphoria_info.html#_6051_is_release">8.50.1.2 is_release</a></div>
+<div class="toc_3"><a href="euphoria_info.html#_6052_numericversioninformation">8.50.2 Numerische Versionsangaben</a></div>
+<div class="toc_3"><a href="euphoria_info.html#_6053_compiledplatforminformation">8.50.3 Angaben zur Zielplattform</a></div>
+<div class="toc_4"><a href="euphoria_info.html#_6055_platform_name">8.50.3.1 platform_name</a></div>
+<div class="toc_4"><a href="euphoria_info.html#_6058_arch_bits">8.50.3.2 arch_bits</a></div>
+<div class="toc_4"><a href="euphoria_info.html#_6061_version">8.50.3.3 version</a></div>
+<div class="toc_4"><a href="euphoria_info.html#_6064_version_major">8.50.3.4 version_major</a></div>
+<div class="toc_4"><a href="euphoria_info.html#_6067_version_minor">8.50.3.5 version_minor</a></div>
+<div class="toc_4"><a href="euphoria_info.html#_6070_version_patch">8.50.3.6 version_patch</a></div>
+<div class="toc_4"><a href="euphoria_info.html#_6073_version_node">8.50.3.7 version_node</a></div>
+<div class="toc_4"><a href="euphoria_info.html#_6077_version_revision">8.50.3.8 version_revision</a></div>
+<div class="toc_4"><a href="euphoria_info.html#_6080_version_date">8.50.3.9 version_date</a></div>
+<div class="toc_3"><a href="euphoria_info.html#_6083_stringversioninformation">8.50.4 Versionsangaben als Zeichenkette</a></div>
+<div class="toc_4"><a href="euphoria_info.html#_6085_version_type">8.50.4.1 version_type</a></div>
+<div class="toc_4"><a href="euphoria_info.html#_6088_version_string">8.50.4.2 version_string</a></div>
+<div class="toc_4"><a href="euphoria_info.html#_6092_version_string_short">8.50.4.3 version_string_short</a></div>
+<div class="toc_4"><a href="euphoria_info.html#_6096_version_string_long">8.50.4.4 version_string_long</a></div>
+<div class="toc_3"><a href="euphoria_info.html#_6099_copyrightinformation">8.50.5 Copyright-Angaben</a></div>
+<div class="toc_4"><a href="euphoria_info.html#_6101_euphoria_copyright">8.50.5.1 euphoria_copyright</a></div>
+<div class="toc_4"><a href="euphoria_info.html#_6105_pcre_copyright">8.50.5.2 pcre_copyright</a></div>
+<div class="toc_4"><a href="euphoria_info.html#_6109_all_copyrights">8.50.5.3 all_copyrights</a></div>
+<div class="toc_3"><a href="euphoria_info.html#_6111_timinginformation">8.50.6 Zeitangaben</a></div>
+<div class="toc_4"><a href="euphoria_info.html#_6113_start_time">8.50.6.1 start_time</a></div>
+<div class="toc_3"><a href="euphoria_info.html#_6115_configureinformation">8.50.7 Konfigurationsangaben</a></div>
+<div class="toc_4"><a href="euphoria_info.html#_6117_include_paths">8.50.7.1 include_paths</a></div>
+</div>
+</div>
+</p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6047_buildtypeconstants"></a><a name="buildtypeconstants"></a><h3>8.50.1 Konstanten f&uuml;r Build-Typen</h3>
+<p> 
+<a name="infois_developmental"></a><a name="developmental"></a> </p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6049_is_developmental"></a><a name="is_developmental"></a><h4>8.50.1.1 is_developmental</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/info.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">info</font>
+<font color="#0000FF">public constant </font><font color="#330033">is_developmental</font>
+</pre>
+
+<p>   Ist dies ein Entwicklungs-Build?</p>
+
+<p> 
+<a name="infois_release"></a><a name="release"></a> </p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6051_is_release"></a><a name="is_release"></a><h4>8.50.1.2 is_release</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/info.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">info</font>
+<font color="#0000FF">public constant </font><font color="#330033">is_release</font>
+</pre>
+
+<p>   Ist dies ein Release-Build?</p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6052_numericversioninformation"></a><a name="numericversioninformation"></a><h3>8.50.2 Numerische Versionsangaben</h3>
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6053_compiledplatforminformation"></a><a name="compiledplatforminformation"></a><h3>8.50.3 Angaben zur Zielplattform</h3>
+<p> 
+<a name="infoplatform_name"></a><a name="name"></a> </p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6055_platform_name"></a><a name="platform_name"></a><h4>8.50.3.1 platform_name</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/info.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">info</font>
+<font color="#0000FF">public function </font><font color="#330033">platform_name</font><font color="#880033">()</font>
+</pre>
+
+<p>   Ermittelt den Plattformnamen</p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6056_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong> mit dem Plattformnamen, d. h. Windows, Linux, FreeBSD oder OS X.</p>
+
+<p> 
+<a name="infoarch_bits"></a><a name="bits"></a> </p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6058_arch_bits"></a><a name="arch_bits"></a><h4>8.50.3.2 arch_bits</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/info.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">info</font>
+<font color="#0000FF">public function </font><font color="#330033">arch_bits</font><font color="#880033">()</font>
+</pre>
+
+<p>   Ermittelt die native Wortgr&ouml;&szlig;e der Architektur.</p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6059_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong> der Form &bdquo;%d-bit&ldquo;, wobei %d die Wortgr&ouml;&szlig;e der Architektur ist, f&uuml;r die diese Euphoria-Version gebaut wurde.</p>
+
+<p> 
+<a name="infoversion"></a> </p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6061_version"></a><a name="version"></a><h4>8.50.3.3 version</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/info.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">info</font>
+<font color="#0000FF">public function </font><font color="#330033">version</font><font color="#880033">()</font>
+</pre>
+
+<p>   Ermittelt die Version des ausf&uuml;hrenden Euphoria als integer</p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6062_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>integer</strong> aus Haupt-, Neben- und Patch-Version. Version 4.0.0 ergibt 40000, 4.0.1 ergibt 40001, 5.6.2 ergibt 50602, 5.12.24 ergibt 51224 usw.</p>
+
+<p> 
+<a name="infoversion_major"></a><a name="major"></a> </p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6064_version_major"></a><a name="version_major"></a><h4>8.50.3.4 version_major</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/info.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">info</font>
+<font color="#0000FF">public function </font><font color="#330033">version_major</font><font color="#880033">()</font>
+</pre>
+
+<p>   Ermittelt die Hauptversion des ausf&uuml;hrenden Euphoria</p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6065_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>integer</strong>, die Hauptversionsnummer. Version 4.0.0 ergibt 4, Version 5.6.2 ergibt 5 usw.</p>
+
+<p> 
+<a name="infoversion_minor"></a><a name="minor"></a> </p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6067_version_minor"></a><a name="version_minor"></a><h4>8.50.3.5 version_minor</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/info.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">info</font>
+<font color="#0000FF">public function </font><font color="#330033">version_minor</font><font color="#880033">()</font>
+</pre>
+
+<p>   Ermittelt die Nebenversion des ausf&uuml;hrenden Euphoria</p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6068_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>integer</strong>, die Nebenversionsnummer. Version 4.0.0 ergibt 0, 4.1.0 ergibt 1, 5.6.2 ergibt 6 usw.</p>
+
+<p> 
+<a name="infoversion_patch"></a><a name="patch"></a> </p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6070_version_patch"></a><a name="version_patch"></a><h4>8.50.3.6 version_patch</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/info.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">info</font>
+<font color="#0000FF">public function </font><font color="#330033">version_patch</font><font color="#880033">()</font>
+</pre>
+
+<p>   Ermittelt die Patch-Version des ausf&uuml;hrenden Euphoria</p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6071_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>integer</strong>, die Patch-Versionsnummer. Version 4.0.0 ergibt 0, 4.0.1 ergibt 1, 5.6.2 ergibt 2 usw.</p>
+
+<p> 
+<a name="infoversion_node"></a><a name="node"></a> </p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6073_version_node"></a><a name="version_node"></a><h4>8.50.3.7 version_node</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/info.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">info</font>
+<font color="#0000FF">public function </font><font color="#330033">version_node</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">full = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   Ermittelt die Knoten-ID des Quellcodes des ausf&uuml;hrenden Euphoria</p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6074_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ul><li><tt>full</tt> - Bei TRUE wird die vollst&auml;ndige Knoten-ID zur&uuml;ckgegeben, bei FALSE nur deren erste 12 Zeichen. Normalerweise gilt die kurze Knoten-ID als eindeutig.
+</li></ul>
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6075_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine Text-<strong>Sequenz</strong> mit der Knoten-ID der Quellcodeverwaltung, die das ausf&uuml;hrende Euphoria weltweit eindeutig bezeichnet.</p>
+
+<p> 
+<a name="infoversion_revision"></a><a name="revision"></a> </p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6077_version_revision"></a><a name="version_revision"></a><h4>8.50.3.8 version_revision</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/info.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">info</font>
+<font color="#0000FF">public function </font><font color="#330033">version_revision</font><font color="#880033">()</font>
+</pre>
+
+<p>   Ermittelt die Quellcode-Revision des ausf&uuml;hrenden Euphoria</p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6078_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine Text-<strong>Sequenz</strong> mit der Revisionsnummer der Quellcodeverwaltung, aus der das ausf&uuml;hrende Euphoria gebaut wurde.</p>
+
+<p> 
+<a name="infoversion_date"></a><a name="date"></a> </p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6080_version_date"></a><a name="version_date"></a><h4>8.50.3.9 version_date</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/info.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">info</font>
+<font color="#0000FF">public function </font><font color="#330033">version_date</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">full = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   Ermittelt das Kompilierdatum des ausf&uuml;hrenden Euphoria</p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6081_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ul><li><tt>full</tt> - Zur&uuml;ckgegeben wird normalerweise eine Zeichenkette der Form <tt>CCYY-MM-DD</tt>. Bei einem Entwicklungs-Build oder wenn der Parameter <tt>full</tt> TRUE (1) ist, hat das Ergebnis die Form <tt>CCYY-MM-DD HH:MM:SS</tt>.
+</li></ul>
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6082_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine Text-<strong>Sequenz</strong> mit dem Commit-Datum der zugeh&ouml;rigen SCM-Revision.</p>
+
+<p> Datum und Uhrzeit sind in UTC angegeben.</p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6083_stringversioninformation"></a><a name="stringversioninformation"></a><h3>8.50.4 Versionsangaben als Zeichenkette</h3>
+<p> 
+<a name="infoversion_type"></a><a name="type"></a> </p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6085_version_type"></a><a name="version_type"></a><h4>8.50.4.1 version_type</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/info.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">info</font>
+<font color="#0000FF">public function </font><font color="#330033">version_type</font><font color="#880033">()</font>
+</pre>
+
+<p>   Ermittelt den Versionstyp des ausf&uuml;hrenden Euphoria</p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6086_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong>, der Versionstyp als Zeichenkette. Version 4.0.0 alpha 1 ergibt <tt>alpha 1</tt>, 4.0.0 beta 2 ergibt <tt>beta 2</tt>. Die endg&uuml;ltige Version 4.0.0 (Release) ergibt <tt>release</tt>.</p>
+
+<p> 
+<a name="infoversion_string"></a><a name="string"></a> </p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6088_version_string"></a><a name="version_string"></a><h4>8.50.4.2 version_string</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/info.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">info</font>
+<font color="#0000FF">public function </font><font color="#330033">version_string</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">full = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   Ermittelt eine normale Versionszeichenkette</p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6089_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>full</tt> - Vollst&auml;ndige Versionsangaben zur&uuml;ckgeben, unabh&auml;ngig vom Entwicklungs-/Produktivstatus.
+</li></ol>
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6090_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>#Sequenz</strong>, die alle Versionsangaben in einer Zeichenkette enth&auml;lt. Wie ausf&uuml;hrlich sie sind, h&auml;ngt davon ab, ob diese Euphoria-Version als Entwicklungsversion kompiliert wurde (ausf&uuml;hrlichere Angaben) oder ob Sie f&uuml;r das Argument <tt>full</tt> TRUE angegeben haben.</p>
+
+<p> Beispiele f&uuml;r R&uuml;ckgabewerte </p>
+<ul><li>"4.0.0 alpha 3 (ab8e98ab3ce4,2010-11-18)"
+</li><li>"4.0.0 release (8d8874dc9e0a, 2010-12-22)"
+</li><li>"4.1.5 development (12332:e8d8787af7de, 2011-07-18 12:55:03)"
+</li></ul>
+<p> 
+<a name="infoversion_string_short"></a><a name="string_short"></a> </p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6092_version_string_short"></a><a name="version_string_short"></a><h4>8.50.4.3 version_string_short</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/info.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">info</font>
+<font color="#0000FF">public function </font><font color="#330033">version_string_short</font><font color="#880033">()</font>
+</pre>
+
+<p>   Ermittelt eine kurze Versionszeichenkette</p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6093_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong> mit Haupt-, Neben- und Patch-Version in einer Zeichenkette.</p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6094_examplereturnvalues"></a><a name="examplereturnvalues"></a><h5>Beispiele f&uuml;r R&uuml;ckgabewerte:</h5><ul><li>"4.0.0"
+</li><li>"4.0.2"
+</li><li>"5.6.2"
+</li></ul>
+<p> 
+<a name="infoversion_string_long"></a><a name="string_long"></a> </p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6096_version_string_long"></a><a name="version_string_long"></a><h4>8.50.4.4 version_string_long</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/info.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">info</font>
+<font color="#0000FF">public function </font><font color="#330033">version_string_long</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">full = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   Ermittelt eine lange Versionszeichenkette</p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6097_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>full</tt> - Vollst&auml;ndige Versionsangaben zur&uuml;ckgeben, unabh&auml;ngig vom Entwicklungs-/Produktivstatus.
+</li></ol>
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6098_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>#Sequenz</strong>, die alle Versionsangaben in einer Zeichenkette enth&auml;lt. Wie ausf&uuml;hrlich sie sind, h&auml;ngt davon ab, ob diese Euphoria-Version als Entwicklungsversion kompiliert wurde (ausf&uuml;hrlichere Angaben) oder ob Sie f&uuml;r das Argument <tt>full</tt> TRUE angegeben haben.</p>
+
+<p> Beispiele f&uuml;r R&uuml;ckgabewerte </p>
+<ul><li>"4.0.0 alpha 3 (ab8e98ab3ce4,2010-11-18) for Windows 32-bit"
+</li><li>"4.0.0 release (8d8874dc9e0a, 2010-12-22) for Linux 32-bit"
+</li><li>"4.1.5 development (12332:e8d8787af7de, 2011-07-18 12:55:03) for OS X 64-bit"
+</li></ul>
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6099_copyrightinformation"></a><a name="copyrightinformation"></a><h3>8.50.5 Copyright-Angaben</h3>
+<p> 
+<a name="infoeuphoria_copyright"></a><a name="copyright"></a> </p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6101_euphoria_copyright"></a><a name="euphoria_copyright"></a><h4>8.50.5.1 euphoria_copyright</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/info.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">info</font>
+<font color="#0000FF">public function </font><font color="#330033">euphoria_copyright</font><font color="#880033">()</font>
+</pre>
+
+<p>   Ermittelt den Copyright-Vermerk von Euphoria</p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6102_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong> aus 2 Sequenzen: Produktname und Copyright-Vermerk</p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6103_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">sequence </font><font color="#330033">info = euphoria_copyright</font><font color="#880033">()</font>
+<font color="#FF0055">-- info = { </font>
+<font color="#FF0055">--     "Euphoria v4.0.0 alpha 3", </font>
+<font color="#FF0055">--     "Copyright (c) XYZ, ABC\n" &amp; </font>
+<font color="#FF0055">--     "Copyright (c) ABC, DEF" </font>
+<font color="#FF0055">-- } </font>
+</pre>
+
+<p> 
+<a name="infopcre_copyright"></a><a name="copyright"></a> </p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6105_pcre_copyright"></a><a name="pcre_copyright"></a><h4>8.50.5.2 pcre_copyright</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/info.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">info</font>
+<font color="#0000FF">public function </font><font color="#330033">pcre_copyright</font><font color="#880033">()</font>
+</pre>
+
+<p>   Ermittelt den Copyright-Vermerk von PCRE.</p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6106_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong> aus 2 Sequenzen: Produktname und Copyright-Vermerk.</p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6107_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="euphoria_info.html#_6101_euphoria_copyright">euphoria_copyright()</a></p>
+
+<p> 
+<a name="infoall_copyrights"></a><a name="copyrights"></a> </p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6109_all_copyrights"></a><a name="all_copyrights"></a><h4>8.50.5.3 all_copyrights</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/info.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">info</font>
+<font color="#0000FF">public function </font><font color="#330033">all_copyrights</font><font color="#880033">()</font>
+</pre>
+
+<p>   Ermittelt alle Copyright-Vermerke dieser Euphoria-Version.</p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6110_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong> von Produktnamen und Copyright-Vermerken. </p>
+
+<pre class="examplecode"><font color="#880033">{</font>
+<font color="#993333">    { </font><font color="#330033">ProductName, CopyrightMessage </font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#993333">    { </font><font color="#330033">ProductName, CopyrightMessage </font><font color="#993333">}</font><font color="#330033">, </font>
+<font color="#330033">    ... </font>
+<font color="#880033">} </font>
+</pre>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6111_timinginformation"></a><a name="timinginformation"></a><h3>8.50.6 Zeitangaben</h3>
+<p> 
+<a name="infostart_time"></a><a name="time"></a> </p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6113_start_time"></a><a name="start_time"></a><h4>8.50.6.1 start_time</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">euphoria/info.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">info</font>
+<font color="#0000FF">public function </font><font color="#330033">start_time</font><font color="#880033">()</font>
+</pre>
+
+<p>   Startzeit von Euphoria.</p>
+
+<p> Zeitpunkt, zu dem Euphoria selbst gestartet wurde. Er wird festgehalten, bevor Anwendercode ge&ouml;ffnet, analysiert oder ausgef&uuml;hrt wird. So l&auml;sst sich genau ermitteln, wie lange Ihre Anwendung vom Start bis zur Einsatzbereitschaft braucht.</p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6114_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Ein <strong>Atom</strong>, die Startzeit von Euphoria selbst</p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6115_configureinformation"></a><a name="configureinformation"></a><h3>8.50.7 Konfigurationsangaben</h3>
+<p> 
+<a name="euinclude_paths"></a><a name="paths"></a> </p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6117_include_paths"></a><a name="include_paths"></a><h4>8.50.7.1 include_paths</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function include_paths</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">convert</font><font color="#880033">)</font>
+</pre>
+
+<p> Gibt die Liste der Include-Pfade in der Reihenfolge zur&uuml;ck, in der sie durchsucht werden</p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6118_parameters"></a><a name="parameters"></a><h5>Parameter:</h5><ol><li><tt>convert</tt> : ein integer; ungleich null werden auch umgewandelte, noch nicht gepr&uuml;fte Pfadeintr&auml;ge aufgenommen.
+</li></ol>
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6119_returns"></a><a name="returns"></a><h5>R&uuml;ckgabewert:</h5>
+<p> Eine <strong>Sequenz</strong> von Zeichenketten mit je einem vollst&auml;ndigen Include-Pfad.</p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6120_comments"></a><a name="comments"></a><h5>Anmerkungen:</h5>
+<p> <tt>convert</tt> wird nur unter <em>Windows</em> beachtet. Enth&auml;lt ein Pfad Zeichen mit Akzenten, kann deren Umwandlung in die OEM-Codepage zul&auml;ssig sein oder nicht. Ein Wert ungleich null f&uuml;r <tt>convert</tt> erzwingt die Umwandlung f&uuml;r Pfadeintr&auml;ge mit Akzenten, deren G&uuml;ltigkeit noch nicht gepr&uuml;ft wurde. Etwaige zus&auml;tzliche Eintr&auml;ge stehen am Ende der zur&uuml;ckgegebenen Sequenz.</p>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6121_thepathsareorderedintheordertheyaresearched"></a><a name="thepathsareorderedintheordertheyaresearched"></a><h5>Die Pfade sind in der Suchreihenfolge geordnet:</h5><ol><li>aktuelles Verzeichnis
+</li><li>Konfigurationsdatei,
+</li><li>Kommandozeilenschalter,
+</li><li>EUINC
+</li><li>eine auf EUDIR beruhende Vorgabe.
+</li></ol>
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6122_example1"></a><a name="example1"></a><h5>Beispiel 1:</h5>
+<pre class="examplecode"><font color="#0000FF">sequence </font><font color="#330033">s = </font><font color="#0000FF">include_paths</font><font color="#880033">(</font><font color="#330033">0</font><font color="#880033">)</font>
+<font color="#FF0055">-- s might contain </font>
+<font color="#880033">{ </font>
+<font color="#330033">  "/usr/euphoria/tests"</font><font color="#330033">, </font>
+<font color="#330033">  "/usr/euphoria/include"</font><font color="#330033">, </font>
+<font color="#330033">  "./include"</font><font color="#330033">, </font>
+<font color="#330033">  "../include" </font>
+<font color="#880033">} </font>
+</pre>
+
+<!-- ..\include\euphoria\info.e -->
+
+<a name="_6123_seealso"></a><a name="seealso"></a><h5>Siehe auch:</h5>
+<p> <a href="command_switches.html#eucfg">eu.cfg</a>, <a href="syntax.html#_199_include">include</a>, <a href="std_cmdline.html#_739_option_switches">option_switches</a></p>
+
+<p> 
+<!-- ..\include\euphoria\keywords.e -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_image.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Nach oben</a></td>
+									<td><a href="euphoria_keywords.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Mitgelieferte Werkzeuge</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_image.html">8.49 Grafik - Bildroutinen</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="apiref.html">8 API-Referenz</a>
+									</td>
+									<td width="20%">
+										<a href="euphoria_keywords.html">8.51 Schl&uuml;sselwortdaten</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Versionshinweise</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

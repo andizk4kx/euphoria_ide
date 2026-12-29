@@ -1,0 +1,369 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="es">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria: el manual</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			b&uacute;squeda por nombre de <b>rutina</b> o de <b>constante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_socket.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Arriba</a></td>
+									<td><a href="std_net_dns.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Contenido</a></td>
+									<td><a href="key_index.html">&Iacute;ndice</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Herramientas incluidas</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_socket.html">8.36 Sockets (rutinas b&aacute;sicas)</a>
+									</td>
+									<td width="20%">
+										Arriba: <a href="apiref.html">8 Referencia de la API</a>
+									</td>
+									<td width="20%">
+										<a href="std_net_dns.html">8.38 DNS</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notas de la versi&oacute;n</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\include\std\net\common.e -->
+
+<a name="_5125_commoninternetroutines"></a><a name="commoninternetroutines"></a><h2>8.37 Rutinas comunes de Internet</h2>
+<p> <div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="std_net_common.html#_5125_commoninternetroutines">8.37 Rutinas comunes de Internet</a></div>
+<div class="toc_3"><a href="std_net_common.html#_5126_ipaddresshandling">8.37.1 Manejo de direcciones IP</a></div>
+<div class="toc_4"><a href="std_net_common.html#_5128_is_inetaddr">8.37.1.1 is_inetaddr</a></div>
+<div class="toc_4"><a href="std_net_common.html#_5133_parse_ip_address">8.37.1.2 parse_ip_address</a></div>
+<div class="toc_3"><a href="std_net_common.html#_5138_urlparsing">8.37.2 An&aacute;lisis de URL</a></div>
+<div class="toc_4"><a href="std_net_common.html#_5140_url_entire">8.37.2.1 URL_ENTIRE</a></div>
+<div class="toc_4"><a href="std_net_common.html#_5142_url_protocol">8.37.2.2 URL_PROTOCOL</a></div>
+<div class="toc_4"><a href="std_net_common.html#_5144_url_http_domain">8.37.2.3 URL_HTTP_DOMAIN</a></div>
+<div class="toc_4"><a href="std_net_common.html#_5146_url_http_path">8.37.2.4 URL_HTTP_PATH</a></div>
+<div class="toc_4"><a href="std_net_common.html#_5148_url_http_query">8.37.2.5 URL_HTTP_QUERY</a></div>
+<div class="toc_4"><a href="std_net_common.html#_5150_url_mail_address">8.37.2.6 URL_MAIL_ADDRESS</a></div>
+<div class="toc_4"><a href="std_net_common.html#_5152_url_mail_user">8.37.2.7 URL_MAIL_USER</a></div>
+<div class="toc_4"><a href="std_net_common.html#_5154_url_mail_domain">8.37.2.8 URL_MAIL_DOMAIN</a></div>
+<div class="toc_4"><a href="std_net_common.html#_5156_url_mail_query">8.37.2.9 URL_MAIL_QUERY</a></div>
+<div class="toc_4"><a href="std_net_common.html#_5158_parse_url">8.37.2.10 parse_url</a></div>
+</div>
+</div>
+</p>
+
+<!-- ..\include\std\net\common.e -->
+
+<a name="_5126_ipaddresshandling"></a><a name="ipaddresshandling"></a><h3>8.37.1 Manejo de direcciones IP</h3>
+<p> 
+<a name="commonis_inetaddr"></a><a name="inetaddr"></a> </p>
+
+<!-- ..\include\std\net\common.e -->
+
+<a name="_5128_is_inetaddr"></a><a name="is_inetaddr"></a><h4>8.37.1.1 is_inetaddr</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/net/common.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">common</font>
+<font color="#0000FF">public function </font><font color="#330033">is_inetaddr</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">address</font><font color="#880033">)</font>
+</pre>
+
+<p>   Comprueba si x es una direcci&oacute;n IP de la forma (#.#.#.#[:#])</p>
+
+<!-- ..\include\std\net\common.e -->
+
+<a name="_5129_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>address</tt>: la direcci&oacute;n que se comprueba
+</li></ol>
+<!-- ..\include\std\net\common.e -->
+
+<a name="_5130_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>entero</strong>: 1 si x es una inetaddr, 0 si no lo es</p>
+
+<!-- ..\include\std\net\common.e -->
+
+<a name="_5131_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Algunos algoritmos de validaci&oacute;n no permiten 0.0.0.0. Aqu&iacute; s&iacute;, porque a menudo se quiere enlazar con 0.0.0.0. Pero, claro est&aacute;, no es posible conectarse a 0.0.0.0.</p>
+
+<p> Con los sockets, enlazar con 0.0.0.0 significa normalmente enlazar con todas las interfaces del ordenador.</p>
+
+<p> 
+<a name="commonparse_ip_address"></a><a name="ip_address"></a> </p>
+
+<!-- ..\include\std\net\common.e -->
+
+<a name="_5133_parse_ip_address"></a><a name="parse_ip_address"></a><h4>8.37.1.2 parse_ip_address</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/net/common.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">common</font>
+<font color="#0000FF">public function </font><font color="#330033">parse_ip_address</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">address, </font><font color="#0000FF">integer </font><font color="#330033">port = - 1</font><font color="#880033">)</font>
+</pre>
+
+<p>   Convierte un texto "direcci&oacute;n:puerto" al formato {"address", port}.</p>
+
+<!-- ..\include\std\net\common.e -->
+
+<a name="_5134_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>address</tt>: direcci&oacute;n ip a la que se conecta, opcionalmente con :PORT al final
+</li><li><tt>port</tt>: opcional; si no se indica, puede incluir :PORT en el par&aacute;metro address; en otro caso se usa el puerto por defecto 80.
+</li></ol>
+<!-- ..\include\std\net\common.e -->
+
+<a name="_5135_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Si se indica <tt>port</tt>, prevalece sobre un valor ":PORT" de la direcci&oacute;n.</p>
+
+<!-- ..\include\std\net\common.e -->
+
+<a name="_5136_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Una <strong>secuencia</strong> de dos elementos: "address" y el n&uacute;mero de puerto entero.</p>
+
+<!-- ..\include\std\net\common.e -->
+
+<a name="_5137_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">addr = parse_ip_address</font><font color="#880033">(</font><font color="#330033">"11.1.1.1"</font><font color="#880033">) </font><font color="#FF0055">--&gt; {"11.1.1.1", 80} -- default port</font>
+<font color="#330033">addr = parse_ip_address</font><font color="#880033">(</font><font color="#330033">"11.1.1.1:110"</font><font color="#880033">) </font><font color="#FF0055">--&gt; {"11.1.1.1", 110} </font>
+<font color="#330033">addr = parse_ip_address</font><font color="#880033">(</font><font color="#330033">"11.1.1.1"</font><font color="#330033">, 345</font><font color="#880033">) </font><font color="#FF0055">--&gt; {"11.1.1.1", 345} </font>
+</pre>
+
+<!-- ..\include\std\net\common.e -->
+
+<a name="_5138_urlparsing"></a><a name="urlparsing"></a><h3>8.37.2 An&aacute;lisis de URL</h3>
+<p> 
+<a name="commonurl_entire"></a><a name="entire"></a> </p>
+
+<!-- ..\include\std\net\common.e -->
+
+<a name="_5140_url_entire"></a><a name="url_entire"></a><h4>8.37.2.1 URL_ENTIRE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/net/common.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">common</font>
+<font color="#0000FF">public constant </font><font color="#330033">URL_ENTIRE</font>
+</pre>
+
+<p> 
+<a name="commonurl_protocol"></a><a name="protocol"></a> </p>
+
+<!-- ..\include\std\net\common.e -->
+
+<a name="_5142_url_protocol"></a><a name="url_protocol"></a><h4>8.37.2.2 URL_PROTOCOL</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/net/common.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">common</font>
+<font color="#0000FF">public constant </font><font color="#330033">URL_PROTOCOL</font>
+</pre>
+
+<p> 
+<a name="commonurl_http_domain"></a><a name="http_domain"></a> </p>
+
+<!-- ..\include\std\net\common.e -->
+
+<a name="_5144_url_http_domain"></a><a name="url_http_domain"></a><h4>8.37.2.3 URL_HTTP_DOMAIN</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/net/common.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">common</font>
+<font color="#0000FF">public constant </font><font color="#330033">URL_HTTP_DOMAIN</font>
+</pre>
+
+<p> 
+<a name="commonurl_http_path"></a><a name="http_path"></a> </p>
+
+<!-- ..\include\std\net\common.e -->
+
+<a name="_5146_url_http_path"></a><a name="url_http_path"></a><h4>8.37.2.4 URL_HTTP_PATH</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/net/common.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">common</font>
+<font color="#0000FF">public constant </font><font color="#330033">URL_HTTP_PATH</font>
+</pre>
+
+<p> 
+<a name="commonurl_http_query"></a><a name="http_query"></a> </p>
+
+<!-- ..\include\std\net\common.e -->
+
+<a name="_5148_url_http_query"></a><a name="url_http_query"></a><h4>8.37.2.5 URL_HTTP_QUERY</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/net/common.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">common</font>
+<font color="#0000FF">public constant </font><font color="#330033">URL_HTTP_QUERY</font>
+</pre>
+
+<p> 
+<a name="commonurl_mail_address"></a><a name="mail_address"></a> </p>
+
+<!-- ..\include\std\net\common.e -->
+
+<a name="_5150_url_mail_address"></a><a name="url_mail_address"></a><h4>8.37.2.6 URL_MAIL_ADDRESS</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/net/common.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">common</font>
+<font color="#0000FF">public constant </font><font color="#330033">URL_MAIL_ADDRESS</font>
+</pre>
+
+<p> 
+<a name="commonurl_mail_user"></a><a name="mail_user"></a> </p>
+
+<!-- ..\include\std\net\common.e -->
+
+<a name="_5152_url_mail_user"></a><a name="url_mail_user"></a><h4>8.37.2.7 URL_MAIL_USER</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/net/common.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">common</font>
+<font color="#0000FF">public constant </font><font color="#330033">URL_MAIL_USER</font>
+</pre>
+
+<p> 
+<a name="commonurl_mail_domain"></a><a name="mail_domain"></a> </p>
+
+<!-- ..\include\std\net\common.e -->
+
+<a name="_5154_url_mail_domain"></a><a name="url_mail_domain"></a><h4>8.37.2.8 URL_MAIL_DOMAIN</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/net/common.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">common</font>
+<font color="#0000FF">public constant </font><font color="#330033">URL_MAIL_DOMAIN</font>
+</pre>
+
+<p> 
+<a name="commonurl_mail_query"></a><a name="mail_query"></a> </p>
+
+<!-- ..\include\std\net\common.e -->
+
+<a name="_5156_url_mail_query"></a><a name="url_mail_query"></a><h4>8.37.2.9 URL_MAIL_QUERY</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/net/common.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">common</font>
+<font color="#0000FF">public constant </font><font color="#330033">URL_MAIL_QUERY</font>
+</pre>
+
+<p> 
+<a name="commonparse_url"></a><a name="url"></a> </p>
+
+<!-- ..\include\std\net\common.e -->
+
+<a name="_5158_parse_url"></a><a name="parse_url"></a><h4>8.37.2.10 parse_url</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/net/common.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">common</font>
+<font color="#0000FF">public function </font><font color="#330033">parse_url</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">url</font><font color="#880033">)</font>
+</pre>
+
+<p>   Analiza una URL habitual. Actualmente se admiten http(s), ftp(s), gopher(s) y mailto.</p>
+
+<!-- ..\include\std\net\common.e -->
+
+<a name="_5159_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>url</tt>: url que se analiza
+</li></ol>
+<!-- ..\include\std\net\common.e -->
+
+<a name="_5160_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Una <strong>secuencia</strong> con los detalles de la URL. Use las constantes <tt>URL_</tt> para acceder a los valores. Compruebe primero el protocolo devuelto (<a href="std_net_common.html#_5142_url_protocol">URL_PROTOCOL</a>), porque los datos pueden tener longitudes distintas.</p>
+
+<p> Si hay un error de an&aacute;lisis, se devuelve -1.</p>
+
+<!-- ..\include\std\net\common.e -->
+
+<a name="_5161_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#0000FF">object </font><font color="#330033">url_data = parse_url</font><font color="#880033">(</font><font color="#330033">"http://john.com/index.html?name=jeff"</font><font color="#880033">)</font>
+<font color="#FF0055">-- url_data = { </font>
+<font color="#FF0055">--     "http://john.com/index.html?name=jeff", -- URL_ENTIRE </font>
+<font color="#FF0055">--     "http",          -- URL_PROTOCOL </font>
+<font color="#FF0055">--     "john.com",      -- URL_DOMAIN </font>
+<font color="#FF0055">--     "/index.html",   -- URL_PATH </font>
+<font color="#FF0055">--     "?name=jeff"     -- URL_QUERY </font>
+<font color="#FF0055">-- } </font>
+
+<font color="#330033">url_data = parse_url</font><font color="#880033">(</font><font color="#330033">"mailto:john@mail.doe.com?subject=Hello%20John%20Doe"</font><font color="#880033">) </font>
+<font color="#FF0055">-- url_data = { </font>
+<font color="#FF0055">--   "mailto:john@mail.doe.com?subject=Hello%20John%20Doe", </font>
+<font color="#FF0055">--   "mailto", </font>
+<font color="#FF0055">--   "john@mail.doe.com", </font>
+<font color="#FF0055">--   "john", </font>
+<font color="#FF0055">--   "mail.doe.com", </font>
+<font color="#FF0055">--   "?subject=Hello%20John%20Doe" </font>
+<font color="#FF0055">-- } </font>
+</pre>
+
+<p> 
+<!-- ..\include\std\net\dns.e -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_socket.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Arriba</a></td>
+									<td><a href="std_net_dns.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Contenido</a></td>
+									<td><a href="key_index.html">&Iacute;ndice</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Herramientas incluidas</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_socket.html">8.36 Sockets (rutinas b&aacute;sicas)</a>
+									</td>
+									<td width="20%">
+										Arriba: <a href="apiref.html">8 Referencia de la API</a>
+									</td>
+									<td width="20%">
+										<a href="std_net_dns.html">8.38 DNS</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notas de la versi&oacute;n</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

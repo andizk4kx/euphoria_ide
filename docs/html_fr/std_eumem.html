@@ -1,0 +1,259 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="fr">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria&nbsp;: le manuel</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			recherche par nom de <b>routine</b> ou de <b>constante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_error.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Haut</a></td>
+									<td><a href="std_machine.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Outils fournis</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_error.html">8.42 Erreurs et avertissements</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="apiref.html">8 R&eacute;f&eacute;rence de l'API</a>
+									</td>
+									<td width="20%">
+										<a href="std_machine.html">8.44 Acc&egrave;s au niveau machine</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notes de version</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\include\std\eumem.e -->
+
+<a name="_5500_pseudomemory"></a><a name="pseudomemory"></a><h2>8.43 Pseudo-m&eacute;moire</h2>
+<p> Un usage est l'&eacute;mulation du passage par r&eacute;f&eacute;rence, comme les types map et stack d'Euphoria.</p>
+
+<p> <div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="std_eumem.html#_5500_pseudomemory">8.43 Pseudo-m&eacute;moire</a></div>
+<div class="toc_4"><a href="std_eumem.html#_5502_ram_space">8.43.0.1 ram_space</a></div>
+<div class="toc_4"><a href="std_eumem.html#_5504_malloc">8.43.0.2 malloc</a></div>
+<div class="toc_4"><a href="std_eumem.html#_5509_free">8.43.0.3 free</a></div>
+<div class="toc_4"><a href="std_eumem.html#_5514_valid">8.43.0.4 valid</a></div>
+</div>
+</div>
+</p>
+
+<p> 
+<a name="eumemram_space"></a><a name="space"></a> </p>
+
+<!-- ..\include\std\eumem.e -->
+
+<a name="_5502_ram_space"></a><a name="ram_space"></a><h4>8.43.0.1 ram_space</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eumem.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eumem</font>
+<font color="#0000FF">export sequence </font><font color="#330033">ram_space</font>
+</pre>
+
+<p>   Le tas en (pseudo-)RAM. <a href="std_eumem.html#_5504_malloc">malloc</a> permet d'obtenir un emplacement du tas et <a href="std_eumem.html#_5509_free">free</a> de le rendre au syst&egrave;me.</p>
+
+<p> 
+<a name="eumemmalloc"></a> </p>
+
+<!-- ..\include\std\eumem.e -->
+
+<a name="_5504_malloc"></a><a name="malloc"></a><h4>8.43.0.2 malloc</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eumem.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eumem</font>
+<font color="#0000FF">export function </font><font color="#330033">malloc</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">mem_struct_p = 1, </font><font color="#0000FF">integer </font><font color="#330033">cleanup_p = 1</font><font color="#880033">)</font>
+</pre>
+
+<p>   alloue un bloc de (pseudo-)m&eacute;moire.</p>
+
+<!-- ..\include\std\eumem.e -->
+
+<a name="_5505_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>mem_struct_p</tt>&nbsp;: la structure initiale (s&eacute;quence) du bloc allou&eacute;. Si c'est un entier, une s&eacute;quence de z&eacute;ros de cette longueur est utilis&eacute;e. Un par d&eacute;faut&nbsp;: la structure initiale est alors <tt>{0}</tt>
+</li><li><tt>cleanup_p</tt>&nbsp;: indique si la m&eacute;moire doit &ecirc;tre lib&eacute;r&eacute;e automatiquement lorsque le nombre de r&eacute;f&eacute;rences du descripteur du bloc tombe &agrave; z&eacute;ro ou lorsqu'il est transmis &agrave; <tt>delete</tt>. Avec z&eacute;ro, le bloc doit &ecirc;tre lib&eacute;r&eacute; par la proc&eacute;dure <a href="std_eumem.html#_5509_free">free</a>.
+</li></ol>
+<!-- ..\include\std\eumem.e -->
+
+<a name="_5506_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>descripteur</strong> du bloc obtenu, &agrave; utiliser selon vos besoins. Si <tt>cleanup_p</tt> vaut un, la variable qui le contient doit pouvoir stocker un atome (pas un entier) sous forme de double &agrave; virgule flottante.</p>
+
+<!-- ..\include\std\eumem.e -->
+
+<a name="_5507_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">my_spot = malloc</font><font color="#880033">()</font>
+<font color="#330033"> ram_space</font><font color="#880033">[</font><font color="#330033">my_spot</font><font color="#880033">] </font><font color="#330033">= my_data </font>
+</pre>
+
+<p> 
+<a name="eumemfree"></a> </p>
+
+<!-- ..\include\std\eumem.e -->
+
+<a name="_5509_free"></a><a name="free"></a><h4>8.43.0.3 free</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eumem.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eumem</font>
+<font color="#0000FF">export procedure </font><font color="#330033">free</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">mem_p</font><font color="#880033">)</font>
+</pre>
+
+<p>   lib&egrave;re un bloc de (pseudo-)m&eacute;moire.</p>
+
+<!-- ..\include\std\eumem.e -->
+
+<a name="_5510_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>mem_p</tt>&nbsp;: le descripteur d'un emplacement <a href="std_eumem.html#_5502_ram_space">ram_space</a> obtenu auparavant.
+</li></ol>
+<!-- ..\include\std\eumem.e -->
+
+<a name="_5511_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> L'emplacement peut ainsi &ecirc;tre utilis&eacute; par d'autres parties de votre application. N'y acc&eacute;dez plus, car un autre processus de l'application pourrait l'avoir obtenu. N'appelez cette routine que si vous avez transmis z&eacute;ro comme <tt>cleanup_p</tt> &agrave; <a href="std_eumem.html#_5504_malloc">malloc</a>.</p>
+
+<!-- ..\include\std\eumem.e -->
+
+<a name="_5512_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">my_spot = malloc</font><font color="#880033">(</font><font color="#330033">1,0</font><font color="#880033">)</font>
+<font color="#330033"> ram_space</font><font color="#880033">[</font><font color="#330033">my_spot</font><font color="#880033">] </font><font color="#330033">= my_data </font>
+<font color="#FF0055">     -- . . . do some processing  . . .  </font>
+<font color="#330033"> free</font><font color="#880033">(</font><font color="#330033">my_spot</font><font color="#880033">) </font>
+</pre>
+
+<p> 
+<a name="eumemvalid"></a> </p>
+
+<!-- ..\include\std\eumem.e -->
+
+<a name="_5514_valid"></a><a name="valid"></a><h4>8.43.0.4 valid</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/eumem.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">eumem</font>
+<font color="#0000FF">export function </font><font color="#330033">valid</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">mem_p, </font><font color="#0000FF">object </font><font color="#330033">mem_struct_p = 1</font><font color="#880033">)</font>
+</pre>
+
+<p>   valide un bloc de (pseudo-)m&eacute;moire.</p>
+
+<!-- ..\include\std\eumem.e -->
+
+<a name="_5515_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>mem_p</tt>&nbsp;: le descripteur d'un emplacement <a href="std_eumem.html#_5502_ram_space">ram_space</a> obtenu auparavant.
+</li><li><tt>mem_struct_p</tt>&nbsp;: si c'est un entier, la longueur que doit avoir la s&eacute;quence &agrave; l'emplacement de <tt>ram_space</tt> d&eacute;sign&eacute; par <tt>mem_p</tt>.
+</li></ol>
+<!-- ..\include\std\eumem.e -->
+
+<a name="_5516_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>entier</strong>&nbsp;:<br />
+0 si <tt>mem_p</tt> est invalide ou si la s&eacute;quence &agrave; cet emplacement n'a pas la bonne longueur.<br />
+1 si le descripteur et le contenu sont corrects.</p>
+
+<!-- ..\include\std\eumem.e -->
+
+<a name="_5517_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Seule la longueur du contenu est v&eacute;rifi&eacute;e, rien d'autre.</p>
+
+<!-- ..\include\std\eumem.e -->
+
+<a name="_5518_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">my_spot = malloc</font><font color="#880033">()</font>
+<font color="#330033"> ram_space</font><font color="#880033">[</font><font color="#330033">my_spot</font><font color="#880033">] </font><font color="#330033">= my_data </font>
+<font color="#330033"> . . . </font><font color="#0000FF">do </font><font color="#330033">some processing  . .  </font>
+<font color="#0000FF"> if </font><font color="#330033">valid</font><font color="#880033">(</font><font color="#330033">my_spot, </font><font color="#0000FF">length</font><font color="#993333">(</font><font color="#330033">my_data</font><font color="#993333">)</font><font color="#880033">) </font><font color="#0000FF">then </font>
+<font color="#330033">     free</font><font color="#880033">(</font><font color="#330033">my_spot</font><font color="#880033">) </font>
+<font color="#0000FF"> end if </font>
+</pre>
+
+<p> 
+<!-- ..\include\std\machine.e -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_error.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Haut</a></td>
+									<td><a href="std_machine.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Outils fournis</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_error.html">8.42 Erreurs et avertissements</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="apiref.html">8 R&eacute;f&eacute;rence de l'API</a>
+									</td>
+									<td width="20%">
+										<a href="std_machine.html">8.44 Acc&egrave;s au niveau machine</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notes de version</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

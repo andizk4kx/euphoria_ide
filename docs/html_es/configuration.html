@@ -1,0 +1,183 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="es">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria: el manual</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			b&uacute;squeda por nombre de <b>rutina</b> o de <b>constante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="installing_euphoria.html"><img src="images/prev.png" /></a></td>
+									<td><a href="installation.html">Arriba</a></td>
+									<td><a href=""><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Contenido</a></td>
+									<td><a href="key_index.html">&Iacute;ndice</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="eu_intro.html">1 Lenguaje de programaci&oacute;n Euphoria v4.1</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="installing_euphoria.html">2.2 Despu&eacute;s de la instalaci&oacute;n</a>
+									</td>
+									<td width="20%">
+										Arriba: <a href="installation.html">2 Instalar Euphoria</a>
+									</td>
+									<td width="20%">
+										<a href=""></a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="using.html">3 Usar Euphoria</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							 
+<a name="set_up_the_euphoria_configuration_file"></a><a name="up_the_euphoria_configuration_file"></a> </p>
+
+<!-- ..\docs\installing.txt -->
+
+<a name="_46_setuptheeuphoriaconfigurationfileeucfg"></a><a name="setuptheeuphoriaconfigurationfileeucfg"></a><h2>2.3 Preparar el archivo de configuraci&oacute;n de Euphoria (eu.cfg)</h2>
+<p> Euphoria puede leer opciones de l&iacute;nea de comandos de archivos de configuraci&oacute;n. El nombre por defecto del archivo de configuraci&oacute;n es <tt>eu.cfg</tt>, pero puede indicar otros con la opci&oacute;n <tt>-C</tt>.</p>
+
+<!-- ..\docs\installing.txt -->
+
+<a name="_47_configurationfileformat"></a><a name="configurationfileformat"></a><h3>2.3.1 Formato del archivo de configuraci&oacute;n</h3>
+<p> El archivo de configuraci&oacute;n es un archivo de texto. Cada l&iacute;nea es una opci&oacute;n de l&iacute;nea de comandos, un encabezado de secci&oacute;n, una ruta de inclusi&oacute;n o un comentario. </p>
+<ul><li>Los comentarios son l&iacute;neas que empiezan con dos guiones "--". Se ignora toda la l&iacute;nea.
+</li><li>Un encabezado de secci&oacute;n es un <em>nombre</em> entre corchetes, p. ej. <tt>[interpret]</tt>.<ul><li>Hay varias secciones predefinidas.
+</li><li>Las l&iacute;neas de una secci&oacute;n solo se a&ntilde;aden a las opciones de l&iacute;nea de comandos si corresponden al modo en que se ejecuta Euphoria.<ul><li>[windows] Solo para la plataforma Windows.
+</li><li>[unix] Solo para cualquier plataforma Unix.
+</li><li>[interpret] Para el int&eacute;rprete en cualquier plataforma.
+</li><li>[translate] Para el traductor en cualquier plataforma.
+</li><li>[bind] Para el enlazador en cualquier plataforma.
+</li><li>[interpret:windows] Para el int&eacute;rprete solo en <em>Windows</em>.
+</li><li>[interpret:unix] Para el int&eacute;rprete solo en <em>Unix</em>.
+</li><li>[translate:windows] Para el traductor solo en <em>Windows</em>.
+</li><li>[translate:unix] Para el traductor solo en <em>Unix</em>.
+</li><li>[bind:windows] Para el enlazador solo en <em>Windows</em>.
+</li><li>[bind:unix] Para el enlazador solo en <em>Unix</em>.
+</li><li>[all] Para todos los modos.
+</li></ul>
+</li><li>Se supone que todas las l&iacute;neas anteriores al primer encabezado de secci&oacute;n pertenecen a la secci&oacute;n <tt>[all]</tt>.
+</li><li>Puede haber cualquier n&uacute;mero de encabezados, pero solo se usan los predefinidos. Las l&iacute;neas de las dem&aacute;s secciones se tratan como comentarios.
+</li></ul>
+</li><li>Una opci&oacute;n de l&iacute;nea de comandos es una l&iacute;nea que empieza con un solo guion. Toda la l&iacute;nea se a&ntilde;ade a la l&iacute;nea de comandos real como si hubiera estado en ella desde el principio.
+</li><li>Una ruta de inclusi&oacute;n es cualquier otra l&iacute;nea que no sea de los tipos anteriores. Se le antepone la cadena <tt>-I</tt> y se a&ntilde;ade a la l&iacute;nea de comandos.
+</li></ul>
+<!-- ..\docs\installing.txt -->
+
+<a name="_48_configfilelocations"></a><a name="configfilelocations"></a><h3>2.3.2 Ubicaciones del archivo de configuraci&oacute;n</h3>
+<p> Al iniciarse, Euphoria busca archivos de configuraci&oacute;n en este orden: </p>
+<ul><li>En sistemas <em>Windows</em><ol><li>%ALLUSERSPROFILE%\euphoria\eu.cfg
+</li><li>%APPDATA%\euphoria\eu.cfg
+</li><li>%EUDIR%\eu.cfg
+</li><li>%HOMEDRIVE%\%HOMEPATH%\eu.cfg
+</li><li>Donde est&eacute; el ejecutable: "&lt;exepath&gt;/eu.cfg"
+</li><li>El directorio de trabajo actual - "./eu.cfg"
+</li><li>Opciones -C de la l&iacute;nea de comandos
+</li></ol>
+</li><li>En sistemas <em>Unix</em><ol><li>/etc/euphoria/eu.cfg
+</li><li>${EUDIR}/eu.cfg
+</li><li>${HOME}/.eu.cfg
+</li><li>Donde est&eacute; el ejecutable: "&lt;exepath&gt;/eu.cfg"
+</li><li>El directorio de trabajo actual - "./eu.cfg"
+</li><li>Opciones -C de la l&iacute;nea de comandos
+</li></ol>
+</li></ul>
+<!-- ..\docs\installing.txt -->
+
+<a name="_49_configfilenotes"></a><a name="configfilenotes"></a><h3>2.3.3 Notas sobre el archivo de configuraci&oacute;n</h3><ul><li>Euphoria procesa todos los archivos de configuraci&oacute;n que encuentra, en el orden descrito. Por eso los ajustes de un archivo pueden quedar anulados por los de otro posterior. Por ejemplo, un archivo de configuraci&oacute;n del directorio actual anula los mismos ajustes de un archivo del directorio del ejecutable.
+</li><li>Si un archivo de configuraci&oacute;n contiene una opci&oacute;n <tt>-C</tt>, el nuevo archivo indicado se procesa antes que las l&iacute;neas siguientes del antiguo.
+</li><li>Un archivo de configuraci&oacute;n solo se procesa una vez. Las dem&aacute;s referencias al mismo archivo se ignoran.
+</li></ul>
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="installing_euphoria.html"><img src="images/prev.png" /></a></td>
+									<td><a href="installation.html">Arriba</a></td>
+									<td><a href=""><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Contenido</a></td>
+									<td><a href="key_index.html">&Iacute;ndice</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="eu_intro.html">1 Lenguaje de programaci&oacute;n Euphoria v4.1</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="installing_euphoria.html">2.2 Despu&eacute;s de la instalaci&oacute;n</a>
+									</td>
+									<td width="20%">
+										Arriba: <a href="installation.html">2 Instalar Euphoria</a>
+									</td>
+									<td width="20%">
+										<a href=""></a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="using.html">3 Usar Euphoria</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

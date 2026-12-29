@@ -1,0 +1,184 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="de">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria-Handbuch</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			Suche nach dem Namen einer <b>Routine</b> oder <b>Konstante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_win32_sounds.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Nach oben</a></td>
+									<td><a href=""><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Mitgelieferte Werkzeuge</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_win32_sounds.html">8.57 Windows-Klang</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="apiref.html">8 API-Referenz</a>
+									</td>
+									<td width="20%">
+										<a href=""></a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Versionshinweise</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\docs\unsupported.txt -->
+
+<a name="_6603_unsupportedfeatures"></a><a name="unsupportedfeatures"></a><h2>8.58 Nicht unterst&uuml;tzte Funktionen</h2>
+<p> <div style="margin-left:2em"><div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="unsupported.html#_6603_unsupportedfeatures">8.58 Nicht unterst&uuml;tzte Funktionen</a></div>
+<div class="toc_3"><a href="unsupported.html#_6604_utfencodedstringliterals">8.58.1 UTF-kodierte Literalzeichenketten</a></div>
+</div>
+</div>
+</p>
+</div>
+<p> Diese Funktionen sind ganz oder teilweise umgesetzt, geh&ouml;ren aber nicht offiziell zur Sprache Euphoria. Vielleicht werden sie eines Tages offiziell &uuml;bernommen und damit voll unterst&uuml;tzt, sicher ist das aber nicht. Und selbst wenn eine nicht unterst&uuml;tzte Funktion in die Sprache aufgenommen wird, entspricht sie eventuell nicht genau der Beschreibung in diesem Abschnitt.</p>
+
+<p> Wenn Sie also <strong>irgendeine</strong> dieser nicht unterst&uuml;tzten Funktionen verwenden, beachten Sie, dass Ihr Code mit k&uuml;nftigen Versionen eventuell nicht mehr funktioniert.</p>
+
+<!-- ..\docs\unsupported.txt -->
+
+<a name="_6604_utfencodedstringliterals"></a><a name="utfencodedstringliterals"></a><h3>8.58.1 UTF-kodierte Literalzeichenketten</h3><ul><li>hexadezimale Wort-Zeichenketten (f&uuml;r utf-16) und hexadezimale Doppelwort-Zeichenketten (f&uuml;r utf-32), z. B.
+</li></ul>
+<pre class="examplecode"><font color="#330033">u"" </font><font color="#FF0055">-- ==&gt; {#65,#66,#67,#AE}</font>
+<font color="#330033">U"" </font><font color="#FF0055">-- ==&gt; {#65,#66,#67,#AE}</font>
+</pre>
+
+<p> Die Werte der obigen Zeichenketten sind gleichwertig. Leerzeichen trennen die Werte in Elemente. Stehen f&uuml;r die jeweilige Art von Zeichenkette zu viele Hexadezimalziffern hintereinander, werden sie passend aufgeteilt:</p>
+
+<pre class="examplecode"><font color="#330033">x""  </font><font color="#FF0055">-- 8-bit  ==&gt; {#65,#66,#67,#AE}</font>
+<font color="#330033">u""  </font><font color="#FF0055">-- 16-bit ==&gt; {#6566,#67AE}</font>
+<font color="#330033">U""  </font><font color="#FF0055">-- 32-bit ==&gt; {#6566,#67AE}</font>
+<font color="#330033">U""  </font><font color="#FF0055">-- 32-bit ==&gt; {#656667AE} </font>
+<font color="#FF0055">              --            Uses '_' to aid readability for long values.</font>
+<font color="#330033">U""   </font><font color="#FF0055">-- 32-bit ==&gt; {#656667AE}</font>
+</pre>
+
+<p> Zeichenketten in ASCII, UTF-8, UTF-16, UTF-32 oder jeder anderen Kodierung mit Elementen von h&ouml;chstens 32 Bit lassen sich mit der Schreibweise U"" bilden. Bei Kodierungen mit Elementen von h&ouml;chstens 16 bzw. 8 Bit geht das mit u"" bzw. x"". Verwenden Sie Trennzeichen wie Leerzeichen und Unterstriche, um Mehrdeutigkeiten zu vermeiden und die Lesbarkeit zu verbessern. </p>
+
+<p> Der folgende Code enth&auml;lt eine g&uuml;ltige UTF8-kodierte Zeichenkette:</p>
+
+<pre class="examplecode"><font color="#0000FF">sequence </font><font color="#330033">utf8_val = </font><font color="#330033">x"" </font><font color="#FF0055">-- This is "&gt;e"</font>
+</pre>
+
+<p> <strong>Allerdings</strong> m&uuml;ssen Sie selbst die richtigen Codepoint-Werte kennen, damit sie in der verwendeten Kodierung einen Sinn ergeben. Mit den Schreibweisen x"", u"" und U"" lassen sich also auch Literale erzeugen, die <strong>keine g&uuml;ltigen</strong> UTF-Zeichenketten sind.</p>
+
+<p> Mit hexadezimalen Zeichenketten lassen sich UTF-8-Zeichenketten kodieren, auch wenn das Ergebnis keine g&uuml;ltige UTF-8-Zeichenkette sein muss. </p>
+
+<p> <strong>F&uuml;r Unicode-Zeichenketten gelten diese Regeln:</strong></p>
+<ol><li>sie beginnen mit dem Paar <tt>u"</tt> f&uuml;r UTF-16- bzw. <tt>U"</tt> f&uuml;r UTF-32-Zeichenketten und enden mit einem doppelten Anf&uuml;hrungszeichen (<tt>"</tt>)
+</li><li>sie d&uuml;rfen nur Hexadezimalziffern (0-9 A-F a-f) sowie Leerzeichen, Unterstrich, Tabulator, Zeilenvorschub und Wagenr&uuml;cklauf enthalten. Alles andere ist ung&uuml;ltig.
+</li><li>Ein Unterstrich wird einfach ignoriert, als w&auml;re er nicht vorhanden. Er dient der Lesbarkeit.
+</li><li>Bei UTF-16-Zeichenketten steht jede Gruppe von vier aufeinanderfolgenden Hexadezimalziffern f&uuml;r ein Sequenzelement mit einem Wert von 0x0000 bis 0xFFFF
+</li><li>Bei UTF-32-Zeichenketten steht jede Gruppe von acht aufeinanderfolgenden Hexadezimalziffern f&uuml;r ein Sequenzelement mit einem Wert von 0x0000 bis 0xFFFFFFFF
+</li><li>Sie k&ouml;nnen sich &uuml;ber mehrere Zeilen erstrecken
+</li><li>Alle anderen Zeichen gelten als Interpunktion und trennen einzelne Werte.
+</li><li>Das Ergebnis muss keine g&uuml;ltige UTF-16-/UTF-32-Zeichenkette sein.
+</li></ol>
+<pre class="examplecode"><font color="#330033">u"" </font><font color="#330033">== </font><font color="#880033">{</font><font color="#330033">0x0001, 0x0002, 0x0034, 0x5678, 0x0ABC</font><font color="#880033">}</font>
+<font color="#330033">U"" </font><font color="#330033">== </font><font color="#880033">{</font><font color="#330033">0x0000_0001, 0x0000_0002, 0x0000_0034, 0x05678ABC</font><font color="#880033">}</font>
+<font color="#330033">U"" </font><font color="#330033">== </font><font color="#880033">{</font><font color="#330033">0x0000_0001, 0x0000_0002, 0x0000_0034, 0x0567_8ABC</font><font color="#880033">}</font>
+</pre>
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_win32_sounds.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Nach oben</a></td>
+									<td><a href=""><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Inhalt</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Mitgelieferte Werkzeuge</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_win32_sounds.html">8.57 Windows-Klang</a>
+									</td>
+									<td width="20%">
+										Oben: <a href="apiref.html">8 API-Referenz</a>
+									</td>
+									<td width="20%">
+										<a href=""></a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Versionshinweise</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

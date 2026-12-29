@@ -1,0 +1,591 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="fr">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria&nbsp;: le manuel</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			recherche par nom de <b>routine</b> ou de <b>constante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_mathcons.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Haut</a></td>
+									<td><a href="std_stats.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Outils fournis</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_mathcons.html">8.26 Constantes math&eacute;matiques</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="apiref.html">8 R&eacute;f&eacute;rence de l'API</a>
+									</td>
+									<td width="20%">
+										<a href="std_stats.html">8.28 Statistiques</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notes de version</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\include\std\rand.e -->
+
+<a name="_3824_randomnumbers"></a><a name="randomnumbers"></a><h2>8.27 Nombres al&eacute;atoires</h2>
+<p> <div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="std_rand.html#_3824_randomnumbers">8.27 Nombres al&eacute;atoires</a></div>
+<div class="toc_4"><a href="std_rand.html#_3826_rand">8.27.0.1 rand</a></div>
+<div class="toc_4"><a href="std_rand.html#_3833_rand_range">8.27.0.2 rand_range</a></div>
+<div class="toc_4"><a href="std_rand.html#_3840_rnd">8.27.0.3 rnd</a></div>
+<div class="toc_4"><a href="std_rand.html#_3847_rnd_1">8.27.0.4 rnd_1</a></div>
+<div class="toc_4"><a href="std_rand.html#_3854_set_rand">8.27.0.5 set_rand</a></div>
+<div class="toc_4"><a href="std_rand.html#_3860_get_rand">8.27.0.6 get_rand</a></div>
+<div class="toc_4"><a href="std_rand.html#_3866_chance">8.27.0.7 chance</a></div>
+<div class="toc_4"><a href="std_rand.html#_3873_roll">8.27.0.8 roll</a></div>
+<div class="toc_4"><a href="std_rand.html#_3880_sample">8.27.0.9 sample</a></div>
+</div>
+</div>
+</p>
+
+<p> 
+<a name="eurand"></a> </p>
+
+<!-- ..\include\std\rand.e -->
+
+<a name="_3826_rand"></a><a name="rand"></a><h4>8.27.0.1 rand</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function rand</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">maximum</font><font color="#880033">)</font>
+</pre>
+
+<p> renvoie une valeur enti&egrave;re al&eacute;atoire.</p>
+
+<!-- ..\include\std\rand.e -->
+
+<a name="_3827_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>maximum</tt>&nbsp;: un atome, la limite sup&eacute;rieure de la valeur renvoy&eacute;e.
+</li></ol>
+<!-- ..\include\std\rand.e -->
+
+<a name="_3828_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>atome</strong>, de 1 &agrave; <tt>maximum</tt>.</p>
+
+<!-- ..\include\std\rand.e -->
+
+<a name="_3829_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5><ul><li>La valeur minimale de <tt>maximum</tt> est 1.
+</li><li>La plus grande valeur pouvant &ecirc;tre renvoy&eacute;e est <tt>#FFFFFFFF</tt> (<tt>4_294_967_295</tt>)
+</li><li>Cette fonction s'applique &agrave; un atome ou &agrave; tous les &eacute;l&eacute;ments d'une s&eacute;quence.
+</li><li>Pour obtenir des r&eacute;sultats reproductibles, appelez d'abord <a href="std_rand.html#_3854_set_rand">set_rand</a> avec une valeur reproductible.
+</li></ul>
+<!-- ..\include\std\rand.e -->
+
+<a name="_3830_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">s = </font><font color="#0000FF">rand</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">10, 20, 30</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#FF0055">-- s might be: {5, 17, 23} or {9, 3, 12} etc. </font>
+</pre>
+
+<!-- ..\include\std\rand.e -->
+
+<a name="_3831_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_rand.html#_3854_set_rand">set_rand</a>, <a href="std_math.html#_3506_ceil">ceil</a></p>
+
+<p> 
+<a name="randomrand_range"></a><a name="range"></a> </p>
+
+<!-- ..\include\std\rand.e -->
+
+<a name="_3833_rand_range"></a><a name="rand_range"></a><h4>8.27.0.2 rand_range</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/rand.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">random</font>
+<font color="#0000FF">public function </font><font color="#330033">rand_range</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">lo, </font><font color="#0000FF">atom </font><font color="#330033">hi</font><font color="#880033">)</font>
+</pre>
+
+<p>   renvoie un entier al&eacute;atoire d'un intervalle donn&eacute;, limites incluses.</p>
+
+<!-- ..\include\std\rand.e -->
+
+<a name="_3834_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>lo</tt>&nbsp;: un atome, la limite inf&eacute;rieure de l'intervalle
+</li><li><tt>hi</tt>&nbsp;: un atome, la limite sup&eacute;rieure de l'intervalle.
+</li></ol>
+<!-- ..\include\std\rand.e -->
+
+<a name="_3835_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>atome</strong> tir&eacute; au hasard entre <tt>lo</tt> et <tt>hi</tt> inclus.</p>
+
+<!-- ..\include\std\rand.e -->
+
+<a name="_3836_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Cette fonction s'applique &agrave; un atome ou &agrave; tous les &eacute;l&eacute;ments d'une s&eacute;quence. Pour obtenir des r&eacute;sultats reproductibles, appelez d'abord <tt>set_rand</tt> avec une valeur reproductible.</p>
+
+<!-- ..\include\std\rand.e -->
+
+<a name="_3837_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">s = rand_range</font><font color="#880033">(</font><font color="#330033">18, 24</font><font color="#880033">)</font>
+<font color="#FF0055">-- s could be any of: 18, 19, 20, 21, 22, 23 or 24 </font>
+</pre>
+
+<!-- ..\include\std\rand.e -->
+
+<a name="_3838_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_rand.html#_3826_rand">rand</a>, <a href="std_rand.html#_3854_set_rand">set_rand</a>, <a href="std_rand.html#_3840_rnd">rnd</a></p>
+
+<p> 
+<a name="randomrnd"></a> </p>
+
+<!-- ..\include\std\rand.e -->
+
+<a name="_3840_rnd"></a><a name="rnd"></a><h4>8.27.0.3 rnd</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/rand.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">random</font>
+<font color="#0000FF">public function </font><font color="#330033">rnd</font><font color="#880033">()</font>
+</pre>
+
+<p>   renvoie un nombre &agrave; virgule flottante al&eacute;atoire de l'intervalle 0 &agrave; 1.</p>
+
+<!-- ..\include\std\rand.e -->
+
+<a name="_3841_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5>
+<p> Aucun.</p>
+
+<!-- ..\include\std\rand.e -->
+
+<a name="_3842_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>atome</strong> tir&eacute; au hasard entre 0.0 et 1.0 inclus.</p>
+
+<!-- ..\include\std\rand.e -->
+
+<a name="_3843_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Pour obtenir des r&eacute;sultats reproductibles, appelez d'abord <tt>set_rand</tt> avec une valeur reproductible.</p>
+
+<!-- ..\include\std\rand.e -->
+
+<a name="_3844_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">set_rand</font><font color="#880033">(</font><font color="#330033">1001</font><font color="#880033">)</font>
+<font color="#330033">s = rnd</font><font color="#880033">() </font>
+<font color="#FF0055">  -- s is 0.6277338201 </font>
+</pre>
+
+<!-- ..\include\std\rand.e -->
+
+<a name="_3845_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_rand.html#_3826_rand">rand</a>, <a href="std_rand.html#_3854_set_rand">set_rand</a>, <a href="std_rand.html#_3833_rand_range">rand_range</a></p>
+
+<p> 
+<a name="randomrnd_1"></a><a name="1"></a> </p>
+
+<!-- ..\include\std\rand.e -->
+
+<a name="_3847_rnd_1"></a><a name="rnd_1"></a><h4>8.27.0.4 rnd_1</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/rand.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">random</font>
+<font color="#0000FF">public function </font><font color="#330033">rnd_1</font><font color="#880033">()</font>
+</pre>
+
+<p>   renvoie un nombre &agrave; virgule flottante al&eacute;atoire &agrave; partir de 0 et inf&eacute;rieur &agrave; 1.</p>
+
+<!-- ..\include\std\rand.e -->
+
+<a name="_3848_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5>
+<p> Aucun.</p>
+
+<!-- ..\include\std\rand.e -->
+
+<a name="_3849_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Un <strong>atome</strong> tir&eacute; au hasard entre 0.0 et un nombre inf&eacute;rieur &agrave; 1.0</p>
+
+<!-- ..\include\std\rand.e -->
+
+<a name="_3850_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Pour obtenir des r&eacute;sultats reproductibles, appelez d'abord <tt>set_rand</tt> avec une valeur reproductible.</p>
+
+<!-- ..\include\std\rand.e -->
+
+<a name="_3851_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">set_rand</font><font color="#880033">(</font><font color="#330033">1001</font><font color="#880033">)</font>
+<font color="#330033">s = rnd_1</font><font color="#880033">() </font>
+<font color="#FF0055">  -- s is 0.6277338201 </font>
+</pre>
+
+<!-- ..\include\std\rand.e -->
+
+<a name="_3852_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_rand.html#_3826_rand">rand</a>, <a href="std_rand.html#_3854_set_rand">set_rand</a>, <a href="std_rand.html#_3833_rand_range">rand_range</a></p>
+
+<p> 
+<a name="randomset_rand"></a><a name="rand"></a> </p>
+
+<!-- ..\include\std\rand.e -->
+
+<a name="_3854_set_rand"></a><a name="set_rand"></a><h4>8.27.0.5 set_rand</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/rand.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">random</font>
+<font color="#0000FF">public procedure </font><font color="#330033">set_rand</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">seed</font><font color="#880033">)</font>
+</pre>
+
+<p>   r&eacute;initialise le g&eacute;n&eacute;rateur de nombres al&eacute;atoires.</p>
+
+<!-- ..\include\std\rand.e -->
+
+<a name="_3855_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>seed</tt>&nbsp;: un objet dont le g&eacute;n&eacute;rateur se sert pour s'initialiser. Ce peut &ecirc;tre un seul entier ou atome, une s&eacute;quence de deux entiers, une s&eacute;quence vide ou toute autre s&eacute;quence.
+</li></ol>
+<!-- ..\include\std\rand.e -->
+
+<a name="_3856_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5><ul><li>&Agrave; partir d'un <tt>seed</tt>, les valeurs renvoy&eacute;es par <tt>rand</tt> sont reproductibles, ce qui est utile pour des d&eacute;monstrations et des tests de charge. Normalement, les nombres de <tt>rand</tt> sont totalement impr&eacute;visibles et diff&eacute;rents &agrave; chaque ex&eacute;cution. Mais on peut vouloir r&eacute;p&eacute;ter la m&ecirc;me suite, pour d&eacute;boguer un programme ou reproduire une m&ecirc;me sortie (par exemple une image al&eacute;atoire) &agrave; la demande de l'utilisateur.
+</li><li>En interne, il y a en fait deux valeurs de d&eacute;part.<ul><li>Si <tt>set_rand</tt> est appel&eacute;e avec un seul entier ou atome, les deux valeurs internes en sont d&eacute;riv&eacute;es.
+</li><li>Si <tt>set_rand</tt> est appel&eacute;e avec une s&eacute;quence d'exactement deux entiers ou atomes, les valeurs internes prennent ces valeurs.
+</li><li>Si <tt>set_rand</tt> est appel&eacute;e avec une s&eacute;quence vide, les valeurs internes sont al&eacute;atoires et impr&eacute;visibles. C'est ainsi que l'on r&eacute;initialise le g&eacute;n&eacute;rateur.
+</li><li>Si <tt>set_rand</tt> est appel&eacute;e avec toute autre s&eacute;quence, les valeurs internes d&eacute;pendent de la longueur et de la valeur de hachage de la s&eacute;quence.
+</li></ul>
+</li><li>Sauf avec un <tt>seed</tt> vide, le g&eacute;n&eacute;rateur est plac&eacute; dans un &eacute;tat connu&nbsp;; les nombres suivants arrivent dans un ordre pr&eacute;visible, tout en paraissant al&eacute;atoires.
+</li></ul>
+<!-- ..\include\std\rand.e -->
+
+<a name="_3857_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">sequence </font><font color="#330033">s, t</font>
+<font color="#330033">s = </font><font color="#0000FF">repeat</font><font color="#880033">(</font><font color="#330033">0, 3</font><font color="#880033">) </font>
+<font color="#330033">t = s </font>
+ 
+<font color="#330033">set_rand</font><font color="#880033">(</font><font color="#330033">12345</font><font color="#880033">) </font>
+<font color="#330033">s</font><font color="#880033">[</font><font color="#330033">1</font><font color="#880033">] </font><font color="#330033">= </font><font color="#0000FF">rand</font><font color="#880033">(</font><font color="#330033">10</font><font color="#880033">) </font>
+<font color="#330033">s</font><font color="#880033">[</font><font color="#330033">2</font><font color="#880033">] </font><font color="#330033">= </font><font color="#0000FF">rand</font><font color="#880033">(</font><font color="#330033">100</font><font color="#880033">) </font>
+<font color="#330033">s</font><font color="#880033">[</font><font color="#330033">3</font><font color="#880033">] </font><font color="#330033">= </font><font color="#0000FF">rand</font><font color="#880033">(</font><font color="#330033">1000</font><font color="#880033">) </font>
+ 
+<font color="#330033">set_rand</font><font color="#880033">(</font><font color="#330033">12345</font><font color="#880033">)  </font><font color="#FF0055">-- same value for set_rand() </font>
+<font color="#330033">t</font><font color="#880033">[</font><font color="#330033">1</font><font color="#880033">] </font><font color="#330033">= </font><font color="#0000FF">rand</font><font color="#880033">(</font><font color="#330033">10</font><font color="#880033">)  </font><font color="#FF0055">-- same arguments to rand() as before </font>
+<font color="#330033">t</font><font color="#880033">[</font><font color="#330033">2</font><font color="#880033">] </font><font color="#330033">= </font><font color="#0000FF">rand</font><font color="#880033">(</font><font color="#330033">100</font><font color="#880033">) </font>
+<font color="#330033">t</font><font color="#880033">[</font><font color="#330033">3</font><font color="#880033">] </font><font color="#330033">= </font><font color="#0000FF">rand</font><font color="#880033">(</font><font color="#330033">1000</font><font color="#880033">) </font>
+<font color="#FF0055">-- at this point s and t will be identical </font>
+<font color="#330033">set_rand</font><font color="#880033">(</font><font color="#330033">""</font><font color="#880033">) </font><font color="#FF0055">-- Reset the generator to an unknown seed. </font>
+<font color="#330033">t</font><font color="#880033">[</font><font color="#330033">1</font><font color="#880033">] </font><font color="#330033">= </font><font color="#0000FF">rand</font><font color="#880033">(</font><font color="#330033">10</font><font color="#880033">)  </font><font color="#FF0055">-- Could be anything now, no way to predict it. </font>
+</pre>
+
+<!-- ..\include\std\rand.e -->
+
+<a name="_3858_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_rand.html#_3826_rand">rand</a></p>
+
+<p> 
+<a name="randomget_rand"></a><a name="rand"></a> </p>
+
+<!-- ..\include\std\rand.e -->
+
+<a name="_3860_get_rand"></a><a name="get_rand"></a><h4>8.27.0.6 get_rand</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/rand.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">random</font>
+<font color="#0000FF">public function </font><font color="#330033">get_rand</font><font color="#880033">()</font>
+</pre>
+
+<p>   donne les valeurs de d&eacute;part actuelles du g&eacute;n&eacute;rateur al&eacute;atoire.</p>
+
+<!-- ..\include\std\rand.e -->
+
+<a name="_3861_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> une s&eacute;quence de 2 &eacute;l&eacute;ments contenant les deux valeurs internes.</p>
+
+<!-- ..\include\std\rand.e -->
+
+<a name="_3862_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Permet de sauvegarder les valeurs actuelles pour revenir plus tard &agrave; un &eacute;tat connu.</p>
+
+<!-- ..\include\std\rand.e -->
+
+<a name="_3863_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">sequence </font><font color="#330033">seeds</font>
+<font color="#330033"> seeds = get_rand</font><font color="#880033">() </font>
+<font color="#330033"> some_func</font><font color="#880033">() </font><font color="#FF0055">-- Which might set the seeds to anything. </font>
+<font color="#330033"> set_rand</font><font color="#880033">(</font><font color="#330033">seeds</font><font color="#880033">) </font><font color="#FF0055">-- reset them back to whatever they were </font>
+<font color="#FF0055">                 -- before calling 'some_func()'. </font>
+</pre>
+
+<!-- ..\include\std\rand.e -->
+
+<a name="_3864_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_rand.html#_3854_set_rand">set_rand</a></p>
+
+<p> 
+<a name="randomchance"></a> </p>
+
+<!-- ..\include\std\rand.e -->
+
+<a name="_3866_chance"></a><a name="chance"></a><h4>8.27.0.7 chance</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/rand.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">random</font>
+<font color="#0000FF">public function </font><font color="#330033">chance</font><font color="#880033">(</font><font color="#0000FF">atom </font><font color="#330033">my_limit, </font><font color="#0000FF">atom </font><font color="#330033">top_limit = 100</font><font color="#880033">)</font>
+</pre>
+
+<p>   simule la probabilit&eacute; d'un r&eacute;sultat voulu.</p>
+
+<!-- ..\include\std\rand.e -->
+
+<a name="_3867_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>my_limit</tt>&nbsp;: un atome, la chance voulue que quelque chose se produise.
+</li><li><tt>top_limit</tt>&nbsp;: un atome, la chance maximale. 100 par d&eacute;faut.
+</li></ol>
+<!-- ..\include\std\rand.e -->
+
+<a name="_3868_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> un entier&nbsp;: 1 si l'&eacute;v&eacute;nement s'est produit, sinon 0.</p>
+
+<!-- ..\include\std\rand.e -->
+
+<a name="_3869_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Simule la chance que quelque chose se produise. Par exemple, pour une probabilit&eacute; de 25 fois sur 100, &eacute;crivez <tt>chance(25)</tt>&nbsp;; pour que quelque chose se produise (tr&egrave;s probablement) 345 fois sur 999, &eacute;crivez <tt>chance(345, 999)</tt>.</p>
+
+<!-- ..\include\std\rand.e -->
+
+<a name="_3870_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#FF0055">-- 65% of the days are sunny, so ...</font>
+<font color="#0000FF"> if </font><font color="#330033">chance</font><font color="#880033">(</font><font color="#330033">65</font><font color="#880033">) </font><font color="#0000FF">then </font>
+<font color="#0000FF">     puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"Today will be a sunny day"</font><font color="#880033">) </font>
+<font color="#0000FF"> elsif </font><font color="#330033">chance</font><font color="#880033">(</font><font color="#330033">40</font><font color="#880033">) </font><font color="#0000FF">then </font>
+<font color="#FF0055">     -- And 40% of non-sunny days it will rain. </font>
+<font color="#0000FF">     puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"It will rain today"</font><font color="#880033">) </font>
+<font color="#0000FF"> else </font>
+<font color="#0000FF">     puts</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"Today will be a overcast day"</font><font color="#880033">) </font>
+<font color="#0000FF"> end if </font>
+</pre>
+
+<!-- ..\include\std\rand.e -->
+
+<a name="_3871_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_rand.html#_3840_rnd">rnd</a>, <a href="std_rand.html#_3873_roll">roll</a></p>
+
+<p> 
+<a name="randomroll"></a> </p>
+
+<!-- ..\include\std\rand.e -->
+
+<a name="_3873_roll"></a><a name="roll"></a><h4>8.27.0.8 roll</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/rand.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">random</font>
+<font color="#0000FF">public function </font><font color="#330033">roll</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">desired, </font><font color="#0000FF">integer </font><font color="#330033">sides = 6</font><font color="#880033">)</font>
+</pre>
+
+<p>   simule la probabilit&eacute; d'un lancer de d&eacute;.</p>
+
+<!-- ..\include\std\rand.e -->
+
+<a name="_3874_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>desired</tt>&nbsp;: un objet, un ou plusieurs r&eacute;sultats voulus.
+</li><li><tt>sides</tt>&nbsp;: un entier, le nombre de faces du d&eacute;. 6 par d&eacute;faut.
+</li></ol>
+<!-- ..\include\std\rand.e -->
+
+<a name="_3875_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> un entier&nbsp;: 0 si aucun des r&eacute;sultats voulus n'est sorti, sinon le num&eacute;ro de la face.</p>
+
+<!-- ..\include\std\rand.e -->
+
+<a name="_3876_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Le nombre minimal de faces est deux&nbsp;; il n'y a pas de maximum.</p>
+
+<!-- ..\include\std\rand.e -->
+
+<a name="_3877_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">res = roll</font><font color="#880033">(</font><font color="#330033">1, 2</font><font color="#880033">)</font>
+<font color="#FF0055">      --&gt; Simulate a coin toss. </font>
+<font color="#330033">res = roll</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1,6</font><font color="#993333">}</font><font color="#880033">)  </font>
+<font color="#FF0055">      --&gt; Try for a 1 or a 6 from a standard die toss. </font>
+<font color="#330033">res = roll</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1,2,3,4</font><font color="#993333">}</font><font color="#330033">, 20</font><font color="#880033">)  </font>
+<font color="#FF0055">      --&gt; Looking for any number under 5 from a 20-sided die. </font>
+</pre>
+
+<!-- ..\include\std\rand.e -->
+
+<a name="_3878_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_rand.html#_3840_rnd">rnd</a>, <a href="std_rand.html#_3866_chance">chance</a></p>
+
+<p> 
+<a name="randomsample"></a> </p>
+
+<!-- ..\include\std\rand.e -->
+
+<a name="_3880_sample"></a><a name="sample"></a><h4>8.27.0.9 sample</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/rand.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">random</font>
+<font color="#0000FF">public function </font><font color="#330033">sample</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">population, </font><font color="#0000FF">integer </font><font color="#330033">sample_size, </font><font color="#0000FF">integer </font><font color="#330033">sampling_method = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   choisit un ensemble d'&eacute;chantillons al&eacute;atoires dans une population.</p>
+
+<!-- ..\include\std\rand.e -->
+
+<a name="_3881_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>population</tt>&nbsp;: une s&eacute;quence, l'ensemble d'o&ugrave; pr&eacute;lever les &eacute;chantillons.
+</li><li><tt>sample_size</tt>&nbsp;: un entier, le nombre d'&eacute;chantillons &agrave; pr&eacute;lever.
+</li><li><tt>sampling_method</tt>&nbsp;: un entier.<ol><li>Si &lt; 0, m&eacute;thode &laquo;&nbsp;avec remise&nbsp;&raquo;.
+</li><li>Si = 0, m&eacute;thode &laquo;&nbsp;sans remise&nbsp;&raquo;, un seul ensemble d'&eacute;chantillons est renvoy&eacute;.
+</li><li>Si &gt; 0, m&eacute;thode &laquo;&nbsp;sans remise&nbsp;&raquo;, et une s&eacute;quence contenant les &eacute;l&eacute;ments choisis et ceux qui ne le sont pas est renvoy&eacute;e.
+</li></ol>
+</li></ol>
+<!-- ..\include\std\rand.e -->
+
+<a name="_3882_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Une s&eacute;quence. Si <tt>sampling_method</tt> est inf&eacute;rieur ou &eacute;gal &agrave; 0, l'ensemble des &eacute;chantillons&nbsp;; sinon une s&eacute;quence de deux &eacute;l&eacute;ments&nbsp;: les &eacute;chantillons, puis le reste de la population (dans l'ordre d'origine).</p>
+
+<!-- ..\include\std\rand.e -->
+
+<a name="_3883_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Choisit un ensemble d'&eacute;chantillons al&eacute;atoires dans une population, &laquo;&nbsp;avec remise&nbsp;&raquo; ou &laquo;&nbsp;sans remise&nbsp;&raquo;. Avec remise, chaque &eacute;chantillon pr&eacute;lev&eacute; est rendu &agrave; la population et peut &ecirc;tre choisi de nouveau. Sans remise, il ne l'est pas&nbsp;; chaque &eacute;l&eacute;ment ne peut donc &ecirc;tre choisi qu'une fois.</p>
+<ul><li>Si <tt>sample_size</tt> est inf&eacute;rieur &agrave; <tt>1</tt> , un ensemble vide est renvoy&eacute;.
+</li><li>Sans remise, si <tt>sample_size</tt> est sup&eacute;rieur ou &eacute;gal &agrave; la taille de la population, toute la population est renvoy&eacute;e, dans un ordre al&eacute;atoire.
+</li><li>Avec remise, <tt>sample_size</tt> peut &ecirc;tre un entier positif quelconque&nbsp;; on peut donc obtenir plus d'&eacute;chantillons qu'il n'y a d'&eacute;l&eacute;ments dans la population, puisqu'ils peuvent &ecirc;tre choisis plusieurs fois.
+</li></ul>
+<!-- ..\include\std\rand.e -->
+
+<a name="_3884_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#FF0055">-- without replacement</font>
+
+<font color="#330033">set_rand</font><font color="#880033">(</font><font color="#330033">"example"</font><font color="#880033">) </font>
+<font color="#0000FF">printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"%s\n"</font><font color="#330033">, </font><font color="#993333">{ </font><font color="#330033">sample</font><font color="#0000FF">(</font><font color="#330033">"abcdefghijklmnopqrstuvwxyz"</font><font color="#330033">, 1</font><font color="#0000FF">)</font><font color="#993333">}</font><font color="#880033">)   </font>
+<font color="#FF0055">     --&gt; "t" </font>
+<font color="#0000FF">printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"%s\n"</font><font color="#330033">, </font><font color="#993333">{ </font><font color="#330033">sample</font><font color="#0000FF">(</font><font color="#330033">"abcdefghijklmnopqrstuvwxyz"</font><font color="#330033">, 5</font><font color="#0000FF">)</font><font color="#993333">}</font><font color="#880033">)   </font>
+<font color="#FF0055">     --&gt; "flukq" </font>
+<font color="#0000FF">printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"%s\n"</font><font color="#330033">, </font><font color="#993333">{ </font><font color="#330033">sample</font><font color="#0000FF">(</font><font color="#330033">"abcdefghijklmnopqrstuvwxyz"</font><font color="#330033">, -1</font><font color="#0000FF">)</font><font color="#993333">}</font><font color="#880033">)  </font>
+<font color="#FF0055">     --&gt; "" </font>
+<font color="#0000FF">printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"%s\n"</font><font color="#330033">, </font><font color="#993333">{ </font><font color="#330033">sample</font><font color="#0000FF">(</font><font color="#330033">"abcdefghijklmnopqrstuvwxyz"</font><font color="#330033">, 26</font><font color="#0000FF">)</font><font color="#993333">}</font><font color="#880033">)  </font>
+<font color="#FF0055">     --&gt; "kghrsxmjoeubaywlzftcpivqnd" </font>
+<font color="#0000FF">printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"%s\n"</font><font color="#330033">, </font><font color="#993333">{ </font><font color="#330033">sample</font><font color="#0000FF">(</font><font color="#330033">"abcdefghijklmnopqrstuvwxyz"</font><font color="#330033">, 25</font><font color="#0000FF">)</font><font color="#993333">}</font><font color="#880033">)  </font>
+<font color="#FF0055">    --&gt; "omntrqsbjguaikzywvxflpedc" </font>
+</pre>
+
+<!-- ..\include\std\rand.e -->
+
+<a name="_3885_example2"></a><a name="example2"></a><h5>Exemple 2&nbsp;:</h5>
+<pre class="examplecode"><font color="#FF0055">-- with replacement</font>
+
+<font color="#330033">set_rand</font><font color="#880033">(</font><font color="#330033">"example"</font><font color="#880033">) </font>
+<font color="#0000FF">printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"%s\n"</font><font color="#330033">, </font><font color="#993333">{ </font><font color="#330033">sample</font><font color="#0000FF">(</font><font color="#330033">"abcdefghijklmnopqrstuvwxyz"</font><font color="#330033">, 1, -1</font><font color="#0000FF">)</font><font color="#993333">}</font><font color="#880033">)   </font>
+<font color="#FF0055">     --&gt; "t" </font>
+<font color="#0000FF">printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"%s\n"</font><font color="#330033">, </font><font color="#993333">{ </font><font color="#330033">sample</font><font color="#0000FF">(</font><font color="#330033">"abcdefghijklmnopqrstuvwxyz"</font><font color="#330033">, 5, -1</font><font color="#0000FF">)</font><font color="#993333">}</font><font color="#880033">)   </font>
+<font color="#FF0055">     --&gt; "fzycn" </font>
+<font color="#0000FF">printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"%s\n"</font><font color="#330033">, </font><font color="#993333">{ </font><font color="#330033">sample</font><font color="#0000FF">(</font><font color="#330033">"abcdefghijklmnopqrstuvwxyz"</font><font color="#330033">, -1, -1</font><font color="#0000FF">)</font><font color="#993333">}</font><font color="#880033">)  </font>
+<font color="#FF0055">     --&gt; "" </font>
+<font color="#0000FF">printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"%s\n"</font><font color="#330033">, </font><font color="#993333">{ </font><font color="#330033">sample</font><font color="#0000FF">(</font><font color="#330033">"abcdefghijklmnopqrstuvwxyz"</font><font color="#330033">, 26, -1</font><font color="#0000FF">)</font><font color="#993333">}</font><font color="#880033">)  </font>
+<font color="#FF0055">     --&gt; "keeamenuvvfyelqapucerghgfa" </font>
+<font color="#0000FF">printf</font><font color="#880033">(</font><font color="#330033">1, </font><font color="#330033">"%s\n"</font><font color="#330033">, </font><font color="#993333">{ </font><font color="#330033">sample</font><font color="#0000FF">(</font><font color="#330033">"abcdefghijklmnopqrstuvwxyz"</font><font color="#330033">, 45, -1</font><font color="#0000FF">)</font><font color="#993333">}</font><font color="#880033">)  </font>
+<font color="#FF0055">    --&gt; "orwpsaxuwuyrbstqqwfkykujukuzkkuxvzvzniinnpnxm" </font>
+</pre>
+
+<!-- ..\include\std\rand.e -->
+
+<a name="_3886_example3"></a><a name="example3"></a><h5>Exemple 3&nbsp;:</h5>
+<pre class="examplecode"><font color="#FF0055">-- Deal 4 hands of 5 cards from a standard deck of cards.</font>
+<font color="#0000FF">sequence </font><font color="#330033">theDeck </font>
+<font color="#0000FF">sequence </font><font color="#330033">hands = </font><font color="#880033">{} </font>
+<font color="#0000FF">sequence </font><font color="#330033">rt </font>
+<font color="#0000FF">function </font><font color="#330033">new_deck</font><font color="#880033">(</font><font color="#0000FF">integer </font><font color="#330033">suits = 4, </font><font color="#0000FF">integer </font><font color="#330033">cards_per_suit = 13, </font><font color="#0000FF">integer </font><font color="#330033">wilds = 0</font><font color="#880033">) </font>
+<font color="#0000FF">	sequence </font><font color="#330033">nd = </font><font color="#880033">{} </font>
+<font color="#0000FF">	for </font><font color="#330033">i = 1 </font><font color="#0000FF">to </font><font color="#330033">suits </font><font color="#0000FF">do </font>
+<font color="#0000FF">		for </font><font color="#330033">j = 1 </font><font color="#0000FF">to </font><font color="#330033">cards_per_suit </font><font color="#0000FF">do </font>
+<font color="#330033">			nd = </font><font color="#0000FF">append</font><font color="#880033">(</font><font color="#330033">nd, </font><font color="#993333">{</font><font color="#330033">i,j</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#0000FF">		end for </font>
+<font color="#0000FF">	end for </font>
+<font color="#0000FF"> for </font><font color="#330033">i = 1 </font><font color="#0000FF">to </font><font color="#330033">wilds </font><font color="#0000FF">do </font>
+<font color="#330033">     nd = </font><font color="#0000FF">append</font><font color="#880033">(</font><font color="#330033">nd, </font><font color="#993333">{</font><font color="#330033">suits+1 , i</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#0000FF"> end for </font>
+<font color="#0000FF">	return </font><font color="#330033">nd </font>
+<font color="#0000FF">end function </font>
+
+<font color="#330033">theDeck = new_deck</font><font color="#880033">(</font><font color="#330033">4, 13, 2</font><font color="#880033">) </font><font color="#FF0055">-- Build the initial deck of cards </font>
+<font color="#0000FF">for </font><font color="#330033">i = 1 </font><font color="#0000FF">to </font><font color="#330033">4 </font><font color="#0000FF">do </font>
+<font color="#FF0055"> -- Pick out 5 cards and also return the remaining cards. </font>
+<font color="#330033">	rt = sample</font><font color="#880033">(</font><font color="#330033">theDeck, 5, 1</font><font color="#880033">) </font>
+<font color="#330033">	theDeck = rt</font><font color="#880033">[</font><font color="#330033">2</font><font color="#880033">] </font><font color="#FF0055">-- replace the 'deck' with the remaining cards. </font>
+<font color="#330033">	hands = </font><font color="#0000FF">append</font><font color="#880033">(</font><font color="#330033">hands, rt</font><font color="#993333">[</font><font color="#330033">1</font><font color="#993333">]</font><font color="#880033">) </font>
+<font color="#0000FF">end for </font>
+
+</pre>
+
+<p> 
+<!-- ..\include\std\stats.e -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_mathcons.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Haut</a></td>
+									<td><a href="std_stats.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Outils fournis</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_mathcons.html">8.26 Constantes math&eacute;matiques</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="apiref.html">8 R&eacute;f&eacute;rence de l'API</a>
+									</td>
+									<td width="20%">
+										<a href="std_stats.html">8.28 Statistiques</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notes de version</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

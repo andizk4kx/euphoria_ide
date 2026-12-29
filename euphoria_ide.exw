@@ -1,0 +1,31 @@
+-- euphoria_ide.exw
+-- Startdatei der Euphoria IDE (Windows, 64 Bit).
+-- Aufruf: euiw euphoria_ide.exw [Datei ...]
+
+include windows_api.e
+include editor.e
+include color_settings.e
+include session.e
+include main_window.e
+
+constant
+	ICON_RESOURCE_NAME = "ICONA",   -- Name in ide.rc
+	ICON_FILE_NAME = "ide.ico"
+
+procedure start_ide()
+	-- command_line() liefert: Interpreter, Programm, danach die Argumente.
+	sequence arguments = command_line()
+	sequence program_folder = get_program_folder()
+	initialize_windows_ui()
+	use_program_icon(ICON_RESOURCE_NAME, program_folder & '\\' & ICON_FILE_NAME)
+	load_scintilla(program_folder)
+	load_settings(program_folder)
+
+	sequence files_to_open = {}
+	for index = 3 to length(arguments) do
+		files_to_open = append(files_to_open, ansi_to_utf8(arguments[index]))
+	end for
+	run_main_window(load_session(program_folder), files_to_open)
+end procedure
+
+start_ide()

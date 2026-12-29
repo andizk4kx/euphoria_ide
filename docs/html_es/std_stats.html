@@ -1,0 +1,1205 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="es">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria: el manual</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			b&uacute;squeda por nombre de <b>rutina</b> o de <b>constante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_rand.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Arriba</a></td>
+									<td><a href="std_eds.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Contenido</a></td>
+									<td><a href="key_index.html">&Iacute;ndice</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Herramientas incluidas</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_rand.html">8.27 N&uacute;meros aleatorios</a>
+									</td>
+									<td width="20%">
+										Arriba: <a href="apiref.html">8 Referencia de la API</a>
+									</td>
+									<td width="20%">
+										<a href="std_eds.html">8.29 Base de datos de Euphoria (EDS)</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notas de la versi&oacute;n</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3888_statistics"></a><a name="statistics"></a><h2>8.28 Estad&iacute;stica</h2>
+<p> <div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="std_stats.html#_3888_statistics">8.28 Estad&iacute;stica</a></div>
+<div class="toc_3"><a href="std_stats.html#_3889_routines">8.28.1 Rutinas</a></div>
+<div class="toc_4"><a href="std_stats.html#_3891_small">8.28.1.1 small</a></div>
+<div class="toc_4"><a href="std_stats.html#_3897_largest">8.28.1.2 largest</a></div>
+<div class="toc_4"><a href="std_stats.html#_3904_smallest">8.28.1.3 smallest</a></div>
+<div class="toc_4"><a href="std_stats.html#_3911_range">8.28.1.4 range</a></div>
+<div class="toc_4"><a href="std_stats.html#_3918_st_fullpop">8.28.1.5 ST_FULLPOP</a></div>
+<div class="toc_4"><a href="std_stats.html#_3920_st_sample">8.28.1.6 ST_SAMPLE</a></div>
+<div class="toc_4"><a href="std_stats.html#_3922_st_allnum">8.28.1.7 ST_ALLNUM</a></div>
+<div class="toc_4"><a href="std_stats.html#_3924_st_ignstr">8.28.1.8 ST_IGNSTR</a></div>
+<div class="toc_4"><a href="std_stats.html#_3926_st_zerostr">8.28.1.9 ST_ZEROSTR</a></div>
+<div class="toc_4"><a href="std_stats.html#_3928_stdev">8.28.1.10 stdev</a></div>
+<div class="toc_4"><a href="std_stats.html#_3935_avedev">8.28.1.11 avedev</a></div>
+<div class="toc_4"><a href="std_stats.html#_3942_sum">8.28.1.12 sum</a></div>
+<div class="toc_4"><a href="std_stats.html#_3949_count">8.28.1.13 count</a></div>
+<div class="toc_4"><a href="std_stats.html#_3956_average">8.28.1.14 average</a></div>
+<div class="toc_4"><a href="std_stats.html#_3963_geomean">8.28.1.15 geomean</a></div>
+<div class="toc_4"><a href="std_stats.html#_3970_harmean">8.28.1.16 harmean</a></div>
+<div class="toc_4"><a href="std_stats.html#_3977_movavg">8.28.1.17 movavg</a></div>
+<div class="toc_4"><a href="std_stats.html#_3984_emovavg">8.28.1.18 emovavg</a></div>
+<div class="toc_4"><a href="std_stats.html#_3991_median">8.28.1.19 median</a></div>
+<div class="toc_4"><a href="std_stats.html#_3998_raw_frequency">8.28.1.20 raw_frequency</a></div>
+<div class="toc_4"><a href="std_stats.html#_4004_mode">8.28.1.21 mode</a></div>
+<div class="toc_4"><a href="std_stats.html#_4011_central_moment">8.28.1.22 central_moment</a></div>
+<div class="toc_4"><a href="std_stats.html#_4018_sum_central_moments">8.28.1.23 sum_central_moments</a></div>
+<div class="toc_4"><a href="std_stats.html#_4025_skewness">8.28.1.24 skewness</a></div>
+<div class="toc_4"><a href="std_stats.html#_4032_kurtosis">8.28.1.25 kurtosis</a></div>
+</div>
+</div>
+</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3889_routines"></a><a name="routines"></a><h3>8.28.1 Rutinas</h3>
+<p> 
+<a name="statssmall"></a> </p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3891_small"></a><a name="small"></a><h4>8.28.1.1 small</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/stats.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">stats</font>
+<font color="#0000FF">public function </font><font color="#330033">small</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">data_set, </font><font color="#0000FF">integer </font><font color="#330033">ordinal_idx</font><font color="#880033">)</font>
+</pre>
+
+<p>   determina el k-&eacute;simo valor m&aacute;s peque&ntilde;o del conjunto de n&uacute;meros indicado.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3892_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>data_set</tt>: la lista de valores de la que se elige.
+</li><li><tt>ordinal_idx</tt>: el &iacute;ndice relativo del valor m&aacute;s peque&ntilde;o deseado.
+</li></ol>
+<!-- ..\include\std\stats.e -->
+
+<a name="_3893_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Una <strong>secuencia</strong>, <tt>{The k-th smallest value, its index in the set}</tt>.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3894_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> <tt>small</tt> devuelve un valor seg&uacute;n su tama&ntilde;o respecto a los dem&aacute;s elementos de la secuencia. Si <tt>index</tt> es 1, se devuelve el menor. Use <tt>index = length(data_set)</tt> para obtener el mayor.</p>
+
+<p> Si <tt>ordinal_idx</tt> es menor que uno o mayor que la longitud de <tt>data_set</tt>, se devuelve una secuencia vac&iacute;a.</p>
+
+<p> Los valores no tienen que estar en ning&uacute;n orden concreto. Pueden ser cualquier objeto de Euphoria.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3895_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">small</font><font color="#880033">( </font><font color="#993333">{</font><font color="#330033">4,5,6,8,5,4,3,</font><font color="#330033">"text"</font><font color="#993333">}</font><font color="#330033">, 3 </font><font color="#880033">)</font>
+<font color="#FF0055">--&gt; Ans: {4,1} (The 3rd smallest value) </font>
+<font color="#330033">small</font><font color="#880033">( </font><font color="#993333">{</font><font color="#330033">4,5,6,8,5,4,3,</font><font color="#330033">"text"</font><font color="#993333">}</font><font color="#330033">, 1 </font><font color="#880033">)  </font>
+<font color="#FF0055">--&gt; Ans: {3,7} (The 1st smallest value) </font>
+<font color="#330033">small</font><font color="#880033">( </font><font color="#993333">{</font><font color="#330033">4,5,6,8,5,4,3,</font><font color="#330033">"text"</font><font color="#993333">}</font><font color="#330033">, 7 </font><font color="#880033">)  </font>
+<font color="#FF0055">--&gt; Ans: {8,4} (The 7th smallest value) </font>
+<font color="#330033">small</font><font color="#880033">( </font><font color="#993333">{</font><font color="#330033">"def"</font><font color="#330033">, </font><font color="#330033">"qwe"</font><font color="#330033">, </font><font color="#330033">"abc"</font><font color="#330033">, </font><font color="#330033">"try"</font><font color="#993333">}</font><font color="#330033">, 2 </font><font color="#880033">)  </font>
+<font color="#FF0055">--&gt; Ans: {"def", 1} (The 2nd smallest value) </font>
+<font color="#330033">small</font><font color="#880033">( </font><font color="#993333">{</font><font color="#330033">1,2,3,4</font><font color="#993333">}</font><font color="#330033">, -1</font><font color="#880033">)  </font>
+<font color="#FF0055">--&gt; Ans: {} -- no-value </font>
+<font color="#330033">small</font><font color="#880033">( </font><font color="#993333">{</font><font color="#330033">1,2,3,4</font><font color="#993333">}</font><font color="#330033">, 10</font><font color="#880033">)  </font>
+<font color="#FF0055">--&gt; Ans: {} -- no-value </font>
+</pre>
+
+<p> 
+<a name="statslargest"></a> </p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3897_largest"></a><a name="largest"></a><h4>8.28.1.2 largest</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/stats.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">stats</font>
+<font color="#0000FF">public function </font><font color="#330033">largest</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">data_set</font><font color="#880033">)</font>
+</pre>
+
+<p>   devuelve el mayor de los datos que son &aacute;tomos.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3898_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>data_set</tt>: una lista de 1 o m&aacute;s n&uacute;meros de los que se quiere el mayor.
+</li></ol>
+<!-- ..\include\std\stats.e -->
+
+<a name="_3899_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>objeto</strong>, que puede ser: </p>
+<ul><li>un &aacute;tomo (el valor mayor) si hay al menos un &aacute;tomo en el conjunto<br />
+
+</li><li><tt>{} </tt>si <em>no hay</em> un valor mayor.
+</li></ul>
+<!-- ..\include\std\stats.e -->
+
+<a name="_3900_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Los elementos de <tt>data_set</tt> que no son &aacute;tomos se ignoran.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3901_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">largest</font><font color="#880033">( </font><font color="#993333">{</font><font color="#330033">7,2,8,5,6,6,4,8,6,6,3,3,4,1,8,</font><font color="#330033">"text"</font><font color="#993333">} </font><font color="#880033">) </font><font color="#FF0055">-- Ans: 8</font>
+<font color="#330033">largest</font><font color="#880033">( </font><font color="#993333">{</font><font color="#330033">"just"</font><font color="#330033">,</font><font color="#330033">"text"</font><font color="#993333">} </font><font color="#880033">) </font><font color="#FF0055">-- Ans: {} </font>
+</pre>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3902_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_stats.html#_3911_range">range</a></p>
+
+<p> 
+<a name="statssmallest"></a> </p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3904_smallest"></a><a name="smallest"></a><h4>8.28.1.3 smallest</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/stats.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">stats</font>
+<font color="#0000FF">public function </font><font color="#330033">smallest</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">data_set</font><font color="#880033">)</font>
+</pre>
+
+<p>   devuelve el menor de los datos.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3905_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>data_set</tt>: una lista de 1 o m&aacute;s n&uacute;meros de los que se quiere el menor. <strong>Nota:</strong> solo se tienen en cuenta los &aacute;tomos; las subsecuencias se ignoran.
+</li></ol>
+<!-- ..\include\std\stats.e -->
+
+<a name="_3906_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>objeto</strong>, que puede ser: </p>
+<ul><li>un &aacute;tomo (el valor menor) si hay al menos un &aacute;tomo en el conjunto<br />
+
+</li><li><tt>{} </tt>si <em>no hay</em> un valor mayor.
+</li></ul>
+<!-- ..\include\std\stats.e -->
+
+<a name="_3907_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Los elementos de <tt>data_set</tt> que no son &aacute;tomos se ignoran.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3908_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">? smallest</font><font color="#880033">( </font><font color="#993333">{</font><font color="#330033">7,2,8,5,6,6,4,8,6,6,3,3,4,1,8,</font><font color="#330033">"text"</font><font color="#993333">} </font><font color="#880033">) </font><font color="#FF0055">-- Ans: 1</font>
+<font color="#330033">? smallest</font><font color="#880033">( </font><font color="#993333">{</font><font color="#330033">"just"</font><font color="#330033">,</font><font color="#330033">"text"</font><font color="#993333">} </font><font color="#880033">) </font><font color="#FF0055">-- Ans: {} </font>
+</pre>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3909_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_stats.html#_3911_range">range</a></p>
+
+<p> 
+<a name="statsrange"></a> </p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3911_range"></a><a name="range"></a><h4>8.28.1.4 range</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/stats.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">stats</font>
+<font color="#0000FF">public function </font><font color="#330033">range</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">data_set</font><font color="#880033">)</font>
+</pre>
+
+<p>   determina varias estad&iacute;sticas de <em>rango</em> del conjunto de datos.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3912_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>data_set</tt>: una lista de 1 o m&aacute;s n&uacute;meros de los que se quieren los datos de rango.
+</li></ol>
+<!-- ..\include\std\stats.e -->
+
+<a name="_3913_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Una <strong>secuencia</strong>, vac&iacute;a si no hay &aacute;tomos; si no, de la forma <tt>{Lowest, Highest, Range, Mid-range}</tt> ,</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3914_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Las secuencias contenidas en <tt>data_set</tt> se ignoran.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3915_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">? range</font><font color="#880033">( </font><font color="#993333">{</font><font color="#330033">7,2,8,5,6,6,4,8,6,16,3,3,4,1,8,</font><font color="#330033">"text"</font><font color="#993333">} </font><font color="#880033">) </font><font color="#FF0055">-- Ans: {1, 16, 15, 8.5}</font>
+</pre>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3916_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_stats.html#_3904_smallest">smallest</a> <a href="std_stats.html#_3897_largest">largest</a></p>
+
+<p> Enums que influyen en los resultados de algunas de estas funciones.</p>
+
+<p> 
+<a name="statsst_fullpop"></a><a name="fullpop"></a> </p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3918_st_fullpop"></a><a name="st_fullpop"></a><h4>8.28.1.5 ST_FULLPOP</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/stats.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">stats</font>
+<font color="#0000FF">public enum </font><font color="#330033">ST_FULLPOP</font>
+</pre>
+
+<p>   Los datos indicados son la poblaci&oacute;n completa.</p>
+
+<p> 
+<a name="statsst_sample"></a><a name="sample"></a> </p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3920_st_sample"></a><a name="st_sample"></a><h4>8.28.1.6 ST_SAMPLE</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/stats.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">stats</font>
+<font color="#0000FF">public enum </font><font color="#330033">ST_SAMPLE</font>
+</pre>
+
+<p>  Los datos indicados son solo una muestra aleatoria de la poblaci&oacute;n.</p>
+
+<p> 
+<a name="statsst_allnum"></a><a name="allnum"></a> </p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3922_st_allnum"></a><a name="st_allnum"></a><h4>8.28.1.7 ST_ALLNUM</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/stats.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">stats</font>
+<font color="#0000FF">public enum </font><font color="#330033">ST_ALLNUM</font>
+</pre>
+
+<p>   Los datos indicados constan solo de &aacute;tomos.</p>
+
+<p> 
+<a name="statsst_ignstr"></a><a name="ignstr"></a> </p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3924_st_ignstr"></a><a name="st_ignstr"></a><h4>8.28.1.8 ST_IGNSTR</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/stats.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">stats</font>
+<font color="#0000FF">public enum </font><font color="#330033">ST_IGNSTR</font>
+</pre>
+
+<p>   Las subsecuencias (como las cadenas) de los datos indicados se ignoran.</p>
+
+<p> 
+<a name="statsst_zerostr"></a><a name="zerostr"></a> </p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3926_st_zerostr"></a><a name="st_zerostr"></a><h4>8.28.1.9 ST_ZEROSTR</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/stats.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">stats</font>
+<font color="#0000FF">public enum </font><font color="#330033">ST_ZEROSTR</font>
+</pre>
+
+<p>   Las subsecuencias (como las cadenas) de los datos indicados se cuentan como cero.</p>
+
+<p> 
+<a name="statsstdev"></a> </p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3928_stdev"></a><a name="stdev"></a><h4>8.28.1.10 stdev</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/stats.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">stats</font>
+<font color="#0000FF">public function </font><font color="#330033">stdev</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">data_set, </font><font color="#0000FF">object </font><font color="#330033">subseq_opt = ST_ALLNUM,</font>
+<font color="#0000FF">        integer </font><font color="#330033">population_type = ST_SAMPLE</font><font color="#880033">)</font>
+</pre>
+
+<p>   devuelve la desviaci&oacute;n t&iacute;pica basada en la poblaci&oacute;n.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3929_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>data_set</tt>: una lista de 1 o m&aacute;s n&uacute;meros de los que se quiere la desviaci&oacute;n t&iacute;pica estimada.
+</li><li><tt>subseq_opt</tt>: un objeto. Con <tt>ST_ALLNUM</tt> (por defecto) se supone que <tt>data_set</tt> no contiene subsecuencias; si no, indica c&oacute;mo tratarlas. V&eacute;anse los comentarios.
+</li><li><tt>population_type</tt>: un entero. Con <tt>ST_SAMPLE</tt> (por defecto) se supone que <tt>data_set</tt> es una muestra aleatoria de la poblaci&oacute;n. <tt>ST_FULLPOP</tt> significa que <tt>data_set</tt> es la poblaci&oacute;n completa.
+</li></ol>
+<!-- ..\include\std\stats.e -->
+
+<a name="_3930_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>&aacute;tomo</strong>, la desviaci&oacute;n t&iacute;pica estimada. Una <strong>secuencia</strong> vac&iacute;a significa que no hay datos &uacute;tiles para el c&aacute;lculo.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3931_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> <tt>stdev</tt> mide cu&aacute;nto se apartan los valores de la media.</p>
+
+<p> Los n&uacute;meros de <tt>data_set</tt> pueden ser la poblaci&oacute;n completa o solo un subconjunto aleatorio; se indica con el par&aacute;metro <tt>population_type</tt>. Por defecto, <tt>data_set</tt> representa una muestra y no la poblaci&oacute;n completa. En ese caso, el resultado es una desviaci&oacute;n t&iacute;pica <em>estimada</em>.</p>
+
+<p> Si los datos pueden contener subsecuencias, como cadenas, hay que dec&iacute;rselo a la funci&oacute;n; si no, supone que cada valor de <tt>data_set</tt> es un n&uacute;mero y falla si no es as&iacute;. Puede ignorarlas o contarlas como cero. Para ignorarlas use <tt>ST_IGNSTR</tt> como valor de <tt>subseq_opt</tt>; si no, <tt>ST_ZEROSTR</tt>. Pero si sabe que <tt>data_set</tt> solo contiene n&uacute;meros, use el valor por defecto de <tt>subseq_opt</tt>, <tt>ST_ALLNUM</tt>.</p>
+
+<p> <strong>Nota</strong>: es m&aacute;s r&aacute;pido si los datos solo contienen n&uacute;meros.</p>
+
+<p> La ecuaci&oacute;n de la desviaci&oacute;n t&iacute;pica es: 
+<pre>stdev(X) ==&gt; SQRT(SUM(SQ(X{1..N} - MEAN)) / (N))
+</pre>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3932_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">? stdev</font><font color="#880033">( </font><font color="#993333">{</font><font color="#330033">4,5,6,7,5,4,3,7</font><font color="#993333">} </font><font color="#880033">)                             </font><font color="#FF0055">-- Ans: 1.457737974</font>
+<font color="#330033">? stdev</font><font color="#880033">( </font><font color="#993333">{</font><font color="#330033">4,5,6,7,5,4,3,7</font><font color="#993333">} </font><font color="#330033">,, ST_FULLPOP</font><font color="#880033">)                </font><font color="#FF0055">-- Ans: 1.363589014 </font>
+<font color="#330033">? stdev</font><font color="#880033">( </font><font color="#993333">{</font><font color="#330033">4,5,6,7,5,4,3,</font><font color="#330033">"text"</font><font color="#993333">} </font><font color="#330033">, ST_IGNSTR</font><font color="#880033">)             </font><font color="#FF0055">-- Ans: 1.345185418 </font>
+<font color="#330033">? stdev</font><font color="#880033">( </font><font color="#993333">{</font><font color="#330033">4,5,6,7,5,4,3,</font><font color="#330033">"text"</font><font color="#993333">}</font><font color="#330033">, ST_IGNSTR, ST_FULLPOP </font><font color="#880033">) </font><font color="#FF0055">-- Ans: 1.245399698 </font>
+<font color="#330033">? stdev</font><font color="#880033">( </font><font color="#993333">{</font><font color="#330033">4,5,6,7,5,4,3,</font><font color="#330033">"text"</font><font color="#993333">} </font><font color="#330033">, 0</font><font color="#880033">)                     </font><font color="#FF0055">-- Ans: 2.121320344 </font>
+<font color="#330033">? stdev</font><font color="#880033">( </font><font color="#993333">{</font><font color="#330033">4,5,6,7,5,4,3,</font><font color="#330033">"text"</font><font color="#993333">}</font><font color="#330033">, 0, ST_FULLPOP </font><font color="#880033">)         </font><font color="#FF0055">-- Ans: 1.984313483 </font>
+</pre>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3933_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_stats.html#_3956_average">average</a>, <a href="std_stats.html#_3935_avedev">avedev</a></p>
+
+<p> 
+<a name="statsavedev"></a> </p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3935_avedev"></a><a name="avedev"></a><h4>8.28.1.11 avedev</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/stats.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">stats</font>
+<font color="#0000FF">public function </font><font color="#330033">avedev</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">data_set, </font><font color="#0000FF">object </font><font color="#330033">subseq_opt = ST_ALLNUM,</font>
+<font color="#0000FF">        integer </font><font color="#330033">population_type = ST_SAMPLE</font><font color="#880033">)</font>
+</pre>
+
+<p>   devuelve el promedio de las desviaciones absolutas de los datos respecto a su media.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3936_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>data_set</tt>: una lista de 1 o m&aacute;s n&uacute;meros de los que se quiere la media de las desviaciones absolutas.
+</li><li><tt>subseq_opt</tt>: un objeto. Con <tt>ST_ALLNUM</tt> (por defecto) se supone que <tt>data_set</tt> no contiene subsecuencias; si no, indica c&oacute;mo tratarlas. V&eacute;anse los comentarios.
+</li><li><tt>population_type</tt>: un entero. Con <tt>ST_SAMPLE</tt> (por defecto) se supone que <tt>data_set</tt> es una muestra aleatoria de la poblaci&oacute;n. <tt>ST_FULLPOP</tt> significa que <tt>data_set</tt> es la poblaci&oacute;n completa.
+</li></ol>
+<!-- ..\include\std\stats.e -->
+
+<a name="_3937_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>&aacute;tomo</strong> , la desviaci&oacute;n respecto a la media.<br />
+Una <strong>secuencia</strong> vac&iacute;a significa que no hay datos &uacute;tiles para el c&aacute;lculo.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3938_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> <tt>avedev</tt> mide la variabilidad de un conjunto de datos. Sus propiedades estad&iacute;sticas son menos favorables que las de la desviaci&oacute;n t&iacute;pica, por lo que se usa menos.</p>
+
+<p> Los n&uacute;meros de <tt>data_set</tt> pueden ser la poblaci&oacute;n completa o solo un subconjunto aleatorio; se indica con el par&aacute;metro <tt>population_type</tt>. Por defecto, <tt>data_set</tt> representa una muestra y no la poblaci&oacute;n completa. En ese caso, el resultado es una desviaci&oacute;n <em>estimada</em>.</p>
+
+<p> Si los datos pueden contener subsecuencias, como cadenas, hay que dec&iacute;rselo a la funci&oacute;n; si no, supone que cada valor de <tt>data_set</tt> es un n&uacute;mero y falla si no es as&iacute;. Puede ignorarlas o contarlas como cero. Para ignorarlas use <tt>ST_IGNSTR</tt> como valor de <tt>subseq_opt</tt>; si no, <tt>ST_ZEROSTR</tt>. Pero si sabe que <tt>data_set</tt> solo contiene n&uacute;meros, use el valor por defecto de <tt>subseq_opt</tt>, <tt>ST_ALLNUM</tt>.</p>
+
+<p> <strong>Nota</strong>: es m&aacute;s r&aacute;pido si los datos solo contienen n&uacute;meros.</p>
+
+<p> La ecuaci&oacute;n de la desviaci&oacute;n absoluta media es: 
+<pre>avedev(X) ==&gt; SUM( ABS(X{1..N} - MEAN(X)) ) / N
+</pre>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3939_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">? avedev</font><font color="#880033">( </font><font color="#993333">{</font><font color="#330033">7,2,8,5,6,6,4,8,6,6,3,3,4,1,8,7</font><font color="#993333">} </font><font color="#880033">)</font>
+<font color="#FF0055">   --&gt; Ans: 1.966666667 </font>
+<font color="#330033">? avedev</font><font color="#880033">( </font><font color="#993333">{</font><font color="#330033">7,2,8,5,6,6,4,8,6,6,3,3,4,1,8,7</font><font color="#993333">}</font><font color="#330033">,, ST_FULLPOP </font><font color="#880033">)  </font>
+<font color="#FF0055">   --&gt; Ans: 1.84375 </font>
+<font color="#330033">? avedev</font><font color="#880033">( </font><font color="#993333">{</font><font color="#330033">7,2,8,5,6,6,4,8,6,6,3,3,4,1,8,</font><font color="#330033">"text"</font><font color="#993333">}</font><font color="#330033">, ST_IGNSTR  </font><font color="#880033">)  </font>
+<font color="#FF0055">   --&gt; Ans: 1.99047619 </font>
+<font color="#330033">? avedev</font><font color="#880033">( </font><font color="#993333">{</font><font color="#330033">7,2,8,5,6,6,4,8,6,6,3,3,4,1,8,</font><font color="#330033">"text"</font><font color="#993333">}</font><font color="#330033">, ST_IGNSTR,ST_FULLPOP </font><font color="#880033">)  </font>
+<font color="#FF0055">   --&gt; Ans: 1.857777778 </font>
+<font color="#330033">? avedev</font><font color="#880033">( </font><font color="#993333">{</font><font color="#330033">7,2,8,5,6,6,4,8,6,6,3,3,4,1,8,</font><font color="#330033">"text"</font><font color="#993333">}</font><font color="#330033">, 0 </font><font color="#880033">)  </font>
+<font color="#FF0055">    --&gt; Ans: 2.225 </font>
+<font color="#330033">? avedev</font><font color="#880033">( </font><font color="#993333">{</font><font color="#330033">7,2,8,5,6,6,4,8,6,6,3,3,4,1,8,</font><font color="#330033">"text"</font><font color="#993333">}</font><font color="#330033">, 0, ST_FULLPOP </font><font color="#880033">)  </font>
+<font color="#FF0055">   --&gt; Ans: 2.0859375 </font>
+</pre>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3940_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_stats.html#_3956_average">average</a>, <a href="std_stats.html#_3928_stdev">stdev</a></p>
+
+<p> 
+<a name="statssum"></a> </p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3942_sum"></a><a name="sum"></a><h4>8.28.1.12 sum</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/stats.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">stats</font>
+<font color="#0000FF">public function </font><font color="#330033">sum</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">data_set, </font><font color="#0000FF">object </font><font color="#330033">subseq_opt = ST_ALLNUM</font><font color="#880033">)</font>
+</pre>
+
+<p>   devuelve la suma de todos los &aacute;tomos de un objeto.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3943_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>data_set</tt>: un &aacute;tomo o una lista de n&uacute;meros que se suman.
+</li><li><tt>subseq_opt</tt>: un objeto. Con <tt>ST_ALLNUM</tt> (por defecto) se supone que <tt>data_set</tt> no contiene subsecuencias; si no, indica c&oacute;mo tratarlas. V&eacute;anse los comentarios.
+</li></ol>
+<!-- ..\include\std\stats.e -->
+
+<a name="_3944_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>&aacute;tomo</strong>, la suma del conjunto.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3945_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> <tt>sum</tt> se usa como medida de la magnitud de una secuencia de valores positivos.</p>
+
+<p> Si los datos pueden contener subsecuencias, como cadenas, hay que dec&iacute;rselo a la funci&oacute;n; si no, supone que cada valor de <tt>data_set</tt> es un n&uacute;mero y falla si no es as&iacute;. Puede ignorarlas o contarlas como cero. Para ignorarlas use <tt>ST_IGNSTR</tt> como valor de <tt>subseq_opt</tt>; si no, <tt>ST_ZEROSTR</tt>. Pero si sabe que <tt>data_set</tt> solo contiene n&uacute;meros, use el valor por defecto de <tt>subseq_opt</tt>, <tt>ST_ALLNUM</tt>.</p>
+
+<p> <strong>Nota</strong>: es m&aacute;s r&aacute;pido si los datos solo contienen n&uacute;meros.</p>
+
+<p> La ecuaci&oacute;n es:</p>
+
+<p> 
+<pre>sum(X) ==&gt; SUM( X{1..N} )
+</pre>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3946_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">? sum</font><font color="#880033">( </font><font color="#993333">{</font><font color="#330033">7,2,8.5,6,6,-4.8,6,6,3.341,-8,</font><font color="#330033">"text"</font><font color="#993333">}</font><font color="#330033">, 0 </font><font color="#880033">) </font><font color="#FF0055">-- Ans: 32.041</font>
+</pre>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3947_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_stats.html#_3956_average">average</a></p>
+
+<p> 
+<a name="statscount"></a> </p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3949_count"></a><a name="count"></a><h4>8.28.1.13 count</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/stats.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">stats</font>
+<font color="#0000FF">public function </font><font color="#330033">count</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">data_set, </font><font color="#0000FF">object </font><font color="#330033">subseq_opt = ST_ALLNUM</font><font color="#880033">)</font>
+</pre>
+
+<p>   devuelve el n&uacute;mero de &aacute;tomos de un objeto.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3950_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>data_set</tt>: un &aacute;tomo o una lista.
+</li><li><tt>subseq_opt</tt>: un objeto. Con <tt>ST_ALLNUM</tt> (por defecto) se supone que <tt>data_set</tt> no contiene subsecuencias; si no, indica c&oacute;mo tratarlas. V&eacute;anse los comentarios.
+</li></ol>
+<!-- ..\include\std\stats.e -->
+
+<a name="_3951_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Devuelve la cantidad de n&uacute;meros de <tt>data_set</tt></p>
+
+<p> Si los datos pueden contener subsecuencias, como cadenas, hay que dec&iacute;rselo a la funci&oacute;n; si no, supone que cada valor de <tt>data_set</tt> es un n&uacute;mero y falla si no es as&iacute;. Puede ignorarlas o contarlas como cero. Para ignorarlas use <tt>ST_IGNSTR</tt> como valor de <tt>subseq_opt</tt>; si no, <tt>ST_ZEROSTR</tt>. Pero si sabe que <tt>data_set</tt> solo contiene n&uacute;meros, use el valor por defecto de <tt>subseq_opt</tt>, <tt>ST_ALLNUM</tt>.</p>
+
+<p> <strong>Nota</strong>: es m&aacute;s r&aacute;pido si los datos solo contienen n&uacute;meros.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3952_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>entero</strong>, el n&uacute;mero de &aacute;tomos del conjunto. Si <tt>data_set</tt> es un &aacute;tomo, se devuelve 1.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3953_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">? count</font><font color="#880033">( </font><font color="#993333">{</font><font color="#330033">7,2,8.5,6,6,-4.8,6,6,3.341,-8,</font><font color="#330033">"text"</font><font color="#993333">} </font><font color="#880033">) </font><font color="#FF0055">-- Ans: 10</font>
+<font color="#330033">? count</font><font color="#880033">( </font><font color="#993333">{</font><font color="#330033">"cat"</font><font color="#330033">, </font><font color="#330033">"dog"</font><font color="#330033">, </font><font color="#330033">"lamb"</font><font color="#330033">, </font><font color="#330033">"cow"</font><font color="#330033">, </font><font color="#330033">"rabbit"</font><font color="#993333">} </font><font color="#880033">) </font><font color="#FF0055">-- Ans: 0 (no atoms) </font>
+<font color="#330033">? count</font><font color="#880033">( </font><font color="#330033">5 </font><font color="#880033">) </font><font color="#FF0055">-- Ans: 1 </font>
+</pre>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3954_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_stats.html#_3956_average">average</a>, <a href="std_stats.html#_3942_sum">sum</a></p>
+
+<p> 
+<a name="statsaverage"></a> </p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3956_average"></a><a name="average"></a><h4>8.28.1.14 average</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/stats.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">stats</font>
+<font color="#0000FF">public function </font><font color="#330033">average</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">data_set, </font><font color="#0000FF">object </font><font color="#330033">subseq_opt = ST_ALLNUM</font><font color="#880033">)</font>
+</pre>
+
+<p>   devuelve el promedio (media) de los datos.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3957_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>data_set</tt>: una lista de 1 o m&aacute;s n&uacute;meros de los que se quiere la media.
+</li><li><tt>subseq_opt</tt>: un objeto. Con <tt>ST_ALLNUM</tt> (por defecto) se supone que <tt>data_set</tt> no contiene subsecuencias; si no, indica c&oacute;mo tratarlas. V&eacute;anse los comentarios.
+</li></ol>
+<!-- ..\include\std\stats.e -->
+
+<a name="_3958_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>objeto</strong>: </p>
+<ul><li><tt>{}</tt> (la secuencia vac&iacute;a) si no hay &aacute;tomos en el conjunto.
+</li><li>un &aacute;tomo (la media) si hay uno o m&aacute;s &aacute;tomos en el conjunto.
+</li></ul>
+<!-- ..\include\std\stats.e -->
+
+<a name="_3959_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> <tt>average</tt> es el valor probable te&oacute;rico de un elemento elegido al azar del conjunto.</p>
+
+<p> La ecuaci&oacute;n del promedio es:</p>
+
+<p> 
+<pre>average(X) ==&gt; SUM( X{1..N} ) / N
+</pre>
+
+<p> Si los datos pueden contener subsecuencias, como cadenas, hay que dec&iacute;rselo a la funci&oacute;n; si no, supone que cada valor de <tt>data_set</tt> es un n&uacute;mero y falla si no es as&iacute;. Puede ignorarlas o contarlas como cero. Para ignorarlas use <tt>ST_IGNSTR</tt> como valor de <tt>subseq_opt</tt>; si no, <tt>ST_ZEROSTR</tt>. Pero si sabe que <tt>data_set</tt> solo contiene n&uacute;meros, use el valor por defecto de <tt>subseq_opt</tt>, <tt>ST_ALLNUM</tt>.</p>
+
+<p> <strong>Nota</strong>: es m&aacute;s r&aacute;pido si los datos solo contienen n&uacute;meros.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3960_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">? average</font><font color="#880033">( </font><font color="#993333">{</font><font color="#330033">7,2,8,5,6,6,4,8,6,6,3,3,4,1,8,</font><font color="#330033">"text"</font><font color="#993333">}</font><font color="#330033">, ST_IGNSTR </font><font color="#880033">) </font><font color="#FF0055">-- Ans: 5.13333333</font>
+</pre>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3961_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_stats.html#_3963_geomean">geomean</a>, <a href="std_stats.html#_3970_harmean">harmean</a>, <a href="std_stats.html#_3977_movavg">movavg</a>, <a href="std_stats.html#_3984_emovavg">emovavg</a></p>
+
+<p> 
+<a name="statsgeomean"></a> </p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3963_geomean"></a><a name="geomean"></a><h4>8.28.1.15 geomean</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/stats.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">stats</font>
+<font color="#0000FF">public function </font><font color="#330033">geomean</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">data_set, </font><font color="#0000FF">object </font><font color="#330033">subseq_opt = ST_ALLNUM</font><font color="#880033">)</font>
+</pre>
+
+<p>   devuelve la media geom&eacute;trica de los &aacute;tomos de una secuencia.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3964_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>data_set</tt>: los valores cuya media geom&eacute;trica se calcula.
+</li><li><tt>subseq_opt</tt>: un objeto. Con <tt>ST_ALLNUM</tt> (por defecto) se supone que <tt>data_set</tt> no contiene subsecuencias; si no, indica c&oacute;mo tratarlas. V&eacute;anse los comentarios.
+</li></ol>
+<!-- ..\include\std\stats.e -->
+
+<a name="_3965_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>&aacute;tomo</strong>, la media geom&eacute;trica de los &aacute;tomos de <tt>data_set</tt>. Si no hay ning&uacute;n &aacute;tomo, se devuelve 1.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3966_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> La media geom&eacute;trica de <tt>N</tt> &aacute;tomos es la ra&iacute;z n-&eacute;sima de su producto. Los signos se ignoran.</p>
+
+<p> Es &uacute;til para calcular tasas medias de crecimiento.</p>
+
+<p> Si los datos pueden contener subsecuencias, como cadenas, hay que dec&iacute;rselo a la funci&oacute;n; si no, supone que cada valor de <tt>data_set</tt> es un n&uacute;mero y falla si no es as&iacute;. Puede ignorarlas o contarlas como cero. Para ignorarlas use <tt>ST_IGNSTR</tt> como valor de <tt>subseq_opt</tt>; si no, <tt>ST_ZEROSTR</tt>. Pero si sabe que <tt>data_set</tt> solo contiene n&uacute;meros, use el valor por defecto de <tt>subseq_opt</tt>, <tt>ST_ALLNUM</tt>.</p>
+
+<p> <strong>Nota</strong>: es m&aacute;s r&aacute;pido si los datos solo contienen n&uacute;meros.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3967_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">? geomean</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">3, </font><font color="#330033">"abc"</font><font color="#330033">, -2, 6</font><font color="#993333">}</font><font color="#330033">, ST_IGNSTR</font><font color="#880033">) </font><font color="#FF0055">-- prints out power(36,1/3) = 3,30192724889462669</font>
+<font color="#330033">? geomean</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">1,2,3,4,5,6,7,8,9,10</font><font color="#993333">}</font><font color="#880033">) </font><font color="#FF0055">-- = 4.528728688 </font>
+</pre>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3968_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_stats.html#_3956_average">average</a></p>
+
+<p> 
+<a name="statsharmean"></a> </p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3970_harmean"></a><a name="harmean"></a><h4>8.28.1.16 harmean</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/stats.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">stats</font>
+<font color="#0000FF">public function </font><font color="#330033">harmean</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">data_set, </font><font color="#0000FF">object </font><font color="#330033">subseq_opt = ST_ALLNUM</font><font color="#880033">)</font>
+</pre>
+
+<p>   devuelve la media arm&oacute;nica de los &aacute;tomos de una secuencia.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3971_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>data_set</tt>: los valores cuya media arm&oacute;nica se calcula.
+</li><li><tt>subseq_opt</tt>: un objeto. Con <tt>ST_ALLNUM</tt> (por defecto) se supone que <tt>data_set</tt> no contiene subsecuencias; si no, indica c&oacute;mo tratarlas. V&eacute;anse los comentarios.
+</li></ol>
+<!-- ..\include\std\stats.e -->
+
+<a name="_3972_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>&aacute;tomo</strong>, la media arm&oacute;nica de los &aacute;tomos de <tt>data_set</tt>.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3973_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> La media arm&oacute;nica es la inversa del promedio de los inversos.</p>
+
+<p> Es &uacute;til en ingenier&iacute;a para calcular capacidades y resistencias equivalentes.</p>
+
+<p> Si los datos pueden contener subsecuencias, como cadenas, hay que dec&iacute;rselo a la funci&oacute;n; si no, supone que cada valor de <tt>data_set</tt> es un n&uacute;mero y falla si no es as&iacute;. Puede ignorarlas o contarlas como cero. Para ignorarlas use <tt>ST_IGNSTR</tt> como valor de <tt>subseq_opt</tt>; si no, <tt>ST_ZEROSTR</tt>. Pero si sabe que <tt>data_set</tt> solo contiene n&uacute;meros, use el valor por defecto de <tt>subseq_opt</tt>, <tt>ST_ALLNUM</tt>.</p>
+
+<p> <strong>Nota</strong>: es m&aacute;s r&aacute;pido si los datos solo contienen n&uacute;meros.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3974_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">? harmean</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">3, </font><font color="#330033">"abc"</font><font color="#330033">, -2, 6</font><font color="#993333">}</font><font color="#330033">, ST_IGNSTR</font><font color="#880033">) </font><font color="#FF0055">-- =  0.</font>
+<font color="#330033">? harmean</font><font color="#880033">(</font><font color="#993333">{</font><font color="#0000FF">{</font><font color="#330033">2, 3, 4</font><font color="#0000FF">}</font><font color="#993333">) </font><font color="#FF0055">-- 3 / (1/2 + 1/3 + 1/4) = 2.769230769 </font>
+</pre>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3975_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_stats.html#_3956_average">average</a></p>
+
+<p> 
+<a name="statsmovavg"></a> </p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3977_movavg"></a><a name="movavg"></a><h4>8.28.1.17 movavg</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/stats.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">stats</font>
+<font color="#0000FF">public function </font><font color="#330033">movavg</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">data_set, </font><font color="#0000FF">object </font><font color="#330033">period_delta</font><font color="#880033">)</font>
+</pre>
+
+<p>   devuelve el promedio (media) de los datos en periodos que se solapan. Puede ser una media m&oacute;vil simple o ponderada.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3978_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>data_set</tt>: una lista de 1 o m&aacute;s n&uacute;meros de los que se quiere una media m&oacute;vil.
+</li><li><tt>period_delta</tt>: un objeto, que puede ser</ol>
+</li><ul><li>un entero, el tama&ntilde;o del periodo, o
+</li><li>una lista de pesos que se aplican a las posiciones respectivas del periodo.
+</li></ul>
+<!-- ..\include\std\stats.e -->
+
+<a name="_3979_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Una <strong>secuencia</strong>: los promedios pedidos, o <tt>{}</tt> si la secuencia de datos est&aacute; vac&iacute;a o el periodo es menor que uno.</p>
+
+<p> Si se indic&oacute; una lista de pesos, el resultado es una media ponderada; si no, una media simple.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3980_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Una media m&oacute;vil sirve para suavizar un conjunto de datos a lo largo de un periodo.<br />
+Por ejemplo, con un periodo de 5: </p>
+<ol><li>el primer elemento devuelto es el promedio de los cinco primeros datos <tt>[1..5]</tt>,
+</li><li>el segundo es el promedio de los cinco datos siguientes <tt>[2..6]</tt>, <br />
+y as&iacute; sucesivamente <br />
+hasta el &uacute;ltimo valor, que es el promedio de los 5 &uacute;ltimos datos <tt>[$-4 .. $]</tt>.
+</li></ol>
+<p>Si <tt>period_delta</tt> es un &aacute;tomo, se redondea hacia abajo y da la anchura del promedio. Si es una secuencia, la anchura es su longitud. Si no hay datos suficientes, se insertan ceros.</p>
+
+<p> Solo se tienen en cuenta los &aacute;tomos; las subsecuencias se ignoran.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3981_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">? movavg</font><font color="#880033">( </font><font color="#993333">{</font><font color="#330033">7,2,8,5,6,6,4,8,6,6,3,3,4,1,8</font><font color="#993333">}</font><font color="#330033">, 10 </font><font color="#880033">)</font>
+<font color="#FF0055"> -- Ans: {5.8, 5.4, 5.5, 5.1, 4.7, 4.9} </font>
+<font color="#330033">? movavg</font><font color="#880033">( </font><font color="#993333">{</font><font color="#330033">7,2,8,5,6</font><font color="#993333">}</font><font color="#330033">, 2 </font><font color="#880033">)  </font>
+<font color="#FF0055"> -- Ans: {4.5, 5, 6.5, 5.5} </font>
+<font color="#330033">? movavg</font><font color="#880033">( </font><font color="#993333">{</font><font color="#330033">7,2,8,5,6</font><font color="#993333">}</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">0.5, 1.5</font><font color="#993333">} </font><font color="#880033">)  </font>
+<font color="#FF0055"> -- Ans: {3.25, 6.5, 5.75, 5.75} </font>
+</pre>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3982_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_stats.html#_3956_average">average</a></p>
+
+<p> 
+<a name="statsemovavg"></a> </p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3984_emovavg"></a><a name="emovavg"></a><h4>8.28.1.18 emovavg</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/stats.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">stats</font>
+<font color="#0000FF">public function </font><font color="#330033">emovavg</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">data_set, </font><font color="#0000FF">atom </font><font color="#330033">smoothing_factor</font><font color="#880033">)</font>
+</pre>
+
+<p>   devuelve la media m&oacute;vil exponencial de un conjunto de datos.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3985_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>data_set</tt>: una lista de 1 o m&aacute;s n&uacute;meros de los que se quiere una media m&oacute;vil.
+</li><li><tt>smoothing_factor</tt>: un &aacute;tomo, el factor de suavizado, normalmente entre 0 y 1.
+</li></ol>
+<!-- ..\include\std\stats.e -->
+
+<a name="_3986_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Una <strong>secuencia</strong> con los promedios pedidos, o <tt>{}</tt> si <tt>data_set</tt> est&aacute; vac&iacute;o o el periodo es menor que uno.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3987_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Una media m&oacute;vil sirve para suavizar un conjunto de datos a lo largo de un periodo.</p>
+
+<p> La f&oacute;rmula usada es:<br />
+<div style="margin-left:2em"> <tt>Y<sub>i</sub> = Y<sub>i-1</sub> + F * (X<sub>i</sub> - Y<sub>i-1</sub>)</tt></p>
+</div>
+<p> Solo se tienen en cuenta los &aacute;tomos; cualquier subsecuencia se ignora.</p>
+
+<p> El factor de suavizado controla c&oacute;mo se suavizan los datos. 0 lo suaviza todo a 0 y 1 significa que no se suaviza nada.</p>
+
+<p> Un valor de <tt>smoothing_factor</tt> fuera del intervalo <tt>0.0..1.0</tt> hace que <tt>smoothing_factor</tt> tome el valor del factor peri&oacute;dico <tt>(2/(N+1))</tt>.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3988_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">? emovavg</font><font color="#880033">( </font><font color="#993333">{</font><font color="#330033">7,2,8,5,6</font><font color="#993333">}</font><font color="#330033">, 0.75 </font><font color="#880033">)</font>
+<font color="#FF0055"> -- Ans: {6.65,3.1625,6.790625,5.44765625,5.861914063} </font>
+<font color="#330033">? emovavg</font><font color="#880033">( </font><font color="#993333">{</font><font color="#330033">7,2,8,5,6</font><font color="#993333">}</font><font color="#330033">, 0.25 </font><font color="#880033">)  </font>
+<font color="#FF0055"> -- Ans: {5.95,4.9625,5.721875,5.54140625,5.656054687} </font>
+<font color="#330033">? emovavg</font><font color="#880033">( </font><font color="#993333">{</font><font color="#330033">7,2,8,5,6</font><font color="#993333">}</font><font color="#330033">, -1 </font><font color="#880033">)  </font>
+<font color="#FF0055"> -- Ans: {6.066666667,4.711111111,5.807407407,5.538271605,5.69218107} </font>
+</pre>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3989_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_stats.html#_3956_average">average</a></p>
+
+<p> 
+<a name="statsmedian"></a> </p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3991_median"></a><a name="median"></a><h4>8.28.1.19 median</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/stats.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">stats</font>
+<font color="#0000FF">public function </font><font color="#330033">median</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">data_set, </font><font color="#0000FF">object </font><font color="#330033">subseq_opt = ST_ALLNUM</font><font color="#880033">)</font>
+</pre>
+
+<p>   devuelve el punto medio de los datos.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3992_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>data_set</tt>: una lista de 1 o m&aacute;s n&uacute;meros de los que se quiere la mediana.
+</li><li><tt>subseq_opt</tt>: un objeto. Con <tt>ST_ALLNUM</tt> (por defecto) se supone que <tt>data_set</tt> no contiene subsecuencias; si no, indica c&oacute;mo tratarlas. V&eacute;anse los comentarios.
+</li></ol>
+<!-- ..\include\std\stats.e -->
+
+<a name="_3993_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>objeto</strong>: <tt>{}</tt> si el conjunto est&aacute; vac&iacute;o; si no, un <strong>&aacute;tomo</strong> (la mediana).</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3994_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> <tt>median</tt> es el elemento que tiene la mitad de los elementos por debajo y la otra mitad por encima.</p>
+
+<p> Se tienen en cuenta todos los elementos; las secuencias se cuentan como cero.</p>
+
+<p> La ecuaci&oacute;n del promedio es:</p>
+
+<p> 
+<pre>median(X) ==&gt; sort(X)[N/2]
+</pre>
+
+<p> Si los datos pueden contener subsecuencias, como cadenas, hay que dec&iacute;rselo a la funci&oacute;n; si no, supone que cada valor de <tt>data_set</tt> es un n&uacute;mero y falla si no es as&iacute;. Puede ignorarlas o contarlas como cero. Para ignorarlas use <tt>ST_IGNSTR</tt> como valor de <tt>subseq_opt</tt>; si no, <tt>ST_ZEROSTR</tt>. Pero si sabe que <tt>data_set</tt> solo contiene n&uacute;meros, use el valor por defecto de <tt>subseq_opt</tt>, <tt>ST_ALLNUM</tt>.</p>
+
+<p> <strong>Nota</strong>: es m&aacute;s r&aacute;pido si los datos solo contienen n&uacute;meros.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3995_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">? median</font><font color="#880033">( </font><font color="#993333">{</font><font color="#330033">7,2,8,5,6,6,4,8,6,6,3,3,4,1,8,4</font><font color="#993333">} </font><font color="#880033">) </font><font color="#FF0055">-- Ans: 5</font>
+</pre>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3996_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_stats.html#_3956_average">average</a>, <a href="std_stats.html#_3963_geomean">geomean</a>, <a href="std_stats.html#_3970_harmean">harmean</a>, <a href="std_stats.html#_3977_movavg">movavg</a>, <a href="std_stats.html#_3984_emovavg">emovavg</a></p>
+
+<p> 
+<a name="statsraw_frequency"></a><a name="frequency"></a> </p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3998_raw_frequency"></a><a name="raw_frequency"></a><h4>8.28.1.20 raw_frequency</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/stats.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">stats</font>
+<font color="#0000FF">public function </font><font color="#330033">raw_frequency</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">data_set, </font><font color="#0000FF">object </font><font color="#330033">subseq_opt = ST_ALLNUM</font><font color="#880033">)</font>
+</pre>
+
+<p>   devuelve la frecuencia de cada elemento distinto del conjunto de datos.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_3999_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>data_set</tt>: una lista de 1 o m&aacute;s n&uacute;meros de los que se quieren las frecuencias.
+</li><li><tt>subseq_opt</tt>: un objeto. Con <tt>ST_ALLNUM</tt> (por defecto) se supone que <tt>data_set</tt> no contiene subsecuencias; si no, indica c&oacute;mo tratarlas. V&eacute;anse los comentarios.
+</li></ol>
+<!-- ..\include\std\stats.e -->
+
+<a name="_4000_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Una <strong>secuencia</strong> con cero o m&aacute;s subsecuencias de 2 elementos: el primero es la frecuencia y el segundo, el dato contado. El orden es descendente: las frecuencias m&aacute;s altas est&aacute;n al principio de la lista.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_4001_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Si los datos pueden contener subsecuencias, como cadenas, hay que dec&iacute;rselo a la funci&oacute;n; si no, supone que cada valor de <tt>data_set</tt> es un n&uacute;mero y falla si no es as&iacute;. Puede ignorarlas o contarlas como cero. Para ignorarlas use <tt>ST_IGNSTR</tt> como valor de <tt>subseq_opt</tt>; si no, <tt>ST_ZEROSTR</tt>. Pero si sabe que <tt>data_set</tt> solo contiene n&uacute;meros, use el valor por defecto de <tt>subseq_opt</tt>, <tt>ST_ALLNUM</tt>.</p>
+
+<p> <strong>Nota</strong>: es m&aacute;s r&aacute;pido si los datos solo contienen n&uacute;meros.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_4002_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">? raw_frequency</font><font color="#880033">(</font><font color="#330033">"the cat is the hatter"</font><font color="#880033">)</font>
+</pre>
+
+<p> Devuelve 
+<pre>{
+{5,116},
+{4,32},
+{3,104},
+{3,101},
+{2,97},
+{1,115},
+{1,114},
+{1,105},
+{1,99}
+}
+</pre>
+
+<p> 
+<a name="statsmode"></a> </p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_4004_mode"></a><a name="mode"></a><h4>8.28.1.21 mode</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/stats.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">stats</font>
+<font color="#0000FF">public function </font><font color="#330033">mode</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">data_set, </font><font color="#0000FF">object </font><font color="#330033">subseq_opt = ST_ALLNUM</font><font color="#880033">)</font>
+</pre>
+
+<p>   devuelve el dato o los datos m&aacute;s frecuentes del conjunto.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_4005_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>data_set</tt>: una lista de 1 o m&aacute;s n&uacute;meros de los que se quiere la moda.
+</li><li><tt>subseq_opt</tt>: un objeto. Con <tt>ST_ALLNUM</tt> (por defecto) se supone que <tt>data_set</tt> no contiene subsecuencias; si no, indica c&oacute;mo tratarlas. V&eacute;anse los comentarios.
+</li></ol>
+<!-- ..\include\std\stats.e -->
+
+<a name="_4006_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Una <strong>secuencia</strong>, la lista de los valores modales del conjunto.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_4007_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> <tt>mode</tt> puede devolver m&aacute;s de un elemento cuando varios tienen la misma frecuencia m&aacute;xima.</p>
+
+<p> Si los datos pueden contener subsecuencias, como cadenas, hay que dec&iacute;rselo a la funci&oacute;n; si no, supone que cada valor de <tt>data_set</tt> es un n&uacute;mero y falla si no es as&iacute;. Puede ignorarlas o contarlas como cero. Para ignorarlas use <tt>ST_IGNSTR</tt> como valor de <tt>subseq_opt</tt>; si no, <tt>ST_ZEROSTR</tt>. Pero si sabe que <tt>data_set</tt> solo contiene n&uacute;meros, use el valor por defecto de <tt>subseq_opt</tt>, <tt>ST_ALLNUM</tt>.</p>
+
+<p> <strong>Nota</strong>: es m&aacute;s r&aacute;pido si los datos solo contienen n&uacute;meros.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_4008_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">mode</font><font color="#880033">( </font><font color="#993333">{</font><font color="#330033">7,2,8,5,6,6,4,8,6,6,3,3,4,1,8,4</font><font color="#993333">} </font><font color="#880033">) </font><font color="#FF0055">-- Ans: {6}</font>
+<font color="#330033">mode</font><font color="#880033">( </font><font color="#993333">{</font><font color="#330033">8,2,8,5,6,6,4,8,6,6,3,3,4,1,8,4</font><font color="#993333">} </font><font color="#880033">) </font><font color="#FF0055">-- Ans: {8,6} </font>
+</pre>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_4009_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_stats.html#_3956_average">average</a>, <a href="std_stats.html#_3963_geomean">geomean</a>, <a href="std_stats.html#_3970_harmean">harmean</a>, <a href="std_stats.html#_3977_movavg">movavg</a>, <a href="std_stats.html#_3984_emovavg">emovavg</a></p>
+
+<p> 
+<a name="statscentral_moment"></a><a name="moment"></a> </p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_4011_central_moment"></a><a name="central_moment"></a><h4>8.28.1.22 central_moment</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/stats.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">stats</font>
+<font color="#0000FF">public function </font><font color="#330033">central_moment</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">data_set, </font><font color="#0000FF">object </font><font color="#330033">datum, </font><font color="#0000FF">integer </font><font color="#330033">order_mag = 1,</font>
+<font color="#0000FF">        object </font><font color="#330033">subseq_opt = ST_ALLNUM</font><font color="#880033">)</font>
+</pre>
+
+<p>   devuelve la distancia entre un valor dado y la media, con un orden dado. Sirve para medir la <em>forma</em> de un conjunto de datos.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_4012_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>data_set</tt>: una lista de 1 o m&aacute;s n&uacute;meros cuya media se usa.
+</li><li><tt>datum</tt>: un valor o una lista de valores de los que se quieren los momentos centrales.
+</li><li><tt>order_mag</tt>: un entero, el orden deseado. Normalmente de 1 a 4, pero puede ser cualquiera.
+</li><li><tt>subseq_opt</tt>: un objeto. Con <tt>ST_ALLNUM</tt> (por defecto) se supone que <tt>data_set</tt> no contiene subsecuencias; si no, indica c&oacute;mo tratarlas. V&eacute;anse los comentarios.
+</li></ol>
+<!-- ..\include\std\stats.e -->
+
+<a name="_4013_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>objeto</strong> del mismo tipo que <tt>datum</tt>, los momentos centrales calculados.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_4014_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Para cada elemento de <tt>datum</tt>, su momento central se calcula as&iacute;: 
+<pre>CM = power( ITEM - AVG, MAGNITUDE)
+</pre>
+
+<p> Si los datos pueden contener subsecuencias, como cadenas, hay que dec&iacute;rselo a la funci&oacute;n; si no, supone que cada valor de <tt>data_set</tt> es un n&uacute;mero y falla si no es as&iacute;. Puede ignorarlas o contarlas como cero. Para ignorarlas use <tt>ST_IGNSTR</tt> como valor de <tt>subseq_opt</tt>; si no, <tt>ST_ZEROSTR</tt>. Pero si sabe que <tt>data_set</tt> solo contiene n&uacute;meros, use el valor por defecto de <tt>subseq_opt</tt>, <tt>ST_ALLNUM</tt>.</p>
+
+<p> <strong>Nota</strong>: es m&aacute;s r&aacute;pido si los datos solo contienen n&uacute;meros.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_4015_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">central_moment</font><font color="#880033">(</font><font color="#330033">"the cat is the hatter"</font><font color="#330033">, </font><font color="#330033">"the"</font><font color="#330033">,1</font><font color="#880033">) </font><font color="#FF0055">--&gt; {23.14285714, 11.14285714, 8.142857143}</font>
+<font color="#330033">central_moment</font><font color="#880033">(</font><font color="#330033">"the cat is the hatter"</font><font color="#330033">, </font><font color="#330033">'t'</font><font color="#330033">,2</font><font color="#880033">) </font><font color="#FF0055">--&gt;   535.5918367                           </font>
+<font color="#330033">central_moment</font><font color="#880033">(</font><font color="#330033">"the cat is the hatter"</font><font color="#330033">, </font><font color="#330033">'t'</font><font color="#330033">,3</font><font color="#880033">) </font><font color="#FF0055">--&gt;   12395.12536                           </font>
+</pre>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_4016_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_stats.html#_3956_average">average</a></p>
+
+<p> 
+<a name="statssum_central_moments"></a><a name="central_moments"></a> </p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_4018_sum_central_moments"></a><a name="sum_central_moments"></a><h4>8.28.1.23 sum_central_moments</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/stats.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">stats</font>
+<font color="#0000FF">public function </font><font color="#330033">sum_central_moments</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">data_set, </font><font color="#0000FF">integer </font><font color="#330033">order_mag = 1,</font>
+<font color="#0000FF">        object </font><font color="#330033">subseq_opt = ST_ALLNUM</font><font color="#880033">)</font>
+</pre>
+
+<p>   devuelve la suma de los momentos centrales de cada elemento de un conjunto de datos.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_4019_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>data_set</tt>: una lista de 1 o m&aacute;s n&uacute;meros cuya media se usa.
+</li><li><tt>order_mag</tt>: un entero, el orden deseado. Normalmente de 1 a 4, pero puede ser cualquiera.
+</li><li><tt>subseq_opt</tt>: un objeto. Con <tt>ST_ALLNUM</tt> (por defecto) se supone que <tt>data_set</tt> no contiene subsecuencias; si no, indica c&oacute;mo tratarlas. V&eacute;anse los comentarios.
+</li></ol>
+<!-- ..\include\std\stats.e -->
+
+<a name="_4020_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>&aacute;tomo</strong>, el total de los momentos centrales calculados para cada elemento de <tt>data_set</tt>.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_4021_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> Si los datos pueden contener subsecuencias, como cadenas, hay que dec&iacute;rselo a la funci&oacute;n; si no, supone que cada valor de <tt>data_set</tt> es un n&uacute;mero y falla si no es as&iacute;. Puede ignorarlas o contarlas como cero. Para ignorarlas use <tt>ST_IGNSTR</tt> como valor de <tt>subseq_opt</tt>; si no, <tt>ST_ZEROSTR</tt>. Pero si sabe que <tt>data_set</tt> solo contiene n&uacute;meros, use el valor por defecto de <tt>subseq_opt</tt>, <tt>ST_ALLNUM</tt>.</p>
+
+<p> <strong>Nota</strong>: es m&aacute;s r&aacute;pido si los datos solo contienen n&uacute;meros.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_4022_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">sum_central_moments</font><font color="#880033">(</font><font color="#330033">"the cat is the hatter"</font><font color="#330033">, 1</font><font color="#880033">) </font><font color="#FF0055">--&gt; -8.526512829e-14</font>
+<font color="#330033">sum_central_moments</font><font color="#880033">(</font><font color="#330033">"the cat is the hatter"</font><font color="#330033">, 2</font><font color="#880033">) </font><font color="#FF0055">--&gt; 19220.57143      </font>
+<font color="#330033">sum_central_moments</font><font color="#880033">(</font><font color="#330033">"the cat is the hatter"</font><font color="#330033">, 3</font><font color="#880033">) </font><font color="#FF0055">--&gt; -811341.551      </font>
+<font color="#330033">sum_central_moments</font><font color="#880033">(</font><font color="#330033">"the cat is the hatter"</font><font color="#330033">, 4</font><font color="#880033">) </font><font color="#FF0055">--&gt; 56824083.71 </font>
+</pre>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_4023_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_stats.html#_4011_central_moment">central_moment</a>, <a href="std_stats.html#_3956_average">average</a></p>
+
+<p> 
+<a name="statsskewness"></a> </p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_4025_skewness"></a><a name="skewness"></a><h4>8.28.1.24 skewness</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/stats.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">stats</font>
+<font color="#0000FF">public function </font><font color="#330033">skewness</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">data_set, </font><font color="#0000FF">object </font><font color="#330033">subseq_opt = ST_ALLNUM</font><font color="#880033">)</font>
+</pre>
+
+<p>   devuelve una medida de la asimetr&iacute;a de un conjunto de datos. data_set suele ser una distribuci&oacute;n de probabilidad, pero puede ser cualquier cosa. Este valor sirve para valorar si el conjunto es adecuado para el an&aacute;lisis deseado y ayuda a detectar si hay demasiados valores extremos.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_4026_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>data_set</tt>: una lista de 1 o m&aacute;s n&uacute;meros cuya media se usa.
+</li><li><tt>subseq_opt</tt>: un objeto. Con <tt>ST_ALLNUM</tt> (por defecto) se supone que <tt>data_set</tt> no contiene subsecuencias; si no, indica c&oacute;mo tratarlas. V&eacute;anse los comentarios.
+</li></ol>
+<!-- ..\include\std\stats.e -->
+
+<a name="_4027_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>&aacute;tomo</strong>, la medida de asimetr&iacute;a del conjunto de datos.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_4028_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> En general, un resultado negativo indica que la mayor&iacute;a de los valores son menores que la media, y uno positivo, que son mayores. Pero puede no ser as&iacute; si hay unos pocos valores extremos a un lado de la media.</p>
+
+<p> Cuanto mayor es la magnitud del resultado, m&aacute;s asim&eacute;tricos son los datos en esa direcci&oacute;n.</p>
+
+<p> Un resultado de cero indica que la media y la mediana son id&eacute;nticas y que los datos son sim&eacute;tricos.</p>
+
+<p> Si los datos pueden contener subsecuencias, como cadenas, hay que dec&iacute;rselo a la funci&oacute;n; si no, supone que cada valor de <tt>data_set</tt> es un n&uacute;mero y falla si no es as&iacute;. Puede ignorarlas o contarlas como cero. Para ignorarlas use <tt>ST_IGNSTR</tt> como valor de <tt>subseq_opt</tt>; si no, <tt>ST_ZEROSTR</tt>. Pero si sabe que <tt>data_set</tt> solo contiene n&uacute;meros, use el valor por defecto de <tt>subseq_opt</tt>, <tt>ST_ALLNUM</tt>.</p>
+
+<p> <strong>Nota</strong>: es m&aacute;s r&aacute;pido si los datos solo contienen n&uacute;meros.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_4029_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">skewness</font><font color="#880033">(</font><font color="#330033">"the cat is the hatter"</font><font color="#880033">) </font><font color="#FF0055">--&gt; -1.36166186</font>
+<font color="#330033">skewness</font><font color="#880033">(</font><font color="#330033">"thecatisthehatter"</font><font color="#880033">)     </font><font color="#FF0055">--&gt; 0.1093730315 </font>
+</pre>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_4030_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_stats.html#_4032_kurtosis">kurtosis</a></p>
+
+<p> 
+<a name="statskurtosis"></a> </p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_4032_kurtosis"></a><a name="kurtosis"></a><h4>8.28.1.25 kurtosis</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/stats.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">stats</font>
+<font color="#0000FF">public function </font><font color="#330033">kurtosis</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">data_set, </font><font color="#0000FF">object </font><font color="#330033">subseq_opt = ST_ALLNUM</font><font color="#880033">)</font>
+</pre>
+
+<p>   devuelve una medida de la dispersi&oacute;n de los valores de un conjunto de datos respecto a una curva de probabilidad <em>normal</em>.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_4033_parameters"></a><a name="parameters"></a><h5>Par&aacute;metros:</h5><ol><li><tt>data_set</tt>: una lista de 1 o m&aacute;s n&uacute;meros de los que se quiere la curtosis.
+</li><li><tt>subseq_opt</tt>: un objeto. Con <tt>ST_ALLNUM</tt> (por defecto) se supone que <tt>data_set</tt> no contiene subsecuencias; si no, indica c&oacute;mo tratarlas. V&eacute;anse los comentarios.
+</li></ol>
+<!-- ..\include\std\stats.e -->
+
+<a name="_4034_returns"></a><a name="returns"></a><h5>Devuelve:</h5>
+<p> Un <strong>objeto</strong>. Si es un &aacute;tomo, es la curtosis del conjunto de datos. Si no, es una secuencia con un c&oacute;digo de error entero: <tt>{0}</tt> indica un conjunto vac&iacute;o y <tt>{1}</tt>, que la desviaci&oacute;n t&iacute;pica es cero (todos los valores son iguales).</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_4035_comments"></a><a name="comments"></a><h5>Comentarios:</h5>
+<p> En general, un resultado negativo indica que la mayor&iacute;a de los valores est&aacute;n m&aacute;s lejos de la media, y uno positivo, que est&aacute;n m&aacute;s cerca.</p>
+
+<p> Cuanto mayor es la magnitud del resultado, m&aacute;s &laquo;apuntados&raquo; o &laquo;aplanados&raquo; son los datos en esa direcci&oacute;n.</p>
+
+<p> Si los datos pueden contener subsecuencias, como cadenas, hay que dec&iacute;rselo a la funci&oacute;n; si no, supone que cada valor de <tt>data_set</tt> es un n&uacute;mero y falla si no es as&iacute;. Puede ignorarlas o contarlas como cero. Para ignorarlas use <tt>ST_IGNSTR</tt> como valor de <tt>subseq_opt</tt>; si no, <tt>ST_ZEROSTR</tt>. Pero si sabe que <tt>data_set</tt> solo contiene n&uacute;meros, use el valor por defecto de <tt>subseq_opt</tt>, <tt>ST_ALLNUM</tt>.</p>
+
+<p> <strong>Nota</strong>: es m&aacute;s r&aacute;pido si los datos solo contienen n&uacute;meros.</p>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_4036_example1"></a><a name="example1"></a><h5>Ejemplo 1:</h5>
+<pre class="examplecode"><font color="#330033">kurtosis</font><font color="#880033">(</font><font color="#330033">"thecatisthehatter"</font><font color="#880033">)     </font><font color="#FF0055">--&gt; -1.737889192</font>
+</pre>
+
+<!-- ..\include\std\stats.e -->
+
+<a name="_4037_seealso"></a><a name="seealso"></a><h5>V&eacute;ase tambi&eacute;n:</h5>
+<p> <a href="std_stats.html#_4025_skewness">skewness</a></p>
+
+<p> 
+<!-- ..\include\std\eds.e -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_rand.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Arriba</a></td>
+									<td><a href="std_eds.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Contenido</a></td>
+									<td><a href="key_index.html">&Iacute;ndice</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Herramientas incluidas</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_rand.html">8.27 N&uacute;meros aleatorios</a>
+									</td>
+									<td width="20%">
+										Arriba: <a href="apiref.html">8 Referencia de la API</a>
+									</td>
+									<td width="20%">
+										<a href="std_eds.html">8.29 Base de datos de Euphoria (EDS)</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notas de la versi&oacute;n</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

@@ -1,0 +1,1109 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="fr">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria&nbsp;: le manuel</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			recherche par nom de <b>routine</b> ou de <b>constante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_regex.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Haut</a></td>
+									<td><a href="std_wildcard.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Outils fournis</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_regex.html">8.21 Expressions r&eacute;guli&egrave;res</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="apiref.html">8 R&eacute;f&eacute;rence de l'API</a>
+									</td>
+									<td width="20%">
+										<a href="std_wildcard.html">8.23 Correspondance avec caract&egrave;res g&eacute;n&eacute;riques</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notes de version</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3253_textmanipulation"></a><a name="textmanipulation"></a><h2>8.22 Manipulation de texte</h2>
+<p> <div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="std_text.html#_3253_textmanipulation">8.22 Manipulation de texte</a></div>
+<div class="toc_3"><a href="std_text.html#_3254_routines">8.22.1 Routines</a></div>
+<div class="toc_4"><a href="std_text.html#_3256_sprintf">8.22.1.1 sprintf</a></div>
+<div class="toc_4"><a href="std_text.html#_3263_sprint">8.22.1.2 sprint</a></div>
+<div class="toc_4"><a href="std_text.html#_3271_trim_head">8.22.1.3 trim_head</a></div>
+<div class="toc_4"><a href="std_text.html#_3277_trim_tail">8.22.1.4 trim_tail</a></div>
+<div class="toc_4"><a href="std_text.html#_3283_trim">8.22.1.5 trim</a></div>
+<div class="toc_4"><a href="std_text.html#_3289_set_encoding_properties">8.22.1.6 set_encoding_properties</a></div>
+<div class="toc_4"><a href="std_text.html#_3296_get_encoding_properties">8.22.1.7 get_encoding_properties</a></div>
+<div class="toc_4"><a href="std_text.html#_3302_lower">8.22.1.8 lower</a></div>
+<div class="toc_4"><a href="std_text.html#_3309_upper">8.22.1.9 upper</a></div>
+<div class="toc_4"><a href="std_text.html#_3316_proper">8.22.1.10 proper</a></div>
+<div class="toc_4"><a href="std_text.html#_3323_keyvalues">8.22.1.11 keyvalues</a></div>
+<div class="toc_4"><a href="std_text.html#_3334_escape">8.22.1.12 escape</a></div>
+<div class="toc_4"><a href="std_text.html#_3340_quote">8.22.1.13 quote</a></div>
+<div class="toc_4"><a href="std_text.html#_3351_dequote">8.22.1.14 dequote</a></div>
+<div class="toc_4"><a href="std_text.html#_3357_badsigeucode">8.22.1.15 BadSig: <eucode></a></div>
+<div class="toc_4"><a href="std_text.html#_3364_format">8.22.1.16 format</a></div>
+<div class="toc_4"><a href="std_text.html#_3366_wrap">8.22.1.17 wrap</a></div>
+</div>
+</div>
+</p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3254_routines"></a><a name="routines"></a><h3>8.22.1 Routines</h3>
+<p> 
+<a name="eusprintf"></a> </p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3256_sprintf"></a><a name="sprintf"></a><h4>8.22.1.1 sprintf</h4>
+<pre class="examplecode"><font color="#330033">&lt;built-in&gt; </font><font color="#0000FF">function sprintf</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">format, </font><font color="#0000FF">object </font><font color="#330033">values</font><font color="#880033">)</font>
+</pre>
+
+<p> renvoie la repr&eacute;sentation d'un objet Euphoria quelconque comme cha&icirc;ne de caract&egrave;res mise en forme.</p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3257_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>format</tt>&nbsp;: une s&eacute;quence, le texte &agrave; &eacute;crire. Il peut contenir des sp&eacute;cificateurs de format.
+</li><li><tt>values</tt>&nbsp;: en g&eacute;n&eacute;ral, une s&eacute;quence de valeurs. Elle doit avoir autant d'&eacute;l&eacute;ments que <tt>format</tt> a de sp&eacute;cificateurs, puisque ces valeurs les remplacent.
+</li></ol>
+<!-- ..\include\std\text.e -->
+
+<a name="_3258_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Une <strong>s&eacute;quence</strong> de caract&egrave;res imprimables repr&eacute;sentant <tt>format</tt> o&ugrave; sont ins&eacute;r&eacute;es les valeurs de <tt>values</tt>.</p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3259_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Exactement comme <a href="std_io.html#_1468_printf">printf</a>, mais la sortie est renvoy&eacute;e comme s&eacute;quence de caract&egrave;res au lieu d'&ecirc;tre envoy&eacute;e &agrave; un fichier ou p&eacute;riph&eacute;rique.</p>
+
+<p> <tt>printf(fn, st, x)</tt> &eacute;quivaut &agrave; <tt>puts(fn, sprintf(st, x))</tt>.</p>
+
+<p> Quelques usages typiques de <tt>sprintf</tt>&nbsp;:</p>
+<ol><li>Convertir des nombres en cha&icirc;nes.
+</li><li>Cr&eacute;er des cha&icirc;nes &agrave; transmettre &agrave; <tt>system</tt>.
+</li><li>Cr&eacute;er des messages d'erreur mis en forme pour un gestionnaire d'erreurs commun.
+</li></ol>
+<!-- ..\include\std\text.e -->
+
+<a name="_3260_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">s = </font><font color="#0000FF">sprintf</font><font color="#880033">(</font><font color="#330033">"%08d"</font><font color="#330033">, 12345</font><font color="#880033">)</font>
+<font color="#FF0055">-- s is "00012345" </font>
+</pre>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3261_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_io.html#_1468_printf">printf</a>, <a href="std_text.html#_3263_sprint">sprint</a>, <a href="std_text.html#_3364_format">format</a></p>
+
+<p> 
+<a name="textsprint"></a> </p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3263_sprint"></a><a name="sprint"></a><h4>8.22.1.2 sprint</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/text.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">text</font>
+<font color="#0000FF">public function </font><font color="#330033">sprint</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">x</font><font color="#880033">)</font>
+</pre>
+
+<p>   renvoie la repr&eacute;sentation d'un objet Euphoria quelconque comme cha&icirc;ne de caract&egrave;res.</p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3264_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>x</tt>&nbsp;: un objet Euphoria quelconque.
+</li></ol>
+<!-- ..\include\std\text.e -->
+
+<a name="_3265_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Une <strong>s&eacute;quence</strong>, une repr&eacute;sentation de <tt>x</tt> sous forme de cha&icirc;ne.</p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3266_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Exactement comme <tt>print(fn, x)</tt>, mais la sortie est renvoy&eacute;e comme s&eacute;quence de caract&egrave;res au lieu d'&ecirc;tre envoy&eacute;e &agrave; un fichier ou p&eacute;riph&eacute;rique. <tt>x</tt> peut &ecirc;tre un objet Euphoria quelconque.</p>
+
+<p> Les atomes contenus dans <tt>x</tt> sont affich&eacute;s avec au plus dix chiffres significatifs, comme avec <a href="std_io.html#_1459_print">print</a>.</p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3267_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">s = sprint</font><font color="#880033">(</font><font color="#330033">12345</font><font color="#880033">)</font>
+<font color="#FF0055">-- s is "12345" </font>
+</pre>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3268_example2"></a><a name="example2"></a><h5>Exemple 2&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">s = sprint</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">10,20,30</font><font color="#993333">}</font><font color="#330033">+5</font><font color="#880033">)</font>
+<font color="#FF0055">-- s is "{15,25,35}" </font>
+</pre>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3269_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_text.html#_3256_sprintf">sprintf</a>, <a href="std_io.html#_1468_printf">printf</a></p>
+
+<p> 
+<a name="texttrim_head"></a><a name="head"></a> </p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3271_trim_head"></a><a name="trim_head"></a><h4>8.22.1.3 trim_head</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/text.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">text</font>
+<font color="#0000FF">public function </font><font color="#330033">trim_head</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">source, </font><font color="#0000FF">object </font><font color="#330033">what = </font><font color="#330033">" \t\r\n"</font><font color="#330033">, </font><font color="#0000FF">integer </font><font color="#330033">ret_index = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   retire au d&eacute;but (&agrave; gauche) d'une s&eacute;quence tous les &eacute;l&eacute;ments de l'ensemble fourni.</p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3272_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>source</tt>&nbsp;: la s&eacute;quence &agrave; &eacute;laguer.
+</li><li><tt>what</tt>&nbsp;: l'ensemble des &eacute;l&eacute;ments &agrave; retirer de <tt>source</tt> (<tt>" \t\r\n"</tt> par d&eacute;faut).
+</li><li><tt>ret_index</tt>&nbsp;: z&eacute;ro (par d&eacute;faut) renvoie la s&eacute;quence &eacute;lagu&eacute;e, sinon l'indice de l'&eacute;l&eacute;ment le plus &agrave; gauche qui n'est <strong>pas</strong> dans <tt>what</tt>.
+</li></ol>
+<!-- ..\include\std\text.e -->
+
+<a name="_3273_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Une <strong>s&eacute;quence</strong>, si <tt>ret_index</tt> est z&eacute;ro, la version &eacute;lagu&eacute;e de <tt>source</tt><br />
+Un <strong>entier</strong>, si <tt>ret_index</tt> n'est pas z&eacute;ro, l'indice de l'&eacute;l&eacute;ment le plus &agrave; gauche de <tt>source</tt> qui n'est pas dans <tt>what</tt>.</p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3274_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">object </font><font color="#330033">s</font>
+<font color="#330033">s = trim_head</font><font color="#880033">(</font><font color="#330033">"\r\nSentence read from a file\r\n"</font><font color="#330033">, </font><font color="#330033">"\r\n"</font><font color="#880033">) </font>
+<font color="#FF0055">-- s is "Sentence read from a file\r\n" </font>
+<font color="#330033">s = trim_head</font><font color="#880033">(</font><font color="#330033">"\r\nSentence read from a file\r\n"</font><font color="#330033">, </font><font color="#330033">"\r\n"</font><font color="#330033">, TRUE</font><font color="#880033">) </font>
+<font color="#FF0055">-- s is 3 </font>
+</pre>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3275_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_text.html#_3277_trim_tail">trim_tail</a>, <a href="std_text.html#_3283_trim">trim</a>, <a href="std_sequence.html#_2598_pad_head">pad_head</a></p>
+
+<p> 
+<a name="texttrim_tail"></a><a name="tail"></a> </p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3277_trim_tail"></a><a name="trim_tail"></a><h4>8.22.1.4 trim_tail</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/text.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">text</font>
+<font color="#0000FF">public function </font><font color="#330033">trim_tail</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">source, </font><font color="#0000FF">object </font><font color="#330033">what = </font><font color="#330033">" \t\r\n"</font><font color="#330033">, </font><font color="#0000FF">integer </font><font color="#330033">ret_index = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   retire &agrave; la fin (&agrave; droite) d'une s&eacute;quence tous les &eacute;l&eacute;ments de l'ensemble fourni.</p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3278_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>source</tt>&nbsp;: la s&eacute;quence &agrave; &eacute;laguer.
+</li><li><tt>what</tt>&nbsp;: l'ensemble des &eacute;l&eacute;ments &agrave; retirer de <tt>source</tt> (<tt>" \t\r\n"</tt> par d&eacute;faut).
+</li><li><tt>ret_index</tt>&nbsp;: z&eacute;ro (par d&eacute;faut) renvoie la s&eacute;quence &eacute;lagu&eacute;e, sinon l'indice de l'&eacute;l&eacute;ment le plus &agrave; droite qui n'est <strong>pas</strong> dans <tt>what</tt>.
+</li></ol>
+<!-- ..\include\std\text.e -->
+
+<a name="_3279_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Une <strong>s&eacute;quence</strong>, si <tt>ret_index</tt> est z&eacute;ro, la version &eacute;lagu&eacute;e de <tt>source</tt><br />
+Un <strong>entier</strong>, si <tt>ret_index</tt> n'est pas z&eacute;ro, l'indice de l'&eacute;l&eacute;ment le plus &agrave; droite de <tt>source</tt> qui n'est pas dans <tt>what</tt>.</p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3280_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">object </font><font color="#330033">s</font>
+<font color="#330033">s = trim_tail</font><font color="#880033">(</font><font color="#330033">"\r\nSentence read from a file\r\n"</font><font color="#330033">, </font><font color="#330033">"\r\n"</font><font color="#880033">) </font>
+<font color="#FF0055">-- s is "\r\nSentence read from a file" </font>
+<font color="#330033">s = trim_tail</font><font color="#880033">(</font><font color="#330033">"\r\nSentence read from a file\r\n"</font><font color="#330033">, </font><font color="#330033">"\r\n"</font><font color="#330033">, TRUE</font><font color="#880033">) </font>
+<font color="#FF0055">-- s is 27 </font>
+</pre>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3281_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_text.html#_3271_trim_head">trim_head</a>, <a href="std_text.html#_3283_trim">trim</a>, <a href="std_sequence.html#_2605_pad_tail">pad_tail</a></p>
+
+<p> 
+<a name="texttrim"></a> </p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3283_trim"></a><a name="trim"></a><h4>8.22.1.5 trim</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/text.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">text</font>
+<font color="#0000FF">public function </font><font color="#330033">trim</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">source, </font><font color="#0000FF">object </font><font color="#330033">what = </font><font color="#330033">" \t\r\n"</font><font color="#330033">, </font><font color="#0000FF">integer </font><font color="#330033">ret_index = 0</font><font color="#880033">)</font>
+</pre>
+
+<p>   retire au d&eacute;but (&agrave; gauche) et &agrave; la fin (&agrave; droite) d'une s&eacute;quence tous les &eacute;l&eacute;ments de l'ensemble fourni.</p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3284_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>source</tt>&nbsp;: la s&eacute;quence &agrave; &eacute;laguer.
+</li><li><tt>what</tt>&nbsp;: l'ensemble des &eacute;l&eacute;ments &agrave; retirer de <tt>source</tt> (<tt>" \t\r\n"</tt> par d&eacute;faut).
+</li><li><tt>ret_index</tt>&nbsp;: z&eacute;ro (par d&eacute;faut) renvoie la s&eacute;quence &eacute;lagu&eacute;e, sinon une s&eacute;quence de 2 &eacute;l&eacute;ments contenant les indices de l'&eacute;l&eacute;ment le plus &agrave; gauche et du plus &agrave; droite qui ne sont <strong>pas</strong> dans <tt>what</tt>.
+</li></ol>
+<!-- ..\include\std\text.e -->
+
+<a name="_3285_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Une <strong>s&eacute;quence</strong>, si <tt>ret_index</tt> est z&eacute;ro, la version &eacute;lagu&eacute;e de <tt>source</tt><br />
+Une <strong>s&eacute;quence de 2 &eacute;l&eacute;ments</strong>, si <tt>ret_index</tt> n'est pas z&eacute;ro, de la forme <tt>{left_index, right_index}</tt> .</p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3286_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">object </font><font color="#330033">s</font>
+<font color="#330033">s = trim</font><font color="#880033">(</font><font color="#330033">"\r\nSentence read from a file\r\n"</font><font color="#330033">, </font><font color="#330033">"\r\n"</font><font color="#880033">) </font>
+<font color="#FF0055">-- s is "Sentence read from a file" </font>
+<font color="#330033">s = trim</font><font color="#880033">(</font><font color="#330033">"\r\nSentence read from a file\r\n"</font><font color="#330033">, </font><font color="#330033">"\r\n"</font><font color="#330033">, TRUE</font><font color="#880033">) </font>
+<font color="#FF0055">-- s is {3,27} </font>
+<font color="#330033">s = trim</font><font color="#880033">(</font><font color="#330033">" This is a sentence.\n"</font><font color="#880033">)  </font><font color="#FF0055">-- Default is to trim off all " \t\r\n" </font>
+<font color="#FF0055">-- s is "This is a sentence." </font>
+</pre>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3287_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_text.html#_3271_trim_head">trim_head</a>, <a href="std_text.html#_3277_trim_tail">trim_tail</a></p>
+
+<p> 
+<a name="textset_encoding_properties"></a><a name="encoding_properties"></a> </p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3289_set_encoding_properties"></a><a name="set_encoding_properties"></a><h4>8.22.1.6 set_encoding_properties</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/text.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">text</font>
+<font color="#0000FF">public procedure </font><font color="#330033">set_encoding_properties</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">en = </font><font color="#330033">""</font><font color="#330033">, </font><font color="#0000FF">sequence </font><font color="#330033">lc = </font><font color="#330033">""</font><font color="#330033">, </font><font color="#0000FF">sequence </font><font color="#330033">uc = </font><font color="#330033">""</font><font color="#880033">)</font>
+</pre>
+
+<p>   d&eacute;finit la table des minuscules et majuscules utilis&eacute;e par <a href="std_text.html#_3302_lower">lower</a> et <a href="std_text.html#_3309_upper">upper</a></p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3290_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>en</tt>&nbsp;: le nom de l'encodage repr&eacute;sent&eacute; par ces jeux de caract&egrave;res
+</li><li><tt>lc</tt>&nbsp;: l'ensemble des minuscules
+</li><li><tt>uc</tt>&nbsp;: l'ensemble des majuscules
+</li></ol>
+<!-- ..\include\std\text.e -->
+
+<a name="_3291_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5><ul><li><tt>lc</tt> et <tt>uc</tt> doivent &ecirc;tre de m&ecirc;me longueur.
+</li><li>Sans param&egrave;tres, la table ASCII par d&eacute;faut est utilis&eacute;e.
+</li></ul>
+<!-- ..\include\std\text.e -->
+
+<a name="_3292_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">set_encoding_properties</font><font color="#880033">( </font><font color="#330033">"Elvish"</font><font color="#330033">, </font><font color="#330033">"aeiouy"</font><font color="#330033">, </font><font color="#330033">"AEIOUY"</font><font color="#880033">)</font>
+</pre>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3293_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">set_encoding_properties</font><font color="#880033">( </font><font color="#330033">"1251"</font><font color="#880033">) </font><font color="#FF0055">-- Loads a predefined code page.</font>
+</pre>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3294_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_text.html#_3302_lower">lower</a>, <a href="std_text.html#_3309_upper">upper</a>, <a href="std_text.html#_3296_get_encoding_properties">get_encoding_properties</a></p>
+
+<p> 
+<a name="textget_encoding_properties"></a><a name="encoding_properties"></a> </p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3296_get_encoding_properties"></a><a name="get_encoding_properties"></a><h4>8.22.1.7 get_encoding_properties</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/text.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">text</font>
+<font color="#0000FF">public function </font><font color="#330033">get_encoding_properties</font><font color="#880033">()</font>
+</pre>
+
+<p>   donne la table des minuscules et majuscules utilis&eacute;e par <a href="std_text.html#_3302_lower">lower</a> et <a href="std_text.html#_3309_upper">upper</a>.</p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3297_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5>
+<p> aucun</p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3298_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Une <strong>s&eacute;quence</strong> de trois &eacute;l&eacute;ments.<br />
+<tt>{Encoding_Name, LowerCase_Set, UpperCase_Set}</tt></p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3299_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">encode_sets = get_encoding_properties</font><font color="#880033">()</font>
+</pre>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3300_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_text.html#_3302_lower">lower</a>, <a href="std_text.html#_3309_upper">upper</a>, <a href="std_text.html#_3289_set_encoding_properties">set_encoding_properties</a></p>
+
+<p> 
+<a name="textlower"></a> </p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3302_lower"></a><a name="lower"></a><h4>8.22.1.8 lower</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/text.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">text</font>
+<font color="#0000FF">public function </font><font color="#330033">lower</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">x</font><font color="#880033">)</font>
+</pre>
+
+<p>   convertit un atome ou une s&eacute;quence en minuscules.</p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3303_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>x</tt>&nbsp;: un objet Euphoria quelconque.
+</li></ol>
+<!-- ..\include\std\text.e -->
+
+<a name="_3304_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Une <strong>s&eacute;quence</strong>, la version en minuscules de <tt>x</tt></p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3305_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5><ul><li>Sous <em>Windows</em>, la page de codes actuelle est utilis&eacute;e pour la conversion
+</li><li>Sous <em>Unix</em>, ne fonctionne qu'avec les caract&egrave;res ASCII et modifie ceux de l'intervalle <tt>'a'..'z'</tt>. Pour d'autres encodages, utilisez d'abord <a href="std_text.html#_3289_set_encoding_properties">set_encoding_properties</a>.
+</li><li><tt>x</tt> peut &ecirc;tre une s&eacute;quence de forme quelconque&nbsp;; tous ses atomes sont trait&eacute;s.
+</li></ul>
+<p><strong>AVERTISSEMENT</strong>&nbsp;: avec l'encodage ASCII, les nombres &agrave; virgule flottante de l'intervalle <tt>65</tt> &agrave; <tt>90</tt> peuvent aussi &ecirc;tre modifi&eacute;s.</p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3306_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">s = lower</font><font color="#880033">(</font><font color="#330033">"Euphoria"</font><font color="#880033">)</font>
+<font color="#FF0055">-- s is "euphoria" </font>
+
+<font color="#330033">a = lower</font><font color="#880033">(</font><font color="#330033">'B'</font><font color="#880033">) </font>
+<font color="#FF0055">-- a is 'b' </font>
+
+<font color="#330033">s = lower</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">"Euphoria"</font><font color="#330033">, </font><font color="#330033">"Programming"</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#FF0055">-- s is {"euphoria", "programming"} </font>
+</pre>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3307_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_text.html#_3309_upper">upper</a>, <a href="std_text.html#_3316_proper">proper</a>, <a href="std_text.html#_3289_set_encoding_properties">set_encoding_properties</a>, <a href="std_text.html#_3296_get_encoding_properties">get_encoding_properties</a></p>
+
+<p> 
+<a name="textupper"></a> </p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3309_upper"></a><a name="upper"></a><h4>8.22.1.9 upper</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/text.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">text</font>
+<font color="#0000FF">public function </font><font color="#330033">upper</font><font color="#880033">(</font><font color="#0000FF">object </font><font color="#330033">x</font><font color="#880033">)</font>
+</pre>
+
+<p>   convertit un atome ou une s&eacute;quence en majuscules.</p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3310_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>x</tt>&nbsp;: un objet Euphoria quelconque.
+</li></ol>
+<!-- ..\include\std\text.e -->
+
+<a name="_3311_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Une <strong>s&eacute;quence</strong>, la version en majuscules de <tt>x</tt></p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3312_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5><ul><li>Sous <em>Windows</em>, la page de codes actuelle est utilis&eacute;e pour la conversion
+</li><li>Sous <em>Unix</em>, ne fonctionne qu'avec les caract&egrave;res ASCII et modifie ceux de l'intervalle <tt>'a'..'z'</tt>. Pour d'autres encodages, utilisez d'abord <a href="std_text.html#_3289_set_encoding_properties">set_encoding_properties</a>.
+</li><li><tt>x</tt> peut &ecirc;tre une s&eacute;quence de forme quelconque&nbsp;; tous ses atomes sont trait&eacute;s.
+</li></ul>
+<p><strong>AVERTISSEMENT</strong>&nbsp;: avec l'encodage ASCII, les nombres &agrave; virgule flottante de l'intervalle <tt>97</tt> &agrave; <tt>122</tt> peuvent aussi &ecirc;tre modifi&eacute;s.</p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3313_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">s = upper</font><font color="#880033">(</font><font color="#330033">"Euphoria"</font><font color="#880033">)</font>
+<font color="#FF0055">-- s is "EUPHORIA" </font>
+
+<font color="#330033">a = upper</font><font color="#880033">(</font><font color="#330033">'b'</font><font color="#880033">) </font>
+<font color="#FF0055">-- a is 'B' </font>
+
+<font color="#330033">s = upper</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">"Euphoria"</font><font color="#330033">, </font><font color="#330033">"Programming"</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#FF0055">-- s is {"EUPHORIA", "PROGRAMMING"} </font>
+</pre>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3314_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_text.html#_3302_lower">lower</a>, <a href="std_text.html#_3316_proper">proper</a>, <a href="std_text.html#_3289_set_encoding_properties">set_encoding_properties</a>, <a href="std_text.html#_3296_get_encoding_properties">get_encoding_properties</a></p>
+
+<p> 
+<a name="textproper"></a> </p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3316_proper"></a><a name="proper"></a><h4>8.22.1.10 proper</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/text.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">text</font>
+<font color="#0000FF">public function </font><font color="#330033">proper</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">x</font><font color="#880033">)</font>
+</pre>
+
+<p>   met une majuscule au d&eacute;but de chaque mot d'une s&eacute;quence de texte.</p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3317_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>x</tt>&nbsp;: une s&eacute;quence de texte.
+</li></ol>
+<!-- ..\include\std\text.e -->
+
+<a name="_3318_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Une <strong>s&eacute;quence</strong>, la version de <tt>x</tt> avec majuscules initiales</p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3319_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Une s&eacute;quence de texte est une s&eacute;quence dont tous les &eacute;l&eacute;ments sont des caract&egrave;res ou des s&eacute;quences de texte. Si un &eacute;l&eacute;ment n'est pas un caract&egrave;re, l'entr&eacute;e n'est donc pas convertie. Cette r&egrave;gle ne vaut toutefois que pour les &eacute;l&eacute;ments d'un m&ecirc;me niveau&nbsp;: des sous-s&eacute;quences peuvent &ecirc;tre converties si ce sont de v&eacute;ritables s&eacute;quences de texte.</p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3320_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">s = proper</font><font color="#880033">(</font><font color="#330033">"euphoria programming language"</font><font color="#880033">)</font>
+<font color="#FF0055">-- s is "Euphoria Programming Language" </font>
+<font color="#330033">s = proper</font><font color="#880033">(</font><font color="#330033">"EUPHORIA PROGRAMMING LANGUAGE"</font><font color="#880033">) </font>
+<font color="#FF0055">-- s is "Euphoria Programming Language" </font>
+<font color="#330033">s = proper</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">"EUPHORIA PROGRAMMING"</font><font color="#330033">, </font><font color="#330033">"language"</font><font color="#330033">, </font><font color="#330033">"rapid dEPLOYMENT"</font><font color="#330033">, </font><font color="#330033">"sOfTwArE"</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#FF0055">-- s is {"Euphoria Programming", "Language", "Rapid Deployment", "Software"} </font>
+<font color="#330033">s = proper</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">'a'</font><font color="#330033">, </font><font color="#330033">'b'</font><font color="#330033">, </font><font color="#330033">'c'</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#FF0055">-- s is {'A', 'b', c'} -- "Abc" </font>
+<font color="#330033">s = proper</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">'a'</font><font color="#330033">, </font><font color="#330033">'b'</font><font color="#330033">, </font><font color="#330033">'c'</font><font color="#330033">, 3.1472</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#FF0055">-- s is {'a', 'b', c', 3.1472} -- Unchanged because it contains a non-character. </font>
+<font color="#330033">s = proper</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">"abc"</font><font color="#330033">, 3.1472</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#FF0055">-- s is {"Abc", 3.1472} -- The embedded text sequence is converted. </font>
+</pre>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3321_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_text.html#_3302_lower">lower</a> <a href="std_text.html#_3309_upper">upper</a></p>
+
+<p> 
+<a name="textkeyvalues"></a> </p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3323_keyvalues"></a><a name="keyvalues"></a><h4>8.22.1.11 keyvalues</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/text.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">text</font>
+<font color="#0000FF">public function </font><font color="#330033">keyvalues</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">source, </font><font color="#0000FF">object </font><font color="#330033">pair_delim = </font><font color="#330033">";,"</font><font color="#330033">, </font><font color="#0000FF">object </font><font color="#330033">kv_delim = </font><font color="#330033">":="</font><font color="#330033">,</font>
+<font color="#0000FF">        object </font><font color="#330033">quotes = </font><font color="#330033">"\"'`"</font><font color="#330033">, </font><font color="#0000FF">object </font><font color="#330033">whitespace = </font><font color="#330033">" \t\n\r"</font><font color="#330033">, </font><font color="#0000FF">integer </font><font color="#330033">haskeys = 1</font><font color="#880033">)</font>
+</pre>
+
+<p>   convertit une cha&icirc;ne contenant des paires cl&eacute;/valeur en un ensemble de s&eacute;quences, une par paire.</p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3324_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>source</tt>&nbsp;: une s&eacute;quence de texte contenant la repr&eacute;sentation des cl&eacute;s/valeurs.
+</li><li><tt>pair_delim</tt>&nbsp;: un objet, la liste des &eacute;l&eacute;ments s&eacute;parant les paires cl&eacute;/valeur. Par d&eacute;faut point-virgule (;) et virgule (,).
+</li><li><tt>kv_delim</tt>&nbsp;: un objet, la liste des &eacute;l&eacute;ments s&eacute;parant la cl&eacute; de sa valeur. Par d&eacute;faut deux-points (:) et &eacute;gal (=).
+</li><li><tt>quotes</tt>&nbsp;: un objet, la liste des &eacute;l&eacute;ments pouvant entourer des cl&eacute;s ou valeurs contenant des s&eacute;parateurs ou des blancs. Par d&eacute;faut guillemet double ("), apostrophe (') et accent grave (`)
+</li><li><tt>whitespace</tt>&nbsp;: un objet, la liste des &eacute;l&eacute;ments consid&eacute;r&eacute;s comme blancs. Par d&eacute;faut espace, tabulation, saut de ligne et retour chariot.
+</li><li><tt>haskeys</tt>&nbsp;: un entier, vrai ou faux. Vrai par d&eacute;faut. Avec <tt>true</tt>, les valeurs de <tt>kv_delim</tt> s&eacute;parent les cl&eacute;s des valeurs&nbsp;; avec <tt>false</tt>, chaque &laquo;&nbsp;paire&nbsp;&raquo; est consid&eacute;r&eacute;e comme une simple valeur.
+</li></ol>
+<!-- ..\include\std\text.e -->
+
+<a name="_3325_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Une <strong>s&eacute;quence</strong> de paires, chacune de la forme <tt>{key, value}</tt>.</p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3326_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> Les atomes repr&eacute;sent&eacute;s sous forme de cha&icirc;ne ne sont pas convertis, ni dans la cl&eacute; ni dans la valeur, mais renvoy&eacute;s comme cha&icirc;nes ordinaires.</p>
+
+<p> Si <tt>haskeys</tt> vaut <tt>true</tt> mais qu'une sous-cha&icirc;ne ne semble contenir qu'une valeur, la cl&eacute; <tt>p[n]</tt> est cr&eacute;&eacute;e, <tt>n</tt> &eacute;tant le num&eacute;ro de la paire. Voir l'exemple 2.</p>
+
+<p> Par d&eacute;faut, les paires sont s&eacute;par&eacute;es par une virgule ou un point-virgule &laquo;&nbsp;,;&nbsp;&raquo; et la cl&eacute; de sa valeur par un &eacute;gal ou deux-points &laquo;&nbsp;=:&nbsp;&raquo;. Les blancs entre les paires et autour des s&eacute;parateurs sont ignor&eacute;s.</p>
+
+<p> Si une valeur doit contenir un s&eacute;parateur, placez-la entre guillemets. Guillemets doubles, apostrophes et accents graves sont permis, ce qui permet aussi de citer des guillemets. Voir l'exemple 3.</p>
+
+<p> Une valeur peut elle-m&ecirc;me &ecirc;tre un ensemble imbriqu&eacute; de paires. Placez-la alors entre parenth&egrave;ses. L'imbrication peut avoir une profondeur quelconque. Voir l'exemple 4.</p>
+
+<p> Si une sous-liste ne contient que des valeurs sans cl&eacute;s, placez-la entre accolades ou crochets. Voir l'exemple 5. Si une valeur doit commencer par un crochet, faites-le pr&eacute;c&eacute;der d'un tilde. En fait, un tilde initial est toujours retir&eacute;, quoi qu'il pr&eacute;c&egrave;de. Voir l'exemple 6.</p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3327_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">s= keyvalues</font><font color="#880033">(</font><font color="#330033">"foo=bar, qwe=1234, asdf='contains space, comma, and equal(=)'"</font><font color="#880033">)</font>
+<font color="#FF0055">-- s is  </font>
+<font color="#FF0055">-- { </font>
+<font color="#FF0055">--   {"foo", "bar"},  </font>
+<font color="#FF0055">--   {"qwe", "1234"},  </font>
+<font color="#FF0055">--   {"asdf", "contains space, comma, and equal(=)"} </font>
+<font color="#FF0055">--  } </font>
+</pre>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3328_example2"></a><a name="example2"></a><h5>Exemple 2&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">s = keyvalues</font><font color="#880033">(</font><font color="#330033">"abc fgh=ijk def"</font><font color="#880033">)</font>
+<font color="#FF0055">-- s is { {"p[1]", "abc"}, {"fgh", "ijk"}, {"p[3]", "def"} } </font>
+</pre>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3329_example3"></a><a name="example3"></a><h5>Exemple 3&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">s = keyvalues</font><font color="#880033">(</font><font color="#330033">"abc=`'quoted'`"</font><font color="#880033">)</font>
+<font color="#FF0055">-- s is { {"abc", "'quoted'"} } </font>
+</pre>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3330_example4"></a><a name="example4"></a><h5>Exemple 4&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">s = keyvalues</font><font color="#880033">(</font><font color="#330033">"colors=(a=black, b=blue, c=red)"</font><font color="#880033">)</font>
+<font color="#FF0055">-- s is { {"colors", {{"a", "black"}, {"b", "blue"},{"c", "red"}}  } } </font>
+<font color="#330033">s = keyvalues</font><font color="#880033">(</font><font color="#330033">"colors=(black=[0,0,0], blue=[0,0,FF], red=[FF,0,0])"</font><font color="#880033">) </font>
+<font color="#FF0055">-- s is  </font>
+<font color="#FF0055">-- { {"colors",  </font>
+<font color="#FF0055">--   {{"black",{"0", "0", "0"}},  </font>
+<font color="#FF0055">--   {"blue",{"0", "0", "FF"}}, </font>
+<font color="#FF0055">--   {"red", {"FF","0","0"}}}} } </font>
+</pre>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3331_example5"></a><a name="example5"></a><h5>Exemple 5&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">s = keyvalues</font><font color="#880033">(</font><font color="#330033">"colors=[black, blue, red]"</font><font color="#880033">)</font>
+<font color="#FF0055">-- s is { {"colors", { "black", "blue", "red"}  } } </font>
+</pre>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3332_example6"></a><a name="example6"></a><h5>Exemple 6&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">s = keyvalues</font><font color="#880033">(</font><font color="#330033">"colors=~[black, blue, red]"</font><font color="#880033">)</font>
+<font color="#FF0055">-- s is { {"colors", "[black, blue, red]"}  } } </font>
+<font color="#FF0055">-- The following is another way to do the same. </font>
+<font color="#330033">s = keyvalues</font><font color="#880033">(</font><font color="#330033">"colors=`[black, blue, red]`"</font><font color="#880033">) </font>
+<font color="#FF0055">-- s is { {"colors", "[black, blue, red]"}  } } </font>
+</pre>
+
+<p> 
+<a name="textescape"></a> </p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3334_escape"></a><a name="escape"></a><h4>8.22.1.12 escape</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/text.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">text</font>
+<font color="#0000FF">public function </font><font color="#330033">escape</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">s, </font><font color="#0000FF">sequence </font><font color="#330033">what = </font><font color="#330033">"\""</font><font color="#880033">)</font>
+</pre>
+
+<p>   &eacute;chappe les caract&egrave;res sp&eacute;ciaux d'une cha&icirc;ne.</p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3335_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>s</tt>&nbsp;: la cha&icirc;ne &agrave; &eacute;chapper
+</li><li><tt>what</tt>&nbsp;: s&eacute;quence des caract&egrave;res &agrave; &eacute;chapper, par d&eacute;faut le guillemet double.
+</li></ol>
+<!-- ..\include\std\text.e -->
+
+<a name="_3336_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Une <tt>sequence</tt> &eacute;chapp&eacute;e repr&eacute;sentant <tt>s</tt>.</p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3337_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">sequence </font><font color="#330033">s = escape</font><font color="#880033">(</font><font color="#330033">"John \"Mc\" Doe"</font><font color="#880033">)</font>
+<font color="#0000FF">puts</font><font color="#880033">(</font><font color="#330033">1, s</font><font color="#880033">) </font>
+<font color="#FF0055">-- output is: John \"Mc\" Doe </font>
+</pre>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3338_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_text.html#_3340_quote">quote</a></p>
+
+<p> 
+<a name="textquote"></a> </p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3340_quote"></a><a name="quote"></a><h4>8.22.1.13 quote</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/text.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">text</font>
+<font color="#0000FF">public function </font><font color="#330033">quote</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">text_in, </font><font color="#0000FF">object </font><font color="#330033">quote_pair = </font><font color="#993333">{</font><font color="#330033">"\""</font><font color="#330033">, </font><font color="#330033">"\""</font><font color="#993333">}</font><font color="#330033">, </font><font color="#0000FF">integer </font><font color="#330033">esc = - 1,</font>
+<font color="#330033">        t_text sp = </font><font color="#330033">""</font><font color="#880033">)</font>
+</pre>
+
+<p>   renvoie une version entre guillemets du premier argument.</p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3341_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>text_in</tt>&nbsp;: la cha&icirc;ne ou l'ensemble de cha&icirc;nes &agrave; mettre entre guillemets.
+</li><li><tt>quote_pair</tt>&nbsp;: une s&eacute;quence de deux cha&icirc;nes, le guillemet ouvrant et le guillemet fermant. Par d&eacute;faut {"\"", "\""}, soit des guillemets doubles.
+</li><li><tt>esc</tt>&nbsp;: un seul caract&egrave;re d'&eacute;chappement. S'il n'est pas n&eacute;gatif (par d&eacute;faut), il sert &agrave; &laquo;&nbsp;&eacute;chapper&nbsp;&raquo; les guillemets et les caract&egrave;res &laquo;&nbsp;esc&nbsp;&raquo; d&eacute;j&agrave; pr&eacute;sents dans <tt>text_in</tt>.
+</li><li><tt>sp</tt>&nbsp;: une liste de z&eacute;ro, un ou plusieurs caract&egrave;res sp&eacute;ciaux. <tt>text_in</tt> n'est mis entre guillemets que s'il en contient un. Par d&eacute;faut "", ce qui signifie que <tt>text_in</tt> l'est toujours.
+</li></ol>
+<!-- ..\include\std\text.e -->
+
+<a name="_3342_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Une <strong>s&eacute;quence</strong>, la version entre guillemets de <tt>text_in</tt>.</p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3343_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#FF0055">-- Using the defaults. Output enclosed in double-quotes, no escapes and no specials.</font>
+<font color="#330033">s = quote</font><font color="#880033">(</font><font color="#330033">"The small man"</font><font color="#880033">) </font>
+<font color="#FF0055">-- 's' now contains '"the small man"' including the double-quote characters. </font>
+</pre>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3344_example2"></a><a name="example2"></a><h5>Exemple 2&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">s = quote</font><font color="#880033">(</font><font color="#330033">"The small man"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">"("</font><font color="#330033">, </font><font color="#330033">")"</font><font color="#993333">} </font><font color="#880033">)</font>
+<font color="#FF0055">-- 's' now contains '(the small man)' </font>
+</pre>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3345_example3"></a><a name="example3"></a><h5>Exemple 3&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">s = quote</font><font color="#880033">(</font><font color="#330033">"The (small) man"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">"("</font><font color="#330033">, </font><font color="#330033">")"</font><font color="#993333">}</font><font color="#330033">, </font><font color="#330033">'~' </font><font color="#880033">)</font>
+<font color="#FF0055">-- 's' now contains '(The ~(small~) man)' </font>
+</pre>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3346_example4"></a><a name="example4"></a><h5>Exemple 4&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">s = quote</font><font color="#880033">(</font><font color="#330033">"The (small) man"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">"("</font><font color="#330033">, </font><font color="#330033">")"</font><font color="#993333">}</font><font color="#330033">, </font><font color="#330033">'~'</font><font color="#330033">, </font><font color="#330033">"#" </font><font color="#880033">)</font>
+<font color="#FF0055">-- 's' now contains "the (small) man" </font>
+<font color="#FF0055">-- because the input did not contain a '#' character. </font>
+</pre>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3347_example5"></a><a name="example5"></a><h5>Exemple 5&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">s = quote</font><font color="#880033">(</font><font color="#330033">"The #1 (small) man"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">"("</font><font color="#330033">, </font><font color="#330033">")"</font><font color="#993333">}</font><font color="#330033">, </font><font color="#330033">'~'</font><font color="#330033">, </font><font color="#330033">"#" </font><font color="#880033">)</font>
+<font color="#FF0055">-- 's' now contains '(the #1 ~(small~) man)' </font>
+<font color="#FF0055">-- because the input did contain a '#' character. </font>
+</pre>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3348_example6"></a><a name="example6"></a><h5>Exemple 6&nbsp;:</h5>
+<pre class="examplecode"><font color="#FF0055">-- input is a set of strings...</font>
+<font color="#330033">s = quote</font><font color="#880033">(</font><font color="#993333">{</font><font color="#330033">"a b c"</font><font color="#330033">, </font><font color="#330033">"def"</font><font color="#330033">, </font><font color="#330033">"g hi"</font><font color="#993333">}</font><font color="#330033">,</font><font color="#880033">) </font>
+<font color="#FF0055">-- 's' now contains three quoted strings: '"a b c"', '"def"', and '"g hi"' </font>
+</pre>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3349_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_text.html#_3334_escape">escape</a></p>
+
+<p> 
+<a name="textdequote"></a> </p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3351_dequote"></a><a name="dequote"></a><h4>8.22.1.14 dequote</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/text.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">text</font>
+<font color="#0000FF">public function </font><font color="#330033">dequote</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">text_in, </font><font color="#0000FF">object </font><font color="#330033">quote_pairs = </font><font color="#993333">{</font><font color="#0000FF">{</font><font color="#330033">"\""</font><font color="#330033">, </font><font color="#330033">"\""</font><font color="#0000FF">}</font><font color="#993333">}</font><font color="#330033">,</font>
+<font color="#0000FF">        integer </font><font color="#330033">esc = - 1</font><font color="#880033">)</font>
+</pre>
+
+<p>   retire les guillemets de l'argument.</p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3352_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>text_in</tt>&nbsp;: la cha&icirc;ne ou l'ensemble de cha&icirc;nes dont retirer les guillemets.
+</li><li><tt>quote_pairs</tt>&nbsp;: un ensemble d'une ou plusieurs sous-s&eacute;quences de deux cha&icirc;nes, ou un atome repr&eacute;sentant un seul caract&egrave;re servant de guillemet ouvrant et fermant. La premi&egrave;re cha&icirc;ne de chaque sous-s&eacute;quence est le guillemet ouvrant &agrave; chercher, la seconde le fermant. Par d&eacute;faut "\"", "\"", soit des guillemets doubles.
+</li><li><tt>esc</tt>&nbsp;: un seul caract&egrave;re d'&eacute;chappement. S'il n'est pas n&eacute;gatif (par d&eacute;faut), il &laquo;&nbsp;&eacute;chappe&nbsp;&raquo; les guillemets contenus dans le texte&nbsp;; il est alors retir&eacute; aussi.
+</li></ol>
+<!-- ..\include\std\text.e -->
+
+<a name="_3353_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Une <strong>s&eacute;quence</strong>, le texte d'origine sans guillemets.</p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3354_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#FF0055">-- Using the defaults.</font>
+<font color="#330033">s = dequote</font><font color="#880033">(</font><font color="#330033">"\"The small man\""</font><font color="#880033">) </font>
+<font color="#FF0055">-- 's' now contains "The small man" </font>
+</pre>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3355_example2"></a><a name="example2"></a><h5>Exemple 2&nbsp;:</h5>
+<pre class="examplecode"><font color="#FF0055">-- Using the defaults.</font>
+<font color="#330033">s = dequote</font><font color="#880033">(</font><font color="#330033">"(The small ?(?) man)"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#0000FF">{</font><font color="#330033">"("</font><font color="#330033">,</font><font color="#330033">")"</font><font color="#0000FF">}</font><font color="#993333">}</font><font color="#330033">, </font><font color="#330033">'?'</font><font color="#880033">) </font>
+<font color="#FF0055">-- 's' now contains "The small () man" </font>
+</pre>
+
+<p> 
+<a name="textbadsigeucode"></a> </p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3357_badsigeucode"></a><a name="badsigeucode"></a><h4>8.22.1.15 BadSig: <eucode></h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/text.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">text</font>
+<font color="#0000FF">ifdef </font><font color="#330033">BITS64 </font><font color="#0000FF">then</font>
+</pre>
+
+<p>   met en forme un ensemble d'arguments en une cha&icirc;ne selon un motif fourni.</p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3358_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ol><li><tt>format_pattern</tt>&nbsp;: une s&eacute;quence, la cha&icirc;ne de motif contenant z&eacute;ro, un ou plusieurs jetons.
+</li><li><tt>arg_list</tt>&nbsp;: un objet, z&eacute;ro, un ou plusieurs arguments rempla&ccedil;ant les jetons.
+</li></ol>
+<!-- ..\include\std\text.e -->
+
+<a name="_3359_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> Une <strong>s&eacute;quence</strong> cha&icirc;ne, le <tt>format_pattern</tt> d'origine o&ugrave; les jetons sont remplac&eacute;s par les arguments correspondants.</p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3360_comments"></a><a name="comments"></a><h5>Commentaires&nbsp;:</h5>
+<p> La cha&icirc;ne <tt>format_pattern</tt> contient du texte et des jetons d'arguments. Le r&eacute;sultat est identique &agrave; la cha&icirc;ne de format, chaque jeton &eacute;tant remplac&eacute; par un &eacute;l&eacute;ment de la liste d'arguments.</p>
+
+<p> Un jeton a la forme <strong><tt>[&lt;Q&gt;]</tt></strong>, o&ugrave; <tt>&lt;Q&gt;</tt> repr&eacute;sente des codes qualificatifs facultatifs.</p>
+
+<p> Le qualificatif <tt>&lt;Q&gt;</tt> est un ensemble de z&eacute;ro, un ou plusieurs codes modifiant la fa&ccedil;on dont l'argument remplace le jeton. Par d&eacute;faut, l'argument est converti en sa repr&eacute;sentation textuelle la plus courte. Les codes suivants modifient ce comportement et peuvent appara&icirc;tre dans n'importe quel ordre.</p>
+<table><tr><th> Qualificatif </th>
+<th> Usage                                              </th>
+</tr>
+<tr><td>  N         </td>
+<td> (&laquo;&nbsp;N&nbsp;&raquo; est un entier) L'indice de l'argument &agrave; utiliser</td>
+</tr>
+<tr><td> {id}       </td>
+<td> Utilise l'argument commen&ccedil;ant par &laquo;&nbsp;id=&nbsp;&raquo;, o&ugrave; &laquo;&nbsp;id&nbsp;&raquo; <br />
+est un identificateur.                              </td>
+</tr>
+<tr><td> %envvar%   </td>
+<td> Utilise le symbole d'environnement &laquo;&nbsp;envar&nbsp;&raquo; comme argument  </td>
+</tr>
+<tr><td>  w         </td>
+<td> Pour une cha&icirc;ne, met en majuscule la premi&egrave;re<br />
+lettre de chaque mot                                 </td>
+</tr>
+<tr><td>  u         </td>
+<td> Pour une cha&icirc;ne, convertit en majuscules. </td>
+</tr>
+<tr><td>  l         </td>
+<td> Pour une cha&icirc;ne, convertit en minuscules. </td>
+</tr>
+<tr><td>  &lt;         </td>
+<td> Pour un nombre, aligne &agrave; gauche.        </td>
+</tr>
+<tr><td>  &gt;         </td>
+<td> Pour une cha&icirc;ne, aligne &agrave; droite.        </td>
+</tr>
+<tr><td>  c         </td>
+<td> Centre l'argument.                               </td>
+</tr>
+<tr><td>  z         </td>
+<td> Pour un nombre, compl&egrave;te &agrave; gauche par des z&eacute;ros.           </td>
+</tr>
+<tr><td>  :S        </td>
+<td> (&laquo;&nbsp;S&nbsp;&raquo; est un entier) La taille maximale du<br />
+champ obtenu. Si &laquo;&nbsp;S&nbsp;&raquo; commence par &laquo;&nbsp;0&nbsp;&raquo;, le<br />
+champ est compl&eacute;t&eacute; par des z&eacute;ros si l'argument est un entier</td>
+</tr>
+<tr><td>  .N        </td>
+<td> (&laquo;&nbsp;N&nbsp;&raquo; est un entier) Le nombre de chiffres apr&egrave;s<br />
+le s&eacute;parateur d&eacute;cimal                                 </td>
+</tr>
+<tr><td>  +         </td>
+<td> Pour les nombres positifs, montre un signe plus      </td>
+</tr>
+<tr><td>  (         </td>
+<td> Pour les nombres n&eacute;gatifs, les met entre parenth&egrave;ses   </td>
+</tr>
+<tr><td>  b         </td>
+<td> Pour les nombres, z&eacute;ro n'est montr&eacute; que par des espaces           </td>
+</tr>
+<tr><td>  s         </td>
+<td> Si le champ obtenu devait &ecirc;tre de longueur<br />
+nulle, garantit au moins une espace<br />
+entre le champ de ce jeton et le suivant                          </td>
+</tr>
+<tr><td>  t         </td>
+<td> Apr&egrave;s le remplacement, la cha&icirc;ne obtenue jusqu'ici est &eacute;lagu&eacute;e. </td>
+</tr>
+<tr><td>  X         </td>
+<td> &Eacute;crit les arguments entiers en chiffres hexad&eacute;cimaux. </td>
+</tr>
+<tr><td>  B         </td>
+<td> &Eacute;crit les arguments entiers en chiffres binaires.      </td>
+</tr>
+<tr><td>  ?         </td>
+<td> L'argument correspondant est un ensemble de deux cha&icirc;nes.<br />
+La premi&egrave;re est utilis&eacute;e si l'argument du jeton pr&eacute;c&eacute;dent<br />
+n'est ni la valeur 1 ni une cha&icirc;ne de longueur nulle,<br />
+sinon la seconde.                             </td>
+</tr>
+<tr><td>  [         </td>
+<td> N'utilise aucun argument. &Eacute;crit un crochet ouvrant </td>
+</tr>
+<tr><td>  ,X        </td>
+<td> Ins&egrave;re des s&eacute;parateurs de milliers. &lt;X&gt; est le caract&egrave;re<br />
+&agrave; utiliser. Si c'est un point &laquo;&nbsp;.&nbsp;&raquo;, le s&eacute;parateur d&eacute;cimal<br />
+est une virgule. Ne s'applique pas aux champs &agrave; z&eacute;ros<br />
+champs.                         <br />
+N.B.&nbsp;: pour une sortie hexad&eacute;cimale ou binaire, il y a un <br />
+s&eacute;parateur tous les 4 chiffres, sinon <br />
+tous les trois chiffres. </td>
+</tr>
+<tr><td>  T         </td>
+<td> Un argument num&eacute;rique est &eacute;crit comme caract&egrave;re de texte, <br />
+sinon comme cha&icirc;ne de texte </td>
+</tr>
+</table>
+
+<p> Certaines combinaisons de ces codes n'ont &eacute;videmment pas de sens&nbsp;; le code en conflit le plus &agrave; droite est alors utilis&eacute; et les autres sont ignor&eacute;s.</p>
+
+<p> Les jetons du format sans argument correspondant sont simplement retir&eacute;s du r&eacute;sultat. Les arguments inutilis&eacute;s sont ignor&eacute;s.</p>
+
+<p> Un argument s&eacute;quence qui n'est pas une cha&icirc;ne est converti au format <em>pretty</em> avant de remplacer le jeton.</p>
+
+<p> Si un jeton doit &ecirc;tre remplac&eacute; par un argument de longueur nulle, les blancs qui le suivent, jusqu'au prochain caract&egrave;re non blanc, ne sont pas copi&eacute;s dans le r&eacute;sultat.</p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3361_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#330033">format</font><font color="#880033">(</font><font color="#330033">"Cannot open file '[]' - code []"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">"/usr/temp/work.dat"</font><font color="#330033">, 32</font><font color="#993333">}</font><font color="#880033">)</font>
+<font color="#FF0055">-- "Cannot open file '/usr/temp/work.dat' - code 32" </font>
+
+<font color="#330033">format</font><font color="#880033">(</font><font color="#330033">"Err-[2], Cannot open file '[1]'"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">"/usr/temp/work.dat"</font><font color="#330033">, 32</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#FF0055">-- "Err-32, Cannot open file '/usr/temp/work.dat'" </font>
+
+<font color="#330033">format</font><font color="#880033">(</font><font color="#330033">"[4w] [3z:2] [6] [5l] [2z:2], [1:4]"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">2009,4,21,</font><font color="#330033">"DAY"</font><font color="#330033">,</font><font color="#330033">"MONTH"</font><font color="#330033">,</font><font color="#330033">"of"</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#FF0055">-- "Day 21 of month 04, 2009" </font>
+
+<font color="#330033">format</font><font color="#880033">(</font><font color="#330033">"The answer is [:6.2]%"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">35.22341</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#FF0055">-- "The answer is  35.22%" </font>
+
+<font color="#330033">format</font><font color="#880033">(</font><font color="#330033">"The answer is [.6]"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">1.2345</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#FF0055">-- "The answer is 1.234500" </font>
+
+<font color="#330033">format</font><font color="#880033">(</font><font color="#330033">"The answer is [,,.2]"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">1234.56</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#FF0055">-- "The answer is 1,234.56" </font>
+
+<font color="#330033">format</font><font color="#880033">(</font><font color="#330033">"The answer is [,..2]"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">1234.56</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#FF0055">-- "The answer is 1.234,56" </font>
+
+<font color="#330033">format</font><font color="#880033">(</font><font color="#330033">"The answer is [,:.2]"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">1234.56</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#FF0055">-- "The answer is 1:234.56" </font>
+
+<font color="#330033">format</font><font color="#880033">(</font><font color="#330033">"[] [?]"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">5, </font><font color="#0000FF">{</font><font color="#330033">"cats"</font><font color="#330033">, </font><font color="#330033">"cat"</font><font color="#0000FF">}</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#FF0055">-- "5 cats" </font>
+
+<font color="#330033">format</font><font color="#880033">(</font><font color="#330033">"[] [?]"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">1, </font><font color="#0000FF">{</font><font color="#330033">"cats"</font><font color="#330033">, </font><font color="#330033">"cat"</font><font color="#0000FF">}</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#FF0055">-- "1 cat" </font>
+
+<font color="#330033">format</font><font color="#880033">(</font><font color="#330033">"[&lt;:4]"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">"abcdef"</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#FF0055">-- "abcd" </font>
+
+<font color="#330033">format</font><font color="#880033">(</font><font color="#330033">"[&gt;:4]"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">"abcdef"</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#FF0055">-- "cdef" </font>
+
+<font color="#330033">format</font><font color="#880033">(</font><font color="#330033">"[&gt;:8]"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">"abcdef"</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#FF0055">-- "  abcdef" </font>
+
+<font color="#330033">format</font><font color="#880033">(</font><font color="#330033">"seq is []"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#0000FF">{</font><font color="#330033">1.2, 5, </font><font color="#330033">"abcdef"</font><font color="#330033">, </font><font color="#5500FF">{</font><font color="#330033">3</font><font color="#5500FF">}</font><font color="#0000FF">}</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#FF0055">-- `seq is {1.2,5,"abcdef",{3}}` </font>
+
+<font color="#330033">format</font><font color="#880033">(</font><font color="#330033">"Today is [{day}], the [{date}]"</font><font color="#330033">, </font><font color="#993333">{</font><font color="#330033">"date=10/Oct/2012"</font><font color="#330033">, </font><font color="#330033">"day=Wednesday"</font><font color="#993333">}</font><font color="#880033">) </font>
+<font color="#FF0055">-- "Today is Wednesday, the 10/Oct/2012" </font>
+
+<font color="#330033">format</font><font color="#880033">(</font><font color="#330033">"'A' is [T]"</font><font color="#330033">, 65</font><font color="#880033">) </font>
+<font color="#FF0055">-- `'A' is A` </font>
+</pre>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3362_seealso"></a><a name="seealso"></a><h5>Voir aussi&nbsp;:</h5>
+<p> <a href="std_text.html#_3256_sprintf">sprintf</a></p>
+
+<p> 
+<a name="textformat"></a> </p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3364_format"></a><a name="format"></a><h4>8.22.1.16 format</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/text.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">text</font>
+<font color="#0000FF">public function </font><font color="#330033">format</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">format_pattern, </font><font color="#0000FF">object </font><font color="#330033">arg_list = </font><font color="#993333">{}</font><font color="#880033">)</font>
+</pre>
+
+<p> 
+<a name="textwrap"></a> </p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3366_wrap"></a><a name="wrap"></a><h4>8.22.1.17 wrap</h4>
+<pre class="examplecode"><font color="#0000FF">include </font><font color="#330033">std/text.e</font>
+<font color="#0000FF">namespace </font><font color="#330033">text</font>
+<font color="#0000FF">public function </font><font color="#330033">wrap</font><font color="#880033">(</font><font color="#0000FF">sequence </font><font color="#330033">content, </font><font color="#0000FF">integer </font><font color="#330033">width = 78, </font><font color="#0000FF">sequence </font><font color="#330033">wrap_with = </font><font color="#330033">"\n"</font><font color="#330033">,</font>
+<font color="#0000FF">        sequence </font><font color="#330033">wrap_at = </font><font color="#330033">" \t"</font><font color="#880033">)</font>
+</pre>
+
+<p>   passe un texte &agrave; la ligne &agrave; une largeur donn&eacute;e.</p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3367_parameters"></a><a name="parameters"></a><h5>Param&egrave;tres&nbsp;:</h5><ul><li><tt>content</tt> -- la s&eacute;quence &agrave; traiter
+</li><li><tt>width</tt> -- largeur de passage &agrave; la ligne, 78 par d&eacute;faut
+</li><li><tt>wrap_with</tt> -- s&eacute;quence ins&eacute;r&eacute;e au passage &agrave; la ligne, <tt>"\n"</tt> par d&eacute;faut
+</li><li><tt>wrap_at</tt> -- s&eacute;quence des caract&egrave;res o&ugrave; le passage &agrave; la ligne est possible, espace et tabulation par d&eacute;faut
+</li></ul>
+<!-- ..\include\std\text.e -->
+
+<a name="_3368_returns"></a><a name="returns"></a><h5>Renvoie&nbsp;:</h5>
+<p> S&eacute;quence contenant le texte pass&eacute; &agrave; la ligne</p>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3369_example1"></a><a name="example1"></a><h5>Exemple 1&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">sequence </font><font color="#330033">result = wrap</font><font color="#880033">(</font><font color="#330033">"Hello, World"</font><font color="#880033">)</font>
+<font color="#FF0055">-- result = "Hello, World" </font>
+</pre>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3370_example2"></a><a name="example2"></a><h5>Exemple 2&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">sequence </font><font color="#330033">msg = </font><font color="#330033">"Hello, World. Today we are going to learn about apples."</font>
+<font color="#0000FF">sequence </font><font color="#330033">result = wrap</font><font color="#880033">(</font><font color="#330033">msg, 40</font><font color="#880033">) </font>
+<font color="#FF0055">-- result = </font>
+<font color="#FF0055">--   "Hello, World. today we are going to\n" </font>
+<font color="#FF0055">--   "learn about apples." </font>
+</pre>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3371_example3"></a><a name="example3"></a><h5>Exemple 3&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">sequence </font><font color="#330033">msg = </font><font color="#330033">"Hello, World. Today we are going to learn about apples."</font>
+<font color="#0000FF">sequence </font><font color="#330033">result = wrap</font><font color="#880033">(</font><font color="#330033">msg, 40, </font><font color="#330033">"\n    "</font><font color="#880033">) </font>
+<font color="#FF0055">-- result = </font>
+<font color="#FF0055">--   "Hello, World. today we are going to\n" </font>
+<font color="#FF0055">--   "    learn about apples." </font>
+</pre>
+
+<!-- ..\include\std\text.e -->
+
+<a name="_3372_example4"></a><a name="example4"></a><h5>Exemple 4&nbsp;:</h5>
+<pre class="examplecode"><font color="#0000FF">sequence </font><font color="#330033">msg = </font><font color="#330033">"Hello, World. This, Is, A, Dummy, Sentence, Ok, World?"</font>
+<font color="#0000FF">sequence </font><font color="#330033">result = wrap</font><font color="#880033">(</font><font color="#330033">msg, 30, </font><font color="#330033">"\n"</font><font color="#330033">, </font><font color="#330033">","</font><font color="#880033">) </font>
+<font color="#FF0055">-- result =  </font>
+<font color="#FF0055">--   "Hello, World. This, Is, A," </font>
+<font color="#FF0055">--   "Dummy, Sentence, Ok, World?" </font>
+</pre>
+
+<p> 
+<!-- ..\include\std\wildcard.e -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="std_regex.html"><img src="images/prev.png" /></a></td>
+									<td><a href="apiref.html">Haut</a></td>
+									<td><a href="std_wildcard.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Sommaire</a></td>
+									<td><a href="key_index.html">Index</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="tools.html">7 Outils fournis</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="std_regex.html">8.21 Expressions r&eacute;guli&egrave;res</a>
+									</td>
+									<td width="20%">
+										Haut&nbsp;: <a href="apiref.html">8 R&eacute;f&eacute;rence de l'API</a>
+									</td>
+									<td width="20%">
+										<a href="std_wildcard.html">8.23 Correspondance avec caract&egrave;res g&eacute;n&eacute;riques</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="relnotes.html">9 Notes de version</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

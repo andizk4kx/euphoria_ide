@@ -1,0 +1,180 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	Nonzero1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+	missing in a maze
+
+-->
+<html lang="es">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>OpenEuphoria: Euphoria v4.1</title>
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<script src="js/search.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+		<div id="header_inner" class="fluid">
+			<div id="logo">
+				<h1><a href="index.html"><span>Open</span>Euphoria: el manual</a></h1>
+				<h2>Euphoria v4.1</h2>
+			</div>
+		</div>
+	</div>
+
+	<div id="main">
+		<div id="main_inner" class="fluid">
+			<div id="docs">
+	<form method=get action="javascript:void(0)" onsubmit="search(srchval); return false;">
+	<table width="100%" border=0 padding=0 cellpadding=0>
+		<tr align="left">
+			<td>
+			b&uacute;squeda por nombre de <b>rutina</b> o de <b>constante</b></td>
+		</tr>
+		<tr>	
+			<td><input type=text name=srchval value=""><input type=submit></td>
+		</tr>
+		<tr>
+		<td><span id="searchresults" name="searchresults"></td></span>
+	</table>
+	</form>
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="edx.html"><img src="images/prev.png" /></a></td>
+									<td><a href="tools.html">Arriba</a></td>
+									<td><a href="eudist.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Contenido</a></td>
+									<td><a href="key_index.html">&Iacute;ndice</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="miniguide.html">6 Minigu&iacute;as</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="edx.html">7.3 Edx: editor de c&oacute;digo de demostraci&oacute;n</a>
+									</td>
+									<td width="20%">
+										Arriba: <a href="tools.html">7 Herramientas incluidas</a>
+									</td>
+									<td width="20%">
+										<a href="eudist.html">7.5 EuDist: distribuir programas</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="apiref.html">8 Referencia de la API</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+
+						<div class="body">
+							</p>
+
+<!-- ..\docs\dis.txt -->
+
+<a name="_665_eudisdisassemblingeuphoriacode"></a><a name="eudisdisassemblingeuphoriacode"></a><h2>7.4 EuDis: desensamblar c&oacute;digo de Euphoria</h2>
+<p> <div class="TOC">
+<div class="TOCBody"><div class="toc_2"><a href="dis.html#_665_eudisdisassemblingeuphoriacode">7.4 EuDis: desensamblar c&oacute;digo de Euphoria</a></div>
+<div class="toc_3"><a href="dis.html#_666_introduction">7.4.1 Introducci&oacute;n</a></div>
+<div class="toc_3"><a href="dis.html#_667_htmloutput">7.4.2 Salida HTML</a></div>
+</div>
+</div>
+</p>
+
+<!-- ..\docs\dis.txt -->
+
+<a name="_666_introduction"></a><a name="introduction"></a><h3>7.4.1 Introducci&oacute;n</h3>
+<p> En el directorio de c&oacute;digo fuente de Euphoria hay un programa llamado <tt>dis.ex</tt>, que analiza c&oacute;digo de Euphoria y produce un desensamblado detallado del lenguaje intermedio (es decir, el c&oacute;digo de bytes) que usa Euphoria, y la tabla de s&iacute;mbolos. Sirve para la depuraci&oacute;n a bajo nivel, sobre todo al desarrollar el propio Euphoria o para entender por qu&eacute; cierto c&oacute;digo se comporta como lo hace.</p>
+
+<p> Usa el propio front end de Euphoria para analizar el c&oacute;digo. Al instalar Euphoria deber&iacute;a haber un script de shell o un archivo por lotes (seg&uacute;n su sistema operativo) llamado <tt>eudis</tt> o <tt>eudis.bat</tt>, respectivamente, con el que puede analizar su c&oacute;digo:</p>
+
+<p> 
+<pre>$ eudis myapp.ex
+saved to [/path/to/myapp.ex.dis]
+</pre>
+
+<p> Al ejecutarse, <tt>eudis</tt> indica d&oacute;nde ha guardado su salida. El nombre del archivo, con su extensi&oacute;n, es la base de los nombres de salida. Por defecto crea cuatro archivos:</p>
+<ul><li><tt>.dis</tt> El archivo principal del desensamblado. Muestra el c&oacute;digo IL en bruto y simb&oacute;licamente.
+</li><li><tt>.sym</tt> La tabla de s&iacute;mbolos. Muestra los detalles de toda la tabla de s&iacute;mbolos de su c&oacute;digo.
+</li><li><tt>.hash</tt> Detalles sobre el hash de los s&iacute;mbolos.
+</li><li><tt>.line</tt> Informaci&oacute;n de la tabla de l&iacute;neas. Si la traza no est&aacute; activada, est&aacute; vac&iacute;o.
+</li><li><tt>.fwd</tt> N&uacute;mero de referencias adelantadas por s&iacute;mbolo, con su nombre, y n&uacute;mero de referencias por archivo.
+</li></ul>
+<!-- ..\docs\dis.txt -->
+
+<a name="_667_htmloutput"></a><a name="htmloutput"></a><h3>7.4.2 Salida HTML</h3>
+<p> <tt>eudis</tt> puede crear documentaci&oacute;n html de su programa, algo parecida a la salida de Doxygen. No es lo mismo que <tt>eudoc</tt>. Est&aacute; pensada para documentar la estructura de su programa y ayudar a los desarrolladores a entender las dependencias del c&oacute;digo. Puede generar gr&aacute;ficos que muestran c&oacute;mo se incluyen los archivos entre s&iacute; y qu&eacute; rutinas llaman a cu&aacute;les. Para generar gr&aacute;ficos debe tener instalado <a class="external" href="http://www.graphviz.org">Graphviz</a>. En un programa grande, generar gr&aacute;ficos de llamadas puede tardar bastante.</p>
+
+<p> Por defecto, <tt>eudis</tt> crea en el directorio actual un subdirectorio llamado <tt>eudox</tt>. Se puede cambiar con la opci&oacute;n <tt>--dir</tt>.</p>
+
+<!-- ..\docs\dis.txt -->
+
+<a name="_668_commandlineswitches"></a><a name="commandlineswitches"></a><h4>7.4.2.1 Opciones de l&iacute;nea de comandos</h4>
+<p> Con <tt>eudis</tt> puede usar las opciones est&aacute;ndar <tt>-i</tt> y <tt>-c</tt>. Hay adem&aacute;s otras opciones:</p>
+<ul><li><tt>-b</tt> analiza el c&oacute;digo como si se fuera a enlazar
+</li><li><tt>--dir &lt;dir&gt;</tt> Indica el directorio de salida de los archivos html
+</li><li><tt>-f</tt> incluye un archivo concreto en la salida html
+</li><li><tt></tt> escribe la lista de archivos incluidos al principio del listado del archivo <tt>.dis</tt>
+</li><li><tt>-g</tt> suprime los gr&aacute;ficos de llamadas en la salida html
+</li><li><tt>--html</tt> genera documentaci&oacute;n html de su programa
+</li><li><tt></tt> Suprime las dependencias. No genera gr&aacute;ficos de dependencias de archivos ni de rutinas.
+</li><li><tt>--std</tt> muestra informaci&oacute;n de la biblioteca est&aacute;ndar; por defecto no se muestra
+</li><li><tt>-t</tt> analiza el c&oacute;digo como si se fuera a traducir
+</li></ul>
+<p>
+<!-- ..\docs\eudist.txt -->
+
+						</div>
+
+						<!-- BEGIN NAV -->
+						<div class="doc-tools">
+							<table border=0 padding=0 cellpadding=0 width="100%">
+								<tr>
+									<td><a href="edx.html"><img src="images/prev.png" /></a></td>
+									<td><a href="tools.html">Arriba</a></td>
+									<td><a href="eudist.html"><img src="images/next.png" /></a></td>
+									<!-- Spacer -->
+									<td width="100%" colspan="3">&nbsp;</td>
+									<td><a href="index.html">Contenido</a></td>
+									<td><a href="key_index.html">&Iacute;ndice</a></td>
+								</tr>
+								<tr>
+									<td width="20%" colspan="3">
+										&lt;&lt;
+										<a href="miniguide.html">6 Minigu&iacute;as</a>
+									</td>
+									<td width="20%">
+										&lt;
+										<a href="edx.html">7.3 Edx: editor de c&oacute;digo de demostraci&oacute;n</a>
+									</td>
+									<td width="20%">
+										Arriba: <a href="tools.html">7 Herramientas incluidas</a>
+									</td>
+									<td width="20%">
+										<a href="eudist.html">7.5 EuDist: distribuir programas</a>
+										&gt;
+									</td>
+									<td width="20%" colspan="2">
+										<a href="apiref.html">8 Referencia de la API</a>
+										&gt;&gt;
+									</td>
+								</tr>
+							</table>
+						</div>
+						<!-- END NAV -->
+			</div>
+		</div>
+	</div>
+</body>
+</html>
